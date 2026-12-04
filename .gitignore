@@ -30,3 +30,15 @@ store/checkpoints/
 store/cards/**/*.png
 store/cards/**/*.html
 store/cards/*.png
+# Same rule, applied to the cycle renders and arc charts it was missed for
+# (found 2026-11-11, after 312 PNGs / 77MB had accumulated). Rebuilt by
+# harness/renderers/connect4_v*.render_cycle() from the committed records.
+store/renders/**/*.png
+store/arcs/*.png
+
+# --- Champion exception: one playable policy travels with the repository ---
+# store/archive/*.pt is excluded above, so a fresh clone inherits the whole
+# auditable record and no actual policy. The reigning champion is exempted so
+# a new machine can play and evaluate it immediately. 3MB. When the champion
+# changes, add the new one and drop the old line.
+!store/archive/connect4-L5-pol-00190.pt
