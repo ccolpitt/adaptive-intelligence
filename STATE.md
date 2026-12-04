@@ -1,6 +1,11 @@
 # STATE — start here
 
-**Updated:** 2026-10-26 · **Phase:** 0/1 (closing the loop, measuring one task)
+**Updated:** 2026-11-11 · **Phase:** 0/1 (closing the loop, measuring one task)
+
+> **Running this on the Cloud Desktop?** Read
+> `docs/design/agent-environment.md` first — it records what is installed,
+> what is deliberately blocked, and what is still unresolved on the machine
+> the agents run on.
 
 This file is the entry point for a new session. Read it first, then run the
 two commands in "Check what is happening" below. Everything else in this
@@ -22,8 +27,13 @@ transfer question starts.
 ## Where things stand
 
 **The fifth lineage of policies, and the first with a two-headed network,
-scores 0.646 on the fixed ladder reading the position once, with no search.**
+scores 0.705 on the fixed ladder reading the position once, with no search.**
 Every earlier lineage topped out at 0.113 that way.
+
+The champion is **`connect4-L5-pol-00190`**, generation 20, promoted at cycle
+187 of `exp-029-two-heads-extended`. Per rung: 0.839, 0.768, 0.679, 0.732,
+0.732, 0.482. It beats every reference below ten plies and sits just under
+the eight-ply solver (0.717).
 
 The change that did it: splitting one set of outputs into a **move head**
 (which columns are worth considering) and a **value head** (how good is this
@@ -41,11 +51,11 @@ it wrong for its entire history. `python -m harness reference`:
 | prefer the centre column | 0.000 |
 | solver, 1 ply | 0.277 |
 | solver, 4 plies | 0.488 |
-| **our champion, no search** | **0.646** |
+| **our champion, no search** | **0.705** |
 | solver, 8 plies | 0.717 |
 | solver, 10 plies | 0.830 |
 
-So the champion is at **78% of a ten-ply exhaustive search**, using one
+So the champion is at **85% of a ten-ply exhaustive search**, using one
 forward pass against a search of thousands of positions per move — not "65%
 of the way to a reachable 1.0". The benchmark forces both players through
 fixed openings and plays the policy in both seats, so some of the 168 games
@@ -60,14 +70,34 @@ provably impossible — and until some reference clears it, a reported
 a **measurement, not a deduction**: on depth 8 alone it looked as though 0.72
 were the limit, and depth 10 then reached 0.830.
 
-**Currently running:** `exp-029-two-heads-extended`, 60 → 160 cycles, at
-cycle 127 with best 0.670. Resumable — the same command continues it:
+**Nothing is running.** `exp-029-two-heads-extended` ran to completion on
+2026-10-26 at 21:16 UTC: 220 cycles (0–219), 221 policies added, **20
+promotions, 201 rejections**. The last promotion was at cycle 187; the 32
+cycles after it promoted nothing, which is the signal that the line had
+stopped climbing rather than been cut short.
 
-```bash
-caffeinate -is python3 -u experiments/exp_029_two_heads_extended.py
-```
+## The next task
 
-**Its verdict must name two confounds**, both annotated rather than fatal
+**Record the verdict for exp-029 — but recompute the findings first.** Three
+things must be settled before 0.705 is treated as a result:
+
+1. **160 `contradiction_found` events** are recorded across the 220 cycles.
+   Learning rule 11 halts interpretation of any cycle carrying a
+   contradiction, and rule 13 says findings are recomputed with current
+   checks and reported as **superseded** where they disagree. Most of these
+   are expected to be the stale R-006/R-008 budget checks — but that has to
+   be shown, not assumed. Run the recheck in "What to look at after a
+   training run" step 1 before anything else.
+2. **Lookahead makes the champion worse.** `pol-00190` scores 0.705 naked and
+   **0.589 with a declared 200-position budget**. Thinking should not hurt.
+   This is an `inconsistent` finding in rule 11's sense and is consistent
+   with R-008 (terminal positions charged to the budget on every re-visit, so
+   a declared 200 bought about 14). Confirm that is the whole explanation.
+3. **Then record the verdict, once and immutably** (rule 10).
+
+Only after that does the queue in `docs/hypothesis-queue.md` apply.
+
+**The verdict must name two confounds**, both annotated rather than fatal
 under learning rule 12. It began with a cold restart that dropped the score
 from 0.622 to 0.390 and cost 27 cycles to recover (R-007). And it has been
 searching far more shallowly than its rubric declares, because terminal

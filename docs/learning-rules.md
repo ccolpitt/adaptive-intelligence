@@ -193,6 +193,20 @@ drawn to answer. Data plus a versioned renderer can be. When a hypothesis
 needs a new measurement, the renderer version is created *before* the cycle
 runs, so the record and the way to read it always agree.
 
+**Commit data, not pictures.** Any artifact a versioned renderer can rebuild
+from a committed record is derived, and derived artifacts stay out of git.
+Renderers are versioned precisely so an old record still draws correctly, so
+the picture is always one command away and never needs storing. The
+enforcement point is `.gitignore`.
+
+**Where this rule was violated.** It was applied to `store/cards/` and missed
+for `store/renders/`, which accumulated 312 committed PNGs totalling 77 MB —
+at roughly 249 KB per cycle, about 55 MB per 220-cycle lineage run, for
+pictures rebuildable from the cycle records sitting beside them. Found
+2026-11-11. The already-committed blobs stay in history, because removing
+them would require rewriting it (principle: archive, never delete); the rule
+is enforced from here forward.
+
 **Status: in force.**
 
 ## 11. A result that cannot be true stops interpretation

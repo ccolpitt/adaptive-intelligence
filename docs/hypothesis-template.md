@@ -1,7 +1,6 @@
 # Hypothesis Template
 
-Every experiment's hypothesis is written for a human reader, deciding whether to revisit it.
-No jargon soup. Follow this structure:
+Every experiment's hypothesis is written for a human reader.  A human or agent should be able to read this and decide whether to revisit this hypothesis.  No jargon. Follow this structure:
 
 ## CONTEXT (the sentence that sets the stage)
 

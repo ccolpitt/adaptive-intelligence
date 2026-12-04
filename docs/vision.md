@@ -11,38 +11,22 @@ framework document for this repository.*
 Today, deployed artificial neural networks are static. We formulate learning as fitting the
 weights of a network to minimize loss against a training and test dataset — an image
 labeling set, a DQN replay buffer, next-token prediction during pre-training. Whatever
-the domain, the common characteristic is that the network is frozen after training.
+the domain, the common characteristic is the network is frozen after training, even when using reinforcement learning post training.
 
-Reality is not frozen. Self-replicating systems abide by evolutionary forces that change
-the environment over time. A strategy that worked in the past usually stops working:
-penicillin resistance, financial arbitrage decay, technological disruption, the rise and
-fall of governance systems, music styles, business models. Evolution stems from (a)
-random variation in replication and (b) differential reproductive rates that favor
-adaptive variants. We take it as self-evident that systems must adapt or lapse into
-irrelevance.
+Reality and intelligences operating in reality are not frozen. Self-replicating systems abide by evolutionary forces that change with the environment, and in turn, change the environment over time. A strategy that worked in the past usually stops working: penicillin resistance, financial arbitrage decay, technological disruption, the rise and fall of governance systems, music styles, business models. Hitorically, evolution stemmed from (a) random variation in replication and (b) differential reproductive rates that favor adaptive variants. We take it as self-evident that systems must adapt or lapse into
+irrelevance.  In modern times, we have been able to guide evolution, by imposing human value systems, that over time have evolved culture, technology, systems of government, that would have struggled to emerge through purely biological processes.  Cultural evolution operates in parallel with biological evolution, but the game dynamics remain the same.  The technology, art and systems of organization propagate that are most viral, or most conducive to self propagation.
 
-For designed intelligence, this means: the environment will evolve; a problem relevant
-today will be trivial tomorrow; a problem-solving strategy that works today will fail
-tomorrow. Adapting may require updating not just network weights but the architecture
-itself.
+For designed intelligence, this means the environment will evolve.  A problem relevant today will be trivial tomorrow.  A problem-solving strategy that works today will fail tomorrow because the environment has changed or adversary has adapted. Adapting may require updating not just network weights but a policy's architecture itself.
 
-The most adaptive intelligence in existence is the human brain. Its gross structure is
-fixed within a lifetime — the product of millions of years of evolution — but its
-connections are plastic: the strength of connections, which neurons connect, and how
-much neural real estate is allocated to a task all change with use. Structure follows
-capability and adapts to environmental demand.
+Today, the most adaptive intelligence in existence is the human brain. Its gross structure is fixed within a lifetime — the product of millions of years of evolution — but its connections are plastic during a lifetime.  The strength of connections, their connections, and the real estate allocated tasks all change with use over a lifetime. Neural structure follows capability, and capability follows the demands of an evolving environmental.
 
-Observing how biological intelligence adapts across timescales gives us the layers of
-the framework:
+Observing biological intelligence and the cultural layer on top gives us a hint at the timescale layers of
+intelligent systems:
 
-1. **Evolutionary timescale** → new neural architectures (*architectural evolution*)
-2. **Cultural timescale** → new curricula and training methods (*pedagogical evolution*)
+1. **Evolutionary timescale** → new neural architectures adapt to new classes of tasks and rewards (e.g. from walking to influencing societies, or inter-planetary civilization) (*architectural evolution*)
+2. **Cultural timescale** → new curricula and training methods improve capabilities within a lifetime, or medium timescale (*pedagogical evolution*)
 3. **Lifetime timescale** → changing connection strengths, growing and pruning
-   connections (*continual plasticity*)
-
-To these three, this revision adds two more components that the original essay treated
-implicitly or not at all — and one of them turns out to be the foundation everything
-else stands on.
+   connections enable a policy to learn and adapt in the short term (*continual plasticity*)
 
 ---
 
@@ -50,65 +34,64 @@ else stands on.
 
 ### Component 0: Evaluation and Measurement — the foundation
 
-*(New in this revision. Absent from the original, and its absence was the document's
-biggest flaw.)*
+*(New in this revision.)*
 
 Every other component in this framework depends on answering one question reliably:
-**"is this variant better?"** Better architecture, better curriculum, better plasticity
-rule, which policy survives. If measurement is broken, every loop above it optimizes
-noise.
+**"is this variant better?"** We guide learnings with hypotheses to improve the policy architecture, curriculum, better plasticity management.  However, if we lack a mechanism to evaluate whether a hypothesis results in a better policy, running experiments won't reliably yield better policies.
 
-The failure mode to design against is **self-referential measurement**. A self-play
-improvement loop that only measures challengers against its own champions can promote
-thirty-two generations in a row while going nowhere in absolute terms — strategy spaces
-are non-transitive (rock-paper-scissors dynamics), so self-play can cycle rather than
-climb (Balduzzi et al., 2019). AlphaStar needed a league of diverse exploiter agents,
-not just "latest vs. latest," for exactly this reason (Vinyals et al., 2019). We
-observed this failure firsthand in the connect4-rl precursor project: a v32 champion
-with no idea of its absolute strength, because nothing ever measured it against an
-external yardstick.
+The failure mode to design against is **self-referential measurement**. A self-play improvement loop that only measures challengers against its own champions can promote thirty-two generations in a row while going nowhere in absolute terms.  Strategy spaces are non-transitive (rock-paper-scissors dynamics), so self-play can cycle rather than climb (Balduzzi et al., 2019). AlphaStar needed a league of diverse exploiter agents,
+not just "latest vs. latest," for exactly this reason (Vinyals et al., 2019). We observed this failure in the connect4-rl precursor project: a v32 champion with no idea of its absolute strength, because nothing ever measured it against an objective external yardstick.
 
 **Principles:**
 
-- **Every task must carry at least one fixed, external, never-changing benchmark.**
-  For Connect 4 this is free: the game is solved (Allis, 1988; Allen, 1989) and a
-  minimax/perfect solver gives an absolute scale. For unsolved domains, use frozen
-  reference opponents, held-out test suites, or fixed scripted baselines — anything
-  that does not move when the population moves.
-- **Relative metrics (Elo, tournament rank, champion win-rate) are necessary but never
-  sufficient.** They order the population; they do not locate it on an absolute scale.
-- **The transfer hypothesis gets a defined metric.** The central claim of this whole
-  program (Section 3) is measured as sample efficiency: episodes-to-threshold on task B
-  with and without prior training on task A, fixed seeds, matched compute. Standard
-  practice in the continual/transfer learning literature (Taylor & Stone, 2009).
-- **Negative results are recorded with the same care as positive ones.** The experiment
-  registry is append-only.
+- **Where an external benchmark exists, using it is mandatory — not optional.**
+  For Connect 4 this is free: the game is solved (Allis, 1988; Allen, 1989) and a minimax/perfect solve gives an absolute scale. For unsolved domains, use frozen reference opponents, held-out test suites, or fixed scripted baselines — anything that does not move when the population moves. The discretion is only ever about whether a yardstick *exists*, never about whether to use one that does; where none exists, see "Challenges with Principles" below.
+- **Relative metrics (Elo, tournament rank, champion win-rate) are necessary but never sufficient.**
+  They order the population; they do not locate it on an absolute scale.
+- **The transfer hypothesis gets a defined metric.**
+  A central claim of this white paper (Section 3) measures as sample efficiency.  Episodes-to-threshold on task B with and without prior training on task A should decrease with prior training.  Utilize existing continual/transfer learning literature (Taylor & Stone, 2009).
+- **Negative results are recorded with the same care as positive ones.**
+  Revisiting failed hypotheses is inefficient and could reduce sample efficiency.  The experiment registry is append-only so the agent harness should be able to see what failed in the past, and be able to evaluate whether the current situation is the same as in the past, and prioritize hypothesis by incorporating past learnings.
 
-**A forward-looking tension: self-generated benchmarks.** The principle above says
-*every task carries a fixed external benchmark*. But much real learning has no
-supplied oracle — performing music, holding a conversation, writing — and a mature
-intelligence must construct its own notion of mastery there, by soliciting feedback
-and reasoning about what "good" means. This is not a contradiction to be waved away;
-it is the hardest measurement problem in the program, deferred to roadmap Phase 6.
-The load-bearing distinction that keeps it honest: a policy may *propose* a
-benchmark, but the signal that grades it must still originate **outside the policy
-being measured** — a retained oracle (where one exists), grounded human preference,
-a real downstream outcome, or a frozen, version-stamped reward model. A policy that
-invents a benchmark and then scores itself against it has measured nothing — the
-v32 self-referential failure, one level up. Self-generated *targets* are the goal;
+
+**Challenges with Principles.**
+Principle 1 says *every task carries a fixed external benchmark*. But much real learning has no supplied oracle — performing music, holding a conversation, writing — and a mature intelligence must construct its own notion of mastery there, by soliciting feedback and reasoning about what "good" means. This is not a contradiction to be waved away; we address this challenge in roadmap Phase 6. In situations that lack an oracle, we need to bootstrap one.  A policy may *propose* a benchmark, and the evaluation system must originate **outside the policy being measured** — a retained oracle (where one exists), grounded human preference, a real downstream outcome, or a frozen, version-stamped reward model. A policy that invents a benchmark and then scores itself against it has measured nothing — the v32 self-referential failure, one level up. Self-generated *targets* are the goal;
 self-referential *grading* is the trap.
 
-**Verdict: build first. Nothing else is interpretable without it.**
+
+
+** Development Phases **
+Attaining a sample efficient, general purpose policy or agent that adapts to a changing environment and natively adapts what tasks are important to do in the first place, requires a long development roadmap that we break into three phases.  The phases incrementally automate first policy develpment and sample efficiency, second a world model, and third the very harness that provides tasks and reward functions.  Differing approaches to the world model and the harness are what distinguish the three phases.
+
+
+Phase 1: 
+Tasks and Reward: Human Defined.
+Environment: Given.  No world model needed.
+Harness: Human / LLM controlled.
+
+
+The goals of phase 1 are (1) task mastery, and (2) sample efficiency.  In Phase 1, a human supplies both tasks and the environment.  Completing tasks is the reward in this phase.  The world model enables short-cuts like MCTS.  Even though the goal of this phase is to create superhuman policies that can exceed human capabilities at a limited set of skills, one could say that the the harness is where the real generalized intelligence lies, where humans and LLMs expose the policy to recursive training loops.  
+
+Phase 2:
+Tasks and Reward: Human Defined.
+Environment: Learned; the policy must predict the next state.
+Harness: Same as before.  Human / LLM controlled.
+
+The goal of phase 2 is to learn a model of the world, and in so doing, further improve sample efficiency and the policy's capability to master new tasks.  This phase will unlock a new type of reward, in the form of inherent curiosity, to expand the breadth of the world model.  During phase 2, the human or LLM will continue to provide tasks and curriculum to follow, except we remove the model of the world during training.  During training, the policy must use its own forecasts of the future, rather than rely on an external model.  This phase should utilize world model learning, such as the work by Hafner, MuZero, or Dyna-Q.  One would expect this phase to experiment with latent representations of the world, which may begin to overlap with the semantic space of an LLM.  Exiting this phase, we should have a policy that is able to evolve its network to learn a model of the world and predict new states.
+
+Phase 3: 
+Reward: Human Defined.
+Environment: Learned.
+Harness: Incorporated into the agent.
+
+The goal of phase 3 is to break free of the external LLM.  During phases 1 and 2, we rely on external calls to an LLM service to evolve hypotheses, update the policy, and the harness logic.  In phase three, the agent should fully encapsulate the semantic capabilities of an LLM.  Ideally, the policy's world model will share the semantic space with the agent's own language center, which again will enable the policy to learn faster.  The policy in phase three evolves into a complete agent, with resources, the ability to communicate natively with a human, skills it can deploy in the real world, along with the ability to learn new skills, and more generally, to improve itself.  The human retains the power to control what the agent cares about: its values, set of rewards, and desires for the state of the environment.
+
+
 
 ### Component 1: Architectural Evolution — pursue as diagnosis-driven design; undirected search last
+This whitepaper has undergone several revisions.  The original proposed architecture evolution as an outer loop, with each policy learning from the performance of the last, and an expressive protocol expressive enough to evolve a policy's architecture.
 
-The original essay proposed architecture evolution as the outer loop, with each
-generation learning from the performance of the last, and a "tabula rasa protocol"
-expressive enough to span all architectures. Honest assessment after engaging with the
-literature:
-
-**This is a real field with sobering results.** Neural Architecture Search has been
-explored intensively (Zoph & Le, 2017; Real et al., 2019 "Regularized Evolution";
+Thus far, attempts to automatically search for new architectures have failed.  Over the past several decades, researchers have explored Neural Architecture Search intensively (Zoph & Le, 2017; Real et al., 2019 "Regularized Evolution";
 Elsken et al., 2019 survey). Neuroevolution of topologies goes back further — NEAT
 (Stanley & Miikkulainen, 2002) and HyperNEAT evolve network structure directly but have
 never scaled beyond small networks. AutoML-Zero (Real et al., 2020) evolved learning
