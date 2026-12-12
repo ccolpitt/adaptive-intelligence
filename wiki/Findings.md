@@ -310,6 +310,49 @@ answers gave 66% right against 80% for teaching a fresh network (`l010` to
 
 **How sure.** Fair.
 
+### D5. Positive. One set of outputs can serve many tasks, if the task can flip the sign of a hidden node.
+
+**What was done.** Networks were given a single answer node shared by every
+task, and four ways of being told which task is meant.
+
+**Evidence.** Eight logic tasks, four hidden nodes, ten runs: all eight
+learned on 10 of 10 runs when the task multiplies each hidden node by a
+number from -1 to +1; 9 of 10 with a separate answer node per task; 4 of 10
+with the task as extra inputs; 0 of 10 when the multiplier is limited to 0
+to 1 (`s001`). The coordinator repeated it on ten new runs: 10, 8, 4 and 0.
+At 16 tasks the cost was 1.2 times that of separate answer nodes. Two skills
+shared one yes-or-no node, and six number tasks shared one number output
+(`s004`, `s006`).
+
+**How sure.** Solid for small logic tasks. Each task has only 4 or 8
+questions, so this says little yet about larger tasks.
+
+### D6. Positive, first of its kind. A network answered tasks it was never trained on.
+
+**What was done.** Each task was described by a structured instruction:
+which basic function, and which inputs are negated. Some combinations were
+held back entirely.
+
+**Evidence.** With 26 of 32 combinations trained, the 6 held-back ones were
+answered at 83% to 86% accuracy with no further training. Guessing the
+commonest answer scores 35%; copying the nearest trained task scores 62%.
+Accuracy rose with the number trained: 65%, 80%, 82%, 86% (`s009`, `s010`).
+
+**How sure.** Fair. One skill, one agent's code, ten runs.
+
+**Limits.** Not complete mastery: on average 2.7 of the 6 held-back tasks
+were answered fully right.
+
+### D7. Negative. A free label per task carries nothing to a new task.
+
+**Evidence.** With an unstructured learned label per task, a held-back task
+could not be picked up from half its questions: 52% on the rest, against 61%
+for guessing the commonest answer (`s002`). This agrees with round two
+(`l011`).
+
+**What it means.** For skill to carry over to a new task, the description
+of the task must be built from parts that other tasks share.
+
 ---
 
 ## E. What to practise, and what it costs

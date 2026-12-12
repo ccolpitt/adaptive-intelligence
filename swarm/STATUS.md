@@ -6,7 +6,7 @@
 **Last updated:** 2026-12-12, 21:25 UTC. **Round four is running: seven
 agents, started at 20:42 UTC, due by about 23:15 UTC.** (An earlier version
 of this page gave the start as 21:20; that was the coordinator's guess and it
-was wrong.) Two agents, `language` and `vectors`, have finished. The person set
+was wrong.) Three agents, `language`, `vectors` and `shared-io`, have finished. The person set
 its direction (`swarm/ROUND4.md`). Rounds one to three are reported below.
 For explanations in full sentences, read the wiki: `wiki/Home.md`.
 
@@ -99,6 +99,53 @@ reviewed. The vectors were plain lists with one entry per task, not learned
 vectors in which similar tasks sit close. Protection was per node, not per
 connection. And training stopped the instant every answer was right, which
 leaves no margin for anything to move.
+
+### One set of outputs for every task (`shared-io`, experiments `s001` to `s011`)
+
+What was done and why. The person pointed out that giving every task its
+own answer node cannot scale: people learn unlimited skills with a fixed set
+of muscles. The agent built networks with **one** answer node shared by
+every task, and compared ways of telling the network which task is meant.
+Ten runs of each.
+
+- **One shared answer node can serve many tasks, if the task can flip the
+  sign of a hidden node.** *Rechecked by the coordinator on ten new runs,
+  same result.* Eight logic tasks on a network with four hidden nodes:
+
+  | How the network is told the task | Runs that learned all 8 tasks |
+  |---|---|
+  | The task multiplies each hidden node by a number from -1 to +1 | 10 of 10 |
+  | A separate answer node per task (the old way) | 9 of 10 |
+  | The task as extra inputs | 4 of 10 |
+  | The task multiplies each hidden node by a number from 0 to 1 | 0 of 10 |
+
+  A multiplier that cannot go negative fails, because one hidden node has to
+  mean "same" for one task and "different" for another.
+- **It is cheap.** At 16 tasks the signed multiplier cost 1.2 times the work
+  of an answer node per task. The other ways cost 1.8 to 2.9 times.
+- **It scales better than one-for-one.** Going from 8 to 40 tasks needed two
+  to three times the hidden nodes, not five times.
+- **Two skills and a number output also worked.** Eight logic tasks and
+  eight number-comparison tasks shared one yes-or-no node. Six number tasks
+  shared one seven-node number output.
+- **First measurement of mastery of a skill on tasks never trained on.**
+  When the task is described by a structured instruction (which basic
+  function, which inputs are negated), the network answered 6 held-back
+  combinations it had never been trained on, with **no extra training**, at
+  83% to 86% accuracy. Guessing the commonest answer scores 35%, and copying
+  the nearest trained task scores 62%. Accuracy rose with the number of
+  combinations trained: 65%, 80%, 82%, 86% for 6, 12, 18 and 26.
+- **A free label per task does not transfer.** When each task has its own
+  learned label with no structure, a held-back task could not be picked up
+  from half its questions (52%, which is chance). The instruction has to
+  say something about the task.
+- **Multiplying does not protect old tasks by itself.** Tasks taught one
+  after another with nothing frozen: 3.1 of 8 kept, the same as with an
+  answer node per task.
+- *Limits:* each logic task has only 4 or 8 questions, so "all questions
+  right" is a weak test at this size. Mastery is not complete: 2.7 of the 6
+  held-back tasks were answered fully right. Related number tasks did not
+  share nodes more than unrelated ones.
 
 **Changes since round three.**
 - A network trained from random weights reached about the champion's level

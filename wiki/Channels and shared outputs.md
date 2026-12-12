@@ -69,6 +69,32 @@ The person raised a fourth point: different people complete the same task in
 different ways. That argues for proposals 1 and 2, where the network decides
 how to use its outputs, over proposal 3, where the designer does.
 
+## First results (round four, 2026-12-12)
+
+Proposal 1 was tested: one answer node shared by every task, with the task
+named in an instruction.
+
+| How the network is told the task | Runs that learned all 8 tasks, with 4 hidden nodes |
+|---|---|
+| The task multiplies each hidden node by a number from -1 to +1 | 10 of 10 |
+| A separate answer node per task | 9 of 10 |
+| The task as extra inputs | 4 of 10 |
+| The task multiplies each hidden node by a number from 0 to 1 | 0 of 10 |
+
+So shared outputs work, and they need the multiplier to be able to go
+negative. At 16 tasks this cost 1.2 times the work of a separate answer node
+per task.
+
+**Mastery of a skill, measured for the first time.** When the instruction
+has structure (which basic function, which inputs are negated), the network
+answered tasks it had never been trained on at 83% to 86% accuracy with no
+further training. When each task only has a free learned label, it could
+not: 52%, which is chance. The lesson: an instruction must describe the task
+in parts that other tasks share.
+
+Experiments `s001` to `s011`; full account in
+`swarm/agents/shared-io/handoff.md`.
+
 ## Naming the task
 
 With shared inputs and outputs the network must be told, or must work out,

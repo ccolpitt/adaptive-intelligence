@@ -163,6 +163,13 @@ trained. Thirty-two tasks, ten runs, two task sets.
 **So the hypothesis is not supported in its simplest form.** The record is
 trustworthy, which is worth having, but acting on it did not help yet.
 
+**Steering itself does work, for a different purpose.** The agent
+`shared-io` found that one answer node can serve many tasks when the task
+multiplies each hidden node by a number from -1 to +1, and cannot when the
+multiplier is limited to 0 to 1 (10 of 10 runs against 0 of 10). So the
+gate in the formula on this page should be allowed to go negative. It also
+found that steering does not protect old tasks by itself.
+
 What the test left out, each of which could change the answer: reviewing old
 tasks; learned vectors in which similar tasks sit close, instead of a plain
 list; protection per connection instead of per node; and any margin in
