@@ -87,6 +87,39 @@ on a frozen body than from nothing (`exp-052`).
 **What it means.** Freeze-only cannot be the final rule when tasks are
 unlimited and neurons are not.
 
+### A5. Mixed. Open weights beat freezing when the network cannot grow, and lose when it can.
+
+**What was done.** One network was taught 32 tasks one after another, with
+old tasks either frozen or left open and reviewed. This was done twice: once
+letting the network add hidden nodes as needed, and once with its size fixed
+at what teaching all tasks together had needed.
+
+**Evidence.** Allowed to grow, every arm kept all 32 tasks on 10 of 10 runs.
+Freezing was cheapest; the best open arm cost 1.7 times its work and ended
+with 15.5 hidden nodes against 21 (`ow001`). At a fixed size, freezing kept
+all 32 on 0 of 10 runs (20.5 kept on average) because it ran out of room,
+and open weights with mixed lessons kept all 32 on 10 of 10 runs at 0.88 of
+freezing's work (`ow007`). The coordinator repeated the fixed-size test on
+three new seeds: freezing kept 22, 25 and 21; open weights kept 32, 32 and
+20.
+
+**How sure.** Fair. One agent's code, five inputs, ten runs, and one of the
+coordinator's three repeats did not agree.
+
+**What it means.** A network with finite room facing an endless stream of
+tasks is the fixed-size case. There, open weights with frequent tests and
+lessons of the weakest old tasks is the better rule. Freezing is cheaper
+only while the network may keep growing.
+
+### A6. Positive. Old tasks move onto newer neurons only when everything is re-taught together.
+
+**Evidence.** With all tasks re-taught together every 8 tasks, 84% of old
+tasks came to depend on at least one node added after they were first
+learned, and the network ended with 14 hidden nodes against 20. With review
+or mixed lessons alone, almost none did (`ow004`).
+
+**How sure.** Fair.
+
 ---
 
 ## B. Tasks helping each other (carry-over)
