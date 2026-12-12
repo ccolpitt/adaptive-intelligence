@@ -6,7 +6,7 @@
 **Last updated:** 2026-12-12, 21:25 UTC. **Round four is running: seven
 agents, started at 20:42 UTC, due by about 23:15 UTC.** (An earlier version
 of this page gave the start as 21:20; that was the coordinator's guess and it
-was wrong.) One agent, `language`, has finished. The person set
+was wrong.) Two agents, `language` and `vectors`, have finished. The person set
 its direction (`swarm/ROUND4.md`). Rounds one to three are reported below.
 For explanations in full sentences, read the wiki: `wiki/Home.md`.
 
@@ -58,6 +58,47 @@ optimisers people actually use. The agent brought the language to version
   cheap as plain gradient descent.
 - *Not done:* cross-entropy inside the interpreter (it still uses squared
   error); the optimisers were not tried on the bracket tasks.
+
+### A vector at every node (`vectors`, experiments `v001` to `v006`)
+
+What was done and why. The person proposed that every node should carry a
+vector saying what the node is for, and that this should guide where the
+network grows and what it protects. The agent built the simplest form: one
+number per task at each hidden node, a running average of how much the node
+contributed while that task was trained. It costs nothing extra to collect.
+It then tested whether using that record improves anything. Two sets of 32
+tasks were used: random five-input truth tables, and a set drawn from three
+skills on six inputs. Ten runs each.
+
+**The verdict so far: the record is accurate, but using it did not improve
+anything in this first, simple form.**
+
+| Question | Result |
+|---|---|
+| Does the free record agree with the expensive test (switch a node off)? | **Yes.** It ranks nodes almost the same way: agreement 0.84 to 0.92, and it tells nodes that matter from nodes that do not with 0.94 to 0.98 accuracy |
+| Does wiring a new node by its vector beat wiring it blindly? | **No.** 23 hidden nodes against 24 on random tasks, 16 against 14 on the skills set. Reading the inputs only was cheapest |
+| Does protecting by vector beat freezing? | **No, but it comes close.** Freezing keeps 32 of 32 tasks. The strongest vector protection keeps 23 (random) and 30 (skills), with no fewer nodes |
+| Do regions form? | **Barely.** Nodes lean toward one skill only slightly more than chance (0.53 to 0.56 against 0.48). Tasks of the same skill do get more similar vectors |
+| Do gates (a node switched on or off by its vector) protect old tasks? | **No, in this form.** At best 18.5 of 32 tasks kept. Without a push toward "off", no node ever switched off |
+
+*Rechecked by the coordinator on three fresh seeds, skills set:* nothing
+protected kept 7, 9 and 4 of 32 tasks; freezing kept 32, 32 and 32;
+vector protection kept 28, 30 and 31.
+
+**Two things in the numbers worth noticing.**
+- With nothing protected the network used 5 or 6 hidden nodes where freezing
+  used 13 to 17, and its average accuracy over all tasks was still 0.87 to
+  0.90. So open weights lose a few questions on most tasks, not whole
+  tasks, and use a third of the nodes. This experiment never went back to
+  repair a task. The agent `open-weights` is testing exactly that.
+- Vector protection lost only one to four tasks out of 32, each by one or
+  two questions (average accuracy above 0.998).
+
+**Why this is "not supported yet" and not "refuted".** No task was ever
+reviewed. The vectors were plain lists with one entry per task, not learned
+vectors in which similar tasks sit close. Protection was per node, not per
+connection. And training stopped the instant every answer was right, which
+leaves no margin for anything to move.
 
 **Changes since round three.**
 - A network trained from random weights reached about the champion's level

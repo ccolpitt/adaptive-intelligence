@@ -222,6 +222,31 @@ size is unknown.
 
 **How sure.** Solid.
 
+### C9. Negative so far. A vector at every node, in its simplest form, did not improve growth or protection.
+
+**What was done.** Each hidden node kept one number per task: a running
+average of how much it contributed while that task was trained. Three uses
+were tested on 32 tasks: wiring a new node to related nodes, protecting
+nodes in proportion to how much other tasks lean on them, and switching
+nodes on and off by their vector.
+
+**Evidence.** The record itself is accurate: it agrees with the expensive
+test of switching a node off (rank agreement 0.84 to 0.92, `v001`). But
+wiring by vector needed no fewer nodes than wiring blindly (`v002`).
+Protection by vector kept up to 30 of 32 tasks where freezing kept 32, with
+no fewer nodes (`v003`; repeated by the coordinator on three fresh seeds:
+28, 30 and 31 against 32). Nodes specialised by skill only slightly above
+chance (`v006`). Gates kept at most 18.5 of 32 tasks (`v005`).
+
+**How sure.** Fair that the simple form does not help. Thin as a verdict on
+the idea, because no task was ever reviewed, the vectors were plain lists
+and not learned, and protection was per node.
+
+**Worth noticing.** With nothing protected the network used 5 or 6 hidden
+nodes where freezing used 13 to 17, and still averaged 0.87 to 0.90
+accuracy across all 32 tasks. Open weights lose a few questions on many
+tasks, not whole tasks.
+
 ### C7. Positive. The formal language can express the standard optimisers exactly.
 
 **What was done.** Gradient descent, momentum, RMSProp, Adam, AdamW and sign

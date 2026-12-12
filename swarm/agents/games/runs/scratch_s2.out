@@ -7,3 +7,44 @@
 {"name": "scratch_s2", "seed": 2, "game": "c4", "step": 0, "total_games": {"small": 0, "c4": 1200}, "elapsed_s": 768.9, "cycle_seconds": 151.6, "c4": {"ladder": 0.10119047619047618, "per_rung": {"1": 0.232, "2": 0.036, "3": 0.089, "4": 0.071, "5": 0.107, "6": 0.071}}, "small": {"exact": 0.7539072294191391, "exact_decisive": 0.5665390843515383, "positions": 23930, "decisive": 13586}}
 {"name": "scratch_s2", "seed": 2, "game": "c4", "step": 0, "total_games": {"small": 0, "c4": 1400}, "elapsed_s": 901.9, "cycle_seconds": 151.8, "c4": {"ladder": 0.14583333333333334, "per_rung": {"1": 0.214, "2": 0.125, "3": 0.125, "4": 0.286, "5": 0.107, "6": 0.018}}, "small": {"exact": 0.7539072294191391, "exact_decisive": 0.5665390843515383, "positions": 23930, "decisive": 13586}}
 {"name": "scratch_s2", "seed": 2, "game": "c4", "step": 0, "total_games": {"small": 0, "c4": 1600}, "elapsed_s": 1036.7, "cycle_seconds": 154.7, "c4": {"ladder": 0.19345238095238096, "per_rung": {"1": 0.446, "2": 0.107, "3": 0.143, "4": 0.161, "5": 0.196, "6": 0.107}}, "small": {"exact": 0.7824905975762642, "exact_decisive": 0.6168850287060209, "positions": 23930, "decisive": 13586}}
+{"name": "scratch_s2", "seed": 2, "game": "c4", "step": 0, "total_games": {"small": 0, "c4": 1800}, "elapsed_s": 1172.5, "cycle_seconds": 155.4, "c4": {"ladder": 0.20238095238095236, "per_rung": {"1": 0.375, "2": 0.143, "3": 0.125, "4": 0.321, "5": 0.107, "6": 0.143}}, "small": {"exact": 0.7697033012954451, "exact_decisive": 0.5943618430737524, "positions": 23930, "decisive": 13586}}
+{"name": "scratch_s2", "seed": 2, "game": "c4", "step": 0, "total_games": {"small": 0, "c4": 2000}, "elapsed_s": 1306.3, "cycle_seconds": 154.3, "c4": {"ladder": 0.19047619047619047, "per_rung": {"1": 0.286, "2": 0.25, "3": 0.107, "4": 0.214, "5": 0.179, "6": 0.107}}, "small": {"exact": 0.7655662348516507, "exact_decisive": 0.5870749300750773, "positions": 23930, "decisive": 13586}}
+{"name": "scratch_s2", "seed": 2, "game": "c4", "step": 0, "total_games": {"small": 0, "c4": 2200}, "elapsed_s": 1438.9, "cycle_seconds": 152.7, "c4": {"ladder": 0.22321428571428573, "per_rung": {"1": 0.339, "2": 0.268, "3": 0.107, "4": 0.268, "5": 0.143, "6": 0.214}}, "small": {"exact": 0.7801922273297116, "exact_decisive": 0.612836743706757, "positions": 23930, "decisive": 13586}}
+{"name": "scratch_s2", "seed": 2, "game": "c4", "step": 0, "total_games": {"small": 0, "c4": 2400}, "elapsed_s": 1575.3, "cycle_seconds": 155.8, "c4": {"ladder": 0.29464285714285715, "per_rung": {"1": 0.411, "2": 0.375, "3": 0.357, "4": 0.125, "5": 0.268, "6": 0.232}}, "small": {"exact": 0.7496447973255328, "exact_decisive": 0.5590313558074489, "positions": 23930, "decisive": 13586}}
+stopped at cap
+Process SpawnProcess-2:
+Traceback (most recent call last):
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/process.py", line 252, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/queues.py", line 122, in get
+    return _ForkingPickler.loads(res)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/home/cmcol/projects/adaptive-intelligence/.venv/lib/python3.12/site-packages/torch/multiprocessing/reductions.py", line 541, in rebuild_storage_fd
+    fd = df.detach()
+         ^^^^^^^^^^^
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_sharer.py", line 57, in detach
+    with _resource_sharer.get_connection(self._id) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_sharer.py", line 86, in get_connection
+    c = Client(address, authkey=process.current_process().authkey)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/connection.py", line 525, in Client
+    answer_challenge(c, authkey)
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/connection.py", line 953, in answer_challenge
+    message = connection.recv_bytes(256)         # reject large message
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer

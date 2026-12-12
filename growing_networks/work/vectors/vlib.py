@@ -382,3 +382,40 @@ def structured_tasks(rng, per_skill=(11, 11, 10)):
     skill = np.array([0] * A.shape[1] + [1] * B.shape[1] + [2] * C.shape[1])
     order = rng.permutation(Y.shape[1])
     return Y[:, order], skill[order]
+
+
+# ---- pruning an output's reads (remove connections from hidden nodes to the output of a learned task) ---------------
+def prune_output(net, x, Y, t, led, order="record", rng=None):
+    """Remove the largest prefix of the task's hidden-to-output connections, taken in ascending order of `order`
+    (record: the node's vector entry for t; magnitude: |outgoing strength|; random), that keeps task t at accuracy 1.
+    Found by bisection: each trial is one forward pass (counted). Returns the number of connections removed."""
+    o = net.o_idx(t)
+    cand = [h for h in range(net.H) if net.M[net.h_idx(h), o]]
+    if not cand:
+        return 0
+    if order == "record":
+        key = [net.V[h, t] for h in cand]
+    elif order == "magnitude":
+        key = [abs(net.W[net.h_idx(h), o]) for h in cand]
+    else:
+        key = list(rng.random(len(cand)))
+    cand = [c for _, c in sorted(zip(key, cand))]
+    saved = {h: net.W[net.h_idx(h), o] for h in cand}
+    Q = x.shape[0]
+
+    def trial(k):
+        for i, h in enumerate(cand):
+            net.M[net.h_idx(h), o] = i >= k
+            net.W[net.h_idx(h), o] = 0.0 if i < k else saved[h]
+        led.test(net, Q, [t])
+        return net.accuracy(x, Y, t) == 1.0
+
+    lo, hi = 0, len(cand)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if trial(mid):
+            lo = mid
+        else:
+            hi = mid - 1
+    trial(lo)
+    return lo

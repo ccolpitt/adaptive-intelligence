@@ -146,6 +146,30 @@ experts; networks that produce another network's weights. As far as the
 coordinator knows, none of these also grows the network using the same
 vectors.
 
+## First results (round four, 2026-12-12)
+
+The simplest form was tested: at each hidden node, one number per task, a
+running average of how much the node contributed while that task was
+trained. Thirty-two tasks, ten runs, two task sets.
+
+| Experiment | Result |
+|---|---|
+| 1. Does the free record agree with switching a node off? | Yes. It ranks nodes almost identically (0.84 to 0.92) |
+| 2. Does wiring a new node by vector beat wiring it blindly? | No. No fewer nodes, and reading the inputs only was cheapest |
+| 3. Does protecting by vector beat freezing? | No, though close: up to 30 of 32 tasks kept against 32, with no fewer nodes |
+| 6. Do regions form? | Barely. Slightly above chance |
+| Gates, first try | No. Nodes never switched off unless pushed to |
+
+**So the hypothesis is not supported in its simplest form.** The record is
+trustworthy, which is worth having, but acting on it did not help yet.
+
+What the test left out, each of which could change the answer: reviewing old
+tasks; learned vectors in which similar tasks sit close, instead of a plain
+list; protection per connection instead of per node; and any margin in
+training. The agent `shared-io` is testing gates for shared outputs, where
+steering is needed for a different reason. Full account:
+`swarm/agents/vectors/handoff.md`.
+
 ## The experiments
 
 | # | Question | How it is answered |

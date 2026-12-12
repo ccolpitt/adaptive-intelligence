@@ -12,7 +12,7 @@ def all_hidden(net):
 
 
 def run_sequence(seed, Y, n_in, wiring="all", protection="freeze", lam=10.0, floor=0.2, k=3, m=3, marks=(8, 16, 32),
-                 hmax=64, max_steps=3000, rate=0.5, window=100, keep_marks_net=False):
+                 hmax=64, max_steps=3000, rate=0.5, window=100, keep_marks_net=False, prune=None):
     rng = np.random.default_rng(seed)
     K = Y.shape[1]
     x = truth_table_inputs(n_in)
@@ -25,14 +25,19 @@ def run_sequence(seed, Y, n_in, wiring="all", protection="freeze", lam=10.0, flo
         prot = make_prot_vec(lam, None)
     elif protection == "vec_task":
         prot = make_prot_vec(lam, floor)
-    use_vectors = wiring == "vec" or protection in ("vec", "vec_task")
+    use_vectors = wiring == "vec" or protection in ("vec", "vec_task") or prune == "record"
     rows, snaps, learned = [], {}, []
+    removed_total = 0
     for t in range(K):
         if protection == "freeze":
             freeze_dependents(net)
         c0, h0 = led.compute, net.H
         st = learn_task(net, x, Y, t, all_hidden(net), wire, led, rate=rate, window=window, max_steps=max_steps,
                         protect=prot)
+        removed = 0
+        if prune and st is not None:
+            removed = prune_output(net, x, Y, t, led, prune, rng)
+            removed_total += removed
         rows.append(dict(task=t + 1, steps=st, new_nodes=net.H - h0, hidden=net.H, work=led.compute - c0))
         learned.append(st is not None)
         if (t + 1) in marks:
@@ -40,5 +45,5 @@ def run_sequence(seed, Y, n_in, wiring="all", protection="freeze", lam=10.0, flo
             acc = [net.accuracy(x, Y, u) for u in range(t + 1)]
             snaps[t + 1] = dict(hidden=net.H, learned_when_taught=int(sum(learned)), kept=int(sum(a == 1.0 for a in acc)),
                                 mean_acc=float(np.mean(acc)), compute=led.compute, memory=net.memory(use_vectors),
-                                connections=net.n_connections())
+                                connections=net.n_connections(), removed=removed_total)
     return dict(rows=rows, snaps=snaps), net
