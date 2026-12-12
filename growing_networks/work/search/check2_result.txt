@@ -1,0 +1,4 @@
+block 4 2 done; running mismatches 0 of 40
+block 3 2 done; running mismatches 0 of 80
+block 3 3 done; running mismatches 0 of 120
+checked 120 trials; mismatches 0

@@ -42,3 +42,30 @@ store/arcs/*.png
 # a new machine can play and evaluate it immediately. 3MB. When the champion
 # changes, add the new one and drop the old line.
 !store/archive/connect4-L5-pol-00190.pt
+
+# Per-agent working copies of the repository (see swarm/README.md).
+.worktrees/
+
+# Training runs started by agents: keep the records, not the weights or resume points
+# (same policy as store/archive and store/checkpoints above).
+swarm/agents/*/runs/**/*.pt
+swarm/agents/*/runs/**/checkpoints/
+swarm/agents/*/runs/*/pid
+growing_networks/work/**/__pycache__/
+swarm/agents/**/*.pt
+
+# --- What stays on the machine and never goes into git (decided 2026-12-12) ---
+# Trained weights, resume files and raw run folders are large and can be rebuilt.
+# They live on the training machine's disk. Git holds the code, the experiment
+# records, the summaries and the wiki.
+*.ckpt
+*.npz
+*.npy
+swarm/agents/*/runs/*/*
+!swarm/agents/*/runs/*/scores.jsonl
+!swarm/agents/*/runs/*/log.txt
+swarm/agents/*/timing/
+swarm/agents/*/out_oldcode/
+growing_networks/work/*/out*/
+growing_networks/work/**/*.log
+*.pid

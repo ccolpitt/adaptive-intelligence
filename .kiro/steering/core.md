@@ -27,13 +27,27 @@ Full framework: `docs/vision.md` §3. Current position and next task: `STATE.md`
    of a policy means it stops receiving compute, never that it is erased.
 5. **Update STATE.md before ending any session.** A session that changed anything and
    didn't update STATE.md is incomplete. This is how the next session resumes.
-6. **Respect the deferred list** (`docs/vision.md` §5). Do not build the ecology or
-   the learned structural-update policy unless their revisit trigger has fired and the
-   human has agreed. (World models were promoted 2026-08-26 — ADR-003.)
-7. **Architectural changes follow the tenets** (`docs/vision.md` Component 1):
-   diagnosed not divined; scales with compute; names its enrichment; makes a
-   falsifiable prediction; one change at a time. Hand-designed architecture
-   experiments are welcome in any phase; undirected search is not.
+6. **Respect the set-aside list** (`docs/vision.md` section 11). Do not build the
+   simulated ecology unless its trigger has fired and the human has agreed. (Rules
+   for changing a network's shape were on this list until 2026-12-12; they are now
+   the subject of the growing-networks stream, `docs/vision.md` section 7.)
+7. **Changes to a large network's design follow tenet 5** (`docs/vision.md`
+   section 9): diagnosed from a measured failure; keeps working at scale; says what
+   new information it lets flow where; makes a checkable prediction; one change at
+   a time. Blind search is allowed only where a trial is nearly free, which today
+   means the tiny networks of the growing-networks stream.
+8. **As simple as possible without giving up performance.** Add a part only when
+   a measurement shows it wins. Exploit what improves with scale; do not scale
+   what does not.
+9. **Plain names.** No code names for parts, phases or documents. Every working
+   part has a name, a version and a description in `docs/components.md`.
+
+## Two streams, one swarm (2026-12-12)
+
+The project runs two streams of research at once: "learn faster each time"
+(Connect Four and beyond) and "growing networks" (tiny networks, exact tasks,
+rules for growing without forgetting). A swarm of agents does the work. How it
+works: `swarm/README.md`. What is happening now: `python swarm/status.py`.
 
 ## Relationship to connect4-rl
 

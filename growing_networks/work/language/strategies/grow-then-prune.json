@@ -1,0 +1,216 @@
+{
+ "language": "0.2",
+ "version": "0.1",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "name": "grow-then-prune-connections",
+ "rules": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "change_weight": {
+      "on": "existing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "on": "computing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "stalled": {
+       "window": 200,
+       "drop": 0.01
+      }
+     },
+     {
+      "not": {
+       "mastered": "current"
+      }
+     },
+     {
+      "<": [
+       {
+        "size": "hidden"
+       },
+       6
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "add_node": {
+      "bias": 0.0,
+      "connect_from": {
+       "union": [
+        "inputs",
+        "hidden"
+       ]
+      },
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "attempt": {
+      "over": {
+       "of": "hidden",
+       "sorted": "dependence"
+      },
+      "try": [
+       {
+        "remove_node": {
+         "on": "item"
+        }
+       }
+      ],
+      "rules": [
+       {
+        "when": "always",
+        "do": [
+         {
+          "change_weight": {
+           "on": "existing",
+           "by": {
+            "times": [
+             -0.5,
+             "slope"
+            ]
+           }
+          }
+         },
+         {
+          "change_bias": {
+           "on": "computing",
+           "by": {
+            "times": [
+             -0.5,
+             "slope"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "steps": 300,
+      "repeat": true
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "attempt": {
+      "over": {
+       "of": "existing",
+       "sorted": "abs_weight"
+      },
+      "try": [
+       {
+        "remove_connection": {
+         "on": "item"
+        }
+       }
+      ],
+      "rules": [
+       {
+        "when": "always",
+        "do": [
+         {
+          "change_weight": {
+           "on": "existing",
+           "by": {
+            "times": [
+             -0.5,
+             "slope"
+            ]
+           }
+          }
+         },
+         {
+          "change_bias": {
+           "on": "computing",
+           "by": {
+            "times": [
+             -0.5,
+             "slope"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "steps": 300,
+      "repeat": true
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  }
+ ]
+}

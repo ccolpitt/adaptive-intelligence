@@ -1,0 +1,667 @@
+# Status of the swarm
+
+*Written by the coordinator. For the live picture at no cost, run
+`python swarm/status.py` from the repository root.*
+
+**Last updated:** 2026-12-12, 12:55 UTC. **Three rounds are finished. No
+agent is running.** Nineteen agent runs in all, none failed. Two Connect Four
+training runs from random weights, and three policy-gradient runs, are still
+going on their own. Nothing more starts without the person.
+
+| Round | When (UTC) | Agents | Credits |
+|---|---|---|---|
+| One | 00:44 to 03:00 | 7 | about 288 |
+| Two | 03:05 to 05:10 | 5 | about 248 |
+| Three | 10:28 to 12:46 | 7 | about 247 |
+
+(Clock times in earlier versions of this page were the coordinator's
+estimates and were off by up to 15 minutes. These are from the message board.)
+
+---
+
+## Where things stand after three rounds
+
+**The aim:** scalable rules that give one network many skills, with nodes
+shared between skills, and Connect Four mastered from nothing.
+
+**What is now known**
+
+1. **Shared nodes grow far more slowly than skills.** Thirty-two skills on
+   one network end with 15 to 19 hidden nodes when taught in sequence with
+   sharing, against 66 with one skill per node. Taught all together: 9.
+2. **The first wall is down.** The growth rule used to stick with one
+   question wrong. The cause was the training error, whose pull fades when an
+   answer is confidently wrong. With a pull that does not fade, the stuck
+   tasks are mastered on 120 of 120 runs, with no extra nodes.
+3. **One network climbed all 16 rungs of the ladder and kept every one**,
+   from "copy" to four-term expressions with brackets. But it stacked more
+   than it shared: 4 to 6 times the work of sixteen separate networks, and
+   carry-over on one rung only.
+4. **Rewarding the least work already pushes a search toward reuse.** Adding
+   a reward for shared nodes adds about 15% more sharing.
+5. **Learning with no error passed backwards worked on small tasks, and was
+   the cheapest method found there.** Untested on anything that needs
+   carefully shaped hidden nodes.
+6. **One small rule applied at every node scaled** from networks of 8 nodes
+   to 16, beating the best rule that looks at the whole network.
+7. **Looking is not free.** With tests paid for, going back only to a task
+   that has slipped is still the best schedule, if it looks about every 5
+   steps and not every step.
+8. **First carry-over between games:** tic-tac-toe halved the games needed
+   for the next game up. The step to Connect Four could not be measured.
+9. **Representation changed results by large factors, every time it was
+   varied:** five-fold in tic-tac-toe, seven-fold in the wall fix, 19 nodes
+   against 30 for thirty-two skills, and 5 of 5 seeds against 0 of 5 on the
+   stones game.
+10. **Connect Four from nothing is slow on this machine.** Two runs are at
+    about 0.38 after 4,600 to 5,000 games. The old champion needed 44,000
+    games for 0.705. PPO reached about 0.07 in an hour of one core, against
+    0.11 for the search-trained recipe, and gave no head start.
+
+**The tensions that are now the real questions**
+
+- **Freezing protects and blocks sharing.** Frozen nodes cannot be reshaped
+  for a new skill, and a new game learns more slowly on a frozen body than
+  from nothing.
+- **Together is cheap and small; in sequence is what life is like.** Nine
+  nodes against 15 to 19.
+- **Sharing nodes is not the same as learning faster.** The ladder climb
+  reused nodes and still cost more than starting fresh.
+- **What works on tiny tasks did not all hold in a game.** Plain training
+  forgot a great deal in games; adding units when stalled failed there.
+
+---
+
+## What is still running (as of 12:50 UTC)
+
+| Run | What | Score so far | How to check or restart |
+|---|---|---|---|
+| `par` | Connect Four from random weights, usual outputs | 0.382 over the last three cycles, best 0.461, 4,600 games | `swarm/agents/c4-zero/analyze.py`, `resume.sh` |
+| `head` | The same with outputs that keep the board's shape | 0.381, best 0.438, 5,000 games | the same |
+| Three policy-gradient runs | PPO, to see where it levels off | about 0.04 to 0.10 | `swarm/agents/c4-methods/analyze.py`, `launch.sh` |
+
+These are ordinary processes on this machine. They survived last night
+unattended, but they stop if the machine or the agent runtime restarts. Each
+resumes from its last finished cycle.
+
+---
+
+## The idea log
+
+`python swarm/ideas.py list` shows it. 101 ideas were logged. After the
+coordinator's grooming: 73 open (19 high priority, 29 medium, 25 low), 14
+tested, 9 merged into another, 5 dropped as overtaken by a result. Three
+themes from the person: one small rule applied everywhere; minimum energy;
+grow a small game's network into a larger game's.
+
+---
+
+## Round three findings
+
+Results marked *rechecked* were run again by the coordinator. Everything else
+is the agents' own report, each tied to an experiment written down before it
+ran.
+
+### Many skills on shared nodes (`growth`, experiments `gr020`, `gr022`, `gr023`)
+
+- **Shared nodes grow far more slowly than skills.** Thirty-two random
+  five-input skills, all kept, medians over 10 seeds:
+
+  | Way of teaching | Hidden nodes at 8 / 16 / 32 skills | Work for 32 skills |
+  |---|---|---|
+  | One skill per node | 16 / 32 / 66 | 120 million |
+  | Freeze old skills, new skill reads all nodes | 11 / 16 / 19 | 125 million |
+  | The same, with a rethink before adding a node | 9 / 12 / 15 | 380 million |
+  | All skills taught together from the start | 6 / 8 / 9 | 36 million |
+
+  Work is connection uses, tests included. Going from 16 to 32 skills,
+  one-per-node adds 34 nodes and freeze-and-read adds 3.
+- **Teaching skills together is both the smallest and the cheapest.** It is
+  the mark to beat, and it is not what we want in the end, because skills
+  arrive one after another. The gap between "together" (9 nodes) and "one
+  after another" (15 to 19) is the price of learning in sequence.
+- **The first wall fell.** *Rechecked.* The growth rule used to stick with
+  one question wrong and a flat output. The cause was the training error: its
+  pull fades when the output is confidently wrong. With an error whose pull
+  does not fade, all 12 random three-input functions are mastered on 120 of
+  120 runs with one hidden node (55.8% before, and 6 functions never), and
+  four-input parity on 7 of 10, or 10 of 10 with one stuck node restarted now
+  and then. No nodes added. This is a choice about how the task is posed to
+  the learner, and it mattered more than any growth rule.
+- **Representation changed the result.** With true and false shown as 1 and
+  0, the same fix works but is about seven times slower, and thirty-two
+  skills end at 30 nodes where +1 and -1 end at 19.
+- **Sharing is no longer ruinously expensive.** Four skills in three nodes on
+  19 of 20 seeds at 5.8 times the work of one skill per node. The trick:
+  before adding a node, redraw the hidden strengths and teach all skills so
+  far together for a short while. Keeping the old strengths never worked.
+  Two of every three such attempts are still wasted.
+- **Later skills are cheaper in steps and nodes, not yet in work.** Skills 28
+  to 32 take 83 steps against 249 for skills 2 to 4, and need a new node 14%
+  of the time against 70% to 100%. But each costs about 1.7 times the work,
+  because checking what every old skill depends on takes one pass per old
+  skill. That check is the next thing to make cheap.
+- *Caveats:* the skills are random truth tables, not related ones; the
+  four-input curve flattens partly because sixteen questions limit what any
+  set of nodes can express; the stall test was changed this round and round
+  two's numbers were not rerun with it.
+
+### Search scored on work, and rules beyond gradient descent (`search`, experiments `s200` to `s203`)
+
+- **A network can learn these tasks with no error passed backwards, and it
+  was the cheapest method found.** In the best such strategy a hidden node is
+  never trained. When a node is needed, 32 random candidates are drawn and
+  the one that best fits the remaining error is kept. Only the connections
+  into the output nodes are adjusted, using what is at the two ends of each
+  connection. It mastered 0.989 of skills on unseen three-input sequences and
+  0.992 on four-input ones, for 6,240 connection uses against 8,510 for the
+  best gradient strategy and 9,051 for freeze-and-read. 26 of the 50 best
+  strategies overall are of this kind.
+  *Read this with care.* The last layer is still adjusted by the error, so
+  this is "no backpropagation", not "no error signal". Picking the best of
+  many random nodes works on small true-or-false tasks, where a random node
+  is often good enough. Whether it holds when a task needs carefully shaped
+  hidden nodes (the bracket rungs, games) is untested, and published work on
+  this family suggests it will get harder. It exists only in the search
+  engine; nobody else's code has reproduced it.
+- **One small rule applied at every node scaled up** (the person's theme).
+  The rule looks at one node at a time and can freeze, remove, grow or
+  recycle it. Found on three-input networks of at most 8 nodes, it mastered
+  0.992 of 12 four-input skills on networks of up to 16 nodes, against 0.817
+  for the best rule that looks at the whole network, and 0.950 against 0.800
+  on five-input skills. It costs about three times the work on small tasks
+  and only worked with fixed-size steps in the direction of the pull. Part
+  of its lead may come from reading old nodes, which the best whole-network
+  rule never does; the two have not been separated.
+- **Rewarding work alone already pushes toward reuse; rewarding shared nodes
+  adds about 15% more.** With mastery ranked first in both, 78% of the best
+  strategies under the work-only score let a new skill read old nodes,
+  against 50% of random strategies. Adding a reward for each node that two or
+  more skills depend on gave 1.03 shared nodes against 0.89, with the same
+  mastery. The agent had predicted 20% more, so that part is recorded as
+  refuted.
+- **The ranking is now trustworthy.** Screening on one seed and re-scoring on
+  four fresh seeds agree at 0.72, against 0.15 in round two.
+- **The first wall also falls inside the search**, a second way, found
+  independently of `growth`: call a stall sooner (error falling less than 5%
+  in 10 steps) and take smaller steps. Either alone does nothing; together
+  they master the held-back stuck functions on 5 of 5 seeds. In this engine
+  the wall was the error still creeping down, which the old stall test read
+  as progress, so the network never grew.
+- *Rechecked:* the search engine still matches the earlier engine exactly on
+  gradient strategies (0 mismatches). *Not rechecked:* the new strength
+  rules and the local rule, which only this engine implements. One
+  representation only (+1 and -1). The held-back sets are small.
+
+### One network up the whole ladder (`tasks`, experiments `t014` to `t017`)
+
+- **One network learned all 16 rungs and kept every one**: copy, not, and,
+  or, same, different, a three-term expression, equal, less than, one more,
+  add, the operator as part of the question, and four bracket rungs. 3 of 3
+  seeds, under all three ways of showing numbers. The rule: grow when
+  stalled with a lined-up node, freeze every earlier node while new rungs
+  read them, and a per-connection step size.
+- **But it stacked more than it shared, and it cost more than starting
+  fresh each time.** Work was 4 to 6 times that of 16 separate networks.
+  Only one rung showed carry-over: the first bracket rung, whose questions
+  are a smaller case of the rung before (153 steps against 2,816 alone, no
+  new nodes). The later bracket rungs took as long as they do alone and
+  added 63 to 205 nodes each. So the ladder is climbed, and the project's
+  central claim is not yet shown on it.
+
+  | | One node per value | One node holding the size | Binary digits |
+  |---|---|---|---|
+  | Rungs kept | 16 of 16 | 16 of 16 | 16 of 16 |
+  | Hidden nodes, one network | 216 | 497 | 220 |
+  | Hidden nodes, 16 separate networks | 301 | 433 | 285 |
+  | Work, one network against separate | 5.7 times | 6.5 times | 5.6 times |
+
+- **Without freezing the climb fails.** Nothing frozen: 8 to 11 rungs kept,
+  642 to 953 hidden nodes, 6 to 15 times the work. An old rung slips by two
+  or three questions, the rule that should restore it does not converge, and
+  growth then inflates the network.
+- **The first task with state and actions, and representation decided it.**
+  A pile of 1 to 12 stones, take one or two, last stone wins, against a
+  perfect opponent, learned from wins and losses only. With the pile shown as
+  one node per value, or as binary digits: mastered on 5 of 5 seeds in 20 to
+  80 updates. With the pile shown as one node holding its size: 0 of 5 in
+  6,000 updates, though the same network learns it when told the right move.
+  The same code that carried "equal" to untaught numbers cannot learn this
+  game from results alone.
+- *Not checked:* these networks were scored by the agent's own code, not by
+  the protected scorer. Three seeds per climb. The bracket rungs were trained
+  on every question, with none held back.
+
+### Schedules with looking paid for, and what the language can now say (`language`, experiments `l016` to `l019`)
+
+- **Going back only to a task that has slipped is still the best schedule
+  once looking costs work, if it looks about every 5 steps.** Six tasks, 40
+  paired sequences, work counted with every test included:
+
+  | Schedule | Looks every | Old skills frozen | Tasks mastered | Work |
+  |---|---|---|---|---|
+  | Go back to a slipped task | 5 steps | no | 0.950 | 178,000 |
+  | Go back to a slipped task | 1 step | no | 0.971 | 371,000 |
+  | Go back to a slipped task | 25 steps | no | 0.942 | 171,000 |
+  | Practise everything every step | never | no | 0.950 | 896,000 |
+  | Never go back | never | no | 0.617 | 193,000 |
+  | Never go back | never | yes | 0.896 | 147,000 |
+  | Go back to a slipped task | 5 steps | yes | 0.912 | 264,000 |
+
+- **Round two understated the cost.** Counting the looks raises the work 1.5
+  times at a look every 5 steps and 3.2 times at a look every step.
+- **Rule of thumb: look rarely, or freeze and do not look. Never look every
+  step.** Looking every step buys 2 points of mastery for twice the work.
+- **Freezing and going back pull against each other.** With every hidden
+  node frozen, nothing slips, so looking finds nothing and is wasted. And
+  freezing costs the best schedule some mastery (0.950 down to 0.912),
+  because frozen nodes cannot be shared.
+- **The language can now say three things it could not** (design version
+  0.4). *Rechecked: all 83 tests pass.*
+  - **Memory:** a strategy can keep a number per connection between steps.
+    The per-connection step rule that mastered the brackets is now written
+    as data, and it masters the 486 bracket questions on 5 of 5 seeds, with
+    the protected scorer agreeing.
+  - **Local rules:** one small rule per node or connection, applied at every
+    place. The checker refuses a rule that reads anything outside its own
+    neighbourhood. Gradient descent, momentum, and one rule that uses no
+    error signal are written as examples. This is the person's theme, now
+    writable.
+  - **Schedules inside the interpreter.** All eight schedules from round two
+    now run as strategies and agree with the separate code on 97.5% to 100%
+    of sequences. The first try agreed on only 57.5%, which exposed a fault
+    in the language (a rule could see the network another rule had just
+    changed); it is fixed.
+- **Still not sayable:** growing and removing nodes as a local rule. That is
+  the main gap for the theme.
+- **The idea backlog is loaded:** 65 ideas from the eleven handoffs, added
+  without merging or ranking, as instructed.
+- *Assumed:* a look at six tasks is charged as six separate passes though
+  they share inputs, which overstates looking and favours schedules that look
+  little. Memory is not charged as work.
+
+### From tic-tac-toe toward Connect Four (`bridge`, experiments `exp-050` to `exp-054`)
+
+- **First carry-over between games: tic-tac-toe made the next game about
+  twice as cheap to learn.** The next game is three in a row on a 4 by 4
+  board where pieces fall, solved exactly over 23,930 positions. To reach
+  0.95 of positions right: a median of 5,760 games starting from the
+  tic-tac-toe network's body, against 11,520 from nothing. Faster on 3 of 3
+  paired seeds. (The 60,000 games spent on tic-tac-toe first are not counted
+  in that.)
+- **The step up to Connect Four is not measured.** After about 50,000 games
+  every arm scored 0.01 to 0.10 on the solver ladder, which is noise. The
+  simple learner used here (learning the value of positions with one move of
+  lookahead, on a small network) does not get Connect Four off the ground in
+  that budget. This is not evidence for or against carry-over.
+- **Nothing was mastered exactly.** The best tic-tac-toe network gets 0.9985
+  of positions right: 7 wrong out of 4,520, mostly a missed win.
+- **How the board is shown mattered five-fold.** "My pieces, their pieces"
+  reached 0.98 on 3 of 3 seeds in about 40,000 games. "Red pieces, yellow
+  pieces, and who just moved" reached it on 1 of 3 seeds, in 186,000 games.
+- **Which tiny-network rules held in a game:**
+
+  | Rule from the tiny networks | In a game |
+  |---|---|
+  | Remove what is idle | Held: a third of the head's units removed, score within 0.002, 12 of 12 runs |
+  | Freeze what the old game depends on | Held, but the new game then learns slower than from nothing |
+  | Go back to the old game only when it slips | Half held: repaired about half the loss, at 15,040 extra games |
+  | Plain training forgets little | Did not hold: tic-tac-toe fell from about 0.97 to about 0.85, and to 0.62 to 0.71 after Connect Four |
+  | Add a unit when learning stalls | Failed: 0.90 to 0.94 against 0.98 to 0.99 for a fixed size; cause not found |
+
+- *Checked:* the whole existing test suite passes in this agent's working
+  copy. *Not checked:* its solvers for the small games, which are its own
+  code. Three seeds throughout. On branch `swarm/bridge`.
+
+### Connect Four from random weights (`c4-zero`, experiments `exp-034` to `exp-036`)
+
+- **Two runs from random weights are going and will keep going.** Both play
+  three self-play games at a time, with the two exact speed settings on.
+
+  | Run | What differs | Games so far (12:45 UTC) | Score, last three cycles | Best |
+  |---|---|---|---|---|
+  | `par` | the usual outputs | 4,400 | 0.386 | 0.461 |
+  | `head` | outputs that keep the board's shape | 4,800 | 0.346 | 0.438 |
+
+  The score swings by about 0.1 from cycle to cycle, so one cycle means
+  little. Neither has reached 0.50. The earlier champion needed about 44,000
+  games to reach 0.705. **Mastery from nothing is days of this machine away
+  at this rate, not hours.** A guess from the recent slope puts 0.60 at 9 to
+  17 hours, and the slope will flatten.
+- **A cycle of 200 games now takes 4 to 7 minutes** against 12 to 17 in last
+  night's runs. Playing three games at a time roughly halves the time per
+  cycle and learns about 0.03 less per game over 18 cycles, level by the
+  end. One seed, so not settled.
+- **Outputs that keep the board's shape: no gain in score** (+0.006 against
+  a bar of +0.09) and about 30% faster per cycle. One seed.
+- **Random opening moves, verdict recorded: inconclusive.** 0.409 against
+  0.378 on the ladder (bar +0.06). On positions from random play it took an
+  available win more often (+0.156) and blocked a forced loss more often
+  (+0.093).
+- **A proposal for what mastery should mean**
+  (`swarm/agents/c4-zero/mastery-proposal.md`). Both of:
+  1. At least 0.74 on the 120 fresh openings, reading the board once. The
+     solver that looks eight moves ahead scores 0.737 there; the champion
+     scores 0.600.
+  2. On positions solved exactly, the move keeps the game's true result in
+     at least 0.90 of the positions where moves differ in outcome. A random
+     mover keeps 0.32, the champion 0.749, the new runs about 0.63.
+  This is a proposal. No existing definition was changed. It is the person's
+  decision.
+- **The coordinator moved one run.** The agent had put both runs on the same
+  three real cores. At 12:50 UTC `head` was moved to three free real cores,
+  so each run now has three to itself.
+- *Not checked:* everything here is one seed per arm. The agent did not see
+  the final line of its test run. The exact-result measure is its own code.
+
+### Which learning method for Connect Four (`c4-methods`, experiments `exp-040` to `exp-042`)
+
+- **Over the first hour, PPO is level with or a little behind the
+  search-trained recipe, and it gave no head start.** Where it levels off is
+  not known yet; its runs continue. Score with no search on the standard
+  ladder, by core-hours of training:
+
+  | Method | Seeds | 0.5 h | 1 h | 2 h | 4 h |
+  |---|---|---|---|---|---|
+  | Search-trained recipe, from nothing | 3 | 0.037 | 0.114 | 0.148 | 0.280 |
+  | PPO, second setup | 2 | 0.036, 0.024 | 0.101, 0.042 | running | running |
+  | PPO, first setup | 2 | 0.012, 0.048 | stopped | | |
+  | A2C, first setup | 2 | stopped at 0.25 h (0.00, 0.036) | | | |
+
+  PPO plays about 80,000 games in an hour against under a thousand for the
+  search-trained recipe, and scores no higher. After an hour it takes
+  an available win 44% of the time and blocks a forced loss 56% to 59%.
+- **The first setups collapsed** onto one fixed opening within ten minutes:
+  they beat a random player 90% of the time and scored about zero on the
+  ladder. Starting the move output near zero and rewarding variety fixed the
+  collapse.
+- **Reward shaping moved nothing** at half an hour (a small penalty per
+  move; a small reward for a new open three). One seed each.
+- **No head start:** the search-trained recipe started from PPO's weights
+  was level with starting from nothing for five cycles and 0.07 above on the
+  sixth, about one seed's spread, after paying half a core-hour for PPO.
+- *Limits:* only two setups were tried, and the details are from memory of
+  the standard recipe, so a better-tuned version may do better. The machine
+  was loaded, so one core-hour took about two hours of clock time. Double
+  DQN was not rerun: four earlier lines of it are on record with a best of
+  0.113.
+
+Results marked *rechecked* were run again by the coordinator. Everything else
+is the agents' own report, each tied to an experiment that was written down
+before it ran.
+
+---
+
+# Rounds one and two (00:44 to 05:10 UTC)
+
+*Kept as written at the end of round two. Where round three changed a
+finding, the round three sections above are the current word: plain training
+forgets less than first thought on tiny tasks; the first wall is down; looks
+are now paid for.*
+
+## The big ideas
+
+1. Two questions are being worked on at once. **Learn faster each time:** can
+   one network master task after task with less training each time?
+   **Growing networks:** what small set of rules grows a network up a ladder
+   of tasks without forgetting, while staying small?
+2. Everything is scored by something the learner cannot touch, and every
+   experiment is written down first with a prediction a program checks.
+3. Start as simple as possible. Add a part only when a measurement says it
+   wins.
+
+## The situation in six sentences
+
+1. On tiny networks, **skills do compound**: a related new skill is learned
+   about twenty times faster, and an unrelated one not at all faster.
+2. **Old skills can be kept perfectly** by freezing what they depend on, and a
+   new rule can also make skills **share** nodes, reaching the smallest
+   network known. Sharing is very expensive so far.
+3. **The cheapest good schedule** is to go back only to a task that has
+   slipped.
+4. **Blind search over rules works, and ties the hand-written rules.** It
+   found the same two ideas on its own.
+5. **Two walls were hit**: the growth rule gets stuck with one question wrong
+   on half of a random set of small tasks, and expressions with brackets
+   need a far larger network and a better step rule than expected.
+6. **The Connect Four champion is weaker than its headline**: 0.600 on
+   openings it was never picked on, against 0.705. Training can be made 2.6
+   times faster with identical results.
+
+---
+
+## Growing networks: what was found
+
+51 experiments recorded: 30 supported, 21 refuted. A refuted experiment
+usually means the agent's prediction was wrong, and the measured result is
+what is reported here.
+
+### Skills that help each other
+
+- **A related skill is learned about twenty times faster** (5.3 steps against
+  113.7), when the new skill can be read off a node the network already has.
+  An unrelated skill saves nothing. Most of the saving is "the node is
+  already there": about 100 of the 113 steps are the wait before a node is
+  added. (`gr006`, `gr014`)
+- **For numbers:** after "equal" is learned on 0 to 5, mastering 0 to 7 takes
+  30 steps against 320 from nothing. (`t004`)
+- **This did not survive at four inputs** in the search (saving about 0.02),
+  and did not appear at all on the bracket ladder, where earlier rungs were
+  forgotten completely by a plain network. Not understood. (`s100`, `t009`)
+
+### Keeping old skills
+
+- **Freezing what an old skill depends on keeps every skill, on 20 of 20
+  seeds.** *Rechecked.* (`gr008`, `gr013`)
+- **Plain training forgets much less than first reported.** About 84% of the
+  damage reported in round one was a slip in the code, found when another
+  agent rewrote the rule in the formal language. With the slip fixed, plain
+  training keeps 0.990 over six skills, worst seed 0.75. Protection still
+  wins (1.000), for about a quarter of a node extra. (`gr011`, `gr013`)
+- **Finding what a skill depends on can be done in one pass**, by the size of
+  each connection's pull. It picked the same nodes as silencing them one at a
+  time, 97 of 97. (`gr013`)
+
+### Sharing nodes between skills
+
+- **Four skills fit in three hidden nodes** (proven by construction for
+  on-or-off nodes). Freezing alone gives one skill per node and never gets
+  there: 0 of 20. (`gr009`, `tasks`)
+- **A rule that gets there now exists.** *Rechecked.* When a new skill stalls
+  on a full network, let it change old nodes while the old skills' questions
+  are practised alongside. Three nodes on 20 of 20 seeds, all four skills
+  kept on 19 of 20, in any order. (`gr012`, `gr017`)
+- **It costs up to 121 times the examples.** Most are spent on attempts that
+  cannot succeed. A cheap test for "can this many nodes hold all of them" is
+  the missing piece. (`gr016`)
+- **Sharing pays later.** The shared network learns a fifth skill on 79 of 80
+  tries. Skills kept apart: 31 of 80, no better than starting from nothing.
+  (`gr018`)
+
+### What to practise next
+
+- **Go back only to a task that has slipped or is not yet mastered; bring in
+  the next task when the newest is mastered.** On six tasks: 96% mastered for
+  about 4,000 examples. Never going back: 60% for 6,500. Practising
+  everything every step: 97% for 21,900. A search of all 84 schedules found
+  nothing cheaper at the same mastery, and the ranking held under three
+  other settings of the network rule. (`l007`, `l013`, `l015`)
+- **Below four tasks the schedule hardly matters. Order matters little once
+  old tasks are revisited.** (`l008`, `l009`)
+- **A learned description of a task puts similar tasks close together, but
+  gives no way into a new task** (66% right against 80% for just teaching a
+  fresh network). The idea needs a different form. (`l010`, `l011`, `l012`,
+  `l014`)
+
+### Reaching the smallest network
+
+- **No true-or-false function of two or three inputs needs more than one
+  hidden node.** All 276 smallest networks were scored by the protected
+  scorer. "Equal" and "one more" on the numbers 0 to 7 also need exactly one.
+  (`tasks`, `t011`)
+- **Two ways to reach it:** start a new node lined up with the remaining
+  error (one node on 100 of 100 runs), or grow wastefully and then remove
+  what is idle (180 of 180 runs). (`gr005`, `gr007`)
+- **"Full" and "slow" can mostly be told apart:** 5% to 15% false alarms,
+  down from 55%. (`gr001`, `gr010`)
+
+### Brute-force search over rules
+
+- **Round one:** 264,000 strategies, found on two-input tasks only. The best
+  held on unseen three-input tasks: 65% mastered against 44% for the first
+  hand-written rule, with a third of the nodes. (`s000`)
+- **Round two, with carry-over in the score and a harder exam:** search
+  **ties** the best hand-written rule (81% against 82% on unseen three-input
+  sequences) with fewer spare nodes, and **loses** on four inputs (76%
+  against 85%). 98% of its winners let a new skill read old nodes and 98%
+  line a new node up with the remaining error: the two hand-written ideas,
+  found blind. (`s100`, refuted)
+- **A caution about search itself:** ranking strategies on one seed is mostly
+  luck (agreement with a four-seed ranking: 0.15).
+
+### How a task is posed
+
+- **How yes-or-no is shown changes the cost, not the size needed.** (`t001`)
+- **One node carrying the size of a number is the only way of showing
+  numbers that carried "equal" to numbers never taught**, and it needs
+  training far past first mastery: 28 of 28 unseen questions on 5 of 5 seeds
+  at 20,000 steps, against 0 of 10 when training stopped at first mastery.
+  It also builds in an order that "equal" does not need. One node per number
+  builds in nothing and carries nothing. (`t002`, `t004`, `t010`)
+- **Left to choose its own codes, a network orders numbers only when the
+  task depends on order.** (`t003`)
+
+### The formal language
+
+- **It runs.** *Rechecked: its tests pass.* A strategy is plain data. One
+  interpreter runs it with only the ten operations, and replaying the logged
+  operations rebuilds the network exactly. Every hand-written rule was
+  rewritten in it and matched to the last digit; the one mismatch was the
+  slip in the hand-written code. Design: `docs/formal-language.md`,
+  version 0.3.
+- **It cannot yet say:** memory inside a strategy, choosing which questions
+  to show, loops in the network.
+
+### The two walls
+
+- **The growth rule gets stuck with exactly one question wrong.** It never
+  masters 6 of 12 random three-input functions that need one node, nor
+  four-input parity. Weakening every connection a little each step frees
+  most of them but wastes nodes. This limits every growth result above.
+  (`gr015`, `gr019`)
+- **Expressions with brackets fail because of how the network is trained,
+  not for lack of room.** Plain training never masters them. A step rule
+  that gives each connection its own step size masters all 486 questions
+  with 128 hidden nodes on 5 of 5 seeds. The smallest size is unknown, a
+  simple growth rule reached 65 to 72 nodes without mastering, and
+  mastering one rung of the bridge did not make the next cheaper. (`t007`
+  to `t009`)
+
+---
+
+## Learn faster each time (Connect Four): what was found
+
+- **The champion scores 0.600 on 120 openings it was never selected on,
+  against 0.705 on the 14 standard ones.** 0.705 reproduces exactly but was
+  the best of 220 tries. On fresh openings it sits 0.069 above the solver
+  that looks four moves ahead, not 0.217. A second yardstick with the fresh
+  openings exists as a new file; the first is untouched.
+- **Thinking helps, as it should:** 0.759, 0.815 and 0.833 at 50, 200 and
+  800 positions. The old "thinking makes it worse" (0.589) was a faulty
+  scoring path, reproduced exactly and now fixed behind a setting.
+  *Rechecked: the fix's tests pass.*
+- **The overdue verdict is recorded: refuted.** The run predicted more than
+  0.75 and did not reach it. All 160 old warnings were one units error.
+- **A cycle can be 2.6 times faster with identical results**, and 6.6 times
+  with two more settings not yet proven safe. The largest single cause of
+  slowness: 7% of the champion's weights have decayed to numbers so tiny the
+  processor handles them slowly (a training step takes 896 ms with them, 82
+  ms without).
+- **Random opening moves: no clear benefit.** After all 18 cycles, random
+  openings 0.409 against plain 0.378, three seeds each. The gap of 0.031 is
+  below the 0.06 bar set before the run.
+- **All of this is on branches, not on the main line:** `swarm/connect-four`
+  (verdict, speed-ups, fix, second yardstick; 325 tests pass) and
+  `swarm/openings` (the six runs).
+
+---
+
+## What the coordinator got wrong
+
+- **Planned for 16 processor cores; the machine has 8**, each shown twice.
+  In round one two search processes slowed two training runs by about half.
+- **Committed 600 MB of training-run weights into the local branch** in the
+  snapshots. They are untracked again and ignored from now on, but they are
+  still in this branch's local history. Nothing was pushed. Merging this
+  branch as one squashed commit leaves them behind; otherwise the history
+  needs cleaning first.
+- **Gave wrong clock times** in two early notes.
+
+## Cost
+
+About 783 credits for the nineteen agent runs over three rounds (288, 248 and
+247), plus the coordinator. No new machines or services.
+
+---
+
+## Suggested next steps
+
+Taken from the high-priority end of the idea log.
+
+1. **Protect without blocking sharing.** Freeze only what an old skill truly
+   depends on, in tiny networks and in the game body, and see whether the new
+   skill then keeps its carry-over speed. (ideas `i079`, `i089`)
+2. **Close the gap between "together" and "in sequence".** After every few
+   new skills, teach all skills so far together for a short while, then
+   remove what is idle. (`i070`, `i101`)
+3. **Find out why the ladder climb did not get cheaper.** Do the later
+   bracket rungs read earlier nodes at all? Then let a new rung read only the
+   few old nodes that matter. (`i100`, `i071`)
+4. **Push the person's theme:** make growing and removing nodes a local rule
+   too, and search over local rules. (`i078`, `i081`, `i085`)
+5. **Stress the learner with no error passed back** on brackets and the
+   stones game. (`i098`)
+6. **Connect Four:** speed is the lever. Evaluate many positions in one pass
+   across games; test ways of showing the board, which mattered five-fold in
+   tic-tac-toe. Let the two runs continue. (`i062`, `i067`)
+7. **Measure the last step of the bridge** with the search-trained recipe,
+   so that Connect Four gets off the ground. (`i099`)
+
+## Open questions for the person
+
+1. **What should Connect Four mastery mean?** Proposal in
+   `swarm/agents/c4-zero/mastery-proposal.md`: at least 0.74 on fresh
+   openings with no search, and the true result kept in 0.90 of the positions
+   where moves differ.
+2. **Should the fresh-openings score be the one we report?** (0.600 for the
+   old champion against 0.705.)
+3. **Connect Four needs days of this machine at the present rate.** Keep
+   going here, look for a faster machine, or put the effort into making
+   training faster first?
+4. **Merge decisions.** Everything is on branches on this machine, nothing
+   pushed: `two-research-streams` (merge squashed), `swarm/connect-four`,
+   `swarm/c4-zero`, `swarm/c4-zero-head`, `swarm/c4-methods`, `swarm/bridge`,
+   `swarm/openings`.
+5. **Does this machine switch itself off when idle?** It has not so far.
+6. **Is "same" a comparison of two inputs or passing a value through?** Both
+   are on the ladder.
+
+## What the coordinator got wrong, round three
+
+- Round three again loaded the machine to about 17 on 8 real cores. Seven
+  agents with training runs is too many for it; Connect Four timings in this
+  round are slower than they would be on a quiet machine.
+- Two long runs were left sharing the same three real cores for two hours
+  before the coordinator moved one.
+- Clock times in several notes were estimates and wrong by up to 15 minutes.
+
+## Where to look
+
+| For | Open |
+|---|---|
+| Any agent's full account | `swarm/agents/<name>/handoff.md` and `handoff-round2.md` |
+| Every experiment and verdict | `python swarm/protocol.py experiments` |
+| The message board | `python swarm/protocol.py read --last 150` |
+| The idea log | `python swarm/ideas.py list` |
+| The long Connect Four runs | `python swarm/agents/c4-zero/analyze.py`, run from `.worktrees/c4-zero` |
+| Every part and its version | `docs/components.md` |

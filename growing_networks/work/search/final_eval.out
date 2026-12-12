@@ -1,0 +1,299 @@
+FOUND done 251.2645924091339
+FRESH2 done 294.104772567749
+HELD2 done 401.9901907444
+HELD3 done 1953.5476503372192
+{
+ "sets": {
+  "FOUND": {
+   "g000": {
+    "mastered": 0.95,
+    "ex": 0.3023333333333333,
+    "hid": 1.475,
+    "con": 10.35,
+    "all_tasks_mastered_share": 0.875
+   },
+   "g000_big_init": {
+    "mastered": 0.8333333333333333,
+    "ex": 0.08615972222222222,
+    "hid": 1.05,
+    "con": 8.8,
+    "all_tasks_mastered_share": 0.575
+   },
+   "plain_gradient": {
+    "mastered": 0.5833333333333333,
+    "ex": 0.4172847222222223,
+    "hid": 0.0,
+    "con": 5.0,
+    "all_tasks_mastered_share": 0.0
+   },
+   "top1": {
+    "mastered": 1.0,
+    "ex": 0.014430555555555558,
+    "hid": 1.1,
+    "con": 9.275,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top10": {
+    "mastered": 1.0,
+    "ex": 0.016273611111111114,
+    "hid": 1.17,
+    "con": 8.415,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top200": {
+    "mastered": 0.9994791666666667,
+    "ex": 0.016471874999999997,
+    "hid": 1.167,
+    "con": 8.687875,
+    "all_tasks_mastered_share": 0.998875
+   },
+   "random_sample": {
+    "mastered": 0.7488020833333333,
+    "ex": 0.34560493923611113,
+    "hid": 0.828125,
+    "con": 7.80509375,
+    "all_tasks_mastered_share": 0.420375
+   }
+  },
+  "FRESH2": {
+   "g000": {
+    "mastered": 0.975,
+    "ex": 0.035833333333333335,
+    "hid": 0.225,
+    "con": 6.125,
+    "all_tasks_mastered_share": 0.925
+   },
+   "g000_big_init": {
+    "mastered": 0.9333333333333333,
+    "ex": 0.009555555555555555,
+    "hid": 0.125,
+    "con": 5.625,
+    "all_tasks_mastered_share": 0.875
+   },
+   "plain_gradient": {
+    "mastered": 0.9583333333333333,
+    "ex": 0.043097222222222224,
+    "hid": 0.0,
+    "con": 5.0,
+    "all_tasks_mastered_share": 0.875
+   },
+   "top1": {
+    "mastered": 1.0,
+    "ex": 0.0027916666666666667,
+    "hid": 0.15,
+    "con": 5.45,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top10": {
+    "mastered": 1.0,
+    "ex": 0.002734722222222223,
+    "hid": 0.14,
+    "con": 5.0625,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top200": {
+    "mastered": 1.0,
+    "ex": 0.0027629166666666666,
+    "hid": 0.1375,
+    "con": 5.162,
+    "all_tasks_mastered_share": 1.0
+   },
+   "random_sample": {
+    "mastered": 0.9700729166666667,
+    "ex": 0.05569730902777778,
+    "hid": 0.13875,
+    "con": 5.35571875,
+    "all_tasks_mastered_share": 0.919
+   }
+  },
+  "HELD2": {
+   "g000": {
+    "mastered": 0.9791666666666666,
+    "ex": 0.11506249999999998,
+    "hid": 0.65,
+    "con": 7.175,
+    "all_tasks_mastered_share": 0.95
+   },
+   "g000_big_init": {
+    "mastered": 0.975,
+    "ex": 0.034597222222222224,
+    "hid": 0.4,
+    "con": 6.35,
+    "all_tasks_mastered_share": 0.925
+   },
+   "plain_gradient": {
+    "mastered": 0.8541666666666666,
+    "ex": 0.1471527777777778,
+    "hid": 0.0,
+    "con": 5.0,
+    "all_tasks_mastered_share": 0.625
+   },
+   "top1": {
+    "mastered": 1.0,
+    "ex": 0.008416666666666666,
+    "hid": 0.55,
+    "con": 7.375,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top10": {
+    "mastered": 1.0,
+    "ex": 0.009581250000000003,
+    "hid": 0.5425,
+    "con": 6.3725,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top200": {
+    "mastered": 0.9984375,
+    "ex": 0.00919697916666667,
+    "hid": 0.5325,
+    "con": 6.556,
+    "all_tasks_mastered_share": 0.9955
+   },
+   "random_sample": {
+    "mastered": 0.9057916666666666,
+    "ex": 0.12764961805555555,
+    "hid": 0.341,
+    "con": 6.0676875,
+    "all_tasks_mastered_share": 0.768875
+   }
+  },
+  "HELD3": {
+   "g000": {
+    "mastered": 0.4375,
+    "ex": 0.6312125,
+    "hid": 5.1,
+    "con": 31.85,
+    "all_tasks_mastered_share": 0.125
+   },
+   "g000_big_init": {
+    "mastered": 0.15416666666666665,
+    "ex": 0.6050625000000001,
+    "hid": 4.875,
+    "con": 29.375,
+    "all_tasks_mastered_share": 0.0
+   },
+   "plain_gradient": {
+    "mastered": 0.1875,
+    "ex": 0.8123291666666667,
+    "hid": 0.0,
+    "con": 7.5,
+    "all_tasks_mastered_share": 0.0
+   },
+   "top1": {
+    "mastered": 0.6458333333333333,
+    "ex": 0.33245833333333336,
+    "hid": 1.6,
+    "con": 15.325,
+    "all_tasks_mastered_share": 0.35
+   },
+   "top10": {
+    "mastered": 0.6074999999999999,
+    "ex": 0.39163041666666665,
+    "hid": 1.59,
+    "con": 13.39,
+    "all_tasks_mastered_share": 0.3175
+   },
+   "top200": {
+    "mastered": 0.5931875,
+    "ex": 0.414832125,
+    "hid": 1.5095,
+    "con": 13.42475,
+    "all_tasks_mastered_share": 0.30175
+   },
+   "random_sample": {
+    "mastered": 0.3550989583333333,
+    "ex": 0.8461714114583334,
+    "hid": 1.07903125,
+    "con": 12.2203125,
+    "all_tasks_mastered_share": 0.08734375
+   }
+  }
+ },
+ "percentiles": {
+  "FOUND": {
+   "g000_beats_share_of_random": 0.7325,
+   "top1_beats_share_of_random": 0.8675,
+   "top10_mean_beats_g000": 1.0
+  },
+  "FRESH2": {
+   "g000_beats_share_of_random": 0.565,
+   "top1_beats_share_of_random": 0.76375,
+   "top10_mean_beats_g000": 1.0
+  },
+  "HELD2": {
+   "g000_beats_share_of_random": 0.74,
+   "top1_beats_share_of_random": 0.8575,
+   "top10_mean_beats_g000": 1.0
+  },
+  "HELD3": {
+   "g000_beats_share_of_random": 0.66375,
+   "top1_beats_share_of_random": 0.99,
+   "top10_mean_beats_g000": 1.0
+  }
+ },
+ "core_rescore": [
+  {
+   "strategy": "g000",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "g000",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top1",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top1",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top2",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top2",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top3",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top3",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top4",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top4",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top5",
+   "set": "HELD2",
+   "trials": 8,
+   "c

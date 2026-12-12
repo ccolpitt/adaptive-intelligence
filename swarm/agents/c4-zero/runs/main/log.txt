@@ -1,0 +1,8 @@
+[c4zero-main] starting point c4zero-main-pol-00000: score 0.000
+[c4zero-main] cycle   0  games   200 (total    200)  score 0.042  vs champion 0.88  PROMOTED  vs random 84%  (7.1 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 46% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-main] cycle   1  games   200 (total    400)  score 0.095  vs champion 0.67  PROMOTED  vs random 88%  (8.3 min)

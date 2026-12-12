@@ -1,0 +1,50 @@
+{
+ "magnitude": {
+  "equal": false,
+  "not_equal": false,
+  "less": true,
+  "less_or_equal": true,
+  "plus_one": false,
+  "same_parity": false,
+  "sum_over_7": true,
+  "bigger_is_even": false,
+  "a_is_even": false,
+  "a_over_3": true
+ },
+ "one_hot": {
+  "equal": false,
+  "not_equal": false,
+  "less": true,
+  "less_or_equal": true,
+  "plus_one": false,
+  "same_parity": false,
+  "sum_over_7": true,
+  "bigger_is_even": true,
+  "a_is_even": true,
+  "a_over_3": true
+ },
+ "binary": {
+  "equal": false,
+  "not_equal": false,
+  "less": true,
+  "less_or_equal": true,
+  "plus_one": false,
+  "same_parity": false,
+  "sum_over_7": true,
+  "bigger_is_even": false,
+  "a_is_even": true,
+  "a_over_3": true
+ },
+ "thermometer": {
+  "equal": false,
+  "not_equal": false,
+  "less": true,
+  "less_or_equal": true,
+  "plus_one": false,
+  "same_parity": false,
+  "sum_over_7": true,
+  "bigger_is_even": true,
+  "a_is_even": true,
+  "a_over_3": true
+ }
+}

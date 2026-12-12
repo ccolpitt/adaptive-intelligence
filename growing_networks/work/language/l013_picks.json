@@ -1,0 +1,34 @@
+{
+ "picked": [
+  "slipped_else_newest | newest_mastered",
+  "slipped_else_newest | newest_mastered_none_slipped",
+  "unmastered | newest_mastered_none_slipped"
+ ],
+ "genomes": {
+  "slipped_else_newest | newest_mastered": {
+   "practice": {
+    "kind": "slipped_else_newest"
+   },
+   "intro": {
+    "kind": "newest_mastered"
+   }
+  },
+  "slipped_else_newest | newest_mastered_none_slipped": {
+   "practice": {
+    "kind": "slipped_else_newest"
+   },
+   "intro": {
+    "kind": "newest_mastered_none_slipped"
+   }
+  },
+  "unmastered | newest_mastered_none_slipped": {
+   "practice": {
+    "kind": "unmastered"
+   },
+   "intro": {
+    "kind": "newest_mastered_none_slipped"
+   }
+  }
+ },
+ "n_reaching_095": 20
+}

@@ -1,0 +1,70 @@
+{
+ "per_game_sd": 0.46774503382362775,
+ "per_opening_sd_all": 0.1781061578434424,
+ "per_opening_sd_two_move": 0.14586616797553087,
+ "per_opening_sd_three_move": 0.18004752802349483,
+ "mean_two_move": 0.6587301587301587,
+ "mean_three_move": 0.5559071729957806,
+ "intraclass_correlation": 0.14499048403250464,
+ "correlation_champion_vs_near_copy": 0.763794638178489,
+ "design_effect_12_games_per_opening": 2.5948953243575508,
+ "table": [
+  {
+   "openings": 14,
+   "label": "14 (size of version 1's set; pooled SD)",
+   "games": 168,
+   "sd_one_policy": 0.0476008729374887,
+   "detectable_rho_0.76": 0.08195244762988665,
+   "detectable_rho_0.5": 0.11828816924965942,
+   "detectable_rho_0.24": 0.14583544938163295,
+   "detectable_rho_0.0": 0.16728473322115245
+  },
+  {
+   "openings": 42,
+   "label": "42 two-move",
+   "games": 504,
+   "sd_one_policy": 0.022507638364757623,
+   "detectable_rho_0.76": 0.038750466966909806,
+   "detectable_rho_0.5": 0.05593148133642269,
+   "detectable_rho_0.24": 0.0689569613514084,
+   "detectable_rho_0.0": 0.07909905946958662
+  },
+  {
+   "openings": 84,
+   "label": "84",
+   "games": 1008,
+   "sd_one_policy": 0.01787756829821558,
+   "detectable_rho_0.76": 0.030779067468642302,
+   "detectable_rho_0.5": 0.04442575722106572,
+   "detectable_rho_0.24": 0.054771751981207525,
+   "detectable_rho_0.0": 0.06282750838072561
+  },
+  {
+   "openings": 120,
+   "label": "120 (proposed)",
+   "games": 1440,
+   "sd_one_policy": 0.015415914845202527,
+   "detectable_rho_0.76": 0.0265409408705038,
+   "detectable_rho_0.5": 0.038308548390328274,
+   "detectable_rho_0.24": 0.04722995042615085,
+   "detectable_rho_0.0": 0.05417646868842825
+  },
+  {
+   "openings": 200,
+   "label": "200",
+   "games": 2400,
+   "sd_one_policy": 0.012263293997942605,
+   "detectable_rho_0.76": 0.021113204382955508,
+   "detectable_rho_0.5": 0.03047428558488737,
+   "detectable_rho_0.24": 0.037571222557991064,
+   "detectable_rho_0.0": 0.04309714797777863
+  }
+ ],
+ "openings_needed_for_0.05": {
+  "0.76": 38,
+  "0.5": 79,
+  "0.24": 120,
+  "0.0": 157
+ },
+ "smallest_correlation_for_0.05_at_120": 0.23426128902366194
+}

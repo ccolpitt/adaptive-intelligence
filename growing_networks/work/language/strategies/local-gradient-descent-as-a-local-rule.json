@@ -1,0 +1,118 @@
+{
+ "language": "0.4",
+ "name": "gradient-descent-as-a-local-rule",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "params": {
+  "rate": 0.5
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "kernels": {
+  "gd_connection": {
+   "item": "connection",
+   "do": [
+    {
+     "change_weight": {
+      "by": {
+       "times": [
+        {
+         "neg": {
+          "param": "rate"
+         }
+        },
+        "slope"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "gd_node": {
+   "item": "node",
+   "do": [
+    {
+     "change_bias": {
+      "by": {
+       "times": [
+        {
+         "neg": {
+          "param": "rate"
+         }
+        },
+        "slope"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "apply": {
+      "kernel": "gd_connection",
+      "over": "existing"
+     }
+    },
+    {
+     "apply": {
+      "kernel": "gd_node",
+      "over": "computing"
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  }
+ ]
+}

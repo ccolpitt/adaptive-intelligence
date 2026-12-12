@@ -1,0 +1,155 @@
+HB3 done 132.1723084449768
+/local/home/cmcol/projects/adaptive-intelligence/growing_networks/work/search/search2.py:96: RuntimeWarning: Mean of empty slice
+  r['hidden_excess'] = np.nanmean(np.maximum(o['hid'] - lbh[None], 0), axis=1)
+/local/home/cmcol/projects/adaptive-intelligence/growing_networks/work/search/search2.py:97: RuntimeWarning: Mean of empty slice
+  r['conn_ratio'] = np.nanmean(o['con'] / np.maximum(sumc[None], 1), axis=1)
+HB4 done 453.7044632434845
+HBX done 591.8466002941132
+/local/home/cmcol/projects/adaptive-intelligence/growing_networks/work/search/final2.py:180: RuntimeWarning: Mean of empty slice
+  d[k] = float(np.nanmean([np.nanmean(res[sname][rep][k][ix]) for rep in range(REPS)]))
+{
+ "core_rescore": [
+  {
+   "strategy": "search_best",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "growth_freeze_read",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "round1_best",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "g000",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "top1",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "top2",
+   "trials": 19,
+   "core_agrees": 19
+  }
+ ],
+ "node_sharing_HB3_rep0": {
+  "search_best": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 2,
+   "trials": 19
+  },
+  "growth_freeze_read": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 11,
+   "trials": 19
+  },
+  "round1_best": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 7,
+   "trials": 19
+  },
+  "top1": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 7,
+   "trials": 19
+  },
+  "top2": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 8,
+   "trials": 19
+  },
+  "top3": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 10,
+   "trials": 19
+  },
+  "top4": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 8,
+   "trials": 19
+  },
+  "top5": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 11,
+   "trials": 19
+  },
+  "top6": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 10,
+   "trials": 19
+  },
+  "top7": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 10,
+   "trials": 19
+  },
+  "top8": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 10,
+   "trials": 19
+  },
+  "top9": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 6,
+   "trials": 19
+  }
+ },
+ "beats_share_of_random_by_fitness": {
+  "HB3": {
+   "search_best": 0.915,
+   "round1_best": 0.95,
+   "growth_freeze_read": 0.95,
+   "g000": 0.64
+  },
+  "HB4": {
+   "search_best": 0.635,
+   "round1_best": 0.99,
+   "growth_freeze_read": 0.99,
+   "g000": 0.605
+  },
+  "HBX": {
+   "search_best": 0.815,
+   "round1_best": 0.99,
+   "growth_freeze_read": 0.995,
+   "g000": 0.395
+  }
+ }
+}
+HB3
+  g000                             mastered=0.577 all_share=0.326 ex=0.445 hidden=0.789 hidden_excess=0.211 conn_ratio=1.150 saving=-0.005
+  growth_freeze_read               mastered=0.816 all_share=0.568 ex=0.228 hidden=1.779 hidden_excess=1.095 conn_ratio=1.584 saving=0.123
+  aligned_only                     mastered=0.754 all_share=0.526 ex=0.288 hidden=2.042 hidden_excess=1.358 conn_ratio=1.546 saving=0.019
+  aligned_prune                    mastered=0.754 all_share=0.526 ex=0.287 hidden=0.421 hidden_excess=0.158 conn_ratio=0.714 saving=0.019
+  freeze_read_prune                mastered=0.805 all_share=0.568 ex=0.237 hidden=0.758 hidden_excess=0.305 conn_ratio=1.128 saving=0.123
+  round1_best                      mastered=0.777 all_share=0.568 ex=0.232 hidden=0.695 hidden_excess=0.284 conn_ratio=1.114 saving=-0.805
+  round1_best_plus_read_freeze     mastered=0.777 all_share=0.568 ex=0.232 hidden=0.705 hidden_excess=0.295 conn_ratio=1.118 saving=-0.834
+  top0                             mastered=0.654 all_share=0.368 ex=0.364 hidden=0.295 hidden_excess=0.000 conn_ratio=0.661 saving=0.503
+  top1                             mastered=0.675 all_share=0.368 ex=0.370 hidden=0.326 hidden_excess=0.000 conn_ratio=0.966 saving=0.628
+  top2                             mastered=0.702 all_share=0.432 ex=0.336 hidden=0.347 hidden_excess=0.000 conn_ratio=0.975 saving=0.553
+  top10_mean                       mastered=0.811 all_share=0.638 ex=0.243 hidden=0.732 hidden_excess=0.222 conn_ratio=1.077 saving=0.492
+  top50_mean                       mastered=0.797 all_share=0.603 ex=0.266 hidden=0.710 hidden_excess=0.183 conn_ratio=1.097 saving=0.487
+  random_mean                      mastered=0.625 all_share=0.383 ex=0.520 hidden=0.381 hidden_excess=0.154 conn_ratio=0.885 saving=-0.379
+HB4
+  g000                             mastered=0.550 all_share=0.357 ex=0.488 hidden=1.914 hidden_excess=nan conn_ratio=nan saving=0.023
+  growth_freeze_read               mastered=0.845 all_share=0.686 ex=0.230 hidden=2.357 hidden_excess=nan conn_ratio=nan saving=0.099
+  aligned_only                     mastered=0.781 all_share=0.743 ex=0.293 hidden=2.171 hidden_excess=nan conn_ratio=nan saving=0.099
+  aligned_prune                    mastered=0.781 all_share=0.743 ex=0.293 hidden=0.729 hidden_excess=nan conn_ratio=nan saving=0.099
+  freeze_read_prune                mastered=0.845 all_share=0.686 ex=0.231 hidden=1.686 hidden_excess=nan conn_ratio=nan saving=0.099
+  round1_best                      mastered=0.764 all_share=0.571 ex=0.218 hidden=1.243 hidden_excess=nan conn_ratio=nan saving=0.395
+  round1_best_plus_read_freeze     mastered=0.762 all_share=0.586 ex=0.223 hidden=1.200 hidden_excess=nan conn_ratio=nan saving=0.395
+  top0                             mastered=0.571 all_share=0.443 ex=0.401 hidden=0.229 hidden_excess=nan conn_ratio=nan saving=-0.343
+  top1                             mastered=0.652 all_share=0.443 ex=0.386 hidden=0.586 hidden_excess=nan conn_ratio=nan saving=-0.255
+  top2                             mastered=0.698 all_share=0.557 ex=0.289 hidden=0.571 hidden_excess=nan conn_ratio=nan saving=0.074
+  top10_mean                       mastered=0.759 all_share=0.634 ex=0.283 hidden=1.110 hidden_excess=nan conn_ratio=nan saving=0.085
+  top50_mean                       mastered=0.722 all_share=0.577 ex=0.309 hidden=0.929 hidden_excess=nan conn_ratio=nan saving=0.122
+  random_mean                      mastered=0.592 all_share=0.404 ex=0.592 hidden=0.573 hidden_excess=nan conn_ratio=nan saving=-0.351
+HBX
+  g000                             mastered=0.414 all_share=0.182 ex=0.630 hidden=1.818 hidden_excess=1.091 conn_ratio=1.295 saving=0.003
+  growth_freeze_read               mastered=0.932 all_share=0.818 ex=0.158 hidden=1.818 hidden_excess=1.000 conn_ratio=1.326 saving=0.439
+  aligned_only                     mastered=0.909 all_share=0.727 ex=0.204 hidden=2.545 hidden_excess=1.727 conn_ratio=1.371 saving=0.053
+  aligned_prune                    mastered=0.909 all_share=0.727 ex=0.204 hidden=1.636 hidden_excess=1.000 conn_ratio=0.916 saving=0.053
+  freeze_read_prune                mastered=0.932 all_share=0.818 ex=0.158 hidden=1.182 hidden_excess=0.545 conn_ratio=1.103 saving=0.439
+  round1_best                      mastered=0.841 all_share=0.655 ex=0.124 hidden=1.345 hidden_excess=0.691 conn_ratio=1.163 saving=0.580
+  round1_best_plus_read_freeze     mastered=0.855 all_share=0.673 ex=0.123 hidden=1.345 hidden_excess=0.691 conn_ratio=1.164 saving=0.577
+  top0                             mastered=0.645 all_share=0.291 ex=0.386 hidden=0.564 hidden_excess=0.000 conn_ratio=0.693 saving=0.375
+  top1                             mastered=0.691 all_share=0.345 ex=0.386 hidden=0.636 hidden_excess=0.055 conn_ratio=0.945 saving=0.422
+  top2                             mastered=0.777 all_share=0.545 ex=0.274 hidden=0.655 hidden_excess=0.036 conn_ratio=0.959 saving=0.587
+  top10_mean                       mastered=0.844 all_share=0.669 ex=0.215 hidden=1.109 hidden_excess=0.405 conn_ratio=1.057 saving=0.524
+  top50_mean                       mastered=0.847 all_share=0.677 ex=0.224 hidden=1.075 hidden_excess=0.362 conn_ratio=1.067 saving=0.561
+  random_mean                      mastered=0.555 all_share=0.325 ex=0.734 hidden=0.629 hidden_excess=0.276 conn_ratio=0.847 saving=-0.650

@@ -1,0 +1,21 @@
+t014: ONE network up 16 rungs, freeze-and-read + grow-when-stalled + Adam; seeds 10,11,12; medians. 'sep' = a fresh network for that rung alone, same rule.
+Each cell: new nodes in the climb / nodes in the separate network | steps climb / steps separate | work climb / work separate (connection uses). Every rung mastered and every earlier rung kept on 3/3 seeds, all reps.
+
+rung      | onehot                                        | magnitude                                     | binary                                        
+copy      | n  0/0   st     1/1      w 4.0e+00/4.0e+00   | n  0/0   st     1/1      w 4.0e+00/4.0e+00   | n  0/0   st     1/1      w 4.0e+00/4.0e+00   
+not       | n  0/0   st     6/0      w 2.8e+01/2.0e+00   | n  0/0   st     0/0      w 4.0e+00/2.0e+00   | n  0/0   st     0/0      w 4.0e+00/2.0e+00   
+and       | n  0/0   st     9/14     w 1.6e+02/1.2e+02   | n  0/0   st    19/14     w 3.2e+02/1.2e+02   | n  0/0   st     8/14     w 1.4e+02/1.2e+02   
+or        | n  0/0   st    13/14     w 3.4e+02/1.2e+02   | n  0/0   st    17/14     w 4.3e+02/1.2e+02   | n  0/0   st     5/14     w 1.4e+02/1.2e+02   
+same      | n  1/1   st   207/207    w 6.7e+03/1.7e+03   | n  1/1   st   206/207    w 6.7e+03/1.7e+03   | n  1/1   st   208/207    w 6.8e+03/1.7e+03   
+different | n  0/1   st    11/207    w 6.7e+02/1.7e+03   | n  0/1   st    21/207    w 1.2e+03/1.7e+03   | n  0/1   st    13/208    w 7.8e+02/1.8e+03   
+expr3     | n  0/0   st    50/39     w 3.3e+04/6.4e+03   | n  0/0   st    55/39     w 3.6e+04/6.4e+03   | n  0/0   st    42/39     w 2.8e+04/6.4e+03   
+equal     | n  3/3   st  1439/1510   w 5.3e+06/3.6e+06   | n  2/2   st  1441/1446   w 2.3e+06/3.9e+05   | n  2/3   st   942/2050   w 1.9e+06/2.1e+06   
+less      | n  0/0   st   102/114    w 7.1e+05/1.2e+05   | n  0/0   st    32/78     w 8.0e+04/1.0e+04   | n  0/0   st    78/55     w 2.9e+05/2.2e+04   
+one_more  | n  2/3   st  1064/1445   w 9.7e+06/3.4e+06   | n  1/2   st   533/884    w 1.5e+06/2.2e+05   | n  3/3   st  1436/1402   w 6.8e+06/1.3e+06   
+add       | n  1/3   st  1066/1379   w 4.5e+06/1.7e+06   | n  6/6   st  3203/3400   w 5.2e+06/2.0e+06   | n  1/3   st  1020/1261   w 2.8e+06/8.1e+05   
+calc      | n  9/13  st  2879/3284   w 8.0e+07/3.9e+07   | n 13/19  st  4547/4814   w 9.1e+07/4.5e+07   | n 13/19  st  3252/3804   w 6.6e+07/3.7e+07   
+B1        | n  0/6   st   153/2816   w 4.4e+06/1.3e+07   | n  0/9   st  2224/4114   w 4.4e+07/1.4e+07   | n  0/9   st   113/2427   w 2.9e+06/9.6e+06   
+B2        | n 42/63  st  6235/6517   w 2.8e+09/1.1e+09   | n 63/94  st  7867/9549   w 3.5e+09/1.6e+09   | n 42/42  st  6195/5753   w 2.7e+09/7.0e+08   
+B3        | n 94/141  st  8737/7916   w 1.9e+10/5.6e+09   | n 205/205  st  9354/11159  w 2.6e+10/9.0e+09   | n 94/141  st  6946/7856   w 1.4e+10/4.8e+09   
+B4        | n 63/63  st 10214/9025   w 4.2e+10/3.5e+09   | n 205/94  st  9984/11403  w 7.4e+10/5.3e+09   | n 63/94  st  9602/9426   w 3.5e+10/3.5e+09   
+TOTAL     | n 216/301 conn 10591/9597  w 6.3e+10/1.1e+10 | n 497/433 conn 18273/10602 w 1.1e+11/1.7e+10 | n 220/285 conn  9861/7886  w 5.1e+10/9.1e+09 

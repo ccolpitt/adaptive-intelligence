@@ -1,6 +1,46 @@
 # STATE — start here
 
-**Updated:** 2026-11-11 · **Phase:** 0/1 (closing the loop, measuring one task)
+**Updated:** 2026-12-12 · two streams of research, run by a swarm of agents
+
+> ## 2026-12-12: the project now has two streams and a swarm
+>
+> `docs/vision.md` was rewritten (revision 3). The work is split in two:
+>
+> - **Learn faster each time** (Connect Four and beyond): everything below
+>   this box. Its position is unchanged from 2026-11-11 until the agents
+>   report.
+> - **Growing networks**: new. Tiny networks, tasks with exact answers, and a
+>   search for rules that grow a network without forgetting. Code in
+>   `growing_networks/`, plan in `docs/roadmap.md` ("Growing networks").
+>
+> A swarm of agents ran three rounds on 2026-12-12 (00:44 to 05:10 UTC and
+> 10:28 to 12:46 UTC): nineteen agent runs, none failed, 72 growing-networks
+> experiments recorded (36 supported, 35 refuted, 1 abandoned).
+>
+> **Still running, on their own:** two Connect Four runs from random weights
+> (about 0.38 after 4,600 to 5,000 games) and three policy-gradient runs.
+> Check and restart: `swarm/agents/c4-zero/resume.sh` and
+> `swarm/agents/c4-methods/launch.sh`.
+>
+> **Connect Four, in short.** The verdict owed for the extended run is
+> recorded (refuted). The old champion scores 0.705 on the standard openings
+> and 0.600 on 120 fresh ones. Thinking helps it (0.815 with a correct
+> 200-position search). A training cycle is 2.6 times faster with identical
+> results, and faster again with three games played at a time. All of that
+> is on branches (`swarm/connect-four`, `swarm/c4-zero`, `swarm/c4-methods`,
+> `swarm/bridge`), **not merged**, so the text below this box is out of date
+> on those points.
+>
+> **Ideas not yet tested** are in one place: `python swarm/ideas.py list`.
+>
+> **The next task** is the person's: read `swarm/STATUS.md`, decide the open
+> questions at its end, and say what the swarm does next.
+>
+> **To see what is happening, run `python swarm/status.py`, or read
+> `swarm/STATUS.md`.** How the swarm works: `swarm/README.md`. Every part of
+> the system and its version: `docs/components.md`.
+>
+> All of this is on the branch `two-research-streams`, not yet on `main`.
 
 > **Running this on the Cloud Desktop?** Read
 > `docs/design/agent-environment.md` first — it records what is installed,

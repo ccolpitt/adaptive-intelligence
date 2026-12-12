@@ -1,0 +1,5 @@
+{"seed": 10, "steps": 15050, "mastered": 1, "core_checked": 1, "work": 29215654776, "passes": 15351, "connections": 3916, "hidden": 128, "t007_steps": 13550, "seconds": 2455, "memory_numbers": 8112, "representation": "one_hot"}
+{"seed": 11, "steps": 9400, "mastered": 1, "core_checked": 1, "work": 18247651488, "passes": 9588, "connections": 3916, "hidden": 128, "t007_steps": 9550, "seconds": 2086, "memory_numbers": 8112, "representation": "one_hot"}
+{"seed": 12, "steps": 5900, "mastered": 1, "core_checked": 1, "work": 11453313168, "passes": 6018, "connections": 3916, "hidden": 128, "t007_steps": 5850, "seconds": 333, "memory_numbers": 8112, "representation": "one_hot"}
+{"seed": 13, "steps": 7400, "mastered": 1, "core_checked": 1, "work": 14365172448, "passes": 7548, "connections": 3916, "hidden": 128, "t007_steps": 7300, "seconds": 423, "memory_numbers": 8112, "representation": "one_hot"}
+{"seed": 14, "steps": 7650, "mastered": 1, "core_checked": 1, "work": 14850482328, "passes": 7803, "connections": 3916, "hidden": 128, "t007_steps": 7600, "seconds": 439, "memory_numbers": 8112, "representation": "one_hot"}

@@ -1,0 +1,386 @@
+[
+ [
+  "control-s101",
+  "ri-control-s101-pol-00018",
+  [
+   {
+    "distribution": "in-distribution",
+    "take_the_win": {
+     "vertical": 0.5,
+     "horizontal": 0.9583333333333334,
+     "diagonal\\": 0.8181818181818182,
+     "diagonal/": 0.7692307692307693
+    },
+    "take_the_win_samples": {
+     "vertical": 2,
+     "horizontal": 24,
+     "diagonal\\": 11,
+     "diagonal/": 13
+    },
+    "take_the_win_overall": 0.86,
+    "block_the_loss": {
+     "vertical": 0.9333333333333333,
+     "horizontal": 0.7931034482758621,
+     "diagonal\\": 0.7555555555555555,
+     "diagonal/": 0.7678571428571429
+    },
+    "block_the_loss_samples": {
+     "vertical": 30,
+     "horizontal": 29,
+     "diagonal\\": 45,
+     "diagonal/": 56
+    },
+    "block_the_loss_overall": 0.8
+   },
+   {
+    "distribution": "off-distribution",
+    "take_the_win": {
+     "vertical": 0.2180327868852459,
+     "horizontal": 0.4426229508196721,
+     "diagonal\\": 0.33774834437086093,
+     "diagonal/": 0.39705882352941174
+    },
+    "take_the_win_samples": {
+     "vertical": 610,
+     "horizontal": 732,
+     "diagonal\\": 151,
+     "diagonal/": 136
+    },
+    "take_the_win_overall": 0.34499693063228976,
+    "block_the_loss": {
+     "vertical": 0.8476190476190476,
+     "horizontal": 0.551948051948052,
+     "diagonal\\": 0.37333333333333335,
+     "diagonal/": 0.38461538461538464
+    },
+    "block_the_loss_samples": {
+     "vertical": 420,
+     "horizontal": 616,
+     "diagonal\\": 75,
+     "diagonal/": 52
+    },
+    "block_the_loss_overall": 0.6397248495270851
+   }
+  ]
+ ],
+ [
+  "control-s102",
+  "ri-control-s102-pol-00017",
+  [
+   {
+    "distribution": "in-distribution",
+    "take_the_win": {
+     "vertical": 0.0,
+     "horizontal": 1.0,
+     "diagonal\\": 0.5,
+     "diagonal/": 0.5
+    },
+    "take_the_win_samples": {
+     "vertical": 4,
+     "horizontal": 13,
+     "diagonal\\": 12,
+     "diagonal/": 8
+    },
+    "take_the_win_overall": 0.6216216216216216,
+    "block_the_loss": {
+     "vertical": 1.0,
+     "horizontal": 0.9305555555555556,
+     "diagonal\\": 0.6071428571428571,
+     "diagonal/": 0.6666666666666666
+    },
+    "block_the_loss_samples": {
+     "vertical": 42,
+     "horizontal": 72,
+     "diagonal\\": 28,
+     "diagonal/": 24
+    },
+    "block_the_loss_overall": 0.8554216867469879
+   },
+   {
+    "distribution": "off-distribution",
+    "take_the_win": {
+     "vertical": 0.1901639344262295,
+     "horizontal": 0.4166666666666667,
+     "diagonal\\": 0.2913907284768212,
+     "diagonal/": 0.34558823529411764
+    },
+    "take_the_win_samples": {
+     "vertical": 610,
+     "horizontal": 732,
+     "diagonal\\": 151,
+     "diagonal/": 136
+    },
+    "take_the_win_overall": 0.31430325352977284,
+    "block_the_loss": {
+     "vertical": 0.8404761904761905,
+     "horizontal": 0.525974025974026,
+     "diagonal\\": 0.28,
+     "diagonal/": 0.28846153846153844
+    },
+    "block_the_loss_samples": {
+     "vertical": 420,
+     "horizontal": 616,
+     "diagonal\\": 75,
+     "diagonal/": 52
+    },
+    "block_the_loss_overall": 0.6130696474634566
+   }
+  ]
+ ],
+ [
+  "control-s103",
+  "ri-control-s103-pol-00017",
+  [
+   {
+    "distribution": "in-distribution",
+    "take_the_win": {
+     "vertical": 0.0,
+     "horizontal": 0.8095238095238095,
+     "diagonal\\": 0.3,
+     "diagonal/": 0.75
+    },
+    "take_the_win_samples": {
+     "vertical": 4,
+     "horizontal": 21,
+     "diagonal\\": 10,
+     "diagonal/": 8
+    },
+    "take_the_win_overall": 0.6046511627906976,
+    "block_the_loss": {
+     "vertical": 0.9512195121951219,
+     "horizontal": 0.8571428571428571,
+     "diagonal\\": 0.7619047619047619,
+     "diagonal/": 0.8679245283018868
+    },
+    "block_the_loss_samples": {
+     "vertical": 41,
+     "horizontal": 49,
+     "diagonal\\": 42,
+     "diagonal/": 53
+    },
+    "block_the_loss_overall": 0.8594594594594595
+   },
+   {
+    "distribution": "off-distribution",
+    "take_the_win": {
+     "vertical": 0.21311475409836064,
+     "horizontal": 0.4426229508196721,
+     "diagonal\\": 0.33774834437086093,
+     "diagonal/": 0.34558823529411764
+    },
+    "take_the_win_samples": {
+     "vertical": 610,
+     "horizontal": 732,
+     "diagonal\\": 151,
+     "diagonal/": 136
+    },
+    "take_the_win_overall": 0.3388581952117864,
+    "block_the_loss": {
+     "vertical": 0.819047619047619,
+     "horizontal": 0.5827922077922078,
+     "diagonal\\": 0.26666666666666666,
+     "diagonal/": 0.3269230769230769
+    },
+    "block_the_loss_samples": {
+     "vertical": 420,
+     "horizontal": 616,
+     "diagonal\\": 75,
+     "diagonal/": 52
+    },
+    "block_the_loss_overall": 0.6362854686156492
+   }
+  ]
+ ],
+ [
+  "openings-s101",
+  "ri-openings-s101-pol-00018",
+  [
+   {
+    "distribution": "in-distribution",
+    "take_the_win": {
+     "vertical": 1.0,
+     "horizontal": 0.8695652173913043,
+     "diagonal\\": 0.6666666666666666,
+     "diagonal/": 0.7142857142857143
+    },
+    "take_the_win_samples": {
+     "vertical": 1,
+     "horizontal": 23,
+     "diagonal\\": 9,
+     "diagonal/": 14
+    },
+    "take_the_win_overall": 0.7872340425531915,
+    "block_the_loss": {
+     "vertical": 1.0,
+     "horizontal": 0.8703703703703703,
+     "diagonal\\": 0.48484848484848486,
+     "diagonal/": 0.8285714285714286
+    },
+    "block_the_loss_samples": {
+     "vertical": 40,
+     "horizontal": 54,
+     "diagonal\\": 33,
+     "diagonal/": 35
+    },
+    "block_the_loss_overall": 0.8148148148148148
+   },
+   {
+    "distribution": "off-distribution",
+    "take_the_win": {
+     "vertical": 0.4852459016393443,
+     "horizontal": 0.5737704918032787,
+     "diagonal\\": 0.423841059602649,
+     "diagonal/": 0.3088235294117647
+    },
+    "take_the_win_samples": {
+     "vertical": 610,
+     "horizontal": 732,
+     "diagonal\\": 151,
+     "diagonal/": 136
+    },
+    "take_the_win_overall": 0.5046040515653776,
+    "block_the_loss": {
+     "vertical": 0.8833333333333333,
+     "horizontal": 0.6574675324675324,
+     "diagonal\\": 0.4533333333333333,
+     "diagonal/": 0.34615384615384615
+    },
+    "block_the_loss_samples": {
+     "vertical": 420,
+     "horizontal": 616,
+     "diagonal\\": 75,
+     "diagonal/": 52
+    },
+    "block_the_loss_overall": 0.7119518486672399
+   }
+  ]
+ ],
+ [
+  "openings-s102",
+  "ri-openings-s102-pol-00018",
+  [
+   {
+    "distribution": "in-distribution",
+    "take_the_win": {
+     "vertical": 0.0,
+     "horizontal": 0.7368421052631579,
+     "diagonal\\": 0.6428571428571429,
+     "diagonal/": 0.631578947368421
+    },
+    "take_the_win_samples": {
+     "vertical": 1,
+     "horizontal": 19,
+     "diagonal\\": 14,
+     "diagonal/": 19
+    },
+    "take_the_win_overall": 0.660377358490566,
+    "block_the_loss": {
+     "vertical": 0.9622641509433962,
+     "horizontal": 0.7377049180327869,
+     "diagonal\\": 0.6486486486486487,
+     "diagonal/": 0.6857142857142857
+    },
+    "block_the_loss_samples": {
+     "vertical": 53,
+     "horizontal": 61,
+     "diagonal\\": 37,
+     "diagonal/": 35
+    },
+    "block_the_loss_overall": 0.7741935483870968
+   },
+   {
+    "distribution": "off-distribution",
+    "take_the_win": {
+     "vertical": 0.40491803278688526,
+     "horizontal": 0.644808743169399,
+     "diagonal\\": 0.2913907284768212,
+     "diagonal/": 0.41911764705882354
+    },
+    "take_the_win_samples": {
+     "vertical": 610,
+     "horizontal": 732,
+     "diagonal\\": 151,
+     "diagonal/": 136
+    },
+    "take_the_win_overall": 0.5033763044812769,
+    "block_the_loss": {
+     "vertical": 0.8785714285714286,
+     "horizontal": 0.6964285714285714,
+     "diagonal\\": 0.41333333333333333,
+     "diagonal/": 0.40384615384615385
+    },
+    "block_the_loss_samples": {
+     "vertical": 420,
+     "horizontal": 616,
+     "diagonal\\": 75,
+     "diagonal/": 52
+    },
+    "block_the_loss_overall": 0.7308684436801376
+   }
+  ]
+ ],
+ [
+  "openings-s103",
+  "ri-openings-s103-pol-00018",
+  [
+   {
+    "distribution": "in-distribution",
+    "take_the_win": {
+     "vertical": 0.3333333333333333,
+     "horizontal": 0.5789473684210527,
+     "diagonal\\": 0.6923076923076923,
+     "diagonal/": 0.4166666666666667
+    },
+    "take_the_win_samples": {
+     "vertical": 3,
+     "horizontal": 19,
+     "diagonal\\": 13,
+     "diagonal/": 12
+    },
+    "take_the_win_overall": 0.5531914893617021,
+    "block_the_loss": {
+     "vertical": 1.0,
+     "horizontal": 0.5813953488372093,
+     "diagonal\\": 0.7586206896551724,
+     "diagonal/": 0.7428571428571429
+    },
+    "block_the_loss_samples": {
+     "vertical": 43,
+     "horizontal": 43,
+     "diagonal\\": 29,
+     "diagonal/": 35
+    },
+    "block_the_loss_overall": 0.7733333333333333
+   },
+   {
+    "distribution": "off-distribution",
+    "take_the_win": {
+     "vertical": 0.3721311475409836,
+     "horizontal": 0.5669398907103825,
+     "diagonal\\": 0.3443708609271523,
+     "diagonal/": 0.40441176470588236
+    },
+    "take_the_win_samples": {
+     "vertical": 610,
+     "horizontal": 732,
+     "diagonal\\": 151,
+     "diagonal/": 136
+    },
+    "take_the_win_overall": 0.4597912829957029,
+    "block_the_loss": {
+     "vertical": 0.9166666666666666,
+     "horizontal": 0.6785714285714286,
+     "diagonal\\": 0.3466666666666667,
+     "diagonal/": 0.2692307692307692
+    },
+    "block_the_loss_samples": {
+     "vertical": 420,
+     "horizontal": 616,
+     "diagonal\\": 75,
+     "diagonal/": 52
+    },
+    "block_the_loss_overall": 0.7248495270851246
+   }
+  ]
+ ]
+]

@@ -1,0 +1,5 @@
+/local/home/cmcol/projects/adaptive-intelligence/growing_networks/work/search/search3.py:64: RuntimeWarning: Mean of empty slice
+  conn=o['conn'].mean(1), hidden=o['hid'].mean(1), excess=np.nanmean(o['excess'], 1), shared=o['shared'].mean(1),
+HB4 24s core agreement [0, 0]
+SCALE 95s core agreement [0, 0]
+done

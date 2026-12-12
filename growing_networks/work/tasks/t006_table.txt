@@ -1,0 +1,10 @@
+magnitude           middle-holdout: trained 9/10, right (of 28) [None, 28, 26, 28, 27, 26, 26, 26, 28, 27], true right [None, 2, 0, 2, 1, 0, 0, 0, 2, 1]
+                    steps for 0..5 (median) 2720.0; then 0..7: 90.0; fresh 0..7: 3535.0
+one_hot             middle-holdout: trained 10/10, right (of 28) [23, 25, 26, 26, 19, 25, 23, 22, 17, 17], true right [1, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+                    steps for 0..5 (median) 1255.0; then 0..7: 865.0; fresh 0..7: 2535.0
+binary              middle-holdout: trained 10/10, right (of 28) [20, 24, 24, 26, 25, 21, 20, 27, 26, 28], true right [1, 2, 0, 0, 1, 1, 1, 1, 0, 2]
+                    steps for 0..5 (median) 620.0; then 0..7: 550.0; fresh 0..7: 1395.0
+thermometer         middle-holdout: trained 10/10, right (of 28) [20, 23, 20, 25, 21, 20, 25, 24, 13, 13], true right [2, 0, 0, 0, 0, 0, 0, 0, 2, 2]
+                    steps for 0..5 (median) 615.0; then 0..7: 725.0; fresh 0..7: 1335.0
+magnitude_shuffled  middle-holdout: trained 10/10, right (of 28) [28, 24, 26, 25, 26, 28, 26, 26, 28, 26], true right [2, 2, 2, 2, 2, 2, 1, 1, 2, 1]
+                    steps for 0..5 (median) 3385.0; then 0..7: 55.0; fresh 0..7: 3535.0

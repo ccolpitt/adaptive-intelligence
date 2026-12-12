@@ -1,0 +1,12 @@
+HB3 g000                 abs_saving=-0.002 related_mastered=0.673 scratch_mastered=0.709 last_ex=0.359 scratch_ex=0.358
+HB3 growth_freeze_read   abs_saving=0.018 related_mastered=0.909 scratch_mastered=0.909 last_ex=0.129 scratch_ex=0.148
+HB3 round1_best          abs_saving=0.015 related_mastered=0.927 scratch_mastered=0.927 last_ex=0.090 scratch_ex=0.104
+HB3 top0                 abs_saving=0.179 related_mastered=0.836 scratch_mastered=0.673 last_ex=0.174 scratch_ex=0.352
+HB3 top10_mean           abs_saving=0.116 related_mastered=0.944 scratch_mastered=0.882 last_ex=0.090 scratch_ex=0.207
+HB3 top50_mean           abs_saving=0.115 related_mastered=0.943 scratch_mastered=0.915 last_ex=0.100 scratch_ex=0.216
+HB4 g000                 abs_saving=0.010 related_mastered=0.750 scratch_mastered=0.675 last_ex=0.355 scratch_ex=0.366
+HB4 growth_freeze_read   abs_saving=0.010 related_mastered=1.000 scratch_mastered=1.000 last_ex=0.104 scratch_ex=0.114
+HB4 round1_best          abs_saving=0.071 related_mastered=0.950 scratch_mastered=0.850 last_ex=0.107 scratch_ex=0.178
+HB4 top0                 abs_saving=-0.027 related_mastered=0.800 scratch_mastered=0.850 last_ex=0.237 scratch_ex=0.210
+HB4 top10_mean           abs_saving=0.021 related_mastered=0.940 scratch_mastered=0.963 last_ex=0.158 scratch_ex=0.179
+HB4 top50_mean           abs_saving=0.030 related_mastered=0.952 scratch_mastered=0.966 last_ex=0.174 scratch_ex=0.203

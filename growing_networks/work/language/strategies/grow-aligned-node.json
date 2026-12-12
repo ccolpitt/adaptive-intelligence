@@ -1,0 +1,137 @@
+{
+ "language": "0.2",
+ "version": "0.1",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "name": "grow-aligned-node",
+ "rules": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "change_weight": {
+      "on": "existing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "on": "computing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "stalled": {
+       "window": 100,
+       "drop": 0.01
+      }
+     },
+     {
+      "not": {
+       "mastered": "current"
+      }
+     },
+     {
+      "<": [
+       {
+        "size": "hidden"
+       },
+       6
+      ]
+     },
+     {
+      "not": {
+       "all": [
+        {
+         ">": [
+          {
+           "slope_norm_allowed": "current"
+          },
+          1e-08
+         ]
+        },
+        {
+         ">": [
+          {
+           "slope_norm_allowed": "current"
+          },
+          {
+           "times": [
+            1.05,
+            {
+             "ago": {
+              "of": "slope_norm_allowed",
+              "steps": 50
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "do": [
+    {
+     "add_node": {
+      "aligned": {
+       "restarts": 24,
+       "steps": 80,
+       "rate": 0.5,
+       "out_scale": 0.1
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

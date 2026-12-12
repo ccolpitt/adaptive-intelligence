@@ -1,0 +1,38 @@
+{
+ "same_ab": {
+  "min_shared_hidden": 1,
+  "layouts_found_at_that_size": 8
+ },
+ "same_ab+same_bc": {
+  "min_shared_hidden": 2,
+  "layouts_found_at_that_size": 256
+ },
+ "same_ab+same_ac": {
+  "min_shared_hidden": 2,
+  "layouts_found_at_that_size": 256
+ },
+ "same_ab+parity3": {
+  "min_shared_hidden": 2,
+  "layouts_found_at_that_size": 256
+ },
+ "same_ab+same_bc+same_ac": {
+  "min_shared_hidden": null,
+  "layouts_found_at_that_size": 0
+ },
+ "same_ab+same_bc+parity3": {
+  "min_shared_hidden": null,
+  "layouts_found_at_that_size": 0
+ },
+ "same_ab+same_bc+same_ac+parity3": {
+  "min_shared_hidden": null,
+  "layouts_found_at_that_size": 0
+ },
+ "and_then_or3+same_ab": {
+  "min_shared_hidden": 1,
+  "layouts_found_at_that_size": 8
+ },
+ "and_then_or3+same_ab+same_bc+same_ac+parity3": {
+  "min_shared_hidden": null,
+  "layouts_found_at_that_size": 0
+ }
+}

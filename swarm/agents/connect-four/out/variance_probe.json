@@ -1,0 +1,69 @@
+{
+ "pool_size": 200,
+ "champion_score_on_pool": 0.5775,
+ "near_score_on_pool": 0.5629166666666667,
+ "weight_noise": 0.05,
+ "per_game_sd_champion": 0.46774503382362775,
+ "per_opening_sd_champion": 0.1781061578434424,
+ "per_opening_sd_of_difference": 0.11952338230156581,
+ "seconds": 829,
+ "by_openings": [
+  {
+   "openings": 14,
+   "games": 168,
+   "sd_score": 0.04684540616744673,
+   "sd_diff_paired": 0.03059164933875198,
+   "sd_diff_unpaired": 0.06441646822730719
+  },
+  {
+   "openings": 28,
+   "games": 336,
+   "sd_score": 0.032108191795072655,
+   "sd_diff_paired": 0.02132174408049292,
+   "sd_diff_unpaired": 0.04341194770973995
+  },
+  {
+   "openings": 42,
+   "games": 504,
+   "sd_score": 0.024764905169758468,
+   "sd_diff_paired": 0.01671579422542967,
+   "sd_diff_unpaired": 0.03466159309537222
+  },
+  {
+   "openings": 56,
+   "games": 672,
+   "sd_score": 0.020176046635699916,
+   "sd_diff_paired": 0.01378253613065997,
+   "sd_diff_unpaired": 0.027931139361059804
+  },
+  {
+   "openings": 84,
+   "games": 1008,
+   "sd_score": 0.0149301471704122,
+   "sd_diff_paired": 0.010190894660380017,
+   "sd_diff_unpaired": 0.02011527258069954
+  },
+  {
+   "openings": 112,
+   "games": 1344,
+   "sd_score": 0.011140900511120605,
+   "sd_diff_paired": 0.007450177638712483,
+   "sd_diff_unpaired": 0.015150899856247032
+  },
+  {
+   "openings": 150,
+   "games": 1800,
+   "sd_score": 0.0074138778308480875,
+   "sd_diff_paired": 0.004925370818589935,
+   "sd_diff_unpaired": 0.010047373734573194
+  },
+  {
+   "openings": 200,
+   "games": 2400,
+   "sd_score": 2.4575834280036907e-17,
+   "sd_diff_paired": 2.4171241263598702e-18,
+   "sd_diff_unpaired": 6.096697934369432e-17
+  }
+ ],
+ "true_difference_champion_minus_near": 0.014583333333333282
+}

@@ -1,0 +1,745 @@
+{
+ "n_strategies_searched": 264000,
+ "n_random_phase": 144000,
+ "n_breeding_phase": 120000,
+ "sets": {
+  "FOUND": {
+   "g000": {
+    "mastered": 0.95,
+    "ex": 0.3023333333333333,
+    "hid": 1.475,
+    "con": 10.35,
+    "all_tasks_mastered_share": 0.875
+   },
+   "g000_big_init": {
+    "mastered": 0.8333333333333333,
+    "ex": 0.08615972222222222,
+    "hid": 1.05,
+    "con": 8.8,
+    "all_tasks_mastered_share": 0.575
+   },
+   "plain_gradient": {
+    "mastered": 0.5833333333333333,
+    "ex": 0.4172847222222223,
+    "hid": 0.0,
+    "con": 5.0,
+    "all_tasks_mastered_share": 0.0
+   },
+   "top1": {
+    "mastered": 1.0,
+    "ex": 0.014430555555555558,
+    "hid": 1.1,
+    "con": 9.275,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top10": {
+    "mastered": 1.0,
+    "ex": 0.016273611111111114,
+    "hid": 1.17,
+    "con": 8.415,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top30": {
+    "mastered": 0.9995833333333334,
+    "ex": 0.01659560185185185,
+    "hid": 1.1683333333333332,
+    "con": 8.620833333333334,
+    "all_tasks_mastered_share": 0.9991666666666666
+   },
+   "random_sample": {
+    "mastered": 0.7611666666666668,
+    "ex": 0.3282620833333333,
+    "hid": 0.94425,
+    "con": 8.14175,
+    "all_tasks_mastered_share": 0.46
+   }
+  },
+  "FRESH2": {
+   "g000": {
+    "mastered": 0.975,
+    "ex": 0.035833333333333335,
+    "hid": 0.225,
+    "con": 6.125,
+    "all_tasks_mastered_share": 0.925
+   },
+   "g000_big_init": {
+    "mastered": 0.9333333333333333,
+    "ex": 0.009555555555555555,
+    "hid": 0.125,
+    "con": 5.625,
+    "all_tasks_mastered_share": 0.875
+   },
+   "plain_gradient": {
+    "mastered": 0.9583333333333333,
+    "ex": 0.043097222222222224,
+    "hid": 0.0,
+    "con": 5.0,
+    "all_tasks_mastered_share": 0.875
+   },
+   "top1": {
+    "mastered": 1.0,
+    "ex": 0.0027916666666666667,
+    "hid": 0.15,
+    "con": 5.45,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top10": {
+    "mastered": 1.0,
+    "ex": 0.002734722222222223,
+    "hid": 0.14,
+    "con": 5.0625,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top30": {
+    "mastered": 1.0,
+    "ex": 0.0027421296296296295,
+    "hid": 0.13916666666666666,
+    "con": 5.130833333333333,
+    "all_tasks_mastered_share": 1.0
+   },
+   "random_sample": {
+    "mastered": 0.971,
+    "ex": 0.05100715277777777,
+    "hid": 0.13525,
+    "con": 5.2795,
+    "all_tasks_mastered_share": 0.92225
+   }
+  },
+  "HELD2": {
+   "g000": {
+    "mastered": 0.9791666666666666,
+    "ex": 0.11506249999999998,
+    "hid": 0.65,
+    "con": 7.175,
+    "all_tasks_mastered_share": 0.95
+   },
+   "g000_big_init": {
+    "mastered": 0.975,
+    "ex": 0.034597222222222224,
+    "hid": 0.4,
+    "con": 6.35,
+    "all_tasks_mastered_share": 0.925
+   },
+   "plain_gradient": {
+    "mastered": 0.8541666666666666,
+    "ex": 0.1471527777777778,
+    "hid": 0.0,
+    "con": 5.0,
+    "all_tasks_mastered_share": 0.625
+   },
+   "top1": {
+    "mastered": 1.0,
+    "ex": 0.008416666666666666,
+    "hid": 0.55,
+    "con": 7.375,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top10": {
+    "mastered": 1.0,
+    "ex": 0.009581250000000003,
+    "hid": 0.5425,
+    "con": 6.3725,
+    "all_tasks_mastered_share": 1.0
+   },
+   "top30": {
+    "mastered": 0.9984722222222223,
+    "ex": 0.009203703703703704,
+    "hid": 0.5308333333333334,
+    "con": 6.488333333333333,
+    "all_tasks_mastered_share": 0.9958333333333333
+   },
+   "random_sample": {
+    "mastered": 0.9125,
+    "ex": 0.12159201388888889,
+    "hid": 0.38575,
+    "con": 6.16625,
+    "all_tasks_mastered_share": 0.788
+   }
+  },
+  "HELD3": {
+   "g000": {
+    "mastered": 0.4375,
+    "ex": 0.6312125,
+    "hid": 5.1,
+    "con": 31.85,
+    "all_tasks_mastered_share": 0.125
+   },
+   "g000_big_init": {
+    "mastered": 0.15416666666666665,
+    "ex": 0.6050625000000001,
+    "hid": 4.875,
+    "con": 29.375,
+    "all_tasks_mastered_share": 0.0
+   },
+   "plain_gradient": {
+    "mastered": 0.1875,
+    "ex": 0.8123291666666667,
+    "hid": 0.0,
+    "con": 7.5,
+    "all_tasks_mastered_share": 0.0
+   },
+   "top1": {
+    "mastered": 0.6458333333333333,
+    "ex": 0.33245833333333336,
+    "hid": 1.6,
+    "con": 15.325,
+    "all_tasks_mastered_share": 0.35
+   },
+   "top10": {
+    "mastered": 0.6074999999999999,
+    "ex": 0.39163041666666665,
+    "hid": 1.59,
+    "con": 13.39,
+    "all_tasks_mastered_share": 0.3175
+   },
+   "top30": {
+    "mastered": 0.5894444444444443,
+    "ex": 0.40878,
+    "hid": 1.5383333333333333,
+    "con": 13.3375,
+    "all_tasks_mastered_share": 0.3016666666666667
+   },
+   "random_sample": {
+    "mastered": 0.34404166666666663,
+    "ex": 0.8220109999999999,
+    "hid": 1.1835,
+    "con": 12.16525,
+    "all_tasks_mastered_share": 0.0875
+   }
+  }
+ },
+ "percentiles": {
+  "FOUND": {
+   "g000_beats_share_of_random": 0.67,
+   "top1_beats_share_of_random": 0.81,
+   "top10_mean_beats_g000": 1.0
+  },
+  "FRESH2": {
+   "g000_beats_share_of_random": 0.55,
+   "top1_beats_share_of_random": 0.72,
+   "top10_mean_beats_g000": 1.0
+  },
+  "HELD2": {
+   "g000_beats_share_of_random": 0.67,
+   "top1_beats_share_of_random": 0.8,
+   "top10_mean_beats_g000": 1.0
+  },
+  "HELD3": {
+   "g000_beats_share_of_random": 0.62,
+   "top1_beats_share_of_random": 1.0,
+   "top10_mean_beats_g000": 1.0
+  }
+ },
+ "registered_results": {
+  "arms": {
+   "search_best": {
+    "mastered_frac_held_2in": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mastered_frac_held_3in": [
+     0.5833333333333333,
+     0.6875,
+     0.7083333333333333,
+     0.6041666666666666,
+     0.6458333333333333
+    ]
+   },
+   "grow_when_stuck": {
+    "mastered_frac_held_2in": [
+     1.0,
+     1.0,
+     0.9375,
+     0.9583333333333333,
+     1.0
+    ],
+    "mastered_frac_held_3in": [
+     0.375,
+     0.5833333333333333,
+     0.29166666666666663,
+     0.5416666666666666,
+     0.3958333333333333
+    ]
+   }
+  }
+ },
+ "top_strategies": [
+  {
+   "rate": 0.9180449195020731,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 1.0,
+   "P": 32,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 3,
+   "win": 10,
+   "drop": 0.01,
+   "thaw": 1,
+   "freeze_f": 0.05,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.92; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise only the new task; after 10 steps with error not down 1.0%: add a node (max 3, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.05 of what a mastered task depends on; unfreeze when stalled; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.899123587928136,
+   "init_scale": 0.1,
+   "reuse": 0,
+   "old_mode": 4,
+   "r": 0.5,
+   "P": 4,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 4,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 1.0,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.1; practise whichever task currently scores lowest; after 10 steps with error not down 5.0%: add a node (max 4, scale 1.0, fed by inputs, feeds only current task); no freezing; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.9180449195020731,
+   "init_scale": 0.1,
+   "reuse": 1,
+   "old_mode": 2,
+   "r": 1.0,
+   "P": 32,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.92; new outputs start at scale 0.1; new tasks reuse existing hidden nodes; practise an old task (weight 1.0) only while it has slipped; after 10 steps with error not down 5.0%: add a node (max 2, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.05 of what a mastered task depends on; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.9052650732494206,
+   "init_scale": 0.05,
+   "reuse": 0,
+   "old_mode": 0,
+   "r": 0.25,
+   "P": 4,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.01,
+   "thaw": 0,
+   "freeze_f": 1.0,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.91; new outputs start at scale 0.05; practise only the new task; after 10 steps with error not down 1.0%: add a node (max 2, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; no freezing; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.8983232122926114,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 2,
+   "r": 0.25,
+   "P": 16,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 3,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise an old task (weight 0.25) only while it has slipped; after 10 steps with error not down 5.0%: add a node (max 3, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.05 of what a mastered task depends on; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.9180449195020731,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 3,
+   "r": 1.0,
+   "P": 32,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 6,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.92; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; revisit old tasks (weight 1.0) one step in 32; after 10 steps with error not down 5.0%: add a node (max 6, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.05 of what a mastered task depends on; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.8983232122926114,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.25,
+   "P": 16,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 4,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise only the new task; after 10 steps with error not down 5.0%: add a node (max 4, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.05 of what a mastered task depends on; unfreeze when stalled; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.899123587928136,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.1,
+   "P": 2,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 4,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise only the new task; after 10 steps with error not down 5.0%: add a node (max 4, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.05 of what a mastered task depends on; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.899123587928136,
+   "init_scale": 0.05,
+   "reuse": 0,
+   "old_mode": 0,
+   "r": 1.0,
+   "P": 16,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.5,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.05; practise only the new task; after 10 steps with error not down 5.0%: add a node (max 2, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.5 of what a mastered task depends on; unfreeze when stalled; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.9052650732494206,
+   "init_scale": 0.1,
+   "reuse": 1,
+   "old_mode": 4,
+   "r": 0.1,
+   "P": 2,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 4,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.91; new outputs start at scale 0.1; new tasks reuse existing hidden nodes; practise whichever task currently scores lowest; after 10 steps with error not down 5.0%: add a node (max 4, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.05 of what a mastered task depends on; unfreeze when stalled; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.9052650732494206,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.25,
+   "P": 16,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.5,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.91; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise only the new task; after 10 steps with error not down 5.0%: add a node (max 2, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.5 of what a mastered task depends on; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.9050117860593773,
+   "init_scale": 0.05,
+   "reuse": 0,
+   "old_mode": 0,
+   "r": 0.1,
+   "P": 16,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.91; new outputs start at scale 0.05; practise only the new task; after 10 steps with error not down 5.0%: add a node (max 2, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.05 of what a mastered task depends on; unfreeze when stalled; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.899123587928136,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 4,
+   "r": 0.5,
+   "P": 2,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.2,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise whichever task currently scores lowest; after 10 steps with error not down 5.0%: add a node (max 2, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.2 of what a mastered task depends on; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.9232482852782926,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 1.0,
+   "P": 2,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 4,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.2,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.92; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise only the new task; after 10 steps with error not down 5.0%: add a node (max 4, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.2 of what a mastered task depends on; unfreeze when stalled; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.9232482852782926,
+   "init_scale": 0.05,
+   "reuse": 0,
+   "old_mode": 0,
+   "r": 1.0,
+   "P": 32,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 4,
+   "win": 10,
+   "drop": 0.01,
+   "thaw": 1,
+   "freeze_f": 0.2,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.92; new outputs start at scale 0.05; practise only the new task; after 10 steps with error not down 1.0%: add a node (max 4, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.2 of what a mastered task depends on; unfreeze when stalled; after mastery remove unneeded nodes and up to 6 weakest connections"
+  },
+  {
+   "rate": 0.899123587928136,
+   "init_scale": 0.1,
+   "reuse": 1,
+   "old_mode": 4,
+   "r": 0.25,
+   "P": 2,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 6,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.2,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.1; new tasks reuse existing hidden nodes; practise whichever task currently scores lowest; after 10 steps with error not down 5.0%: add a node (max 6, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.2 of what a mastered task depends on; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.8983232122926114,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 2,
+   "r": 0.5,
+   "P": 8,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 4,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.0,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise an old task (weight 0.5) only while it has slipped; after 10 steps with error not down 5.0%: add a node (max 4, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0 of what a mastered task depends on; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.9180449195020731,
+   "init_scale": 0.05,
+   "reuse": 0,
+   "old_mode": 0,
+   "r": 1.0,
+   "P": 4,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 6,
+   "win": 10,
+   "drop": 0.01,
+   "thaw": 0,
+   "freeze_f": 0.05,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.92; new outputs start at scale 0.05; practise only the new task; after 10 steps with error not down 1.0%: add a node (max 6, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.05 of what a mastered task depends on; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.899123587928136,
+   "init_scale": 0.05,
+   "reuse": 0,
+   "old_mode": 2,
+   "r": 0.1,
+   "P": 32,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 3,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.05,
+   "prune": 1,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.05; practise an old task (weight 0.1) only while it has slipped; after 10 steps with error not down 5.0%: add a node (max 3, scale 1.0, fed by inputs, feeds only current task); freeze plasticity x0.05 of what a mastered task depends on; after mastery remove hidden nodes nobody needs"
+  },
+  {
+   "rate": 0.899123587928136,
+   "init_scale": 0.1,
+   "reuse": 1,
+   "old_mode": 2,
+   "r": 1.0,
+   "P": 32,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "found_fitness": 0.9769097222222222,
+   "description": "gradient step 0.90; new outputs start at scale 0.1; new tasks reuse existing hidden nodes; practise an old task (weight 1.0) only while it has slipped; after 10 steps with error not down 5.0%: add a node (max 2, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.05 of what a mastered task depends on; unfreeze when stalled; after mastery remove unneeded nodes and up to 6 weakest connections"
+  }
+ ],
+ "core_rescore": [
+  {
+   "strategy": "g000",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "g000",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top1",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top1",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top2",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top2",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top3",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top3",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top4",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top4",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top5",
+   "set": "HELD2",
+   "trials": 8,
+   "core_agrees": 8
+  },
+  {
+   "strategy": "top5",
+   "set": "HELD3",
+   "trials": 8,
+   "core_agrees": 8
+  }
+ ]
+}

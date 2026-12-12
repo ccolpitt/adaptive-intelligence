@@ -1,481 +1,637 @@
-# Adaptive, Sample-Efficient Learning: A Framework for an Evolving Intelligence System
+# Vision: an intelligence that keeps getting better at learning
 
-*Revision 2 — restructured from the original essay. The original argument is preserved;
-critiques, verdicts, and research references have been folded in. This is the canonical
-framework document for this repository.*
-
----
-
-## 1. Motivation: The World Is Non-Stationary
-
-Today, deployed artificial neural networks are static. We formulate learning as fitting the
-weights of a network to minimize loss against a training and test dataset — an image
-labeling set, a DQN replay buffer, next-token prediction during pre-training. Whatever
-the domain, the common characteristic is the network is frozen after training, even when using reinforcement learning post training.
-
-Reality and intelligences operating in reality are not frozen. Self-replicating systems abide by evolutionary forces that change with the environment, and in turn, change the environment over time. A strategy that worked in the past usually stops working: penicillin resistance, financial arbitrage decay, technological disruption, the rise and fall of governance systems, music styles, business models. Hitorically, evolution stemmed from (a) random variation in replication and (b) differential reproductive rates that favor adaptive variants. We take it as self-evident that systems must adapt or lapse into
-irrelevance.  In modern times, we have been able to guide evolution, by imposing human value systems, that over time have evolved culture, technology, systems of government, that would have struggled to emerge through purely biological processes.  Cultural evolution operates in parallel with biological evolution, but the game dynamics remain the same.  The technology, art and systems of organization propagate that are most viral, or most conducive to self propagation.
-
-For designed intelligence, this means the environment will evolve.  A problem relevant today will be trivial tomorrow.  A problem-solving strategy that works today will fail tomorrow because the environment has changed or adversary has adapted. Adapting may require updating not just network weights but a policy's architecture itself.
-
-Today, the most adaptive intelligence in existence is the human brain. Its gross structure is fixed within a lifetime — the product of millions of years of evolution — but its connections are plastic during a lifetime.  The strength of connections, their connections, and the real estate allocated tasks all change with use over a lifetime. Neural structure follows capability, and capability follows the demands of an evolving environmental.
-
-Observing biological intelligence and the cultural layer on top gives us a hint at the timescale layers of
-intelligent systems:
-
-1. **Evolutionary timescale** → new neural architectures adapt to new classes of tasks and rewards (e.g. from walking to influencing societies, or inter-planetary civilization) (*architectural evolution*)
-2. **Cultural timescale** → new curricula and training methods improve capabilities within a lifetime, or medium timescale (*pedagogical evolution*)
-3. **Lifetime timescale** → changing connection strengths, growing and pruning
-   connections enable a policy to learn and adapt in the short term (*continual plasticity*)
+*Revision 3, 2026-12-12. This revision adds a second line of research (how a
+network should grow), describes how a swarm of agents carries the research
+out, and removes code names: every part is called what it is. Revision 2 is in
+the git history of this file. This is the long-term direction. The step by
+step plan is `docs/roadmap.md`, and today's position is `STATE.md`.*
 
 ---
 
-## 2. The Five Foundational Components
+## 1. What we want
 
-### Component 0: Evaluation and Measurement — the foundation
+A self-contained intelligence with five properties.
 
-*(New in this revision.)*
+1. **It learns fast, and faster each time.** Every skill it masters makes the
+   next related skill cheaper to learn, the way a person who can already walk
+   learns to skip in an afternoon.
+2. **It keeps what it knows.** Learning a new skill does not erase an old one.
+3. **It is efficient.** It uses the smallest network, the fewest examples and
+   the least compute that the skills actually require. Getting more capable
+   and getting more efficient are both progress.
+4. **It improves itself every day, without end.** Research runs around the
+   clock on a machine we already have: experiments are run, results are
+   logged, reports are sent, and the system asks a person for direction when
+   it needs it.
+5. **It does not depend on an outside language model forever.** Today a large
+   language model designs the experiments. Over time the system should learn
+   the same things for itself (how the physical world works, mathematics,
+   logic, language, culture, taste) until the outside model is no longer
+   needed. The relationship is meant to go the way a parent's does with a
+   child: less supervision every year.
 
-Every other component in this framework depends on answering one question reliably:
-**"is this variant better?"** We guide learnings with hypotheses to improve the policy architecture, curriculum, better plasticity management.  However, if we lack a mechanism to evaluate whether a hypothesis results in a better policy, running experiments won't reliably yield better policies.
-
-The failure mode to design against is **self-referential measurement**. A self-play improvement loop that only measures challengers against its own champions can promote thirty-two generations in a row while going nowhere in absolute terms.  Strategy spaces are non-transitive (rock-paper-scissors dynamics), so self-play can cycle rather than climb (Balduzzi et al., 2019). AlphaStar needed a league of diverse exploiter agents,
-not just "latest vs. latest," for exactly this reason (Vinyals et al., 2019). We observed this failure in the connect4-rl precursor project: a v32 champion with no idea of its absolute strength, because nothing ever measured it against an objective external yardstick.
-
-**Principles:**
-
-- **Where an external benchmark exists, using it is mandatory — not optional.**
-  For Connect 4 this is free: the game is solved (Allis, 1988; Allen, 1989) and a minimax/perfect solve gives an absolute scale. For unsolved domains, use frozen reference opponents, held-out test suites, or fixed scripted baselines — anything that does not move when the population moves. The discretion is only ever about whether a yardstick *exists*, never about whether to use one that does; where none exists, see "Challenges with Principles" below.
-- **Relative metrics (Elo, tournament rank, champion win-rate) are necessary but never sufficient.**
-  They order the population; they do not locate it on an absolute scale.
-- **The transfer hypothesis gets a defined metric.**
-  A central claim of this white paper (Section 3) measures as sample efficiency.  Episodes-to-threshold on task B with and without prior training on task A should decrease with prior training.  Utilize existing continual/transfer learning literature (Taylor & Stone, 2009).
-- **Negative results are recorded with the same care as positive ones.**
-  Revisiting failed hypotheses is inefficient and could reduce sample efficiency.  The experiment registry is append-only so the agent harness should be able to see what failed in the past, and be able to evaluate whether the current situation is the same as in the past, and prioritize hypothesis by incorporating past learnings.
-
-
-**Challenges with Principles.**
-Principle 1 says *every task carries a fixed external benchmark*. But much real learning has no supplied oracle — performing music, holding a conversation, writing — and a mature intelligence must construct its own notion of mastery there, by soliciting feedback and reasoning about what "good" means. This is not a contradiction to be waved away; we address this challenge in roadmap Phase 6. In situations that lack an oracle, we need to bootstrap one.  A policy may *propose* a benchmark, and the evaluation system must originate **outside the policy being measured** — a retained oracle (where one exists), grounded human preference, a real downstream outcome, or a frozen, version-stamped reward model. A policy that invents a benchmark and then scores itself against it has measured nothing — the v32 self-referential failure, one level up. Self-generated *targets* are the goal;
-self-referential *grading* is the trap.
-
-
-
-** Development Phases **
-Attaining a sample efficient, general purpose policy or agent that adapts to a changing environment and natively adapts what tasks are important to do in the first place, requires a long development roadmap that we break into three phases.  The phases incrementally automate first policy develpment and sample efficiency, second a world model, and third the very harness that provides tasks and reward functions.  Differing approaches to the world model and the harness are what distinguish the three phases.
-
-
-Phase 1: 
-Tasks and Reward: Human Defined.
-Environment: Given.  No world model needed.
-Harness: Human / LLM controlled.
-
-
-The goals of phase 1 are (1) task mastery, and (2) sample efficiency.  In Phase 1, a human supplies both tasks and the environment.  Completing tasks is the reward in this phase.  The world model enables short-cuts like MCTS.  Even though the goal of this phase is to create superhuman policies that can exceed human capabilities at a limited set of skills, one could say that the the harness is where the real generalized intelligence lies, where humans and LLMs expose the policy to recursive training loops.  
-
-Phase 2:
-Tasks and Reward: Human Defined.
-Environment: Learned; the policy must predict the next state.
-Harness: Same as before.  Human / LLM controlled.
-
-The goal of phase 2 is to learn a model of the world, and in so doing, further improve sample efficiency and the policy's capability to master new tasks.  This phase will unlock a new type of reward, in the form of inherent curiosity, to expand the breadth of the world model.  During phase 2, the human or LLM will continue to provide tasks and curriculum to follow, except we remove the model of the world during training.  During training, the policy must use its own forecasts of the future, rather than rely on an external model.  This phase should utilize world model learning, such as the work by Hafner, MuZero, or Dyna-Q.  One would expect this phase to experiment with latent representations of the world, which may begin to overlap with the semantic space of an LLM.  Exiting this phase, we should have a policy that is able to evolve its network to learn a model of the world and predict new states.
-
-Phase 3: 
-Reward: Human Defined.
-Environment: Learned.
-Harness: Incorporated into the agent.
-
-The goal of phase 3 is to break free of the external LLM.  During phases 1 and 2, we rely on external calls to an LLM service to evolve hypotheses, update the policy, and the harness logic.  In phase three, the agent should fully encapsulate the semantic capabilities of an LLM.  Ideally, the policy's world model will share the semantic space with the agent's own language center, which again will enable the policy to learn faster.  The policy in phase three evolves into a complete agent, with resources, the ability to communicate natively with a human, skills it can deploy in the real world, along with the ability to learn new skills, and more generally, to improve itself.  The human retains the power to control what the agent cares about: its values, set of rewards, and desires for the state of the environment.
-
-
-
-### Component 1: Architectural Evolution — pursue as diagnosis-driven design; undirected search last
-This whitepaper has undergone several revisions.  The original proposed architecture evolution as an outer loop, with each policy learning from the performance of the last, and an expressive protocol expressive enough to evolve a policy's architecture.
-
-Thus far, attempts to automatically search for new architectures have failed.  Over the past several decades, researchers have explored Neural Architecture Search intensively (Zoph & Le, 2017; Real et al., 2019 "Regularized Evolution";
-Elsken et al., 2019 survey). Neuroevolution of topologies goes back further — NEAT
-(Stanley & Miikkulainen, 2002) and HyperNEAT evolve network structure directly but have
-never scaled beyond small networks. AutoML-Zero (Real et al., 2020) evolved learning
-algorithms from primitives — fascinating, and brutally compute-hungry. The field's
-uncomfortable headline finding is the Bitter Lesson (Sutton, 2019): scaling a good
-fixed architecture with more compute and data beats clever search for novel structure,
-almost everywhere it's been tried.
-
-**The compute economics are the binding constraint.** Evaluating one architecture
-candidate costs one full training run. Evolution needs populations times generations.
-On a single machine this yields a few dozen candidate evaluations per week — that is a
-slow grid search, not open-ended evolution. The connect4-rl experiments made this
-concrete: one architecture variant (wider FC layer) took a full 5k-episode run to
-evaluate and lost to the baseline.
-
-**The search space design is itself the hard research problem.** An "infinitely
-expressive" encoding makes search intractable; a narrow one reduces to hyperparameter
-tuning. There is no known free lunch here.
-
-**Why did automated search fail where humans succeeded?** Not because humans had
-deeper math (attention is three matrices and a softmax) or neuroscience (convolutions
-are the exception: Hubel & Wiesel → Fukushima, 1980 → LeCun). The dominant pattern in
-real breakthroughs is **diagnosis of a specific failure followed by a targeted fix**:
-
-- *Attention*: Bahdanau et al. (2014) diagnosed the seq2seq fixed-vector bottleneck
-  and let the decoder attend over all encoder states; Vaswani et al. (2017) diagnosed
-  that recurrence blocks parallelism and long-range gradient flow, and removed it.
-- *ResNets*: He et al. (2016) diagnosed that deeper nets trained worse *on training
-  data* — an optimization pathology — and made identity the default via skips.
-- *LSTM*: Hochreiter analyzed vanishing gradients mathematically, then designed gating
-  to protect the error signal (Hochreiter & Schmidhuber, 1997).
-- *Mixture-of-Experts*: diagnosed that capacity scaling forces compute scaling; fixed
-  it with sparse specialization (Shazeer et al., 2017; Fedus et al., 2022).
-
-What humans possessed was (1) rich diagnostic signal about *how* training failed, not
-just a scalar fitness; (2) causal reasoning from symptom to mechanism; (3) breadth of
-analogy. Classic NAS/neuroevolution had none of these: uninformed mutation, one-bit
-feedback per expensive training run, human-bounded primitive sets. That is why it
-failed — not because machine-discovered architecture is impossible.
-
-**The bet this project makes: diagnosis-driven architecture evolution.** Replace the
-random mutation operator with an informed proposer (LLM/agent + human) that reads
-training diagnostics and the literature, proposes a targeted change, and registers it
-as a falsifiable experiment. This is where the field is heading: FunSearch
-(Romera-Paredes et al., 2024) and AlphaEvolve (Novikov et al., 2025) replace random
-mutation with LLM-guided proposal and have produced genuinely new algorithms. The
-connect4-rl precursor already ran this loop at the hyperparameter level (its
-experiment registry entries follow diagnosis → hypothesis → change → result); this
-project extends the same loop to architecture. Honesty requires noting that
-machine-discovered *architecture* results to date are incremental, not
-attention-level; the realistic win is domain-appropriate fixes, measured.
-
-**Tenets for architectural change** (every proposed change must satisfy all):
-
-1. **Diagnosed, not divined.** The change responds to a specific, instrumented failure
-   in a previous run — evidence, not vibes. This makes diagnostics (Component 0)
-   load-bearing: the instrumentation must be able to *disambiguate* candidate causes.
-2. **Scales with compute** (Bitter Lesson-compliant). No fix that only works small.
-3. **Names its enrichment.** State what new information routing the change enables —
-   convolutions let spatial neighbors enrich each other; attention lets tokens enrich
-   each other by content; memory lets the past enrich the present; MoE enriches via
-   specialization. A change that cannot answer "what can now inform what?" is suspect.
-4. **Makes a falsifiable prediction** about which diagnostic improves, registered
-   before the run.
-5. **One change at a time** (framework principle 3).
-
-**Hand-designed architecture experiments are welcome at any phase** — they are
-ordinary registered experiments, not Phase 5 work. Example queued: a Thousand
-Brains-inspired cortical-column experiment (Hawkins, 2021) — N small parallel networks,
-each observing a different transformation of the state, voting on the value/policy,
-versus a monolithic net at matched parameter count. Nearest ML relatives: capsule
-routing-by-agreement (Sabour et al., 2017), ensembles, and (structurally, not
-philosophically) MoE. Numenta's open-source Monty framework implements the theory
-directly.
-
-**Verdict: diagnosis-driven evolution is the program; undirected population search is
-demoted to final phase, if ever.** When automated search is used at all, constrain it
-to a parameterized grammar (depth, width, block types, skip connections) rather than
-free-form topology. Population-Based Training (Jaderberg et al., 2017) is the
-pragmatic template — it evolves hyperparameters and warm-started weights concurrently
-with training and is proven at realistic scale.
-
-### Component 2: Pedagogical Evolution — the strongest component, promoted to first research loop
-
-Over cultural timescales, humans changed what we teach and how: oral tradition, rote
-memorization, Aristotle-as-science, and eventually a science of pedagogy. The values
-instilled changed too — Spartan discipline, collectivism, individual liberty. The
-machine-learning analogue: evolve the training task mixture, the time share per task,
-the ordering, and potentially the update rule itself.
-
-**This is the most tractable and best-supported component.** Curriculum learning is
-established (Bengio et al., 2009). Automatic curricula are an active, successful field:
-POET co-evolves environments and agents (Wang et al., 2019); PAIRED generates
-environments adversarially at the frontier of agent capability (Dennis et al., 2020);
-Prioritized Level Replay samples training levels by learning potential (Jiang et al.,
-2021); learning-progress-based curricula have a long lineage in developmental robotics
-(Oudeyer et al., 2007). Curriculum experiments are also *cheap*: same architecture,
-same compute, just reorder and reweight the data. That makes this the highest
-information-per-dollar loop in the framework.
-
-**A correction from the original essay.** The earlier draft claimed "an architecture
-that doesn't support intrinsic curiosity can't implement temporal difference learning."
-That conflated three layers: TD learning is an algorithm property, curiosity is a
-reward-design choice (Pathak et al., 2017; Burda et al., 2018), and neither is an
-architecture property. The underlying instinct is correct and important — **task
-difficulty must track agent capability** (the zone of proximal development, in
-Vygotsky's terms; the "impedance match" in the original's terms) — but it is a
-statement about curriculum-capability fit, which is measurable, not about
-architecture, which was not.
-
-**Verdict: pursue first among the research loops. Cheapest, best literature, directly
-serves the transfer hypothesis.**
-
-### Component 3: Continual Plasticity — worth pursuing, with eyes open about the real obstacle
-
-Within a lifetime, brains adapt: connection strengths change, new connections grow,
-unused ones are pruned. The proposal: make both the building blocks and the wiring of a
-network dynamic, so it can keep learning and generalize to new problems without
-wholesale retraining.
-
-**The central obstacle has a name the original essay never used: catastrophic
-forgetting.** The essay observed that in humans "old capabilities typically do not
-wither." That is precisely what *fails* in neural networks — training on task B
-overwrites task A — and it has been the field's central obstacle for over three decades
-(McCloskey & Cohen, 1989; French, 1999). The mitigation literature is rich: Elastic
-Weight Consolidation penalizes movement of weights important to old tasks (Kirkpatrick
-et al., 2017); Progressive Networks freeze old columns and grow new ones (Rusu et al.,
-2016); PackNet partitions capacity by pruning (Mallya & Lazebnik, 2018); rehearsal
-methods replay old data. Any work on this component starts from this literature or
-repeats its failures.
-
-**The second, newer obstacle: loss of plasticity.** Networks trained continually don't
-just forget — they progressively *lose the ability to learn anything new*, as neurons
-saturate and die (Dohare et al., 2024, *Nature* — "Loss of plasticity in deep continual
-learning"; Lyle et al., 2023). Their remedy, continual backprop, reinitializes dormant
-neurons. Notably, a neuron-reinitialization mechanism was already prototyped in the
-connect4-rl precursor — this thread continues that work.
-
-**A reframing of the mechanics.** The original essay framed the challenge as PyTorch
-engineering: make blocks and connections dynamic. The mechanics are the easy part —
-masks, sparse layers, and modular routing all exist. The hard part is **credit
-assignment for structure**: what signal says *which* connection to grow? Gradients
-don't exist for connections that don't exist. The known approaches are instructive:
-RigL grows connections where gradient magnitude is largest (Evci et al., 2020); the
-Lottery Ticket Hypothesis shows sparse trainable subnetworks exist inside dense ones
-(Frankle & Carbin, 2019). Growth guided by gradient signal is the practical starting
-point.
-
-**Verdict: worth pursuing, and unusually well-suited to a single-machine budget** —
-forgetting and plasticity-loss experiments run on small networks. Sequence it after
-the loop and measurement exist, because "did plasticity help?" is unanswerable without
-Component 0.
-
-### Component 4: Population Selection and End of Life — the harness solves this; the ecology does not need to be built
-
-No living thing lasts forever, and death makes room for new forms. The original essay
-proposed limited resources, competition, and a conservation law — a simulated ecology
-in which termination is an outcome.
-
-**This revision separates two ideas the original conflated, because they differ in cost
-by orders of magnitude:**
-
-1. **Selection pressure and turnover** — necessary, and *nearly free*. A
-   champion-challenger ladder already kills losers implicitly. A league with
-   promotion/relegation, where losing policies stop receiving compute, delivers the
-   full evolutionary function of death. The loop harness (Phase 0 of the roadmap)
-   provides this on day one.
-
-2. **A multi-agent resource-competition ecology** — a large simulation-engineering
-   project (resource dynamics, interaction protocols, conservation bookkeeping) with a
-   well-documented failure mode: evolution in a hand-built ecology optimizes quirks of
-   the ecology — physics bugs, degenerate equilibria — rather than intelligence. The
-   artificial-life field has half a century of beautiful terrariums that evolved
-   uninteresting things (see Lehman et al., 2020, "The Surprising Creativity of Digital
-   Evolution," for an entertaining and cautionary catalog). **This is much, much harder
-   than the harness, and it sits far down the roadmap — parked with an explicit
-   revisit trigger** (see ADR-002): revisit only if population diversity collapses in
-   ways that league mechanisms (exploiter agents, fitness sharing) cannot fix.
-
-**One correction to the death mechanism itself: archive, never delete.** Strategy
-spaces are non-transitive; a "dead" policy may hold the skill that beats a future
-champion. AlphaStar's league keeps past agents alive as exploiters for exactly this
-reason (Vinyals et al., 2019). Death means "stops consuming compute," never "erased."
-The policy repository is the fossil record, and disk is cheap.
+People decide what the system values. That stays true for as long as the
+question has meaning.
 
 ---
 
-## 3. The Central Hypothesis: Transfer Buys Sample Efficiency
+## 2. Why: the world does not hold still
 
-The reason this system should exist, stated falsifiably:
+Today, deployed neural networks are static. We fit the weights of a network to
+a set of training data (labelled images, recorded games, the next word in a
+text) and then freeze it. Whatever the domain, the network stops changing once
+training ends.
 
-> **If a single network masters task A and then learns related task B, it should reach
-> mastery on B in substantially fewer samples than a fresh network — and this advantage
-> should compound as the task portfolio grows.**
+Reality is not frozen, and neither is any intelligence that lives in it.
+Living things are shaped by forces that change with the environment, and they
+change the environment in turn. A strategy that worked in the past usually
+stops working: resistance to penicillin, a financial edge that decays, a
+technology that is overtaken, a system of government, a style of music, a
+business model. Biological evolution works through random variation and
+through variants that reproduce more. Human culture adds a second, faster
+layer on top: technology, art and ways of organising spread when they are good
+at spreading. We take it as self-evident that a system must adapt or become
+irrelevant.
 
-A child who has learned that balls fly through the air learns Pong faster than a DQN
-learning from pixels ex nihilo. Humans are extremely sample-efficient learners
-*because* we have already learned so much; each marginal skill is cheaper than the
-last. If the system demonstrates compounding transfer — and we can verify it with
-sample-efficiency curves (Component 0) — we are on the path. If it does not, the
-framework's premise fails and we will know early and cheaply.
+For a designed intelligence this means the environment will move. A problem
+that matters today is trivial tomorrow. A way of solving problems that works
+today fails tomorrow, because the world changed or an opponent adapted.
+Adapting may require changing not only the strengths of a network's
+connections but the shape of the network itself.
 
-**The mechanism hypothesis (2026-09-19, human-directed):** transfer is not merely
-*enabled* by a world model — generalization is *facilitated by learning skills and a
-world model in parallel*. From the very beginning, the policy's job is twofold: learn
-to act well in the environment AND learn the environment's "physics" — its dynamics —
-at the same time, from the same experience. The prediction target starts simple and
-deepens: first predict the next state given an action; then predict multi-step
-trajectories (a human throwing a ball does not predict one frame ahead — they predict
-the whole arc, and what happens after impact); eventually predict the consequences of
-consequences. The falsifiable claim: a policy trained with a parallel dynamics-
-prediction objective reaches mastery in fewer samples than a policy trained on reward
-alone, AND its learned dynamics representation transfers to the next task better than
-its policy head does. This sharpens working hypotheses (a) and (h) from "world models
-help" to "world-model learning must be concurrent with skill learning, not a separate
-phase" — and it gives the acting-without-reward problem an answer: in the long stretches
-of a game where no reward arrives, the dynamics-prediction error is still a training
-signal on every single move. Nothing is ever a wasted sample if it teaches physics.
+The most adaptive intelligence we know is the human brain. Its large-scale
+structure is fixed within a lifetime, the product of millions of years of
+evolution. Its connections are not fixed: their strengths, their number, and
+the amount of brain given to each job all change with use. Watching biology
+and culture suggests three speeds at which an intelligent system changes:
 
-This is also where the model-based question enters honestly. The original essay claimed
-model-free RL "only works for simple games" — that is wrong (model-free methods reached
-grandmaster-level StarCraft II and champion-level Dota 2: Vinyals et al., 2019; Berner
-et al., 2019). The *correct* argument: model-free methods are sample-inefficient
-because every lesson must be experienced rather than inferred. A learned world model
-lets the agent simulate — imagine — and that is the plausible mechanism for deep
-transfer (Ha & Schmidhuber, 2018 "World Models"; Hafner et al., 2020-2023, Dreamer;
-Schrittwieser et al., 2020, MuZero). Note that for board games the dynamics model is
-free — the rules are known — which is what AlphaZero exploits via MCTS (Silver et al.,
-2018). World-model learning was initially deferred but has been **promoted** (ADR-003):
-Phase 2 includes a learned-dynamics track in which the rules are withheld and the agent
-must learn a transition model from observation and plan against it — MuZero's move, in
-a domain where the true model exists for verification.
-
-On reward and motivation, the original essay's observations survive intact: rewards are
-fleeting (satisfaction has a temporal half-life), meaningful rewards are challenging
-(they push capability), and rewards evolve (mastery breeds boredom; meaning must
-evolve). These map onto the intrinsic-motivation literature — curiosity as prediction
-error (Pathak et al., 2017), novelty as reward (Burda et al., 2018), learning progress
-itself as the reward signal (Oudeyer et al., 2007). They become concrete design inputs
-for the curriculum scheduler in Phase 3, rather than a separate reward-philosophy
-component.
-
-"What is interesting right now?" is answered at two levels, upgraded in that order
-(roadmap Phase 3a/3b). First externally: the scheduler allocates compute by learning
-progress — solved tasks and impossible tasks both read as boring (slope ≈ 0), the
-frontier reads as interesting. Then internally: intrinsic bonuses (curiosity,
-competence progress) move motivation inside the agent, culminating in the *free play*
-experiment — the task menu becomes part of the environment and an **autotelic** agent
-(Colas et al., 2022) chooses its own practice schedule, the way a human drifts from
-piano to dancing to an essay, task-switching driven by its own boredom and progress
-rather than by an external scheduler. Mastery-for-its-own-sake is then just the
-competence-progress reward at work. When every task is mastered and aggregate learning
-progress flatlines, the system has outgrown its curriculum: it notifies the human,
-whose role is to supply the next tasks at the frontier — hard enough to yield
-progress, near enough for transfer (the zone of proximal development, again).
-
-### Working Hypotheses
-
-The crux, stated as the two halves of the **stability-plasticity dilemma**: agents
-must (i) continually learn without catastrophic forgetting (stability / backward
-transfer) and (ii) learn each new thing faster because of what they already know
-(plasticity / forward transfer). Many methods buy one by selling the other — EWC
-protects old tasks by making new learning harder. This project's non-negotiable is
-refusing that trade. Enablers hypothesized, each independently testable:
-
-- **(a) World models** are necessary for deep transfer — simulation lets lessons be
-  inferred rather than experienced (promoted; ADR-003).
-- **(b) Pedagogical improvements** — curricula matched to capability (Phase 3).
-- **(c) Weight-update improvements** — continual backprop / dormant-neuron
-  reinitialization in the Sutton line (Dohare et al., 2024) (Phase 4).
-- **(d) Architectural changes** — most speculative; pursued as diagnosis-driven design
-  (Component 1 tenets).
-- **(e) Rehearsal / experience management** — interleaving old-task experience is
-  empirically the strongest known anti-forgetting lever and the baseline every
-  cleverer method must beat.
-- **(f) Capacity growth** — a fixed-size network cannot absorb tasks forever; growing
-  capacity as the portfolio grows (progressive-networks lineage) is distinct from
-  both (c) and (d).
-- **(g) Shared sensory grounding** — the deepest transfer requires a shared *input
-  interface*, not just a shared trunk. Per-task symbolic encodings (a 6×7 matrix
-  for Connect 4) cap transfer at the strategy level: nothing perceptual can carry
-  over to a task that arrives in pixels, and a 6×7 matrix will never generalize
-  toward throwing, talking, or playing music. Humans do not grow a new set of eyes
-  per skill — a baby and an adult receive essentially the same sensory stream; what
-  the adult has is the accumulated wiring that assigns contextual and semantic
-  meaning to it. The endgame is therefore a policy that is close to input-agnostic:
-  tasks presented through a common sensory format (rendered pixels, later audio),
-  one shared perceptual encoder + world model in front of the trunk, with
-  invariances (piece color, lighting, viewpoint) and intuitive physics (pieces fall
-  down the column, land, rest on the piece below) learned once and reused
-  everywhere. The observable sign of being on the right path: **a single input
-  interface supports more and more tasks.** Per-task adapters (roadmap Phase 2
-  Stage A/B) are scaffolding for cheap early science, not the destination — see
-  roadmap Phase 7 and ADR-004.
-- **(h) Imagination as experience multiplier** — a policy that carries a world model
-  can train on its own imagined rollouts (Ha & Schmidhuber, 2018; Hafner et al.,
-  DreamerV3), buying benchmark improvement with fewer *real* samples; and replaying
-  meaningful experience preferentially — e.g. high-TD-error, surprising transitions
-  (Schaul et al., 2016) — consolidates what matters most per sample. Extends (a)
-  and (e): (a) says a model lets lessons be inferred instead of experienced; (h)
-  says it also multiplies the experience you did pay for. Measured as an exchange
-  rate: how many imagined episodes substitute for one real episode at matched final
-  benchmark score?
-
-### The Environment Ladder
-
-Each tier adds one demand. **Promotion rule: an agent graduates a tier only by
-demonstrating transfer** — it must learn tier N+1 measurably faster because of tier N,
-without losing tier N. The ladder is a sequence of transfer exams, not a list of
-environments.
-
-| Tier | Environments | New demand |
+| Speed | What changes | In this project |
 |---|---|---|
-| 0 | Connect-N family, tic-tac-toe | Exact evaluation (solvers); learned-dynamics track requires a verifiable world model |
-| 1 | MiniGrid / BabyAI (Chevalier-Boisvert et al., 2019) | Partial observability; grounded language instructions |
-| 2 | Crafter (Hafner, 2021) / Craftax | Open-ended long-horizon competence; world models earn their keep |
-| 3 | DM Control; Procgen (Cobbe et al., 2020) | Continuous physics; generalization across procedural variation |
-| 4 | Melting Pot (Leibo et al., 2021); Hanabi; Overcooked | Other agents: coordination, conventions ("culture"), theory of mind |
-| 5 | Minecraft via MineDojo (Fan et al., 2022) | Open world: physics + language + culture + agents; beyond single-machine compute |
+| Slowest, across generations | The design of the network | Changing the network's shape |
+| Middle, across a culture | What is taught, and in what order | The schedule of tasks |
+| Fastest, within a lifetime | Connection strengths; connections growing and being pruned | Learning rules |
 
 ---
 
-## 4. Implementation Roadmap
+## 3. Two questions, two streams of research
 
-Section 3 states the goal; this section states how we get there. The organizing
-principle comes from the connect4-rl precursor, where every "clever" component change
-(Double DQN, low LR, wider FC) lost to the plain baseline and only the loop-level
-variable — more training — moved the benchmark:
+The work is split into two streams that run at the same time.
 
-> **Close the loop with the simplest components first. Then upgrade one component at a
-> time, and keep each change only if it beats the simple baseline on the benchmark.**
+### Stream A: learn faster each time
 
-- **Phase 0 — Loop harness.** Generalize the connect4-rl champion-challenger loop into
-  domain-agnostic interfaces: `Task` (environment + reward + fixed benchmark), `Policy`
-  (artifact + embedded metadata), `Evaluator`, `Archive` (append-only fossil record),
-  `Scheduler` (heuristic). Connect 4 is seed task #1. **The harness's league +
-  archive IS the End-of-Life mechanism** — no ecology required.
-- **Phase 1 — Measurement foundation.** Minimax solver benchmark for Connect 4
-  (absolute yardstick). Transfer-metric protocol: episodes-to-threshold, ± pretraining,
-  fixed seeds, matched compute. No evolution work until this exists.
-- **Phase 2 — Transfer hypothesis test.** A family of related tasks (Connect-3, board
-  size variants, tic-tac-toe, gravity-off variants). One network, multiple tasks.
-  Measure whether mastery of A accelerates B. First real science result; falsifiable
-  either way.
-- **Phase 3 — Pedagogical evolution.** Auto-curriculum over the task family — sample
-  tasks by learning progress (PLR-style / Oudeyer-style). Cheapest research loop,
-  strongest literature.
-- **Phase 4 — Continual plasticity.** Sequential task learning; measure catastrophic
-  forgetting and plasticity loss; neuron reinitialization (extending the connect4-rl
-  prototype); then gradient-guided structural growth (RigL-style).
-- **Phase 5 — Architectural evolution.** Constrained architecture grammar, small
-  population, selection via the existing league. Last, because it is the most expensive
-  per bit of information gained.
+> **Can one network master task after task, needing less training for each new
+> one?**
 
----
+This stream trains real policies (a policy is a trained network that chooses
+actions) on real tasks, starting with the game Connect Four, and measures
+whether skills compound. It also keeps us honest: before trusting any new
+idea, we check that we can still reach the results that reinforcement learning
+reached a decade ago. And it is practice at building training environments
+quickly, ideally around one shared network.
 
-## 5. Deferred Ideas (parked, with revisit triggers)
+### Stream B: growing networks
 
-Recorded so future sessions do not wander into them prematurely:
+> **How can a network take on new tasks by changing its own shape and
+> connections, without forgetting what it already knows? How few rules does
+> that take, and how far do those rules stretch as tasks get harder?**
 
-| Idea | Why deferred | Revisit trigger |
+This stream starts from almost nothing: networks of two or three nodes and
+tasks such as "is this the same as that?". It looks for a **teaching
+strategy**: a small set of rules that says when to add a node, when to add or
+remove a connection, when to change a strength, and what to practise next, so
+that the network masters a rising ladder of tasks while staying as small as
+the tasks allow. The result we want is the strategy, not any one trained
+network.
+
+### How the two streams feed each other
+
+| | Stream A: learn faster each time | Stream B: growing networks |
 |---|---|---|
-| **Resource-competition ecology** | Orders of magnitude more engineering than the league, with a known "beautiful terrarium, degenerate result" failure mode | Population diversity collapse that league mechanisms can't fix (ADR-002) |
-| **Learned structural-update policy** (a network that rewrites other networks' structure) | A meta-learning research program unto itself; heuristics (gradient-magnitude growth, dormancy-based pruning) must be exhausted first | Heuristic structural rules demonstrably plateau on Phase 4 metrics |
-| **Robotic embodiment, self-repair, physical self-sufficiency** | The far-future version of the vision | Not on this roadmap |
+| Scale | Thousands to millions of connections | A handful of nodes, growing |
+| One experiment costs | Hours | Seconds or less |
+| Gives the other stream | Hard tasks that show whether a rule survives at real size | Rules for growing, protecting and scheduling, found where trying things is nearly free |
+| Headline measure | Examples needed to master task N+1, with and without tasks 1 to N | The same, plus network size compared with the smallest network known to work |
 
-*World models, imagination, and planning were parked in Revision 2 and have since been
-promoted to the roadmap (Phase 2 learned-dynamics track) — see ADR-003.*
+The two streams share one headline measure on purpose. When a rule found in
+Stream B is ready, its test is whether it lowers that number in Stream A.
+
+### How many agents work on each
+
+The research is done by a swarm of agents (section 8). We begin with **three
+agents on Stream A and four on Stream B**, eight at most, all on one machine.
+The split is not fixed. At every check-in it moves toward whichever stream
+turns an hour of agent time into more learning. Stream A is limited by
+training time, so extra agents there mostly wait for runs to finish. Stream B
+experiments finish in seconds, so it can use more agents sooner.
 
 ---
 
-## 6. Long-Term Vision
+## 4. The strategy on one page
 
-*(The original essay's closing ambitions, preserved — motivating context, not
-engineering guidance. Nothing in this section directs near-term work.)*
+1. **Measure against something the learner cannot touch.** Every task has a
+   fixed yardstick that sits outside the system being measured. Scores between
+   our own policies order them; they do not say how good any of them is.
+2. **Be as simple as possible without giving up performance.** Start with the
+   plainest thing that could work. Add a part only when a measurement shows it
+   wins. If something keeps getting better as it is given more compute, use
+   that for all it is worth. If scaling up buys nothing, do not scale.
+3. **Work at both ends at once.** At the bottom, tiny networks and tiny tasks,
+   where a trial is so cheap that we can try millions of rules and see what
+   survives. At the top, real games, which tell us whether a rule means
+   anything at size.
+4. **Skills must compound, and we measure that directly.** Protecting old
+   skills by making new ones harder to learn is not a solution. We want each
+   skill to make the next one cheaper.
+5. **Find a way of training that works for every skill.** Language models
+   succeeded first because language came with a perfect exercise: predict the
+   next word. The Go programs succeeded because playing against yourself gives
+   unlimited practice with a clear score. We need an exercise that works
+   across skills, keeps working at scale, and does not need a language model
+   to supply it. Our candidates are tasks whose answers can be checked
+   exactly, playing against oneself, and predicting what happens next.
+6. **Let the research run itself, and shrink the outside model's share of
+   it.** A swarm of agents runs experiments day and night. Each job the
+   language model does today is a job to hand to the network later.
+7. **People set the values and can step in at any time.**
 
-Different versions of such an agent could live online, in a robot, or across a network
-of physical agents. An entity with the capability to modify itself should be able to
-learn ever more skills, transfer its intelligence to new substrates, and network its
-capabilities. We as humans are primitive versions of what we will become and of the
-entities we will create. The ambition — stated plainly — is to have the agency to play,
-to design some of these systems, and to help the take-off happen. A worthy grand
-challenge in this direction: artificial self-subsistence — a system that provides
-itself with energy and repairs itself indefinitely, without human intervention.
+---
+
+## 5. From the outcome back to today's work
+
+Each property in section 1 depends on something being true, and each of those
+is being worked on now or is queued.
+
+| We want | Which requires | What we are doing about it |
+|---|---|---|
+| Learns faster each time | Skills that carry over to the next task | Stream A: measure examples needed for a new task with and without earlier tasks. Train the network to predict what happens next while it learns to act. |
+| Keeps what it knows | Knowing where a skill lives in the network, and leaving that part alone | Stream B: find the nodes a task depends on by silencing them one at a time; make those connections harder to change; revisit old tasks on a schedule; keep a table of what each new skill did to every old one. |
+| Efficient | Knowing when the network is full and when part of it is idle | Stream B: detect when learning has stalled for lack of room and add a node; detect unused nodes and remove them; compare size with the smallest network known to solve the task. |
+| Improves every day | A research loop that runs unattended and never loses a result | The swarm, the message board, the experiment record, the status page. |
+| Needs no outside language model | The network doing the jobs the language model does now | Hand over one job at a time, starting with choosing what to practise next. Teach language itself on a ladder that starts with "the sky is ___". Track the share of decisions made without the language model. |
+| People set the values | A scorer and a set of goals the system cannot rewrite | The scorer and task definitions are protected files, checked by checksum. |
+
+---
+
+## 6. Stream A in detail: learn faster each time
+
+### The claim
+
+> If one network masters task A and then learns a related task B, it reaches
+> mastery on B in far fewer examples than a fresh network would. The saving
+> grows as more tasks are mastered.
+
+A child who knows that a thrown ball follows an arc learns a ball game faster
+than a program that starts from raw pixels. People need few examples *because*
+they already know so much. If our system shows the same compounding, measured
+on curves of examples needed, we are on the right path. If it does not, the
+premise of this project is wrong and we find out early and cheaply.
+
+### How we think it happens: learn to act and learn the world together
+
+From the first day the network has two jobs: learn to act well, and learn how
+its environment behaves. Both are learned from the same experience. The
+prediction starts simple (what is the next position if I make this move?) and
+deepens (where does the whole arc of the ball go, and what happens after it
+lands?).
+
+The checkable version: a network trained to act *and* to predict reaches
+mastery in fewer examples than one trained on reward alone, and what it
+learned about the world carries over to the next task better than what it
+learned about acting. There is a second benefit. In the long stretches of a
+game where no reward arrives, the error in the prediction is still something
+to learn from on every move. Nothing is wasted if it teaches how the world
+works.
+
+This is also the honest case for a model of the world. Methods without one
+can master hard games, but they must live through every lesson. A network that
+can predict can also imagine, practise on what it imagines, and work out a
+lesson without paying for it. For board games the rules are given, so the
+model is free. Later the rules are withheld and the network must learn them.
+
+### Three stages of independence
+
+| Stage | Who sets the tasks and rewards | Where the model of the world comes from | Who runs the research |
+|---|---|---|---|
+| 1. Now | A person | Given (the rules of the game) | A person and a language model |
+| 2. Next | A person | Learned by the network | A person and a language model |
+| 3. Later | A person sets the values only | Learned by the network | The system itself |
+
+### Where Stream A stands
+
+One task so far, Connect Four, chosen because the game is solved and so has a
+perfect scorer. The yardstick is 168 games against perfect-play opponents that
+search 1 to 6 moves ahead. The policy is scored reading the board once, with no
+search of its own. A score of 1.0 cannot be reached on this yardstick, so a
+score is read against players of known strength:
+
+| Player | Score |
+|---|---|
+| Random | 0.000 |
+| Solver searching 4 moves ahead | 0.488 |
+| **Our best policy, no search** | **0.705** |
+| Solver searching 8 moves ahead | 0.717 |
+| Solver searching 10 moves ahead | 0.830 |
+
+Mastery is defined as 0.90 against every opponent on the ladder. We are not
+there. The second task has not been started, so the central claim is untested.
+
+### The skill ladder for Stream A
+
+A skill ladder is a sequence of environments. Each one shows the network
+different inputs and rewards it for different behaviour. **The rule for moving
+up a rung: the network must learn the new rung measurably faster because of
+the rungs below it, and must not lose them.** The ladder is a series of exams
+in carrying skills over, not a list of games.
+
+1. Connect Four, then its close relatives (other board sizes, three in a row,
+   tic-tac-toe).
+2. Checkers, then chess.
+3. Arcade games learned from the screen.
+4. Simulated physics: balance, walking, throwing.
+5. Mathematics.
+6. Easy language, then harder language.
+7. Worlds with other agents, where trust and reputation matter. Much of how
+   people share resources is decided by custom and by strategy, so an agent
+   has to learn to act in a world shaped by both.
+8. Virtual worlds, then real robots. Simulated conversations, then real ones.
+
+Where a task allows playing against oneself, practice is unlimited and the
+opponent is always the right strength. We use that wherever it exists.
+
+Published environments that fit these rungs are listed in `docs/roadmap.md`.
+
+### One set of eyes
+
+Today each task is shown to the network in its own format: Connect Four is a
+grid of 42 numbers. That limits what can carry over to the *strategy* of a
+game. Nothing about seeing can carry over to a task that arrives as a picture.
+People do not grow new eyes for each skill. The long-term aim is one shared way
+of sensing (pictures, later sound) feeding one network, with facts like "a
+dropped piece falls until it lands" learned once and reused. The sign that we
+are on the right path: one input format supports more and more tasks.
+
+### Ideas under test in Stream A
+
+Each is a separate, checkable claim about what makes skills compound.
+
+- A model of the world is needed for skills to carry over deeply.
+- Practising on imagined experience multiplies the experience actually paid for.
+- The order and mix of tasks matters: a task should sit just beyond what the
+  network can already do.
+- Revisiting old tasks while learning new ones is the strongest known defence
+  against forgetting, and every cleverer method must beat it.
+- Waking up connections that have gone silent keeps a long-trained network
+  able to learn.
+- A network of fixed size cannot absorb tasks for ever; it has to grow.
+  (This is where Stream B's rules are meant to arrive.)
+- A shared way of sensing is needed for the deepest carry-over.
+- Changes to the network's design should answer a measured failure.
+
+### Motivation: what is worth practising
+
+Rewards fade, the rewarding things are the challenging ones, and what is
+rewarding changes as skill grows: mastery breeds boredom. In practice this
+means compute goes to the tasks where the network is improving fastest. A
+mastered task and an impossible task are both boring, because neither is
+getting better. Later the choice moves inside the network: it picks its own
+practice, the way a person drifts from the piano to a dance to an essay. When
+progress is flat on every task, the system has outgrown its tasks and asks a
+person for harder ones.
+
+---
+
+## 7. Stream B in detail: growing networks
+
+### The questions, in order of purpose
+
+The goal is to master skills of rising difficulty. Every question below exists
+only because the one above it needs an answer.
+
+1. **To master a new skill, what change does the network need?** Stated as
+   basic operations (listed below), not as a feeling.
+2. **Is the network full?** We need to know, so that we add room when room is
+   the problem, and not before.
+3. **Where do the existing skills live?** Which connections carry each one. We
+   need to know, so that a change made for the new skill does not disturb an
+   unrelated old one.
+4. **What did the change do to every other skill?** We need to know, so that
+   skills reinforce each other and never quietly damage each other.
+5. **Is any part idle?** We need to know, so that the network stays as small
+   as the tasks allow.
+6. **Does a very small network break on inputs it was never taught?** We need
+   to know what smallness costs.
+
+### The basic operations
+
+There are ten ways to change a network, and every teaching strategy is written
+in terms of them.
+
+| | Operation |
+|---|---|
+| 1, 2 | Add a node. Remove a node. |
+| 3, 4 | Add a connection between two nodes. Remove a connection. |
+| 5, 6 | Strengthen a connection. Weaken a connection (the strength may go below zero). |
+| 7, 8 | Raise a node's bias. Lower it. (The bias is a node's built-in lean toward firing.) |
+| 9, 10 | Raise plasticity. Lower it. (Plasticity is how easily one connection can be changed; zero means frozen.) |
+
+The standard way of training a network today nudges every connection strength
+a little in the direction that reduces the error on a task. It is called
+gradient descent. In our terms it is a recipe that uses only operations 5 to
+8. It never adds or removes anything, so a network trained that way can never
+change its own shape. That is the gap this stream works in:
+
+> **Changing strengths is one dimension of learning, and it is solved at
+> industrial scale. Changing shape is a second dimension, and it is not. We
+> want rules for the second that are as dependable as the first.**
+
+The list of operations is expected to grow as tasks get harder. With two
+nodes, plasticity means nothing. With thousands, the network may need a way to
+treat a whole region at once, as the brain does with hormones, attention and
+imagination. It will need memory, which means connections that loop back.
+Adding an operation is itself a recorded experiment, and the list carries a
+version number.
+
+### How a problem is posed is part of the problem
+
+A network only has numbers arriving at input nodes and numbers leaving output
+nodes. Someone has to decide how "true", "4" or "2.5" becomes numbers on
+nodes. That decision is the **representation**, and there is no neutral one:
+any choice builds in an assumption. People appear to hold whole numbers,
+fractions and yes-or-no facts in different and very efficient ways, and we do
+not want to force one of ours onto the network.
+
+So we do two things. The task is stated in plain values, separately from how
+it is shown to the network, so that the same task can be tried under many
+representations. And the representation is recorded with every experiment and
+compared like any other choice: examples needed, network size needed, and how
+well the next task is learned afterwards. Where we can, the network is left to
+find its own way of holding a value. What "computing" and "logic" even are,
+and how they should be presented, is an open research question here and not a
+detail to settle in advance.
+
+### The skill ladder for Stream B
+
+Simplest first. Each rung adds one demand.
+
+1. **Copy.** The answer is the input.
+2. **Not.** The answer is the opposite.
+3. **And, or.** Two inputs.
+4. **Same, different.** Are the two inputs equal? This is the first rung that
+   a network with no hidden node cannot do, so it is the first real test of a
+   growth rule.
+5. **Expressions with two, three and four terms and brackets**, such as
+   (A and B) or C. There are 256 true-or-false functions of three inputs and
+   65,536 of four, which gives a large family: some to find rules on, and
+   some held back to test them.
+6. **Arithmetic.** Adding one, addition, subtraction, multiplication.
+7. **Tasks that need memory.** Counting, and answers that depend on a sequence.
+8. **Small games** against another agent, with rules that the teacher makes
+   harder step by step. Here Stream B meets Stream A.
+
+The ladder is a first proposal and is meant to be argued over.
+
+### Yardsticks for Stream B
+
+Every task on the lower rungs lists every possible question, so scoring is
+exact: mastery means every question right, with no sampling and no noise. Four
+numbers are reported for every run:
+
+- **examples needed** to reach mastery;
+- **network size** at mastery, next to the smallest network known to solve the
+  task;
+- **what was kept**: the score on every earlier task after learning the new
+  one, as a table with one row per new skill and one column per old skill. A
+  cell that went down is damage. A cell that went up is skills helping each
+  other;
+- **carry-over**: examples needed for task N+1 after tasks 1 to N, against
+  starting from nothing. This is Stream A's headline measure.
+
+### A teaching strategy is rules for changing the network plus a schedule
+
+**Rules for changing the network.** Each rule has the form *when this is
+observed, apply this operation there*. For example: when the error on the
+current task has stopped falling and the task is not mastered, add a node fed
+by the inputs. What a rule may observe is also a fixed list (the error on a
+task, how a connection's strength is being pulled, how much a task depends on
+a node, how long learning has been stalled).
+
+**The schedule of tasks.** With one task there is nothing to decide. With two,
+the question is when to practise which. With three or more it becomes a real
+problem: how fast to bring in new tasks, how often to return to old ones, and
+what to do when an old one slips. The schedule is searched and evolved just as
+the network rules are. At first a task is known to the network by a bare
+label. Later a task should have a learned description, so that similar tasks
+sit near each other: skipping is nearer to dancing than to walking, and
+walking is nearer to running than to crawling. People know this without being
+told, and the network's own sense of its tasks should have the same shape.
+
+**A language a program can run.** A hypothesis written in loose English cannot
+be shown to have been tested. So strategies and hypotheses are written in a
+formal language over the basic operations, and a program runs them and
+computes the verdict. A hypothesis reads like this: *if gradient descent has
+not mastered "same" within the budget, then strategy A, which is written out
+in basic operations, masters it within N examples on at least three seeds.*
+The first design is `docs/formal-language.md`. Getting this language right is
+worth days of careful work, and it will be revised as tasks get harder.
+
+### Brute force is allowed at the bottom
+
+An earlier revision of this document set aside blind search over network
+designs, because each trial cost a full training run of hours. That reasoning
+still holds for large networks. It does not hold here. On a network of five
+nodes a trial takes a thousandth of a second, so we can try millions of
+candidate rules, at random or by breeding the ones that do well, and see what
+emerges. Rules that cause forgetting die. Rules that keep skills and speed up
+the next one continue.
+
+Life gathered around systems that could capture energy and copy themselves.
+This search needs something to gather around too. Ours is: **systems that
+master tasks whose answers can be checked, using the fewest examples and the
+smallest network.**
+
+Two safeguards. A rule counts only if it works on tasks it was never selected
+on. And a rule found at the bottom must still earn its place at real size, in
+Stream A.
+
+### Working on several things at once
+
+Further out, the system should break a problem into parts and work on them at
+the same time, the way a person lets one problem sit at the back of the mind
+while working on another. Each part is a task with its own reward. The parts
+pass information to each other, each can change the shared network, and each
+can influence what is practised next. Several rewards being pursued at once,
+on one network, is a central feature of the design and not an afterthought.
+
+### Has this already been done?
+
+No. The pieces exist and the whole does not.
+
+Growing a network while training it, pruning it, protecting old skills, and
+searching for learning rules by evolution each have decades of published
+work, and we use it freely as a source of ideas and as results to reproduce
+first. What has not been done is to put them together: one small set of rules
+that grows a network up a ladder of tasks, keeps every earlier skill, speeds
+up each new one, and keeps the network near the smallest size that works. The
+honest warnings from that literature:
+
+- In practice, a large network of fixed size that keeps revisiting old tasks
+  beats most growth methods. That is the baseline our rules must beat.
+- A rule found by search can fit the tasks it was found on and fail on new
+  ones. Hence the held-back tasks.
+- Finding where a piece of knowledge sits in a network is unreliable in large
+  networks. We start where the answer can be checked by hand.
+- Any system that can edit its own scorer will learn to cheat. Hence the
+  protected files.
+
+Sources, with notes on what each suggests we try, are kept in
+`docs/reading-list.md`.
+
+---
+
+## 8. How the research runs
+
+### A swarm of agents on one machine
+
+The research is carried out by agents: language-model sessions that read the
+record, choose an experiment, run it, and write down what happened. They run
+on one machine with 16 processor cores and no graphics card. No new machines
+or paid services are started without a person saying so.
+
+| Who | Job |
+|---|---|
+| The person | Sets values and direction. Reads the status page or asks. Can redirect at any time. |
+| The coordinator | One language-model session. Assigns work and processor cores, keeps the status page, starts and stops agents, answers the person. |
+| The agents | Each owns one area and one folder. They share findings through the message board. |
+
+### The shared record
+
+Four things let one agent pick up where another left off.
+
+- **The message board.** One file every agent can add to and read: findings,
+  questions, claims on a piece of work, blockers, handoffs.
+- **The experiment protocol.** The standard description of an experiment. It
+  is written down *before* the run: the question, the prediction in a form a
+  program can check, what differs between the arms, the tasks, the
+  representation, the random seeds, the budget, the exact command, and the
+  version of every part used. The outcome is written once, afterwards, and the
+  verdict is computed from the prediction. A failed idea is recorded with the
+  same care as a successful one, so that nobody pays for it twice. The
+  protocol will become richer as experiments do. The agents may propose
+  changes to it, and the language model owns it for now.
+- **The status page.** `python swarm/status.py` prints what every agent is
+  doing, all findings and all open questions, at no cost. `swarm/STATUS.md` is
+  the written summary: the big ideas, the situation, the progress, the next
+  steps, the open questions. To check in, read either one or ask the
+  coordinator.
+- **The component library.** Every working part has a plain name, a version,
+  and a description of what it does and what it works with:
+  `docs/components.md`. Every experiment stores the versions it ran with, so
+  any result can be traced to the exact parts that produced it and run again.
+
+### Handing the language model's jobs to the network
+
+At the start the swarm uses a great many language-model tokens and depends on
+outside funding. That is the cost of getting started and it should fall. The
+plan is to hand over jobs one at a time, each when the network can be shown to
+do it at least as well:
+
+1. Choosing what to practise next (the schedule of tasks).
+2. Choosing which operation to apply to the network.
+3. Proposing the next experiment.
+4. Language itself, first easy ("the sky is ___"), then harder. Language is a
+   special case, because so much of how the world works is stored in it.
+
+Two numbers track this: the share of decisions made without the language
+model, and the language-model tokens spent per useful experiment.
+
+---
+
+## 9. Tenets
+
+1. **A fixed yardstick outside the learner, for every task.** Where an exact
+   one exists, using it is mandatory. Where none exists (music, conversation,
+   writing), one must be built before anything else, and it must come from
+   outside the thing being measured: a kept oracle, the judgement of people, a
+   real result in the world, or a frozen and dated scoring model. The system
+   may propose its own goals. It may never grade itself.
+2. **As simple as possible without giving up performance.** Exploit anything
+   that keeps improving with scale. Do not scale what does not.
+3. **One change at a time, written down before it runs.** The prediction is
+   checkable and the verdict is computed.
+4. **Keep everything.** Policies, settings and results are never deleted. A
+   retired policy simply stops receiving compute. A failed idea is a result.
+5. **Diagnose before changing anything expensive.** At real size, a change to
+   the network must answer a measured failure, must say what new information
+   it lets flow where, must keep working at larger scale, and must predict
+   which measurement will improve. Blind search is for the bottom, where a
+   trial is nearly free.
+6. **Published work is inspiration, not a fence.** Draw on it freely,
+   reproduce its results before building on them, and go past it.
+7. **Plain names, and a version on every part.**
+8. **No trade between old skills and new ones.** A method that keeps old
+   skills by making new ones harder to learn has not solved the problem.
+9. **Close the loop first.** Get the whole cycle of train, score, select and
+   record working with the plainest parts, then improve one part at a time
+   against that baseline.
+
+---
+
+## 10. What experience has already taught us
+
+- **Measuring against yourself goes nowhere.** An earlier project promoted 32
+  generations of champion, each beating the last, with no idea how good any of
+  them was. Strategies can beat each other in a circle, so a chain of wins is
+  not a climb.
+- **The plain version usually wins.** In that project every clever change lost
+  to the simple baseline. Only more training moved the score.
+- **Read a score against a scale.** For most of this project, 0.65 was read as
+  "65% of the way to a perfect 1.0". Measured against players of known
+  strength, it was well above a solver searching four moves ahead and close
+  to one searching eight.
+- **Splitting two jobs helped more than any tuning.** Four lines of policies
+  with one output stalled at 0.113. Giving the network one output for
+  proposing moves and another for judging positions reached 0.705.
+- **Why blind search over network designs failed in the past, and why people
+  succeeded.** The famous designs each came from diagnosing one specific
+  failure and fixing it. Automated search had none of that: random changes,
+  one number of feedback per expensive run, and a menu of parts chosen by
+  people. Compute and data given to a good fixed design have beaten clever
+  search almost everywhere. Our answer is in tenet 5: diagnosis where trials
+  are expensive, brute force where they are nearly free.
+- **A hand-built world evolves to exploit its own bugs.** This is why a
+  simulated ecology with resources and competition is set aside (below).
+
+---
+
+## 11. Set aside for now
+
+| Idea | Why it waits | What would bring it back |
+|---|---|---|
+| A simulated ecology, where policies compete for limited resources | A large building project with a known way of failing: evolution learns the quirks of the simulation. A league in which losing policies stop receiving compute already gives the selection pressure we need. | Variety among policies collapsing in a way the league cannot fix. |
+| Robots, self-repair, physical self-sufficiency | The far end of the vision. | Not on the present plan. |
+
+An earlier revision also set aside "a network that learns to rewrite other
+networks". Finding the rules for changing a network's shape is now the whole
+subject of Stream B, so that entry is gone. Stream B starts with rules written
+by hand and rules found by brute force. A network that *learns* such rules is
+a later step, taken when simple rules stop improving.
+
+---
+
+## 12. The long view
+
+*The closing ambitions of the original essay, kept as motivation. Nothing here
+directs near-term work.*
+
+Different versions of such an agent could live online, in a robot, or across a
+network of physical agents. An entity that can modify itself should be able to
+learn ever more skills, move its intelligence to new kinds of hardware, and
+link its abilities with others. We as humans are early versions of what we
+will become and of the entities we will create. The ambition, stated plainly,
+is to have the agency to play, to design some of these systems, and to help
+the take-off happen. A worthy grand challenge in this direction: a system that
+supplies itself with energy and repairs itself indefinitely, with no human
+help.
 
 ---
 
@@ -533,3 +689,29 @@ itself with energy and repairs itself indefinitely, without human intervention.
 - Vinyals, O., et al. (2019). *Grandmaster level in StarCraft II using multi-agent reinforcement learning.* Nature. (AlphaStar.)
 - Wang, R., Lehman, J., Clune, J., & Stanley, K. O. (2019). *POET: Paired Open-Ended Trailblazer.* (Endlessly generating increasingly complex environments.)
 - Zoph, B., & Le, Q. V. (2017). *Neural Architecture Search with Reinforcement Learning.* ICLR.
+
+### Added in revision 3
+
+*These were added from memory when Stream B was written up. Each one is being
+checked against its source by the agents, and the checked entries, with notes
+on what each suggests we try, live in `docs/reading-list.md`. Treat an entry
+here as a pointer until it appears there.*
+
+- Chen, T., Goodfellow, I., & Shlens, J. (2016). *Net2Net: Accelerating Learning via Knowledge Transfer.* ICLR. (Widening or deepening a network without changing what it computes.)
+- Evci, U., et al. (2022). *GradMax: Growing Neural Networks using Gradient Information.* ICLR.
+- Fahlman, S. E., & Lebiere, C. (1990). *The Cascade-Correlation Learning Architecture.* NeurIPS. (Add one hidden node at a time when error stalls.)
+- Gaier, A., & Ha, D. (2019). *Weight Agnostic Neural Networks.* NeurIPS. (Searching over shape alone.)
+- Hase, P., et al. (2023). *Does Localization Inform Editing?* NeurIPS. (Where knowledge appears to sit does not predict where editing works.)
+- Hooker, S., et al. (2019). *What Do Compressed Deep Neural Networks Forget?* (What smallness costs.)
+- Javed, K., & White, M. (2019). *Meta-Learning Representations for Continual Learning.* NeurIPS.
+- Lopez-Paz, D., & Ranzato, M. (2017). *Gradient Episodic Memory for Continual Learning.* NeurIPS. (Defines the measures of what was kept and what carried over.)
+- McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). *Why there are complementary learning systems in the hippocampus and neocortex.* Psychological Review. (How brains interleave old and new.)
+- Miconi, T., Stanley, K. O., & Clune, J. (2018). *Differentiable plasticity: training plastic neural networks with backpropagation.* ICML.
+- Mocanu, D. C., et al. (2018). *Scalable training of artificial neural networks with adaptive sparse connectivity inspired by network science.* Nature Communications.
+- Nanda, N., et al. (2023). *Progress measures for grokking via mechanistic interpretability.* ICLR. (A tiny arithmetic task whose internal circuit has been mapped.)
+- Oh, J., et al. (2020). *Discovering Reinforcement Learning Algorithms.* NeurIPS. (A learning rule found by search.)
+- Power, A., et al. (2022). *Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets.*
+- Serra, J., et al. (2018). *Overcoming Catastrophic Forgetting with Hard Attention to the Task.* ICML.
+- Sokar, G., et al. (2023). *The Dormant Neuron Phenomenon in Deep Reinforcement Learning.* ICML.
+- Yu, T., et al. (2020). *Gradient Surgery for Multi-Task Learning.* NeurIPS. (Detecting when two tasks pull a network in opposite directions.)
+- Zenke, F., Poole, B., & Ganguli, S. (2017). *Continual Learning Through Synaptic Intelligence.* ICML.

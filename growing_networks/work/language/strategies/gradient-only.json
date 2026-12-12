@@ -1,0 +1,68 @@
+{
+ "language": "0.2",
+ "version": "0.1",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "name": "gradient-only",
+ "rules": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "change_weight": {
+      "on": "existing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "on": "computing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  }
+ ]
+}

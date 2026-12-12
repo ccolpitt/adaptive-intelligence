@@ -1,0 +1,169 @@
+[c4zero-par] starting point c4zero-par-pol-00000: score 0.000
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 42% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle   0  games   200 (total    200)  score 0.042  vs champion 0.87  PROMOTED  vs random 89%  (4.1 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 47% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle   1  games   200 (total    400)  score 0.051  vs champion 0.67  PROMOTED  vs random 92%  (4.2 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 43% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle   2  games   200 (total    600)  score 0.039  vs champion 0.59  rejected  vs random 97%  (4.4 min)
+[c4zero-par] cycle   3  games   200 (total    800)  score 0.098  vs champion 0.65  PROMOTED  vs random 98%  (4.5 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 45% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle   4  games   200 (total   1000)  score 0.125  vs champion 0.53  parity  vs random 98%  (4.7 min)
+SANITY: results need explaining.
+[INCONSISTENT] won positions are rated above lost positions
+    expected: whatever the scale, a position a perfect player proves is won must be rated higher than one proved lost — this is the weakest possible statement of a value function working at all
+    observed: proven-won rated 2.42, proven-lost 3.00
+    look at:  the sign convention in the value target, whether the outcome is recorded from the mover's point of view
+[c4zero-par] cycle   5  games   200 (total   1200)  score 0.143  vs champion 0.59  PROMOTED  vs random 98%  (5.5 min)
+[c4zero-par] cycle   6  games   200 (total   1400)  score 0.155  vs champion 0.57  PROMOTED  vs random 96%  (6.2 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 44% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle   7  games   200 (total   1600)  score 0.152  vs champion 0.51  rejected  vs random 98%  (6.6 min)
+[c4zero-par] cycle   8  games   200 (total   1800)  score 0.179  vs champion 0.64  PROMOTED  vs random 98%  (7.0 min)
+[c4zero-par] cycle   9  games   200 (total   2000)  score 0.232  vs champion 0.57  PROMOTED  vs random 97%  (6.8 min)
+[c4zero-par] cycle  10  games   200 (total   2200)  score 0.199  vs champion 0.52  rejected  vs random 98%  (6.7 min)
+[c4zero-par] cycle  11  games   200 (total   2400)  score 0.220  vs champion 0.55  rejected  vs random 96%  (6.6 min)
+[c4zero-par] cycle  12  games   200 (total   2600)  score 0.256  vs champion 0.61  PROMOTED  vs random 97%  (6.3 min)
+[c4zero-par] cycle  13  games   200 (total   2800)  score 0.301  vs champion 0.52  parity  vs random 96%  (6.2 min)
+[c4zero-par] cycle  14  games   200 (total   3000)  score 0.286  vs champion 0.57  PROMOTED  vs random 97%  (6.0 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 45% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle  15  games   200 (total   3200)  score 0.381  vs champion 0.53  parity  vs random 99%  (5.9 min)
+[c4zero-par] cycle  16  games   200 (total   3400)  score 0.307  vs champion 0.64  PROMOTED  vs random 96%  (6.0 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 46% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle  17  games   200 (total   3600)  score 0.387  vs champion 0.42  rejected  vs random 96%  (6.0 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 48% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle  18  games   200 (total   3800)  score 0.393  vs champion 0.47  parity  vs random 98%  (6.8 min)
+[c4zero-par] cycle  19  games   200 (total   4000)  score 0.384  vs champion 0.55  parity  vs random 99%  (7.2 min)
+[c4zero-par] cycle  20  games   200 (total   4200)  score 0.461  vs champion 0.61  PROMOTED  vs random 99%  (6.2 min)
+[c4zero-par] cycle  21  games   200 (total   4400)  score 0.312  vs champion 0.56  rejected  vs random 99%  (6.3 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 42% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle  22  games   200 (total   4600)  score 0.372  vs champion 0.55  rejected  vs random 99%  (5.5 min)
+[c4zero-par] cycle  23  games   200 (total   4800)  score 0.396  vs champion 0.62  rejected  vs random 100%  (4.8 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 46% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle  24  games   200 (total   5000)  score 0.402  vs champion 0.69  rejected  vs random 99%  (4.7 min)
+[c4zero-par] cycle  25  games   200 (total   5200)  score 0.548  vs champion 0.61  PROMOTED  vs random 99%  (4.5 min)
+[c4zero-par] cycle  26  games   200 (total   5400)  score 0.438  vs champion 0.59  rejected  vs random 98%  (4.4 min)
+[c4zero-par] cycle  27  games   200 (total   5600)  score 0.446  vs champion 0.66  rejected  vs random 99%  (4.3 min)
+[c4zero-par] cycle  28  games   200 (total   5800)  score 0.571  vs champion 0.71  PROMOTED  vs random 98%  (4.2 min)
+[c4zero-par] cycle  29  games   200 (total   6000)  score 0.476  vs champion 0.64  rejected  vs random 100%  (4.2 min)
+[c4zero-par] cycle  30  games   200 (total   6200)  score 0.429  vs champion 0.68  rejected  vs random 96%  (4.2 min)
+[c4zero-par] cycle  31  games   200 (total   6400)  score 0.542  vs champion 0.57  rejected  vs random 98%  (4.2 min)
+[c4zero-par] cycle  32  games   200 (total   6600)  score 0.464  vs champion 0.70  rejected  vs random 99%  (4.4 min)
+[c4zero-par] cycle  33  games   200 (total   6800)  score 0.449  vs champion 0.76  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  34  games   200 (total   7000)  score 0.414  vs champion 0.74  rejected  vs random 98%  (4.6 min)
+[c4zero-par] cycle  35  games   200 (total   7200)  score 0.467  vs champion 0.76  rejected  vs random 100%  (4.7 min)
+[c4zero-par] cycle  36  games   200 (total   7400)  score 0.542  vs champion 0.76  rejected  vs random 100%  (4.6 min)
+[c4zero-par] cycle  37  games   200 (total   7600)  score 0.497  vs champion 0.78  rejected  vs random 100%  (4.6 min)
+[c4zero-par] cycle  38  games   200 (total   7800)  score 0.485  vs champion 0.78  rejected  vs random 100%  (4.4 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 49% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[c4zero-par] cycle  39  games   200 (total   8000)  score 0.571  vs champion 0.80  PROMOTED  vs random 100%  (4.2 min)
+[c4zero-par] cycle  40  games   200 (total   8200)  score 0.536  vs champion 0.56  rejected  vs random 99%  (4.4 min)
+[c4zero-par] cycle  41  games   200 (total   8400)  score 0.512  vs champion 0.56  rejected  vs random 100%  (4.4 min)
+[c4zero-par] cycle  42  games   200 (total   8600)  score 0.536  vs champion 0.56  rejected  vs random 98%  (4.3 min)
+[c4zero-par] cycle  43  games   200 (total   8800)  score 0.527  vs champion 0.59  rejected  vs random 100%  (4.6 min)
+[c4zero-par] cycle  44  games   200 (total   9000)  score 0.530  vs champion 0.64  rejected  vs random 99%  (4.5 min)
+[c4zero-par] cycle  45  games   200 (total   9200)  score 0.562  vs champion 0.71  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  46  games   200 (total   9400)  score 0.545  vs champion 0.68  rejected  vs random 100%  (4.3 min)
+[c4zero-par] cycle  47  games   200 (total   9600)  score 0.595  vs champion 0.72  PROMOTED  vs random 99%  (4.3 min)
+[c4zero-par] cycle  48  games   200 (total   9800)  score 0.542  vs champion 0.54  rejected  vs random 100%  (3.8 min)
+[c4zero-par] cycle  49  games   200 (total  10000)  score 0.518  vs champion 0.64  rejected  vs random 99%  (4.1 min)
+[c4zero-par] cycle  50  games   200 (total  10200)  score 0.637  vs champion 0.70  PROMOTED  vs random 100%  (4.2 min)
+[c4zero-par] cycle  51  games   200 (total  10400)  score 0.562  vs champion 0.52  rejected  vs random 99%  (4.3 min)
+[c4zero-par] cycle  52  games   200 (total  10600)  score 0.524  vs champion 0.56  rejected  vs random 97%  (4.4 min)
+[c4zero-par] cycle  53  games   200 (total  10800)  score 0.565  vs champion 0.58  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  54  games   200 (total  11000)  score 0.586  vs champion 0.62  rejected  vs random 99%  (4.6 min)
+[c4zero-par] cycle  55  games   200 (total  11200)  score 0.583  vs champion 0.66  rejected  vs random 97%  (4.3 min)
+[c4zero-par] cycle  56  games   200 (total  11400)  score 0.565  vs champion 0.65  rejected  vs random 98%  (4.4 min)
+[c4zero-par] cycle  57  games   200 (total  11600)  score 0.625  vs champion 0.69  rejected  vs random 100%  (4.4 min)
+[c4zero-par] cycle  58  games   200 (total  11800)  score 0.563  vs champion 0.67  rejected  vs random 100%  (4.4 min)
+[c4zero-par] cycle  59  games   200 (total  12000)  score 0.595  vs champion 0.65  rejected  vs random 100%  (4.6 min)
+[c4zero-par] cycle  60  games   200 (total  12200)  score 0.497  vs champion 0.64  rejected  vs random 99%  (4.4 min)
+[c4zero-par] cycle  61  games   200 (total  12400)  score 0.524  vs champion 0.69  rejected  vs random 99%  (4.3 min)
+[c4zero-par] cycle  62  games   200 (total  12600)  score 0.577  vs champion 0.65  rejected  vs random 99%  (4.1 min)
+[c4zero-par] cycle  63  games   200 (total  12800)  score 0.583  vs champion 0.67  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  64  games   200 (total  13000)  score 0.548  vs champion 0.69  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  65  games   200 (total  13200)  score 0.539  vs champion 0.63  rejected  vs random 99%  (4.5 min)
+[c4zero-par] cycle  66  games   200 (total  13400)  score 0.557  vs champion 0.66  rejected  vs random 99%  (4.4 min)
+[c4zero-par] cycle  67  games   200 (total  13600)  score 0.548  vs champion 0.68  rejected  vs random 100%  (4.6 min)
+[c4zero-par] cycle  68  games   200 (total  13800)  score 0.637  vs champion 0.62  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  69  games   200 (total  14000)  score 0.604  vs champion 0.62  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  70  games   200 (total  14200)  score 0.613  vs champion 0.68  rejected  vs random 100%  (4.3 min)
+[c4zero-par] cycle  71  games   200 (total  14400)  score 0.616  vs champion 0.66  rejected  vs random 100%  (4.3 min)
+[c4zero-par] cycle  72  games   200 (total  14600)  score 0.515  vs champion 0.66  rejected  vs random 100%  (4.3 min)
+[c4zero-par] cycle  73  games   200 (total  14800)  score 0.568  vs champion 0.66  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  74  games   200 (total  15000)  score 0.595  vs champion 0.68  rejected  vs random 100%  (4.4 min)
+[c4zero-par] cycle  75  games   200 (total  15200)  score 0.610  vs champion 0.62  rejected  vs random 100%  (4.5 min)
+[c4zero-par] cycle  76  games   200 (total  15400)  score 0.643  vs champion 0.63  PROMOTED  vs random 100%  (4.4 min)
+[c4zero-par] cycle  77  games   200 (total  15600)  score 0.604  vs champion 0.52  rejected  vs random 100%  (4.3 min)
+[c4zero-par] cycle  78  games   200 (total  15800)  score 0.634  vs champion 0.53  rejected  vs random 100%  (4.9 min)
+[c4zero-par] cycle  79  games   200 (total  16000)  score 0.580  vs champion 0.67  rejected  vs random 99%  (5.6 min)
+[c4zero-par] cycle  80  games   200 (total  16200)  score 0.592  vs champion 0.57  rejected  vs random 99%  (5.6 min)
+[c4zero-par] cycle  81  games   200 (total  16400)  score 0.604  vs champion 0.74  rejected  vs random 100%  (5.8 min)
+[c4zero-par] cycle  82  games   200 (total  16600)  score 0.646  vs champion 0.69  PROMOTED  vs random 100%  (5.9 min)
+[c4zero-par] cycle  83  games   200 (total  16800)  score 0.625  vs champion 0.49  rejected  vs random 100%  (5.8 min)
+[c4zero-par] cycle  84  games   200 (total  17000)  score 0.619  vs champion 0.51  rejected  vs random 100%  (5.3 min)
+[c4zero-par] cycle  85  games   200 (total  17200)  score 0.619  vs champion 0.51  rejected  vs random 100%  (4.6 min)
+[c4zero-par] cycle  86  games   200 (total  17400)  score 0.604  vs champion 0.58  rejected  vs random 100%  (4.8 min)
+[c4zero-par] cycle  87  games   200 (total  17600)  score 0.604  vs champion 0.57  rejected  vs random 100%  (5.5 min)
+[c4zero-par] cycle  88  games   200 (total  17800)  score 0.628  vs champion 0.60  rejected  vs random 99%  (6.8 min)
+[c4zero-par] cycle  89  games   200 (total  18000)  score 0.631  vs champion 0.62  rejected  vs random 100%  (6.7 min)
+[c4zero-par] cycle  90  games   200 (total  18200)  score 0.539  vs champion 0.65  rejected  vs random 100%  (6.9 min)
+[c4zero-par] cycle  91  games   200 (total  18400)  score 0.628  vs champion 0.64  rejected  vs random 100%  (6.8 min)
+[c4zero-par] cycle  92  games   200 (total  18600)  score 0.610  vs champion 0.64  rejected  vs random 100%  (7.0 min)
+[c4zero-par] cycle  93  games   200 (total  18800)  score 0.625  vs champion 0.64  rejected  vs random 100%  (7.1 min)
+[c4zero-par] cycle  94  games   200 (total  19000)  score 0.601  vs champion 0.63  rejected  vs random 100%  (7.0 min)
+[c4zero-par] cycle  95  games   200 (total  19200)  score 0.658  vs champion 0.65  PROMOTED  vs random 100%  (7.0 min)
+[c4zero-par] cycle  96  games   200 (total  19400)  score 0.583  vs champion 0.51  rejected  vs random 100%  (7.0 min)
+[c4zero-par] cycle  97  games   200 (total  19600)  score 0.631  vs champion 0.49  rejected  vs random 100%  (7.1 min)
+[c4zero-par] cycle  98  games   200 (total  19800)  score 0.640  vs champion 0.54  rejected  vs random 100%  (7.2 min)
+[c4zero-par] cycle  99  games   200 (total  20000)  score 0.628  vs champion 0.58  rejected  vs random 100%  (7.8 min)
+[c4zero-par] cycle 100  games   200 (total  20200)  score 0.613  vs champion 0.63  rejected  vs random 100%  (8.1 min)
+[c4zero-par] cycle 101  games   200 (total  20400)  score 0.622  vs champion 0.53  rejected  vs random 100%  (8.6 min)
+[c4zero-par] cycle 102  games   200 (total  20600)  score 0.673  vs champion 0.52  parity  vs random 100%  (9.3 min)
+[c4zero-par] cycle 103  games   200 (total  20800)  score 0.622  vs champion 0.52  rejected  vs random 100%  (9.4 min)
+[c4zero-par] cycle 104  games   200 (total  21000)  score 0.610  vs champion 0.58  rejected  vs random 100%  (9.4 min)
+[c4zero-par] cycle 105  games   200 (total  21200)  score 0.631  vs champion 0.57  rejected  vs random 99%  (9.3 min)
+[c4zero-par] cycle 106  games   200 (total  21400)  score 0.571  vs champion 0.58  rejected  vs random 100%  (9.3 min)
+[c4zero-par] cycle 107  games   200 (total  21600)  score 0.652  vs champion 0.54  rejected  vs random 100%  (9.4 min)

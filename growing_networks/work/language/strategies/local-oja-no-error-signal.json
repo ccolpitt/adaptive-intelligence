@@ -1,0 +1,100 @@
+{
+ "language": "0.4",
+ "name": "oja-no-error-signal",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "params": {
+  "rate": 0.2
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "kernels": {
+  "oja": {
+   "item": "connection",
+   "do": [
+    {
+     "change_weight": {
+      "by": {
+       "times": [
+        {
+         "param": "rate"
+        },
+        {
+         "plus": [
+          "coactivity",
+          {
+           "neg": {
+            "times": [
+             "weight",
+             {
+              "at": [
+               "dst",
+               "mean_sq"
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "when": {
+    "every": 1
+   },
+   "do": [
+    {
+     "apply": {
+      "kernel": "oja",
+      "over": "existing"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+grow_aligned  mastered 0/5 hidden [65, 70, 67, 70, 65] steps [None, None, None, None, None] core agrees [None, None, None, None, None]
+grow_random   mastered 0/5 hidden [67, 72, 70, 69, 70] steps [None, None, None, None, None] core agrees [None, None, None, None, None]

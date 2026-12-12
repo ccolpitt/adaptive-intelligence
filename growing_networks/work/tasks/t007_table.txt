@@ -1,0 +1,6 @@
+plain_t005     mastered 0/5  mean share 0.712  steps [None, None, None, None, None]  core agrees [None, None, None, None, None]
+plain_long     mastered 0/5  mean share 0.856  steps [None, None, None, None, None]  core agrees [None, None, None, None, None]
+adam_wide      mastered 5/5  mean share 1.000  steps [13550, 9550, 5850, 7300, 7600]  core agrees [True, True, True, True, True]
+adam_64_one    mastered 0/5  mean share 0.980  steps [None, None, None, None, None]  core agrees [None, None, None, None, None]
+adam_32x32     mastered 1/5  mean share 0.997  steps [None, None, None, None, 57300]  core agrees [None, None, None, None, True]
+adam_16x16x16  mastered 0/5  mean share 0.991  steps [None, None, None, None, None]  core agrees [None, None, None, None, None]

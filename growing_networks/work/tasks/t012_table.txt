@@ -1,0 +1,4 @@
+frozen          mastered 0/5 mean share 0.944 shares [0.947, 0.949, 0.944, 0.949, 0.93] steps [None, None, None, None, None] inner steps [300, 125, 150, 150, 300]
+tuned           mastered 0/5 mean share 0.965 shares [0.969, 0.975, 0.957, 0.977, 0.947] steps [None, None, None, None, None] inner steps [300, 125, 150, 150, 300]
+structure_only  mastered 0/5 mean share 0.963 shares [0.947, 0.971, 0.967, 0.959, 0.969] steps [None, None, None, None, None] inner steps [0, 0, 0, 0, 0]
+plain_48        mastered 0/5 mean share 0.963 shares [0.967, 0.951, 0.963, 0.965, 0.969] steps [None, None, None, None, None] inner steps [0, 0, 0, 0, 0]

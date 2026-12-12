@@ -1,0 +1,6 @@
+HBX g000                 abs_saving=0.002 related_mastered=0.360 scratch_mastered=0.360 last_ex=0.694 scratch_ex=0.695
+HBX growth_freeze_read   abs_saving=0.137 related_mastered=0.900 scratch_mastered=0.800 last_ex=0.175 scratch_ex=0.311
+HBX round1_best          abs_saving=0.164 related_mastered=0.920 scratch_mastered=0.760 last_ex=0.118 scratch_ex=0.282
+HBX top0                 abs_saving=0.215 related_mastered=0.720 scratch_mastered=0.540 last_ex=0.332 scratch_ex=0.547
+HBX top10_mean           abs_saving=0.220 related_mastered=0.900 scratch_mastered=0.786 last_ex=0.184 scratch_ex=0.403
+HBX top50_mean           abs_saving=0.257 related_mastered=0.917 scratch_mastered=0.806 last_ex=0.190 scratch_ex=0.446

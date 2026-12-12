@@ -689,6 +689,67 @@ is in AND either (a) transfer saturates at shallow feature reuse — suggesting 
 missing enrichment is input-level sharing — or (b) the ladder adds the first task
 that natively arrives in pixels (Tier 1+).
 
+## Growing networks: the second stream of research (added 2026-12-12)
+
+*The numbered phases above are the plan for the first stream, "learn faster
+each time". This section is the plan for the second, "growing networks". The
+reasons are in `docs/vision.md` section 7. The steps are named for what they
+are, not numbered. They overlap, and all of them start small. A rewrite of the
+whole roadmap in the same plain style is owed.*
+
+**The question.** How can a network take on new tasks by changing its own
+shape and connections, without forgetting what it knows? The result we want is
+a teaching strategy: a small set of rules, written in a formal language over
+ten basic operations, that carries a network up a ladder of tasks.
+
+**The steps.**
+
+- [x] **The network and its basic operations.** A network that can be changed
+      only by adding or removing a node, adding or removing a connection,
+      strengthening or weakening a connection, raising or lowering a bias, and
+      raising or lowering plasticity. `growing_networks/core/network.py`.
+- [x] **Exact scoring.** Every task lists every question; mastery is every
+      question right. The scorer and the tasks are protected files.
+- [x] **First growth result.** Adding a node when learning stalls masters
+      "same" where gradient descent alone cannot (`g000-grow-when-stuck`).
+- [ ] **How tasks are posed.** *We experiment not only with tasks but with how
+      a task is shown to the network.* What computing and logic are, and how
+      true-or-false values, whole numbers and fractions should be presented, is
+      an open question and not a detail. Each way of posing a task is compared
+      on examples needed, network size needed, and whether what was learned
+      extends to cases never taught. Where possible the network is left to
+      find its own way of holding a value.
+- [ ] **The yardstick.** The smallest network known to solve each small task,
+      so that a growth rule can be judged on waste.
+- [ ] **The task ladder.** Copy, not, and, or, same, different; expressions of
+      two to four terms with brackets; adding one, addition, subtraction,
+      multiplication; tasks that need memory; small games against another
+      agent whose rules the teacher makes harder step by step. Some tasks are
+      held back to test rules on.
+- [ ] **The formal language.** Strategies and hypotheses written so that a
+      program runs them and computes the verdict (`docs/formal-language.md`).
+- [ ] **Is the network full?** Tell "no room" from "slow learning", so that a
+      node is added only when room is the problem.
+- [ ] **Where does a skill live?** Find the nodes and connections a task
+      depends on, so that a change for a new task leaves them alone.
+- [ ] **A second skill without losing the first.** The table of what each new
+      skill did to every old one. The baseline to beat is revisiting old
+      tasks.
+- [ ] **Skills that help each other.** Examples needed for a task after
+      related tasks, against starting from nothing.
+- [ ] **Removing what is idle,** and measuring whether a very small network
+      breaks on inputs it was never taught.
+- [ ] **The schedule of tasks.** When to practise which task, how often to
+      revisit, how fast to introduce new ones. Later, a learned description of
+      each task in place of a bare label.
+- [ ] **Brute-force search over rules.** Millions of candidate strategies,
+      scored on sequences of tasks, with the survivors tested on tasks they
+      never saw.
+- [ ] **New operations when tasks demand them:** memory (connections that
+      loop back), and signals that act on a whole region.
+- [ ] **The test that matters.** A rule found here lowers the examples needed
+      for a new task in the first stream, at real size.
+
 ## Not Phases (running throughout)
 
 - League + archive selection pressure (from Phase 0)

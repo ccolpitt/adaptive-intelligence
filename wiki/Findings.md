@@ -1,0 +1,363 @@
+# Findings
+
+The findings of the project so far, stated at the level of "what we now
+believe", each resting on a series of experiments. Positive and negative
+findings are kept with equal care. This page is the source for any write-up.
+
+**How to read an entry.** Each finding has: what we believe; what was done;
+the evidence, with experiment ids that can be looked up in [[Experiments]];
+how sure we are; and what limits it. Terms: [[Glossary]].
+
+**How sure** is one of:
+- **Solid**: several experiments, ten or more runs each, and re-run by the
+  coordinator or by a second agent's independent code.
+- **Fair**: one well-run experiment, or several small ones that agree.
+- **Thin**: few runs, one agent's code only, or a single representation.
+
+**Words.** A *skill* is a family of related tasks; a *task* is one member of
+it; a *question* is one set of inputs. Nearly every finding below is about
+tasks within one skill (true-or-false logic). Findings about different skills
+are B3, B4 and section G. Experiment names keep their original wording.
+
+All work so far was done on 2026-12-12, in three rounds, on tiny networks and
+small games. Nothing here has been shown at large scale.
+
+---
+
+## A. Sharing nodes between tasks
+
+### A1. Positive. When tasks share hidden nodes, the network grows far more slowly than the number of tasks.
+
+**What was done.** One network was taught 8, 16 and 32 random five-input
+tasks (32 questions each), under four ways of teaching, ten runs each.
+
+**Evidence** (`gr023`). Hidden nodes at 8 / 16 / 32 tasks: each task given
+its own nodes, 16 / 32 / 66; freeze old tasks and let new ones read every
+node, 11 / 16 / 19; all tasks taught together, 6 / 8 / 9. Every task was
+kept in every run. Going from 16 to 32 tasks added 34 nodes without sharing
+and 3 with it.
+
+**How sure.** Fair. One agent's code, ten runs, two representations.
+
+**Limits.** The tasks were random, with no relationship between them. With
+only 32 possible questions the curve must flatten eventually whatever the
+rule.
+
+### A2. Positive. A small network can hold more tasks than it has hidden nodes, and a rule exists that finds such a network.
+
+**What was done.** Four chosen tasks were proven, by constructing the
+network, to fit in three hidden nodes. Rules were then tested to see whether
+they reach three.
+
+**Evidence.** Freezing alone: never (0 of 20 runs, `gr009`, `gr012`). A
+"rethink" before adding a node (re-teach all tasks so far together): three
+nodes on 19 of 20 runs with all four tasks kept on 20 of 20 (`gr022`), and
+in any order of the tasks (`gr017`). Teaching all four together from the
+start: three nodes on 20 of 20.
+
+**How sure.** Solid for the result. The coordinator re-ran `gr017`.
+
+**Limits.** One set of four tasks. The network found has 36 connections; the
+proven smallest has 31.
+
+### A3. Negative. Sharing in sequence is still much more expensive than not sharing, and than learning everything together.
+
+**Evidence.** The rethink costs 5.8 times the work of giving each task its
+own node (`gr022`); in round two an earlier version cost up to 121 times
+(`gr016`). Two of every three rethink attempts are wasted. For 32 tasks:
+9 nodes and 36 million connection uses taught together, against 15 to 19
+nodes and 125 to 380 million taught in sequence (`gr023`).
+
+**How sure.** Fair.
+
+**What it means.** The gap between "together" and "in sequence" is the price
+of learning over time. Closing it is the central open problem.
+
+### A4. Mixed. Freezing protects every old task, but it blocks tighter sharing.
+
+**Evidence.** Freezing what old tasks depend on kept every task on 20 of 20
+runs over five and six tasks (`gr008`, `gr013`), 32 tasks (`gr023`) and a
+16-rung ladder (`t014`). But at a fixed network size it holds one task per
+node and refuses the next (`gr009`); it lowered the best schedule's mastery
+from 0.950 to 0.912 (`l016`); and in a game, a new game learned more slowly
+on a frozen body than from nothing (`exp-052`).
+
+**How sure.** Solid that it protects. Fair that it blocks.
+
+**What it means.** Freeze-only cannot be the final rule when tasks are
+unlimited and neurons are not.
+
+---
+
+## B. Tasks helping each other (carry-over)
+
+### B1. Positive. A new task that can be read off an existing node is learned about twenty times faster and needs no new node.
+
+**Evidence.** 5 to 7 steps against 106 to 131 from nothing (`gr006`); 5.3
+against 113.7 across six related pairs (`gr014`). On the ladder, "different"
+after "same" took 11 steps against 207, and the first bracket rung after
+"calc" took 153 against 2,816, both with no new node (`t014`). For numbers,
+finishing "equal" on 0 to 7 after 0 to 5 took 30 steps against 320 (`t004`).
+
+**How sure.** Solid on tiny tasks: three agents, different tasks.
+
+**Limits.** Most of the saving is "the node is already there". About 100 of
+the 113 steps from nothing are spent waiting before a node is added.
+
+### B2. Negative. A new task that needs something the network does not have gets no help at all.
+
+**Evidence.** 105 against 106 steps for unrelated pairs (`gr014`). On the
+ladder, bracket rungs B2 to B4 took 0.8 to 1.1 times the steps they take
+alone (`t014`, and `t009` in round two). At four inputs the search found
+carry-over of about 0.02 (`s100`).
+
+**How sure.** Fair.
+
+**What it means.** Carry-over so far is reuse of a finished part. We have not
+seen a task get easier because the network had learned something *general*.
+A likely cause on the ladder: with one layer of hidden nodes, a new node
+cannot be built on top of an old one ([[Theory notes]], note 3).
+
+### B3. Positive, first of its kind. Carry-over happens between games.
+
+**Evidence.** A network that had learned tic-tac-toe reached 0.95 on a
+related falling-piece game in a median of 5,760 games, against 11,520 from
+nothing; faster on 3 of 3 paired runs (`exp-052`).
+
+**How sure.** Thin. Three runs, one agent's code, a simple learner.
+
+**Limits.** The 60,000 games spent on tic-tac-toe are not counted. The step
+up to Connect Four could not be measured: every run stayed at noise level
+(`exp-053`).
+
+### B4. Negative. One network climbing a ladder of 16 tasks cost more than 16 separate networks.
+
+**Evidence.** All 16 kept on 3 of 3 runs, with 216 hidden nodes against 301
+for separate networks, but 5.6 to 6.5 times the work (`t014`).
+
+**How sure.** Fair. Not yet scored by the protected scorer.
+
+**What it means.** Holding many tasks is shown. Getting cheaper with each
+task is not. See [[The ladder climb]].
+
+---
+
+## C. How the network learns
+
+### C1. Positive. The "stuck with one question wrong" failure was caused by the choice of error, and the standard alternative removes it.
+
+**Evidence.** With squared error, 55.8% of runs mastered a set of 12 small
+tasks and 6 of the 12 were never mastered. With an error whose pull does not
+fade when the output is confidently wrong: 120 of 120, with no added nodes
+(`gr020`). Found a second way, independently, by the search (`s202`).
+
+**How sure.** Solid. Re-run by the coordinator.
+
+**What it means.** This is a known result that we had not applied. Use that
+error by default.
+
+### C2. Positive. Growing a network when learning stalls masters tasks that gradient descent alone cannot, and removing idle parts afterwards reaches the smallest known network.
+
+**Evidence.** "Same" mastered on 10 of 10 runs by growth and 0 of 10 without
+(`g000`). Lined-up new node: exactly one node on 100 of 100 runs (`gr005`).
+Grow then remove: the proven smallest network on 180 of 180 runs (`gr007`).
+
+**How sure.** Solid on true-or-false tasks of two and three inputs.
+
+### C3. Negative. The growth rule did not work in a game.
+
+**Evidence.** In tic-tac-toe, adding units when stalled ended at 0.90 to 0.94
+against 0.98 to 0.99 for a network of fixed size (`exp-051`, `exp-054`). The
+cause was not found.
+
+**How sure.** Thin.
+
+### C4. Positive, with a warning. Small tasks can be learned with no error passed backwards.
+
+**What was done.** Each new hidden node was chosen as the best of 32 random
+ones and never trained; only the output's connections were adjusted.
+
+**Evidence.** 0.989 of tasks mastered on unseen three-input sequences and
+0.992 on four-input ones, at less work than any gradient strategy (6,240
+connection uses against 8,510) (`s200`).
+
+**How sure.** Thin. It exists only in the search agent's fast engine and has
+not been reproduced by other code.
+
+**Warning.** Theory says choosing random nodes should stop working as inputs
+grow ([[Theory notes]], note 4). Untested on brackets or games.
+
+### C5. Positive. One small rule applied at every node kept working when the network doubled in size.
+
+**Evidence.** A per-node rule found on networks of at most 8 hidden nodes
+mastered 0.992 of 12 four-input tasks on networks of up to 16, against 0.817
+for the best whole-network rule; 0.950 against 0.800 on five-input tasks
+(`s201`).
+
+**How sure.** Thin. Small held-back sets; part of the lead may come from a
+second difference between the two rules.
+
+### C6. Negative. Expressions with brackets are far harder than everything below them.
+
+**Evidence.** Plain training never masters them. A per-connection step size
+masters all 486 questions with 128 hidden nodes on 5 of 5 runs (`t007`,
+confirmed by a second agent and the protected scorer in `l017`). The smallest
+size is unknown.
+
+**How sure.** Solid.
+
+---
+
+## D. How the task is shown (representation)
+
+### D1. Positive. Representation changed the result every time it was varied, often several-fold.
+
+**Evidence.** See the tables in [[Representations]]: 19 against 30 hidden
+nodes for 32 tasks (`gr023`); 7 times in the speed of the wall fix
+(`gr020`); 5 times in the games needed for tic-tac-toe (`exp-050`); 5 of 5
+runs against 0 of 5 on the stones game (`t015`).
+
+**How sure.** Solid as a pattern across four agents.
+
+### D2. Positive. Codes centred on zero (+1 and -1) beat 1 and 0.
+
+**Evidence.** As above, and `t001`.
+
+**How sure.** Fair. The reason is understood ([[Theory notes]], note 2).
+
+### D3. Mixed. No single way of showing numbers is best.
+
+**Evidence.** One node holding the size is the only code that carried "equal"
+to numbers never taught (`t004`, `t010`), yet it built the largest ladder
+network (497 against 216 hidden nodes, `t014`) and could not learn the stones
+game from results alone (`t015`).
+
+**How sure.** Fair.
+
+### D4. Negative. A learned description of a task did not let the network pick up a new task.
+
+**Evidence.** Similar tasks ended close together (2.2 answers apart against
+4.1 for random pairs), but finding a new task's description from half its
+answers gave 66% right against 80% for teaching a fresh network (`l010` to
+`l014`). A shared output with a task signal also lost to one output per task,
+45 of 60 against 60 of 60 (`l002`).
+
+**How sure.** Fair.
+
+---
+
+## E. What to practise, and what it costs
+
+### E1. Positive. Going back only to a task that has slipped matches practising everything, at about a fifth of the work.
+
+**Evidence.** Six tasks: 0.950 mastered for 178,000 connection uses, against
+0.950 for 896,000 when everything is practised every step, and 0.617 for
+never going back (`l016`; earlier `l007`, `l013`, `l015`).
+
+**How sure.** Solid for these tasks: 40 paired sequences, tests paid for.
+
+### E2. Positive. Testing is not free, and should be done rarely.
+
+**Evidence.** Counting tests raises the work 1.5 times when looking every 5
+steps and 3.2 times when looking every step. Looking every step buys 2 points
+of mastery for twice the work (`l016`).
+
+### E3. Positive. Scoring on work alone already favours reuse.
+
+**Evidence.** With mastery ranked first and work second, 78% of the best
+strategies let a new task read old nodes, against 50% of random ones. Adding
+a reward per shared node gave about 15% more sharing at the same mastery
+(`s200`).
+
+**How sure.** Fair.
+
+---
+
+## F. Search as a way of finding rules
+
+### F1. Positive. A blind search over strategies found rules that work on tasks it never saw, and rediscovered the hand-written ideas.
+
+**Evidence.** Rules found on two-input tasks held on three-input ones: 65%
+against 44% for the first hand-written rule (`s000`). With carry-over in the
+score, 98% of winners let new tasks read old nodes and 98% used a lined-up
+node (`s100`).
+
+**How sure.** Fair.
+
+### F2. Negative. Search has tied the best hand-written rule, not beaten it.
+
+**Evidence.** 81% against 82% on unseen three-input sequences; 76% against
+85% on four-input ones (`s100`).
+
+### F3. Negative, about method. A search finds whatever the score rewards, and a ranking made on one run is mostly luck.
+
+**Evidence.** Scored without carry-over, every winner kept tasks apart
+(`s000`). Scored on a single sum, the top strategy gave up mastery for
+smallness (`s100`). Agreement between a one-run ranking and a four-run
+ranking was 0.15; after fixing the ranking it was 0.72 (`s200`).
+
+---
+
+## G. Connect Four
+
+### G1. Negative. The best policy is weaker than its headline number.
+
+**Evidence.** 0.705 on the 14 standard openings, which reproduces exactly but
+was the best of 220 tries; 0.600 on 120 openings it was never selected on
+(`exp-029` verdict, and the fresh-openings yardstick). It keeps the game's
+true result in 0.749 of the positions where moves differ; a random player
+keeps 0.32.
+
+**How sure.** Solid.
+
+### G2. Positive. Thinking helps, and training can be made several times faster.
+
+**Evidence.** With a correct search: 0.759, 0.815 and 0.833 at 50, 200 and
+800 positions per move (`exp-030` search budget). A training cycle is 2.6
+times faster with results identical to the last digit, and about twice as
+fast again with three games played at a time (`exp-031`, `exp-035`).
+
+### G3. Negative. From random weights, mastery is days away on this machine.
+
+**Evidence.** Two runs are at about 0.37 after about 5,000 games (`exp-035`,
+`exp-036`). The earlier policy needed 44,000 games for 0.705.
+
+### G4. Negative. Policy-gradient methods did not help.
+
+**Evidence.** PPO reached 0.101 and 0.042 after one core-hour, against 0.114
+for the search-trained recipe, while playing about a hundred times more
+games. The first setups of PPO and A2C collapsed onto one opening. Starting
+the search-trained recipe from PPO's weights gave no head start. Reward
+shaping moved nothing in half an hour (`exp-040` to `exp-042`).
+
+**How sure.** Thin. Two setups, one or two runs each.
+
+### G5. Negative. Three smaller ideas did not pay off.
+
+Random opening moves in self-play: +0.031 against a bar of +0.06,
+inconclusive (`exp-030-random-openings`). Outputs that keep the board's
+shape: +0.006, no gain (`exp-036`). Plain training in games forgets a great
+deal: tic-tac-toe fell from 0.97 to 0.85 after the next game (`exp-052`).
+
+---
+
+## H. Findings about how we work
+
+### H1. Positive. Writing a rule in the formal language catches mistakes.
+
+Rewriting one agent's rules as data exposed an ordering slip that accounted
+for about 84% of the "damage from plain training" reported in round one
+(`gr011`). Running schedules inside the interpreter exposed a fault in the
+language itself (`l018`, fixed in `l019`).
+
+### H2. Negative. Several early headline numbers were overstated and had to be corrected.
+
+Plain training forgets less than first reported (`gr011`). The schedule's
+cost left out its tests (`l016`). The Connect Four champion's score was a
+selected maximum. Each was caught by a later experiment, which is the system
+working, but a reader of an early report would have been misled.
+
+### H3. Negative. Much of the evidence is still thin.
+
+Many results rest on three to ten runs, one representation, and one agent's
+code. The entries above say which.

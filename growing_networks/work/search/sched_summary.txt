@@ -1,0 +1,36 @@
+== network rule grow_big_init: 300 (schedule, cap, reuse) configurations x 180 trials
+cap 50: best all-tasks-mastered 0.667 (mastered share 0.864, examples_norm 0.160, hidden 0.00) with old_mode=0 r=0.1 P=2 reuse=0; mean over all schedules 0.667
+cap 100: best all-tasks-mastered 0.667 (mastered share 0.864, examples_norm 0.148, hidden 0.00) with old_mode=0 r=0.1 P=2 reuse=0; mean over all schedules 0.667
+cap 200: best all-tasks-mastered 0.950 (mastered share 0.978, examples_norm 0.101, hidden 0.35) with old_mode=2 r=1.0 P=2 reuse=0; mean over all schedules 0.900
+cap 400: best all-tasks-mastered 1.000 (mastered share 1.000, examples_norm 0.066, hidden 0.36) with old_mode=3 r=1.0 P=2 reuse=1; mean over all schedules 0.933
+cap 800: best all-tasks-mastered 1.000 (mastered share 1.000, examples_norm 0.033, hidden 0.36) with old_mode=3 r=1.0 P=2 reuse=1; mean over all schedules 0.933
+  old_mode 0: mean all-mastered 0.762, mean examples_norm 0.095
+  old_mode 1: mean all-mastered 0.851, mean examples_norm 0.166
+  old_mode 2: mean all-mastered 0.835, mean examples_norm 0.100
+  old_mode 3: mean all-mastered 0.816, mean examples_norm 0.108
+  old_mode 4: mean all-mastered 0.777, mean examples_norm 0.108
+  revisit one step in 2: mean all-mastered 0.841, examples_norm 0.129
+  revisit one step in 4: mean all-mastered 0.832, examples_norm 0.111
+  revisit one step in 8: mean all-mastered 0.819, examples_norm 0.103
+  revisit one step in 16: mean all-mastered 0.801, examples_norm 0.099
+  revisit one step in 32: mean all-mastered 0.788, examples_norm 0.097
+  reuse hidden nodes for new task=0: mean all-mastered 0.821
+  reuse hidden nodes for new task=1: mean all-mastered 0.819
+== network rule g000: 300 (schedule, cap, reuse) configurations x 180 trials
+cap 50: best all-tasks-mastered 0.667 (mastered share 0.864, examples_norm 0.150, hidden 0.00) with old_mode=0 r=0.1 P=2 reuse=0; mean over all schedules 0.667
+cap 100: best all-tasks-mastered 0.667 (mastered share 0.864, examples_norm 0.143, hidden 0.00) with old_mode=0 r=0.1 P=2 reuse=0; mean over all schedules 0.667
+cap 200: best all-tasks-mastered 0.667 (mastered share 0.864, examples_norm 0.140, hidden 0.00) with old_mode=0 r=0.1 P=2 reuse=0; mean over all schedules 0.667
+cap 400: best all-tasks-mastered 0.811 (mastered share 0.926, examples_norm 0.125, hidden 0.33) with old_mode=2 r=1.0 P=2 reuse=1; mean over all schedules 0.802
+cap 800: best all-tasks-mastered 0.994 (mastered share 0.997, examples_norm 0.084, hidden 0.63) with old_mode=3 r=1.0 P=32 reuse=0; mean over all schedules 0.981
+  old_mode 0: mean all-mastered 0.751, mean examples_norm 0.128
+  old_mode 1: mean all-mastered 0.760, mean examples_norm 0.222
+  old_mode 2: mean all-mastered 0.757, mean examples_norm 0.132
+  old_mode 3: mean all-mastered 0.756, mean examples_norm 0.145
+  old_mode 4: mean all-mastered 0.752, mean examples_norm 0.152
+  revisit one step in 2: mean all-mastered 0.757, examples_norm 0.172
+  revisit one step in 4: mean all-mastered 0.757, examples_norm 0.150
+  revisit one step in 8: mean all-mastered 0.756, examples_norm 0.139
+  revisit one step in 16: mean all-mastered 0.755, examples_norm 0.133
+  revisit one step in 32: mean all-mastered 0.755, examples_norm 0.130
+  reuse hidden nodes for new task=0: mean all-mastered 0.758
+  reuse hidden nodes for new task=1: mean all-mastered 0.755

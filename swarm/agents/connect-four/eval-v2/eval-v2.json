@@ -1,0 +1,34 @@
+{
+  "task_id": "connect4",
+  "version": 2,
+  "ref": "connect4-eval@v2",
+  "success_means": "Beat progressively stronger perfect-play opponents at Connect 4, on openings that no choice about a policy was ever made on. A policy has mastered the task when it wins or draws at least 90% of games against every opponent on the ladder, including one that plays perfectly six moves deep.",
+  "scorer_kind": "exact_opponent",
+  "procedure": {
+    "opponents": "the same six negamax opponents as version 1, depths 1 to 6",
+    "openings": "three groups. STANDARD: the 14 openings of version 1, in version 1's order (reported for continuity; a policy picked by its score here can be flattered). FRESH TWO-MOVE: the 42 two-move openings that are not in version 1, all of them. FRESH THREE-MOVE: 78 three-move openings, drawn once with seed 20261212 from the 343 possible after removing the 158 that the sizing probe looked at, then frozen (harness/tasks/connect4_ladder_v2.py, FRESH_THREE_MOVE). The headline is the fresh groups together: 120 openings.",
+    "seats": "each opening played twice, once with the policy moving first and once second",
+    "games_per_opponent": 240,
+    "games_total": 1440,
+    "games_total_with_standard": 1608,
+    "order": "for each depth one solver object plays every game and keeps its table between games: the standard group first, in version 1's order, then the fresh two-move, then the fresh three-move openings. Order is part of the definition; it makes the standard part equal the version 1 score to the last digit.",
+    "determinism": "policy and opponents are deterministic, so one (opening, seat, depth) is exactly one game. Only more openings add information; replaying a game adds none.",
+    "rule_of_use": "No step that chooses between policies, checkpoints or settings may read the fresh groups (promotion, picking a champion, early stopping, tuning). Reporting a chosen policy's fresh score is the use. If a fresh group is used to choose, it is spent: draw a new group with the next seed in the same way (20261213, 20261214, ...), excluding every opening already used anywhere, and publish it as a new evaluation version."
+  },
+  "scoring": {
+    "per_game": "win = 1, draw = 0.5, loss = 0",
+    "per_opponent": "mean over that opponent's 240 fresh games",
+    "headline": "mean of the six per-opponent scores on the fresh groups, in [0, 1]",
+    "also_reported": "standard score (168 games, same as version 1), fresh two-move score, fresh three-move score, and the score of each fresh opening (for comparing two policies on the same openings)",
+    "frontier_depth": "the shallowest opponent not yet beaten 90% of the time on the fresh groups"
+  },
+  "mastery": {
+    "per_opponent": 0.9,
+    "headline_equivalent": 0.9,
+    "note": "unchanged from version 1: the threshold must hold at every depth"
+  },
+  "inference_rule": "The policy reads the position once and commits to a move. No lookahead, no search, no assistance. Lookahead during training is unrestricted; see learning rules 1 and 2. (Scoring with a search on top is a separate, labelled measurement, never the headline.)",
+  "noise_floor": 0.05,
+  "implemented_by": "harness.tasks.connect4_ladder_v2.FreshOpeningsLadderBenchmark",
+  "notes": "Proposed, not adopted. Version 1 stays the definition for every existing score and for promotion until a person decides otherwise. Reason: the champion's 0.705 on version 1 is the best of 220 tries on 14 fixed openings; on fresh two-move openings it scores 0.659 and on fresh three-move openings 0.556 (sizing probe, 42 and 158 openings), while the solver references move by 0.03 or less. NOISE FLOOR: Measured, not assumed (swarm/agents/connect-four/out/size_v2.json). The per-opening standard deviation of the champion's score is 0.178 (0.146 on two-move, 0.180 on three-move openings) and 14.5% of the variance of a game is the opening (12 games per opening: a design effect of 2.6, which version 1's 0.09 floor, computed as if the 168 games were independent, did not count). With 120 openings the standard deviation of one policy's score from the choice of openings is 0.0154. Two policies compared on the SAME 120 openings differ by less than 0.047 only if it is significant at one-sided 95% with 80% power, provided the policies' per-opening scores correlate at 0.24 or more; the champion and a slightly changed copy of it correlate at 0.76 (then 0.027 is detectable). Two policies with no correlation need 157 openings for 0.05. Version 1's 14 openings detect 0.08 to 0.17."
+}

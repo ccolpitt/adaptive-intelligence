@@ -1,0 +1,226 @@
+{
+ "name": "sequence-reuse-protect-prune",
+ "network": {
+  "layout": "per_task_outputs"
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": {
+         "outputs_of": "current"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "when": {
+    "all": [
+     {
+      "stalled": {
+       "window": 100,
+       "drop": 0.01
+      }
+     },
+     {
+      "not": {
+       "mastered": "current"
+      }
+     },
+     {
+      "<": [
+       {
+        "size": "hidden"
+       },
+       3
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": {
+       "outputs_of": "seen"
+      },
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "not": {
+     "shape_changed": "this_step"
+    }
+   },
+   "do": [
+    {
+     "change_weight": {
+      "on": "existing",
+      "by": {
+       "times": [
+        -0.5,
+        {
+         "slope": {
+          "mix": [
+           [
+            "current",
+            1.0
+           ],
+           [
+            "slipped",
+            0.5
+           ]
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "on": "computing",
+      "by": {
+       "times": [
+        -0.5,
+        {
+         "slope": {
+          "mix": [
+           [
+            "current",
+            1.0
+           ],
+           [
+            "slipped",
+            0.5
+           ]
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "change_plasticity": {
+      "on": "existing",
+      "by": {
+       "times": [
+        -0.5,
+        "plasticity"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias_plasticity": {
+      "on": "computing",
+      "by": {
+       "times": [
+        -0.5,
+        "plasticity"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "remove_node": {
+      "on": {
+       "of": "hidden",
+       "where": [
+        {
+         "breaks": "seen"
+        },
+        "==",
+        0
+       ],
+       "bottom": 1,
+       "by": "age"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "introduce_next_task": {}
+    },
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": {
+         "outputs_of": "newest"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "==": [
+       {
+        "tasks_left": null
+       },
+       0
+      ]
+     },
+     {
+      "mastered": "seen"
+     }
+    ]
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  }
+ ],
+ "version": "0.1",
+ "language": "0.2"
+}

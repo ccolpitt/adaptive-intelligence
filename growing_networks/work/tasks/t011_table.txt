@@ -1,0 +1,6 @@
+built equal magnitude: core score 64/64, hidden 1, connections 5
+built one_more magnitude: core score 64/64, hidden 1, connections 5
+trained 1 hidden, magnitude equal: mastered 0/20, steps [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+trained 1 hidden, one_hot equal: mastered 0/20, steps [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+trained 1 hidden, magnitude one_more: mastered 0/20, steps [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+trained 1 hidden, one_hot one_more: mastered 0/20, steps [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]

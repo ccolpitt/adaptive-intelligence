@@ -1,0 +1,1447 @@
+{
+ "n_searched": 72300,
+ "found_on_top_share_all_mastered_ge_0.9": 0.0050899031811894885,
+ "found_on_share_every_task_every_sequence": 0.0018395573997233748,
+ "names": [
+  "g000",
+  "growth_freeze_read",
+  "aligned_only",
+  "aligned_prune",
+  "freeze_read_prune",
+  "round1_best",
+  "round1_best_plus_read_freeze",
+  "top0",
+  "top1",
+  "top2"
+ ],
+ "sets": {
+  "HB3": {
+   "g000": {
+    "mastered": 0.5771929824561403,
+    "all_share": 0.32631578947368417,
+    "ex": 0.4450760233918129,
+    "hidden": 0.7894736842105263,
+    "hidden_excess": 0.21052631578947367,
+    "conn_ratio": 1.150281765018607,
+    "saving": -0.004513119712531699,
+    "related_last_mastered": 0.6727272727272727,
+    "scratch_last_mastered": 0.7090909090909091,
+    "fitness": 0.454751683097243
+   },
+   "growth_freeze_read": {
+    "mastered": 0.8157894736842104,
+    "all_share": 0.5684210526315789,
+    "ex": 0.22757309941520462,
+    "hidden": 1.7789473684210524,
+    "hidden_excess": 1.094736842105263,
+    "conn_ratio": 1.5844871794871793,
+    "saving": 0.12280771681377142,
+    "related_last_mastered": 0.909090909090909,
+    "scratch_last_mastered": 0.909090909090909,
+    "fitness": 0.7320702014555487
+   },
+   "aligned_only": {
+    "mastered": 0.7543859649122806,
+    "all_share": 0.5263157894736842,
+    "ex": 0.2875497076023391,
+    "hidden": 2.0421052631578944,
+    "hidden_excess": 1.357894736842105,
+    "conn_ratio": 1.5462035333087965,
+    "saving": 0.018876799817641853,
+    "related_last_mastered": 0.909090909090909,
+    "scratch_last_mastered": 0.909090909090909,
+    "fitness": 0.6188939829463274
+   },
+   "aligned_prune": {
+    "mastered": 0.7543859649122806,
+    "all_share": 0.5263157894736842,
+    "ex": 0.28743274853801165,
+    "hidden": 0.42105263157894735,
+    "hidden_excess": 0.15789473684210525,
+    "conn_ratio": 0.713947163947164,
+    "saving": 0.018876799817641853,
+    "related_last_mastered": 0.909090909090909,
+    "scratch_last_mastered": 0.909090909090909,
+    "fitness": 0.6789232227124091
+   },
+   "freeze_read_prune": {
+    "mastered": 0.8052631578947367,
+    "all_share": 0.5684210526315789,
+    "ex": 0.23655555555555555,
+    "hidden": 0.7578947368421053,
+    "hidden_excess": 0.3052631578947368,
+    "conn_ratio": 1.1275641025641026,
+    "saving": 0.12280771681377142,
+    "related_last_mastered": 0.909090909090909,
+    "scratch_last_mastered": 0.909090909090909,
+    "fitness": 0.7587719558415136
+   },
+   "round1_best": {
+    "mastered": 0.7771929824561404,
+    "all_share": 0.5684210526315788,
+    "ex": 0.23156725146198828,
+    "hidden": 0.6947368421052632,
+    "hidden_excess": 0.28421052631578947,
+    "conn_ratio": 1.1141015417331208,
+    "saving": -0.8045896291819814,
+    "related_last_mastered": 0.9272727272727274,
+    "scratch_last_mastered": 0.9272727272727274,
+    "fitness": 0.7192790353708853
+   },
+   "round1_best_plus_read_freeze": {
+    "mastered": 0.7771929824561404,
+    "all_share": 0.5684210526315788,
+    "ex": 0.2320233918128655,
+    "hidden": 0.7052631578947368,
+    "hidden_excess": 0.2947368421052632,
+    "conn_ratio": 1.1183120680489103,
+    "saving": -0.8335244662747133,
+    "related_last_mastered": 0.9272727272727274,
+    "scratch_last_mastered": 0.9272727272727274,
+    "fitness": 0.7185019790938291
+   },
+   "top0": {
+    "mastered": 0.6543859649122806,
+    "all_share": 0.3684210526315789,
+    "ex": 0.3639824561403509,
+    "hidden": 0.29473684210526313,
+    "hidden_excess": 0.0,
+    "conn_ratio": 0.6611916738232527,
+    "saving": 0.5033418603982658,
+    "related_last_mastered": 0.8363636363636363,
+    "scratch_last_mastered": 0.6727272727272726,
+    "fitness": 0.6695853239416344
+   },
+   "top1": {
+    "mastered": 0.6754385964912281,
+    "all_share": 0.3684210526315789,
+    "ex": 0.3698713450292398,
+    "hidden": 0.3263157894736842,
+    "hidden_excess": 0.0,
+    "conn_ratio": 0.9658968224757697,
+    "saving": 0.6281944561308274,
+    "related_last_mastered": 0.8909090909090909,
+    "scratch_last_mastered": 0.6545454545454545,
+    "fitness": 0.7240800532326952
+   },
+   "top2": {
+    "mastered": 0.7017543859649122,
+    "all_share": 0.43157894736842106,
+    "ex": 0.3357076023391813,
+    "hidden": 0.3473684210526316,
+    "hidden_excess": 0.0,
+    "conn_ratio": 0.9753913630229419,
+    "saving": 0.5530102421475613,
+    "related_last_mastered": 0.8909090909090909,
+    "scratch_last_mastered": 0.8909090909090909,
+    "fitness": 0.7421058711346566
+   },
+   "top10_mean": {
+    "mastered": 0.8112280701754386,
+    "all_share": 0.6378947368421052,
+    "ex": 0.2433719298245614,
+    "hidden": 0.7315789473684211,
+    "hidden_excess": 0.22210526315789475,
+    "conn_ratio": 1.0774183126814705,
+    "saving": 0.49207783010338996,
+    "related_last_mastered": 0.9436363636363636,
+    "scratch_last_mastered": 0.8818181818181816,
+    "fitness": 0.8545921547340273
+   },
+   "top50_mean": {
+    "mastered": 0.7965263157894735,
+    "all_share": 0.6033684210526316,
+    "ex": 0.2664904093567252,
+    "hidden": 0.7096842105263159,
+    "hidden_excess": 0.1825263157894737,
+    "conn_ratio": 1.096695174416227,
+    "saving": 0.4869303808491384,
+    "related_last_mastered": 0.9429090909090909,
+    "scratch_last_mastered": 0.9145454545454547,
+    "fitness": 0.8348819679156916
+   },
+   "random_mean": {
+    "mastered": 0.6253070175438595,
+    "all_share": 0.38331578947368417,
+    "ex": 0.5203487134502923,
+    "hidden": 0.38126315789473686,
+    "hidden_excess": 0.15394736842105264,
+    "conn_ratio": 0.885329788778473,
+    "saving": -0.3794737027162221,
+    "related_last_mastered": 0.7349090909090911,
+    "scratch_last_mastered": 0.7350000000000001,
+    "fitness": 0.4339744638424178
+   }
+  },
+  "HB4": {
+   "g000": {
+    "mastered": 0.55,
+    "all_share": 0.35714285714285715,
+    "ex": 0.48773809523809525,
+    "hidden": 1.9142857142857146,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.022650356599499388,
+    "related_last_mastered": 0.75,
+    "scratch_last_mastered": 0.675,
+    "fitness": 0.4315741408160931
+   },
+   "growth_freeze_read": {
+    "mastered": 0.8452380952380951,
+    "all_share": 0.6857142857142857,
+    "ex": 0.23047619047619045,
+    "hidden": 2.3571428571428568,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.09885329676484782,
+    "related_last_mastered": 1.0,
+    "scratch_last_mastered": 1.0,
+    "fitness": 0.8123323718102593
+   },
+   "aligned_only": {
+    "mastered": 0.780952380952381,
+    "all_share": 0.7428571428571429,
+    "ex": 0.29263492063492064,
+    "hidden": 2.1714285714285717,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.09919546614901556,
+    "related_last_mastered": 1.0,
+    "scratch_last_mastered": 1.0,
+    "fitness": 0.7325925173309047
+   },
+   "aligned_prune": {
+    "mastered": 0.780952380952381,
+    "all_share": 0.7428571428571429,
+    "ex": 0.29263492063492064,
+    "hidden": 0.7285714285714285,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.09919546614901556,
+    "related_last_mastered": 1.0,
+    "scratch_last_mastered": 1.0,
+    "fitness": 0.7325925173309047
+   },
+   "freeze_read_prune": {
+    "mastered": 0.8452380952380951,
+    "all_share": 0.6857142857142857,
+    "ex": 0.2312301587301587,
+    "hidden": 1.6857142857142857,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.09885329676484782,
+    "related_last_mastered": 1.0,
+    "scratch_last_mastered": 1.0,
+    "fitness": 0.8121438797467674
+   },
+   "round1_best": {
+    "mastered": 0.7642857142857142,
+    "all_share": 0.5714285714285714,
+    "ex": 0.21814285714285714,
+    "hidden": 1.242857142857143,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.3950603460790884,
+    "related_last_mastered": 0.95,
+    "scratch_last_mastered": 0.85,
+    "fitness": 0.8050237785157254
+   },
+   "round1_best_plus_read_freeze": {
+    "mastered": 0.7619047619047619,
+    "all_share": 0.5857142857142856,
+    "ex": 0.22319047619047622,
+    "hidden": 1.2,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.3950603460790884,
+    "related_last_mastered": 0.95,
+    "scratch_last_mastered": 0.85,
+    "fitness": 0.8013809213728681
+   },
+   "top0": {
+    "mastered": 0.5714285714285714,
+    "all_share": 0.4428571428571429,
+    "ex": 0.4014920634920635,
+    "hidden": 0.22857142857142856,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": -0.34254240462725266,
+    "related_last_mastered": 0.8,
+    "scratch_last_mastered": 0.85,
+    "fitness": 0.4412593735136715
+   },
+   "top1": {
+    "mastered": 0.6523809523809524,
+    "all_share": 0.4428571428571429,
+    "ex": 0.38616666666666666,
+    "hidden": 0.5857142857142857,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": -0.2547397772106196,
+    "related_last_mastered": 0.825,
+    "scratch_last_mastered": 0.85,
+    "fitness": 0.522403683870774
+   },
+   "top2": {
+    "mastered": 0.6976190476190478,
+    "all_share": 0.5571428571428572,
+    "ex": 0.28908730158730156,
+    "hidden": 0.5714285714285714,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.07387597613397176,
+    "related_last_mastered": 1.0,
+    "scratch_last_mastered": 1.0,
+    "fitness": 0.6438162162557152
+   },
+   "top10_mean": {
+    "mastered": 0.7588095238095238,
+    "all_share": 0.6342857142857141,
+    "ex": 0.2834765873015873,
+    "hidden": 1.1099999999999999,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.08543813039539426,
+    "related_last_mastered": 0.9400000000000001,
+    "scratch_last_mastered": 0.9625,
+    "fitness": 0.7180285691011761
+   },
+   "top50_mean": {
+    "mastered": 0.7218095238095239,
+    "all_share": 0.5774285714285714,
+    "ex": 0.30946309523809523,
+    "hidden": 0.9294285714285715,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": 0.12237494064906126,
+    "related_last_mastered": 0.952,
+    "scratch_last_mastered": 0.966,
+    "fitness": 0.6758700723134792
+   },
+   "random_mean": {
+    "mastered": 0.5915119047619048,
+    "all_share": 0.4037857142857143,
+    "ex": 0.5919725,
+    "hidden": 0.5729285714285715,
+    "hidden_excess": NaN,
+    "conn_ratio": NaN,
+    "saving": -0.35062185256654776,
+    "related_last_mastered": 0.75725,
+    "scratch_last_mastered": 0.743625,
+    "fitness": 0.4023146329248156
+   }
+  },
+  "HBX": {
+   "g000": {
+    "mastered": 0.4136363636363637,
+    "all_share": 0.18181818181818182,
+    "ex": 0.6296212121212121,
+    "hidden": 1.818181818181818,
+    "hidden_excess": 1.0909090909090908,
+    "conn_ratio": 1.2949540577999075,
+    "saving": 0.002697594142275639,
+    "related_last_mastered": 0.36,
+    "scratch_last_mastered": 0.36000000000000004,
+    "fitness": 0.20199275076465928
+   },
+   "growth_freeze_read": {
+    "mastered": 0.9318181818181819,
+    "all_share": 0.8181818181818181,
+    "ex": 0.15836363636363635,
+    "hidden": 1.818181818181818,
+    "hidden_excess": 1.0,
+    "conn_ratio": 1.3255284351134151,
+    "saving": 0.4389741662492267,
+    "related_last_mastered": 0.9,
+    "scratch_last_mastered": 0.8,
+    "fitness": 0.9409964601333487
+   },
+   "aligned_only": {
+    "mastered": 0.909090909090909,
+    "all_share": 0.7272727272727273,
+    "ex": 0.2042121212121212,
+    "hidden": 2.5454545454545454,
+    "hidden_excess": 1.7272727272727273,
+    "conn_ratio": 1.3705228456216598,
+    "saving": 0.05264668768523051,
+    "related_last_mastered": 0.8,
+    "scratch_last_mastered": 0.8,
+    "fitness": 0.7822035799612885
+   },
+   "aligned_prune": {
+    "mastered": 0.909090909090909,
+    "all_share": 0.7272727272727273,
+    "ex": 0.2042121212121212,
+    "hidden": 1.6363636363636362,
+    "hidden_excess": 1.0,
+    "conn_ratio": 0.9164975560232478,
+    "saving": 0.05264668768523051,
+    "related_last_mastered": 0.8,
+    "scratch_last_mastered": 0.8,
+    "fitness": 0.8185672163249247
+   },
+   "freeze_read_prune": {
+    "mastered": 0.9318181818181819,
+    "all_share": 0.8181818181818181,
+    "ex": 0.15836363636363635,
+    "hidden": 1.1818181818181819,
+    "hidden_excess": 0.5454545454545454,
+    "conn_ratio": 1.103306212891193,
+    "saving": 0.4389741662492267,
+    "related_last_mastered": 0.9,
+    "scratch_last_mastered": 0.8,
+    "fitness": 0.9637237328606215
+   },
+   "round1_best": {
+    "mastered": 0.840909090909091,
+    "all_share": 0.6545454545454545,
+    "ex": 0.1238030303030303,
+    "hidden": 1.3454545454545452,
+    "hidden_excess": 0.690909090909091,
+    "conn_ratio": 1.1633874031107232,
+    "saving": 0.5798206712938342,
+    "related_last_mastered": 0.9200000000000002,
+    "scratch_last_mastered": 0.76,
+    "fitness": 0.9100709529564555
+   },
+   "round1_best_plus_read_freeze": {
+    "mastered": 0.8545454545454547,
+    "all_share": 0.6727272727272726,
+    "ex": 0.12346969696969697,
+    "hidden": 1.3454545454545452,
+    "hidden_excess": 0.690909090909091,
+    "conn_ratio": 1.164213849391715,
+    "saving": 0.5765593188720274,
+    "related_last_mastered": 0.9200000000000002,
+    "scratch_last_mastered": 0.76,
+    "fitness": 0.9230437050267779
+   },
+   "top0": {
+    "mastered": 0.6454545454545454,
+    "all_share": 0.2909090909090909,
+    "ex": 0.3860606060606061,
+    "hidden": 0.5636363636363636,
+    "hidden_excess": 0.0,
+    "conn_ratio": 0.6932190624483114,
+    "saving": 0.37462197867159175,
+    "related_last_mastered": 0.72,
+    "scratch_last_mastered": 0.54,
+    "fitness": 0.621933517257276
+   },
+   "top1": {
+    "mastered": 0.690909090909091,
+    "all_share": 0.34545454545454546,
+    "ex": 0.3856212121212121,
+    "hidden": 0.6363636363636364,
+    "hidden_excess": 0.05454545454545454,
+    "conn_ratio": 0.9450417500812757,
+    "saving": 0.42151009667089134,
+    "related_last_mastered": 0.76,
+    "scratch_last_mastered": 0.54,
+    "fitness": 0.6728030730266037
+   },
+   "top2": {
+    "mastered": 0.7772727272727272,
+    "all_share": 0.5454545454545454,
+    "ex": 0.2743333333333333,
+    "hidden": 0.6545454545454545,
+    "hidden_excess": 0.03636363636363636,
+    "conn_ratio": 0.9591372505404125,
+    "saving": 0.587470607955588,
+    "related_last_mastered": 0.8800000000000001,
+    "scratch_last_mastered": 0.8,
+    "fitness": 0.836627483526604
+   },
+   "top10_mean": {
+    "mastered": 0.8440909090909091,
+    "all_share": 0.669090909090909,
+    "ex": 0.21486515151515148,
+    "hidden": 1.1090909090909091,
+    "hidden_excess": 0.40545454545454546,
+    "conn_ratio": 1.0568149735639853,
+    "saving": 0.5236493719063036,
+    "related_last_mastered": 0.9000000000000001,
+    "scratch_last_mastered": 0.7860000000000001,
+    "fitness": 0.8901785837535666
+   },
+   "top50_mean": {
+    "mastered": 0.8469090909090908,
+    "all_share": 0.6774545454545453,
+    "ex": 0.2235536363636364,
+    "hidden": 1.0745454545454547,
+    "hidden_excess": 0.36218181818181816,
+    "conn_ratio": 1.06734604429387,
+    "saving": 0.5611485669970369,
+    "related_last_mastered": 0.9168,
+    "scratch_last_mastered": 0.8059999999999998,
+    "fitness": 0.9025263977913232
+   },
+   "random_mean": {
+    "mastered": 0.5545454545454546,
+    "all_share": 0.32509090909090904,
+    "ex": 0.7341229545454546,
+    "hidden": 0.6291818181818182,
+    "hidden_excess": 0.2762727272727273,
+    "conn_ratio": 0.8469750603151789,
+    "saving": -0.6500556649424157,
+    "related_last_mastered": 0.5062,
+    "scratch_last_mastered": 0.5005999999999999,
+    "fitness": 0.3176176479021552
+   }
+  }
+ },
+ "raw": {},
+ "registered_results": {
+  "arms": {
+   "search_best": {
+    "mastered_hb3": [
+     0.6491228070175438,
+     0.6491228070175438,
+     0.6491228070175438,
+     0.6754385964912281,
+     0.6491228070175438
+    ],
+    "saving_hb3": [
+     0.4805302402651198,
+     0.3757396449704141,
+     0.4801324503311257,
+     0.712510356255178,
+     0.46779661016949137
+    ],
+    "mastered_hb4": [
+     0.6666666666666667,
+     0.5595238095238095,
+     0.5119047619047619,
+     0.5952380952380952,
+     0.5238095238095238
+    ],
+    "saving_hb4": [
+     0.07641196013289031,
+     0.0444444444444444,
+     0.02481751824817502,
+     -1.8980044345898,
+     0.03961848862802675
+    ]
+   },
+   "round1_best": {
+    "mastered_hb3": [
+     0.7719298245614035,
+     0.8070175438596491,
+     0.7456140350877193,
+     0.7719298245614035,
+     0.7894736842105263
+    ],
+    "saving_hb3": [
+     0.4827067669172933,
+     -1.7333333333333325,
+     0.8091954022988507,
+     0.7630208333333334,
+     -4.344537815126052
+    ],
+    "mastered_hb4": [
+     0.7261904761904762,
+     0.8333333333333333,
+     0.7142857142857142,
+     0.738095238095238,
+     0.8095238095238094
+    ],
+    "saving_hb4": [
+     0.10732323232323249,
+     0.5495867768595041,
+     0.4512860483242399,
+     0.42987012987012996,
+     0.43723554301833567
+    ]
+   },
+   "growth_freeze_read": {
+    "mastered_hb3": [
+     0.8070175438596491,
+     0.8245614035087718,
+     0.7982456140350876,
+     0.8245614035087718,
+     0.8245614035087718
+    ],
+    "saving_hb3": [
+     0.12857142857142845,
+     0.10721649484536089,
+     0.1198347107438017,
+     0.12603305785123975,
+     0.13238289205702636
+    ],
+    "mastered_hb4": [
+     0.8809523809523808,
+     0.8452380952380951,
+     0.8452380952380951,
+     0.7738095238095237,
+     0.8809523809523808
+    ],
+    "saving_hb4": [
+     0.09514170040485848,
+     -0.35139573070607555,
+     0.31999999999999995,
+     0.25149700598802394,
+     0.17902350813743229
+    ]
+   },
+   "g000": {
+    "mastered_hb3": [
+     0.5964912280701754,
+     0.5526315789473684,
+     0.5789473684210525,
+     0.6052631578947367,
+     0.5526315789473684
+    ],
+    "saving_hb3": [
+     0.02966101694915224,
+     -0.004180602006689016,
+     -0.043290043290042934,
+     -0.013816925734024377,
+     0.00906095551894559
+    ],
+    "mastered_hb4": [
+     0.4880952380952381,
+     0.6071428571428571,
+     0.5357142857142857,
+     0.5,
+     0.619047619047619
+    ],
+    "saving_hb4": [
+     0.0016393442622950616,
+     -0.11648501362397834,
+     0.10546448087431692,
+     0.022963367960634362,
+     0.09966960352422893
+    ]
+   }
+  }
+ },
+ "stage2": {
+  "reps": 4,
+  "candidates": 3000,
+  "best_fresh_fitness": 0.9996968651828418,
+  "median_fresh_fitness_of_candidates": 0.8139060496990477,
+  "best_original_fitness": 1.0447076023391813,
+  "median_original_fitness_of_candidates": 0.8963596491228069,
+  "hand_rules_fresh_fitness": {
+   "g000": 0.6334539645416685,
+   "growth_freeze_read": 0.8393421760891662,
+   "aligned_only": 0.7784566328614875,
+   "aligned_prune": 0.813354293680201,
+   "freeze_read_prune": 0.8475439304751311,
+   "round1_best": 0.8308270298330365
+  },
+  "rank_correlation_original_vs_fresh": 0.1466605967400663
+ },
+ "beats_share_of_random_by_fitness": {
+  "HB3": {
+   "search_best": 0.915,
+   "round1_best": 0.95,
+   "growth_freeze_read": 0.95,
+   "g000": 0.64
+  },
+  "HB4": {
+   "search_best": 0.635,
+   "round1_best": 0.99,
+   "growth_freeze_read": 0.99,
+   "g000": 0.605
+  },
+  "HBX": {
+   "search_best": 0.815,
+   "round1_best": 0.99,
+   "growth_freeze_read": 0.995,
+   "g000": 0.395
+  }
+ },
+ "top_strategies": [
+  {
+   "rate": 2.838801030819089,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.5,
+   "P": 16,
+   "grow_kind": 1,
+   "deep": 1,
+   "tgt_all": 1,
+   "grow_scale": 1.0,
+   "hmax": 1,
+   "win": 100,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 0.0,
+   "prune": 2,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.996548663324979,
+   "description": "gradient step 2.84; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise only the new task; after 100 steps with error not down 0.1%: add a node (max 1, scale 1.0, fed by earlier hidden too, feeds all tasks); freeze plasticity x0 of what a mastered task depends on; unfreeze when stalled; after mastery remove unneeded nodes and up to 6 weakest connections; start aligned; gate 0"
+  },
+  {
+   "rate": 2.7885562291908,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 3,
+   "r": 0.5,
+   "P": 16,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 1,
+   "grow_scale": 0.3,
+   "hmax": 3,
+   "win": 200,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.2,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 1.0063095238095239,
+   "description": "gradient step 2.79; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; revisit old tasks (weight 0.5) one step in 16; after 200 steps with error not down 5.0%: add a node (max 3, scale 0.3, fed by inputs, feeds all tasks); later stalls add the missing connection with the strongest pull; freeze plasticity x0.2 of what a mastered task depends on; after mastery remove hidden nodes nobody needs; start aligned; gate 0"
+  },
+  {
+   "rate": 1.7039845830291325,
+   "init_scale": 0.3,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.5,
+   "P": 32,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 2,
+   "win": 200,
+   "drop": 0.01,
+   "thaw": 0,
+   "freeze_f": 0.5,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 1.0214854727316025,
+   "description": "gradient step 1.70; new outputs start at scale 0.3; new tasks reuse existing hidden nodes; practise only the new task; after 200 steps with error not down 1.0%: add a node (max 2, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.5 of what a mastered task depends on; after mastery remove hidden nodes nobody needs; start aligned; gate 0"
+  },
+  {
+   "rate": 0.6907186973606514,
+   "init_scale": 0.3,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.25,
+   "P": 32,
+   "grow_kind": 1,
+   "deep": 1,
+   "tgt_all": 0,
+   "grow_scale": 0.3,
+   "hmax": 3,
+   "win": 10,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 0.0,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9422441520467835,
+   "description": "gradient step 0.69; new outputs start at scale 0.3; new tasks reuse existing hidden nodes; practise only the new task; after 10 steps with error not down 0.1%: add a node (max 3, scale 0.3, fed by earlier hidden too, feeds only current task); freeze plasticity x0 of what a mastered task depends on; unfreeze when stalled; after mastery remove hidden nodes nobody needs; start aligned; gate 0"
+  },
+  {
+   "rate": 1.370564346189528,
+   "init_scale": 0.1,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.5,
+   "P": 16,
+   "grow_kind": 1,
+   "deep": 1,
+   "tgt_all": 1,
+   "grow_scale": 0.1,
+   "hmax": 3,
+   "win": 200,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 1.0,
+   "prune": 0,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9787651205639671,
+   "description": "gradient step 1.37; new outputs start at scale 0.1; new tasks reuse existing hidden nodes; practise only the new task; after 200 steps with error not down 0.1%: add a node (max 3, scale 0.1, fed by earlier hidden too, feeds all tasks); no freezing; unfreeze when stalled; no pruning; start aligned; gate 0"
+  },
+  {
+   "rate": 0.16503126634658286,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 2,
+   "r": 1.0,
+   "P": 4,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 1,
+   "grow_scale": 0.3,
+   "hmax": 6,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.0,
+   "prune": 0,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9059612573099415,
+   "description": "gradient step 0.17; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise an old task (weight 1.0) only while it has slipped; after 10 steps with error not down 5.0%: add a node (max 6, scale 0.3, fed by inputs, feeds all tasks); freeze plasticity x0 of what a mastered task depends on; unfreeze when stalled; no pruning; start aligned; gate 0"
+  },
+  {
+   "rate": 0.1571735192195852,
+   "init_scale": 0.3,
+   "reuse": 1,
+   "old_mode": 2,
+   "r": 0.25,
+   "P": 4,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 1,
+   "grow_scale": 0.1,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.001,
+   "thaw": 0,
+   "freeze_f": 0.0,
+   "prune": 0,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9696731411862992,
+   "description": "gradient step 0.16; new outputs start at scale 0.3; new tasks reuse existing hidden nodes; practise an old task (weight 0.25) only while it has slipped; after 10 steps with error not down 0.1%: add a node (max 2, scale 0.1, fed by inputs, feeds all tasks); freeze plasticity x0 of what a mastered task depends on; no pruning; start aligned; gate 0"
+  },
+  {
+   "rate": 0.2759560321943572,
+   "init_scale": 0.3,
+   "reuse": 1,
+   "old_mode": 3,
+   "r": 0.1,
+   "P": 32,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 0.1,
+   "hmax": 3,
+   "win": 10,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 0.05,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9321491228070176,
+   "description": "gradient step 0.28; new outputs start at scale 0.3; new tasks reuse existing hidden nodes; revisit old tasks (weight 0.1) one step in 32; after 10 steps with error not down 0.1%: add a node (max 3, scale 0.1, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.05 of what a mastered task depends on; unfreeze when stalled; after mastery remove hidden nodes nobody needs; start aligned; gate 0"
+  },
+  {
+   "rate": 0.13779992802421862,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 2,
+   "r": 0.1,
+   "P": 16,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 0.3,
+   "hmax": 4,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.05,
+   "prune": 2,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9086015519568149,
+   "description": "gradient step 0.14; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise an old task (weight 0.1) only while it has slipped; after 10 steps with error not down 5.0%: add a node (max 4, scale 0.3, fed by inputs, feeds only current task); freeze plasticity x0.05 of what a mastered task depends on; unfreeze when stalled; after mastery remove unneeded nodes and up to 6 weakest connections; start aligned; gate 0"
+  },
+  {
+   "rate": 1.771388082749006,
+   "init_scale": 0.1,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.1,
+   "P": 16,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 0.3,
+   "hmax": 1,
+   "win": 200,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 1.0,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 1,
+   "found_fitness": 0.9803170934091987,
+   "description": "gradient step 1.77; new outputs start at scale 0.1; new tasks reuse existing hidden nodes; practise only the new task; after 200 steps with error not down 0.1%: add a node (max 1, scale 0.3, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; no freezing; unfreeze when stalled; after mastery remove hidden nodes nobody needs; start aligned; gate 1"
+  },
+  {
+   "rate": 0.1719105741857393,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 2,
+   "r": 0.1,
+   "P": 32,
+   "grow_kind": 1,
+   "deep": 1,
+   "tgt_all": 0,
+   "grow_scale": 0.1,
+   "hmax": 6,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 1,
+   "freeze_f": 0.2,
+   "prune": 2,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.925364167995747,
+   "description": "gradient step 0.17; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise an old task (weight 0.1) only while it has slipped; after 10 steps with error not down 5.0%: add a node (max 6, scale 0.1, fed by earlier hidden too, feeds only current task); freeze plasticity x0.2 of what a mastered task depends on; unfreeze when stalled; after mastery remove unneeded nodes and up to 6 weakest connections; start aligned; gate 0"
+  },
+  {
+   "rate": 1.8931280828493986,
+   "init_scale": 0.3,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 1.0,
+   "P": 32,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 0.1,
+   "hmax": 1,
+   "win": 200,
+   "drop": 0.001,
+   "thaw": 0,
+   "freeze_f": 1.0,
+   "prune": 0,
+   "grow_init": 1,
+   "gate": 1,
+   "found_fitness": 0.9639574898785425,
+   "description": "gradient step 1.89; new outputs start at scale 0.3; new tasks reuse existing hidden nodes; practise only the new task; after 200 steps with error not down 0.1%: add a node (max 1, scale 0.1, fed by inputs, feeds only current task); no freezing; no pruning; start aligned; gate 1"
+  },
+  {
+   "rate": 0.13607896368636613,
+   "init_scale": 0.3,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.5,
+   "P": 4,
+   "grow_kind": 1,
+   "deep": 1,
+   "tgt_all": 0,
+   "grow_scale": 0.3,
+   "hmax": 3,
+   "win": 10,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 1.0,
+   "prune": 0,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9717181451280785,
+   "description": "gradient step 0.14; new outputs start at scale 0.3; new tasks reuse existing hidden nodes; practise only the new task; after 10 steps with error not down 0.1%: add a node (max 3, scale 0.3, fed by earlier hidden too, feeds only current task); no freezing; unfreeze when stalled; no pruning; start aligned; gate 0"
+  },
+  {
+   "rate": 1.612459482152036,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.25,
+   "P": 32,
+   "grow_kind": 2,
+   "deep": 1,
+   "tgt_all": 1,
+   "grow_scale": 0.1,
+   "hmax": 3,
+   "win": 200,
+   "drop": 0.01,
+   "thaw": 0,
+   "freeze_f": 1.0,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 1.0027002723704237,
+   "description": "gradient step 1.61; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise only the new task; after 200 steps with error not down 1.0%: add a node (max 3, scale 0.1, fed by earlier hidden too, feeds all tasks); later stalls add the missing connection with the strongest pull; no freezing; after mastery remove hidden nodes nobody needs; start aligned; gate 0"
+  },
+  {
+   "rate": 1.3706284938179967,
+   "init_scale": 0.1,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.25,
+   "P": 2,
+   "grow_kind": 1,
+   "deep": 1,
+   "tgt_all": 1,
+   "grow_scale": 0.1,
+   "hmax": 1,
+   "win": 200,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 0.5,
+   "prune": 0,
+   "grow_init": 1,
+   "gate": 1,
+   "found_fitness": 0.9694572618761517,
+   "description": "gradient step 1.37; new outputs start at scale 0.1; new tasks reuse existing hidden nodes; practise only the new task; after 200 steps with error not down 0.1%: add a node (max 1, scale 0.1, fed by earlier hidden too, feeds all tasks); freeze plasticity x0.5 of what a mastered task depends on; unfreeze when stalled; no pruning; start aligned; gate 1"
+  },
+  {
+   "rate": 0.13532366310156466,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 0.25,
+   "P": 8,
+   "grow_kind": 1,
+   "deep": 1,
+   "tgt_all": 0,
+   "grow_scale": 0.1,
+   "hmax": 2,
+   "win": 10,
+   "drop": 0.05,
+   "thaw": 0,
+   "freeze_f": 0.05,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.8929420445768508,
+   "description": "gradient step 0.14; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; practise only the new task; after 10 steps with error not down 5.0%: add a node (max 2, scale 0.1, fed by earlier hidden too, feeds only current task); freeze plasticity x0.05 of what a mastered task depends on; after mastery remove hidden nodes nobody needs; start aligned; gate 0"
+  },
+  {
+   "rate": 1.1607480676763526,
+   "init_scale": 0.1,
+   "reuse": 1,
+   "old_mode": 0,
+   "r": 1.0,
+   "P": 8,
+   "grow_kind": 2,
+   "deep": 0,
+   "tgt_all": 0,
+   "grow_scale": 1.0,
+   "hmax": 4,
+   "win": 200,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 1.0,
+   "prune": 1,
+   "grow_init": 0,
+   "gate": 0,
+   "found_fitness": 0.9506146277856805,
+   "description": "gradient step 1.16; new outputs start at scale 0.1; new tasks reuse existing hidden nodes; practise only the new task; after 200 steps with error not down 0.1%: add a node (max 4, scale 1.0, fed by inputs, feeds only current task); later stalls add the missing connection with the strongest pull; no freezing; unfreeze when stalled; after mastery remove hidden nodes nobody needs; start random; gate 0"
+  },
+  {
+   "rate": 1.4381816107191887,
+   "init_scale": 0.05,
+   "reuse": 1,
+   "old_mode": 3,
+   "r": 0.25,
+   "P": 16,
+   "grow_kind": 1,
+   "deep": 1,
+   "tgt_all": 1,
+   "grow_scale": 0.1,
+   "hmax": 6,
+   "win": 200,
+   "drop": 0.001,
+   "thaw": 0,
+   "freeze_f": 1.0,
+   "prune": 0,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9783020908435472,
+   "description": "gradient step 1.44; new outputs start at scale 0.05; new tasks reuse existing hidden nodes; revisit old tasks (weight 0.25) one step in 16; after 200 steps with error not down 0.1%: add a node (max 6, scale 0.1, fed by earlier hidden too, feeds all tasks); no freezing; no pruning; start aligned; gate 0"
+  },
+  {
+   "rate": 0.22776585880152372,
+   "init_scale": 0.3,
+   "reuse": 1,
+   "old_mode": 4,
+   "r": 0.1,
+   "P": 32,
+   "grow_kind": 2,
+   "deep": 1,
+   "tgt_all": 0,
+   "grow_scale": 0.1,
+   "hmax": 6,
+   "win": 10,
+   "drop": 0.001,
+   "thaw": 1,
+   "freeze_f": 0.2,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 0.9235462052567316,
+   "description": "gradient step 0.23; new outputs start at scale 0.3; new tasks reuse existing hidden nodes; practise whichever task currently scores lowest; after 10 steps with error not down 0.1%: add a node (max 6, scale 0.1, fed by earlier hidden too, feeds only current task); later stalls add the missing connection with the strongest pull; freeze plasticity x0.2 of what a mastered task depends on; unfreeze when stalled; after mastery remove hidden nodes nobody needs; start aligned; gate 0"
+  },
+  {
+   "rate": 1.9343535341010956,
+   "init_scale": 0.3,
+   "reuse": 1,
+   "old_mode": 3,
+   "r": 0.1,
+   "P": 16,
+   "grow_kind": 1,
+   "deep": 0,
+   "tgt_all": 1,
+   "grow_scale": 0.3,
+   "hmax": 1,
+   "win": 200,
+   "drop": 0.01,
+   "thaw": 1,
+   "freeze_f": 1.0,
+   "prune": 1,
+   "grow_init": 1,
+   "gate": 0,
+   "found_fitness": 1.0050135201573254,
+   "description": "gradient step 1.93; new outputs start at scale 0.3; new tasks reuse existing hidden nodes; revisit old tasks (weight 0.1) one step in 16; after 200 steps with error not down 1.0%: add a node (max 1, scale 0.3, fed by inputs, feeds all tasks); no freezing; unfreeze when stalled; after mastery remove hidden nodes nobody needs; start aligned; gate 0"
+  }
+ ],
+ "common_top_vs_all": {
+  "init_scale": {
+   "0.05": [
+    0.28,
+    0.2511479944674965
+   ],
+   "0.1": [
+    0.22,
+    0.2481466113416321
+   ],
+   "0.3": [
+    0.5,
+    0.25065006915629323
+   ],
+   "1.0": [
+    0.0,
+    0.25005532503457817
+   ]
+  },
+  "reuse": {
+   "0": [
+    0.02,
+    0.49936376210235134
+   ],
+   "1": [
+    0.98,
+    0.5006362378976487
+   ]
+  },
+  "old_mode": {
+   "0": [
+    0.54,
+    0.20167358229598895
+   ],
+   "1": [
+    0.0,
+    0.19796680497925312
+   ],
+   "2": [
+    0.14,
+    0.1995850622406639
+   ],
+   "3": [
+    0.2,
+    0.20001383125864453
+   ],
+   "4": [
+    0.12,
+    0.20076071922544952
+   ]
+  },
+  "r": {
+   "0.1": [
+    0.28,
+    0.2502627939142462
+   ],
+   "0.25": [
+    0.28,
+    0.24854771784232366
+   ],
+   "0.5": [
+    0.22,
+    0.25232365145228214
+   ],
+   "1.0": [
+    0.22,
+    0.248865836791148
+   ]
+  },
+  "P": {
+   "2": [
+    0.1,
+    0.20020746887966806
+   ],
+   "4": [
+    0.2,
+    0.1986030428769018
+   ],
+   "8": [
+    0.14,
+    0.1986721991701245
+   ],
+   "16": [
+    0.24,
+    0.19997233748271093
+   ],
+   "32": [
+    0.32,
+    0.20254495159059474
+   ]
+  },
+  "grow_kind": {
+   "0": [
+    0.0,
+    0.3358921161825726
+   ],
+   "1": [
+    0.66,
+    0.3318533886583679
+   ],
+   "2": [
+    0.34,
+    0.33225449515905947
+   ]
+  },
+  "deep": {
+   "0": [
+    0.48,
+    0.49982019363762104
+   ],
+   "1": [
+    0.52,
+    0.500179806362379
+   ]
+  },
+  "tgt_all": {
+   "0": [
+    0.48,
+    0.4966804979253112
+   ],
+   "1": [
+    0.52,
+    0.5033195020746888
+   ]
+  },
+  "grow_scale": {
+   "0.1": [
+    0.34,
+    0.33351313969571234
+   ],
+   "0.3": [
+    0.34,
+    0.33424619640387276
+   ],
+   "1.0": [
+    0.32,
+    0.33224066390041496
+   ]
+  },
+  "hmax": {
+   "1": [
+    0.2,
+    0.201134163208852
+   ],
+   "2": [
+    0.14,
+    0.20080221300138312
+   ],
+   "3": [
+    0.22,
+    0.1978423236514523
+   ],
+   "4": [
+    0.26,
+    0.20073305670816044
+   ],
+   "6": [
+    0.18,
+    0.19948824343015215
+   ]
+  },
+  "win": {
+   "10": [
+    0.34,
+    0.16590594744121714
+   ],
+   "20": [
+    0.1,
+    0.16763485477178422
+   ],
+   "50": [
+    0.0,
+    0.16594744121715077
+   ],
+   "100": [
+    0.02,
+    0.1668741355463347
+   ],
+   "200": [
+    0.54,
+    0.1658782849239281
+   ],
+   "400": [
+    0.0,
+    0.16775933609958507
+   ]
+  },
+  "drop": {
+   "0.001": [
+    0.54,
+    0.33387275242047026
+   ],
+   "0.01": [
+    0.2,
+    0.3333471645919779
+   ],
+   "0.05": [
+    0.26,
+    0.33278008298755185
+   ]
+  },
+  "thaw": {
+   "0": [
+    0.48,
+    0.5010373443983402
+   ],
+   "1": [
+    0.52,
+    0.49896265560165975
+   ]
+  },
+  "freeze_f": {
+   "1.0": [
+    0.36,
+    0.20005532503457815
+   ],
+   "0.5": [
+    0.18,
+    0.19939142461964038
+   ],
+   "0.2": [
+    0.18,
+    0.199432918395574
+   ],
+   "0.05": [
+    0.1,
+    0.20272475795297373
+   ],
+   "0.0": [
+    0.18,
+    0.19839557399723376
+   ]
+  },
+  "prune": {
+   "0": [
+    0.34,
+    0.3338450899031812
+   ],
+   "1": [
+    0.56,
+    0.3338865836791148
+   ],
+   "2": [
+    0.1,
+    0.332268326417704
+   ]
+  },
+  "grow_init": {
+   "0": [
+    0.02,
+    0.49856154910096817
+   ],
+   "1": [
+    0.98,
+    0.5014384508990318
+   ]
+  },
+  "gate": {
+   "0": [
+    0.78,
+    0.4992116182572614
+   ],
+   "1": [
+    0.22,
+    0.5007883817427385
+   ]
+  }
+ },
+ "core_rescore": [
+  {
+   "strategy": "search_best",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "growth_freeze_read",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "round1_best",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "g000",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "top1",
+   "trials": 19,
+   "core_agrees": 19
+  },
+  {
+   "strategy": "top2",
+   "trials": 19,
+   "core_agrees": 19
+  }
+ ],
+ "node_sharing_HB3_rep0": {
+  "search_best": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 2,
+   "trials": 19
+  },
+  "growth_freeze_read": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 11,
+   "trials": 19
+  },
+  "round1_best": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 7,
+   "trials": 19
+  },
+  "top1": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 7,
+   "trials": 19
+  },
+  "top2": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 8,
+   "trials": 19
+  },
+  "top3": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 10,
+   "trials": 19
+  },
+  "top4": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 8,
+   "trials": 19
+  },
+  "top5": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 11,
+   "trials": 19
+  },
+  "top6": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 10,
+   "trials": 19
+  },
+  "top7": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 10,
+   "trials": 19
+  },
+  "top8": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 10,
+   "trials": 19
+  },
+  "top9": {
+   "trials_with_a_hidden_node_feeding_two_or_more_tasks": 6,
+   "trials": 19
+  }
+ }
+}

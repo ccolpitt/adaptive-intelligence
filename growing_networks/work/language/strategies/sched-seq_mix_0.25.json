@@ -1,0 +1,270 @@
+{
+ "language": "0.4",
+ "name": "seq_mix_0.25",
+ "network": {
+  "layout": "per_task_outputs",
+  "hidden_squash": "tanh"
+ },
+ "watch": "seen",
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": {
+         "outputs_of": "newest"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "kernels": {
+  "gd0_c": {
+   "item": "connection",
+   "do": [
+    {
+     "change_weight": {
+      "by": {
+       "times": [
+        -0.5,
+        {
+         "slope": {
+          "mix": [
+           [
+            "old",
+            0.25
+           ],
+           [
+            "newest",
+            1.0
+           ]
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "gd0_n": {
+   "item": "node",
+   "do": [
+    {
+     "change_bias": {
+      "by": {
+       "times": [
+        -0.5,
+        {
+         "slope": {
+          "mix": [
+           [
+            "old",
+            0.25
+           ],
+           [
+            "newest",
+            1.0
+           ]
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "when": {
+    "all": [
+     {
+      "==": [
+       {
+        "tasks_left": 0
+       },
+       0
+      ]
+     },
+     {
+      "mastered": "seen"
+     }
+    ]
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "==": [
+       {
+        "tasks_left": 0
+       },
+       0
+      ]
+     },
+     {
+      ">=": [
+       {
+        "steps_on_task": 0
+       },
+       600
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "stop": "tail"
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      ">": [
+       {
+        "tasks_left": 0
+       },
+       0
+      ]
+     },
+     {
+      "any": [
+       {
+        "mastered": "newest"
+       },
+       {
+        ">=": [
+         {
+          "steps_on_task": 0
+         },
+         400
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "introduce_next_task": {}
+    },
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": {
+         "union": [
+          "inputs",
+          "hidden"
+         ]
+        },
+        "to": {
+         "outputs_of": "newest"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.3
+      }
+     }
+    },
+    {
+     "again": true
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "stalled": {
+       "window": 51,
+       "drop": 0.01
+      }
+     },
+     {
+      "not": {
+       "mastered": "seen"
+      }
+     },
+     {
+      "<": [
+       {
+        "size": "hidden"
+       },
+       6
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    },
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "newest_hidden",
+        "to": {
+         "outputs_of": "highest_error"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    },
+    {
+     "again": true
+    }
+   ]
+  },
+  {
+   "when": "always",
+   "do": [
+    {
+     "apply": {
+      "kernel": "gd0_c",
+      "over": "existing"
+     }
+    },
+    {
+     "apply": {
+      "kernel": "gd0_n",
+      "over": "computing"
+     }
+    },
+    {
+     "end_step": true
+    }
+   ]
+  }
+ ]
+}

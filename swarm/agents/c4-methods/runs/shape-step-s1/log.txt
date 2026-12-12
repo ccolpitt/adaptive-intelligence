@@ -1,0 +1,34 @@
+it 20 games 1280 cpu 0.016h samples 905 vs_pool_win 19/32 {'pl': 0.045, 'vl': 0.4488, 'ent': 1.463}
+it 40 games 2560 cpu 0.029h samples 809 vs_pool_win 27/37 {'pl': -0.123, 'vl': 0.5934, 'ent': 1.103}
+it 60 games 3840 cpu 0.043h samples 805 vs_pool_win 25/33 {'pl': -0.0606, 'vl': 0.5257, 'ent': 1.133}
+it 80 games 5120 cpu 0.059h samples 940 vs_pool_win 18/26 {'pl': -0.0486, 'vl': 0.4972, 'ent': 1.068}
+it 100 games 6400 cpu 0.073h samples 930 vs_pool_win 26/31 {'pl': -0.1184, 'vl': 0.4567, 'ent': 1.011}
+it 120 games 7680 cpu 0.088h samples 861 vs_pool_win 24/38 {'pl': 0.0619, 'vl': 0.4845, 'ent': 1.065}
+it 140 games 8960 cpu 0.103h samples 793 vs_pool_win 25/27 {'pl': 0.0647, 'vl': 0.4331, 'ent': 0.978}
+it 160 games 10240 cpu 0.117h samples 967 vs_pool_win 15/27 {'pl': 0.0606, 'vl': 0.5629, 'ent': 0.942}
+it 180 games 11520 cpu 0.133h samples 908 vs_pool_win 29/32 {'pl': -0.0872, 'vl': 0.4356, 'ent': 0.873}
+it 200 games 12800 cpu 0.148h samples 892 vs_pool_win 19/31 {'pl': 0.0582, 'vl': 0.4594, 'ent': 0.874}
+it 220 games 14080 cpu 0.163h samples 841 vs_pool_win 24/31 {'pl': -0.0978, 'vl': 0.5117, 'ent': 0.904}
+it 240 games 15360 cpu 0.179h samples 877 vs_pool_win 25/36 {'pl': -0.0189, 'vl': 0.3689, 'ent': 0.876}
+it 260 games 16640 cpu 0.195h samples 930 vs_pool_win 25/34 {'pl': -0.0052, 'vl': 0.4839, 'ent': 0.929}
+it 280 games 17920 cpu 0.212h samples 989 vs_pool_win 21/28 {'pl': -0.0723, 'vl': 0.5105, 'ent': 0.958}
+it 300 games 19200 cpu 0.228h samples 1006 vs_pool_win 18/30 {'pl': 0.0036, 'vl': 0.4251, 'ent': 1.069}
+it 320 games 20480 cpu 0.242h samples 954 vs_pool_win 21/30 {'pl': -0.085, 'vl': 0.5696, 'ent': 1.079}
+SCORE {"mark": 0.25, "standard": 0.03571428571428571, "fresh": 0.04305555555555556, "take_rate": 0.3670963781461019, "block_rate": 0.4342218400687876}
+it 340 games 21760 cpu 0.256h samples 855 vs_pool_win 28/35 {'pl': 0.0285, 'vl': 0.4583, 'ent': 0.985}
+it 360 games 23040 cpu 0.272h samples 951 vs_pool_win 20/32 {'pl': 0.0407, 'vl': 0.4779, 'ent': 0.989}
+it 380 games 24320 cpu 0.287h samples 868 vs_pool_win 32/35 {'pl': 0.0285, 'vl': 0.4341, 'ent': 1.038}
+it 400 games 25600 cpu 0.302h samples 951 vs_pool_win 21/30 {'pl': 0.074, 'vl': 0.4638, 'ent': 0.904}
+it 420 games 26880 cpu 0.318h samples 920 vs_pool_win 21/32 {'pl': 0.0083, 'vl': 0.5119, 'ent': 1.074}
+it 440 games 28160 cpu 0.333h samples 964 vs_pool_win 15/25 {'pl': -0.0601, 'vl': 0.4395, 'ent': 0.899}
+it 460 games 29440 cpu 0.348h samples 914 vs_pool_win 23/31 {'pl': -0.0887, 'vl': 0.5298, 'ent': 0.875}
+it 480 games 30720 cpu 0.364h samples 956 vs_pool_win 14/29 {'pl': -0.0854, 'vl': 0.5042, 'ent': 0.912}
+it 500 games 32000 cpu 0.379h samples 953 vs_pool_win 20/34 {'pl': -0.0529, 'vl': 0.5148, 'ent': 0.925}
+it 520 games 33280 cpu 0.395h samples 961 vs_pool_win 20/34 {'pl': -0.0931, 'vl': 0.4036, 'ent': 1.006}
+it 540 games 34560 cpu 0.411h samples 1014 vs_pool_win 22/29 {'pl': -0.1992, 'vl': 0.4245, 'ent': 0.919}
+it 560 games 35840 cpu 0.427h samples 1040 vs_pool_win 15/24 {'pl': -0.1048, 'vl': 0.5239, 'ent': 0.884}
+it 580 games 37120 cpu 0.443h samples 921 vs_pool_win 18/34 {'pl': -0.1661, 'vl': 0.5078, 'ent': 0.939}
+it 600 games 38400 cpu 0.459h samples 1042 vs_pool_win 19/30 {'pl': 0.1557, 'vl': 0.3266, 'ent': 1.016}
+it 620 games 39680 cpu 0.475h samples 899 vs_pool_win 21/34 {'pl': -0.0956, 'vl': 0.3922, 'ent': 0.907}
+it 640 games 40960 cpu 0.490h samples 861 vs_pool_win 25/33 {'pl': -0.1661, 'vl': 0.4423, 'ent': 0.885}
+SCORE {"mark": 0.5, "standard": 0.03571428571428571, "fresh": 0.036805555555555564, "take_rate": 0.42234499693063227, "block_rate": 0.49097162510748066}

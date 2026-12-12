@@ -1,0 +1,242 @@
+{
+ "3": {
+  "name": "nor(a,b)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "5": {
+  "name": "nor(a,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "10": {
+  "name": "!a&b(a,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "12": {
+  "name": "!a&b(a,b)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "15": {
+  "name": "not a",
+  "mastered": 1.0,
+  "steps": 1.0,
+  "hidden": 0.0
+ },
+ "17": {
+  "name": "nor(b,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "34": {
+  "name": "!a&b(b,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "48": {
+  "name": "a&!b(a,b)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "51": {
+  "name": "not b",
+  "mastered": 1.0,
+  "steps": 1.0,
+  "hidden": 0.0
+ },
+ "60": {
+  "name": "xor(a,b)",
+  "mastered": 0.9,
+  "steps": 163.5,
+  "hidden": 2.0
+ },
+ "63": {
+  "name": "nand(a,b)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "68": {
+  "name": "a&!b(b,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "80": {
+  "name": "a&!b(a,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "85": {
+  "name": "not c",
+  "mastered": 1.0,
+  "steps": 1.0,
+  "hidden": 0.0
+ },
+ "90": {
+  "name": "xor(a,c)",
+  "mastered": 0.8,
+  "steps": 121.0,
+  "hidden": 2.2
+ },
+ "95": {
+  "name": "nand(a,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "102": {
+  "name": "xor(b,c)",
+  "mastered": 1.0,
+  "steps": 102.5,
+  "hidden": 1.4
+ },
+ "119": {
+  "name": "nand(b,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "136": {
+  "name": "and(b,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "150": {
+  "name": "parity3",
+  "mastered": 1.0,
+  "steps": 68.5,
+  "hidden": 1.0
+ },
+ "153": {
+  "name": "same(b,c)",
+  "mastered": 1.0,
+  "steps": 102.5,
+  "hidden": 1.4
+ },
+ "160": {
+  "name": "and(a,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "165": {
+  "name": "same(a,c)",
+  "mastered": 0.8,
+  "steps": 121.0,
+  "hidden": 2.2
+ },
+ "168": {
+  "name": "(a|b)&c",
+  "mastered": 1.0,
+  "steps": 3.0,
+  "hidden": 0.0
+ },
+ "170": {
+  "name": "copy c",
+  "mastered": 1.0,
+  "steps": 1.0,
+  "hidden": 0.0
+ },
+ "175": {
+  "name": "!a|b(a,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "187": {
+  "name": "!a|b(b,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "192": {
+  "name": "and(a,b)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "195": {
+  "name": "same(a,b)",
+  "mastered": 0.9,
+  "steps": 163.5,
+  "hidden": 2.0
+ },
+ "204": {
+  "name": "copy b",
+  "mastered": 1.0,
+  "steps": 1.0,
+  "hidden": 0.0
+ },
+ "207": {
+  "name": "!a|b(a,b)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "221": {
+  "name": "a|!b(b,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "232": {
+  "name": "majority3",
+  "mastered": 1.0,
+  "steps": 1.0,
+  "hidden": 0.0
+ },
+ "234": {
+  "name": "(a&b)|c",
+  "mastered": 1.0,
+  "steps": 3.0,
+  "hidden": 0.0
+ },
+ "238": {
+  "name": "or(b,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "240": {
+  "name": "copy a",
+  "mastered": 1.0,
+  "steps": 1.0,
+  "hidden": 0.0
+ },
+ "243": {
+  "name": "a|!b(a,b)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "245": {
+  "name": "a|!b(a,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "250": {
+  "name": "or(a,c)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ },
+ "252": {
+  "name": "or(a,b)",
+  "mastered": 1.0,
+  "steps": 2.0,
+  "hidden": 0.0
+ }
+}

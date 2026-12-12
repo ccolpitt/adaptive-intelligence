@@ -1,0 +1,4 @@
+275c931c55639d8e0bb63e8266082727100534b08981058642b6f30116ce85cf  growing_networks/core/evaluator.py
+cef98b58fd3024959adcf3ee17f928754e39a04a8c71a9281eb96ef90b153590  growing_networks/core/tasks.py
+55fad9d410260f62fd072a846a1756cc58971b4fe9a7b134284d45a170c6d689  store/tasks/connect4/evaluations/eval-v1.json
+ea19f8ebea9074b814ad4a65dfed8d516a3f652cd352855396d7f011fe47c511  store/tasks/connect4/task.json

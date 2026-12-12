@@ -1,0 +1,38 @@
+{
+ "2:6": {
+  "one_hidden_connections": 5,
+  "two_hidden_connections": 6
+ },
+ "3:6": {
+  "one_hidden_connections": 6,
+  "two_hidden_connections": 7
+ },
+ "3:22": {
+  "one_hidden_connections": 7,
+  "two_hidden_connections": 8
+ },
+ "3:24": {
+  "one_hidden_connections": 7,
+  "two_hidden_connections": 8
+ },
+ "3:25": {
+  "one_hidden_connections": 6,
+  "two_hidden_connections": 7
+ },
+ "3:27": {
+  "one_hidden_connections": 5,
+  "two_hidden_connections": 6
+ },
+ "3:30": {
+  "one_hidden_connections": 7,
+  "two_hidden_connections": 7
+ },
+ "3:60": {
+  "one_hidden_connections": 5,
+  "two_hidden_connections": 6
+ },
+ "3:105": {
+  "one_hidden_connections": 7,
+  "two_hidden_connections": 8
+ }
+}

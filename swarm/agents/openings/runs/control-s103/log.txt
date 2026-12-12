@@ -1,0 +1,64 @@
+[ri-control-s103] starting point ri-control-s103-pol-00000: score 0.006
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 37% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle   0  games   200 (total    200)  score 0.012  vs champion 0.88  PROMOTED  vs random 87%  (18.4 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 31% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle   1  games   200 (total    400)  score 0.071  vs champion 0.56  PROMOTED  vs random 88%  (21.1 min)
+[ri-control-s103] cycle   2  games   200 (total    600)  score 0.146  vs champion 0.48  parity  vs random 89%  (15.1 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 36% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle   3  games   200 (total    800)  score 0.128  vs champion 0.64  rejected  vs random 95%  (15.6 min)
+[ri-control-s103] cycle   4  games   200 (total   1000)  score 0.158  vs champion 0.66  rejected  vs random 97%  (19.0 min)
+[ri-control-s103] cycle   5  games   200 (total   1200)  score 0.143  vs champion 0.67  PROMOTED  vs random 96%  (19.1 min)
+[ri-control-s103] cycle   6  games   200 (total   1400)  score 0.188  vs champion 0.49  parity  vs random 99%  (22.0 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 48% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle   7  games   200 (total   1600)  score 0.167  vs champion 0.60  PROMOTED  vs random 94%  (23.1 min)
+[ri-control-s103] cycle   8  games   200 (total   1800)  score 0.176  vs champion 0.51  parity  vs random 97%  (20.8 min)
+[ri-control-s103] cycle   9  games   200 (total   2000)  score 0.256  vs champion 0.56  rejected  vs random 97%  (22.6 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 34% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle  10  games   200 (total   2200)  score 0.232  vs champion 0.71  rejected  vs random 96%  (25.5 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 48% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle  11  games   200 (total   2400)  score 0.235  vs champion 0.64  PROMOTED  vs random 97%  (26.0 min)
+[ri-control-s103] cycle  12  games   200 (total   2600)  score 0.259  vs champion 0.59  PROMOTED  vs random 98%  (26.4 min)
+[ri-control-s103] cycle  13  games   200 (total   2800)  score 0.378  vs champion 0.62  PROMOTED  vs random 99%  (25.2 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 39% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle  14  games   200 (total   3000)  score 0.366  vs champion 0.61  rejected  vs random 96%  (25.3 min)
+[ri-control-s103] cycle  15  games   200 (total   3200)  score 0.357  vs champion 0.56  rejected  vs random 99%  (25.4 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 49% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle  16  games   200 (total   3400)  score 0.423  vs champion 0.70  PROMOTED  vs random 99%  (24.8 min)
+SANITY: results need explaining.
+[INCONSISTENT] a policy trained with lookahead takes an immediate win
+    expected: a search of 200 positions always sees a win available one move away, and the policy is trained toward what the search concluded, so missing half of them means what the search found is not reaching the weights
+    observed: took an available win 37% of the time
+    look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
+[ri-control-s103] cycle  17  games   200 (total   3600)  score 0.384  vs champion 0.46  rejected  vs random 96%  (31.9 min)

@@ -1,0 +1,166 @@
+{
+ "language": "0.4",
+ "name": "momentum",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "params": {
+  "rate": 0.1
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "memory": {
+  "m": {
+   "on": "connection"
+  },
+  "mb": {
+   "on": "node"
+  }
+ },
+ "kernels": {
+  "mom_connection": {
+   "item": "connection",
+   "do": [
+    {
+     "remember": {
+      "name": "m",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          0.9,
+          {
+           "memory": "m"
+          }
+         ]
+        },
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_weight": {
+      "by": {
+       "times": [
+        {
+         "neg": {
+          "param": "rate"
+         }
+        },
+        {
+         "memory": "m"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "mom_node": {
+   "item": "node",
+   "do": [
+    {
+     "remember": {
+      "name": "mb",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          0.9,
+          {
+           "memory": "mb"
+          }
+         ]
+        },
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "by": {
+       "times": [
+        {
+         "neg": {
+          "param": "rate"
+         }
+        },
+        {
+         "memory": "mb"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "apply": {
+      "kernel": "mom_connection",
+      "over": "existing"
+     }
+    },
+    {
+     "apply": {
+      "kernel": "mom_node",
+      "over": "computing"
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  }
+ ]
+}

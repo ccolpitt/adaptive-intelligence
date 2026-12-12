@@ -1,0 +1,6 @@
+equal    gd_h32    mastered 5/5 first [2150, 1640, 2490, 1620, 2060] held-back at first [0.89, 0.89, 0.86, 0.89, 0.86] final [1.0, 1.0, 1.0, 1.0, 1.0]
+equal    gd_h8     mastered 5/5 first [3970, 2250, 2720, 3280, 1660] held-back at first [0.82, 0.89, 0.86, 0.86, 0.86] final [1.0, 1.0, 1.0, 1.0, 1.0]
+equal    adam_h32  mastered 5/5 first [1100, 1100, 1150, 1030, 580] held-back at first [0.89, 0.86, 0.79, 0.89, 0.89] final [1.0, 1.0, 0.93, 1.0, 1.0]
+one_more gd_h32    mastered 5/5 first [2210, 2750, 2670, 2100, 2590] held-back at first [0.89, 0.93, 0.93, 0.93, 0.93] final [1.0, 1.0, 1.0, 1.0, 1.0]
+one_more gd_h8     mastered 5/5 first [2930, 2290, 4210, 2960, 1800] held-back at first [0.93, 1.0, 1.0, 0.96, 0.93] final [1.0, 1.0, 1.0, 1.0, 1.0]
+one_more adam_h32  mastered 5/5 first [1250, 1000, 1250, 1570, 940] held-back at first [0.89, 0.93, 0.93, 0.93, 0.96] final [1.0, 1.0, 1.0, 1.0, 1.0]
