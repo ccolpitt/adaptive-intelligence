@@ -106,6 +106,12 @@ the champion's level takes with the faster training loop.
 | `par` | Same network as the champion | 21,600 | 9.8 | 0.618 | 0.673 |
 | `head` | Outputs that keep the board's shape | 34,600 | 9.5 | 0.661 | 0.696 |
 
+Scored fairly, they match the champion. On the 120 fresh openings with no
+search, the best network of each run scores 0.610 and 0.609, against the
+champion's 0.600. They keep the true result in 72.0% and 72.7% of the
+positions where the move matters, against 74.9%. By 23:00 UTC `head` had
+played 44,200 games, with its last three cycles averaging 0.672.
+
 For comparison, the champion's own run averaged 0.620 over its last 60
 cycles. **So a network now goes from random weights to about the champion's
 level in roughly ten hours on three processor cores.** The earlier estimate
@@ -196,6 +202,17 @@ use; any form of attention; any other way of showing the board.
 3. **A fair PPO comparison**, because it is far cheaper per game.
 
 Both the first and second are started in round four.
+
+## A small game first (round four)
+
+One network with every weight shared between the games was trained on three
+in a row on a 4 by 4 board, then on Connect Four. It reached 0.20 on the
+yardstick in 600 to 1,200 Connect Four games, against 1,600 to 2,200 from
+random weights. The lead was gone by 2,400 games, and the small-game
+training cost about what it saved. Connect Four training wore the small game
+down from about 0.93 to about 0.80. Training both in turns held the small
+game at 0.833 without slowing Connect Four. Details: finding B8 in
+[[Findings]].
 
 ## Where the code is
 

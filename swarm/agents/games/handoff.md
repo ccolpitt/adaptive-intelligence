@@ -1,6 +1,6 @@
 # Handoff: games (round four)
 
-Started 20:42 UTC, written 22:55 UTC (the last two runs were still finishing; see "What is still running").
+Started 20:42 UTC, written 23:05 UTC.
 Code and experiment scripts: working copy `/local/home/cmcol/projects/adaptive-intelligence/.worktrees/games`, branch `swarm/games` (committed there, nothing pushed, no weight files committed). Run logs, analysis and this note: `/local/home/cmcol/projects/adaptive-intelligence/swarm/agents/games/`. Experiments registered: `exp-060-small-game-first` and `exp-061-interleave-games`.
 
 ## The answer first
@@ -13,14 +13,14 @@ Connect Four games needed before the average of two consecutive ladder scores re
 |---|---|---|---|---|
 | 0.10 | 800 / 400 | 1,000 / 400 | 800 / 600 | 800 / 400 |
 | 0.20 | 1,600 / 1,200 | 2,200 / 600 | 1,600 / 1,200 | 1,600 / 1,200 |
-| 0.30 | 2,400 / not reached by 1,400 games (run unfinished) | not reached / not reached | not reached / 2,000 | not enough runs |
+| 0.30 | 2,400 / 2,200 | not reached / not reached | 2,400 / 2,000 | carried earlier by 200 and 400 games where both reached it (seed 2 neither) |
 
-(Re-read the final numbers with `.venv/bin/python swarm/agents/games/analyze.py`; seed 1's carried run and seed 3's from-nothing run were still going when I wrote this.)
+All six runs finished (23:03 UTC). Ladder score after 2,400 Connect Four games, from nothing / carried: seed 1 0.351 / 0.312, seed 2 0.295 / 0.292, seed 3 0.399 / 0.378. So at 2,400 games the from-nothing runs are level or slightly ahead on all three seeds (differences 0.003 to 0.039, inside the plus or minus 0.05 of one score). Re-read with `.venv/bin/python swarm/agents/games/analyze.py`.
 
 What this means, in plain terms:
 
 1. The carried network was earlier on all three seeds at both 0.10 and 0.20. The registered prediction (earlier on at least 2 of 3 seeds, median at least 20 percent lower, at 0.10) is **supported**: median 400 games against 800, which is 50 percent lower.
-2. The head start is early only. After about 1,600 Connect Four games the two kinds of run are close: for example seed 2 ends at 0.29 carried and 0.29 from nothing at 2,400 games. I did not test whether they finally meet; I only have 2,400 games per run.
+2. The head start is early only. After about 1,600 Connect Four games the two kinds of run are close, and at 2,400 games the from-nothing run is level or slightly ahead on all three seeds (numbers above). I only have 2,400 games per run, so I cannot say where they end.
 3. **It does not pay for itself in work at the larger threshold.** Small-game games are cheaper than Connect Four games, but not free: measured, 100 small-game games took about 24 seconds and 200 Connect Four games about 105 seconds on the same two logical cores, so the 3,000 small-game games I used for pre-training cost about as much as 1,400 to 1,800 Connect Four games. The games saved at 0.20 are 400, 1,600 and 400 (median 400). So carried is cheaper to 0.10 only if one does not count the pre-training, and about break-even to 0.20 if one does. The person asked about "games needed", which is what the table counts; I report the work figure so nobody reads the table as a free win.
 4. A 168-game ladder score is good to about plus or minus 0.05, and below 0.30 most of the score is wins against the shallowest solver (depth 1). So "reaches 0.10" means "beats the weakest solver reliably", a basic-tactics level. I would not read the table as a statement about strong play.
 
@@ -65,13 +65,13 @@ The standard error on each exact share is about 2.3 points, so all three are equ
 Checked: the exact score and the ladder score come from the existing code (`growing_networks/work/bridge/games.py` solver for the small game, which the bridge agent checked; `SolverLadderBenchmark` unchanged); every table number is read from the per-cycle log files `runs/NAME/log.jsonl`; the head start is on 3 of 3 paired seeds at both thresholds.
 Assumed or not controlled: (1) three seeds is the minimum; seeds are paired by starting weights (the from-nothing and carried run of one seed start from the same random network). (2) The crossing rule (mean of two consecutive scores) was registered in advance and is a smoothing of a noisy score; with a single score the carried advantage at 0.20 on seed 1 would be only one cycle. (3) The interleave result is one seed. (4) I never measured whether a bigger share of small-game games in the interleave helps. (5) Pre-training stopped by the cap, not by the target score.
 
-## What is still running (nothing needs attention; they finish by themselves)
+## What is still running
 
-At 22:55 two runs were still going, detached, on logical cores 1,9 and 2,10: `scratch_s3` (from nothing, seed 3, finishing its last two cycles) and `carry_s1` (carried, seed 1, at about 1,400 of 2,400 Connect Four games, ending about 23:15). Check: `python swarm/agents/games/analyze.py` and `pgrep -fa games_run`. If a run died: `swarm/agents/games/runs.sh A` or `B`, or the carry_s1 command in `swarm/agents/games/runs_tail.sh`; each resumes from the last finished cycle. The log of each run: `swarm/agents/games/runs/NAME/log.jsonl` (state and weights `state.ckpt`, `final.pt` there; do not commit).
+Nothing. All six carry-over runs and the interleave run finished; the two long-run scorings finished. State files (`runs/*/state.ckpt`, `final.pt`) are in `swarm/agents/games/runs/` and are not committed.
 
 ## What I would do next
 
-1. Finish the three pairs, then run 3 more seeds of each so the 0.20 median is not three numbers; and run each to 6,000 Connect Four games to see whether the carried run's lead vanishes or the curves cross.
+1. Run 3 more seeds of each so the 0.20 median is not three numbers; and run each to 6,000 Connect Four games to see whether the carried run's lead vanishes or the curves cross.
 2. Measure with a finer yardstick in the early range (idea i125: win rate against the depth-1 and depth-2 solvers over several hundred games).
 3. Keep the small game: interleave with 100 or 200 small-game games per round, and protect the detectors it depends on (idea i124). Measure both games over time against a dedicated network each with the same total games.
 4. Try tic-tac-toe as the first rung (brief step 5); the body already accepts any size.

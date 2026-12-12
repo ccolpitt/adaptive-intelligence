@@ -6,8 +6,7 @@
 **Last updated:** 2026-12-12, 21:25 UTC. **Round four is running: seven
 agents, started at 20:42 UTC, due by about 23:15 UTC.** (An earlier version
 of this page gave the start as 21:20; that was the coordinator's guess and it
-was wrong.) Five agents have finished: `language`, `vectors`, `shared-io`,
-`open-weights` and `ladder`. Two are still working: `games`, `perception`. The person set
+was wrong.) Six agents have finished. One is still working: `perception`. The person set
 its direction (`swarm/ROUND4.md`). Rounds one to three are reported below.
 For explanations in full sentences, read the wiki: `wiki/Home.md`.
 
@@ -264,6 +263,53 @@ took it apart.
 **What it means.** Reuse is real. The cost problem is not reuse failing, it
 is that every task reads every old neuron. The next step is for a new task
 to connect to only the few old neurons it needs.
+
+### A small game first, then Connect Four (`games`, experiments `exp-060`, `exp-061`)
+
+What was done and why. The person asked for a network that first learns a
+simpler game and then reuses those neurons for Connect Four, and then for
+one network trained on both games in turns. The agent built one network
+whose every weight is shared between a small game (three in a row on a 4 by
+4 board with falling pieces) and Connect Four. It trained with the
+search-trained recipe, using 50 positions of search per move to fit the
+time. Three runs started from the small game and three from random weights.
+
+- **The small game gives an early head start, and it fades.** Connect Four
+  games needed to reach a score on the yardstick, for the three runs:
+
+  | Score reached | From random weights | Small game first |
+  |---|---|---|
+  | 0.10 | 800, 1,000, 800 | 400, 400, 600 |
+  | 0.20 | 1,600, 2,200, 1,600 | 1,200, 600, 1,200 |
+  | 0.30 | 2,400, not reached, 2,400 | 2,200, not reached, 2,000 |
+
+  Earlier on 3 of 3 runs at 0.10 and 0.20. By 2,400 games the runs from
+  random weights were level or ahead on all three (0.351, 0.295, 0.399
+  against 0.312, 0.292, 0.378). *The coordinator re-ran the analysis from
+  the recorded runs and got the same table.*
+- **It roughly breaks even.** The 3,000 small-game games cost about as much
+  compute as 1,400 to 1,800 Connect Four games, which is about what they
+  saved on the way to 0.20.
+- **Connect Four training erodes the small game.** Its exact score (share
+  of all 23,930 positions where the move keeps the best result) fell from
+  0.92 to 0.94 down to about 0.80. A network that never saw the small game
+  scores 0.77 to 0.79 after Connect Four training alone, and a random player
+  0.71. So Connect Four by itself teaches some of the small game, and most
+  of what the small game added on top was lost.
+- **Both games in turns:** 50 small-game games per 200 Connect Four games
+  kept Connect Four level (0.259 against 0.244) and held the small game at
+  0.833, against about 0.90 for a network trained only on those small-game
+  games. One run only. The agent's prediction of 0.85 was refuted.
+- **The two long runs from round three are level with the champion on a
+  fair test.** On the 120 fresh openings with no search: 0.610 and 0.609,
+  against the champion's 0.600. Keeping the true result in positions where
+  the move matters: 72.0% and 72.7%, against 74.9%.
+- The run still going (`head`) has now played 44,200 games. Its last three
+  cycles average 0.672 and its best single cycle is 0.729.
+- *Limits:* search of 50 positions instead of 200; runs capped at 2,400
+  Connect Four games; the small game reached 0.92 to 0.94, not the 0.95
+  planned; tic-tac-toe as a first rung was not done. 338 tests pass on the
+  branch `swarm/games`.
 
 **Changes since round three.**
 - A network trained from random weights reached about the champion's level

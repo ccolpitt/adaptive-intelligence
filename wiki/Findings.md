@@ -210,6 +210,28 @@ becomes cheaper in total (`l001-ladder-reuse-cost-deep`,
 **What it means.** The cost is each new task being connected to, and trained
 against, every old node. Reuse itself is working: see B5.
 
+### B8. Mixed. A small game first gives Connect Four an early head start that fades.
+
+**What was done.** One network, with every weight shared between the two
+games, was trained on three in a row on a 4 by 4 board and then on Connect
+Four, with the search-trained recipe. Three such runs were compared with
+three started from random weights.
+
+**Evidence.** Connect Four games needed to reach 0.20 on the yardstick:
+1,200, 600 and 1,200 with the small game first, against 1,600, 2,200 and
+1,600 from random weights. By 2,400 games the runs from random weights were
+level or ahead on all three. The small-game training cost about as much as
+it saved (`exp-060`).
+
+**How sure.** Fair. Three paired runs, a reduced search of 50 positions per
+move, and runs capped at 2,400 games.
+
+**What it means.** Carry-over between games is real early on, as B3 found
+with a simpler learner, and it is not yet a saving. Connect Four training
+also wore the small game down from about 0.93 to about 0.80. Training both
+games in turns held it at 0.833 without slowing Connect Four (`exp-061`,
+one run).
+
 ### B4. Negative. One network climbing a ladder of 16 tasks cost more than 16 separate networks.
 
 **Evidence.** All 16 kept on 3 of 3 runs, with 216 hidden nodes against 301
@@ -505,6 +527,11 @@ shape averaged 0.661 (best 0.696). The champion's own run averaged 0.620
 over its last 60 cycles (`exp-035`, `exp-036`).
 
 **How sure.** Fair. One run of each kind.
+
+**On a fair test they match the champion.** On the 120 fresh openings with
+no search the two networks score 0.610 and 0.609, against the champion's
+0.600. They keep the true result in 72.0% and 72.7% of the positions where
+the move matters, against 74.9%.
 
 **A correction.** An earlier version of this page said mastery was "days
 away". That was a guess from the first 5,000 games and it was wrong about
