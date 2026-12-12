@@ -1,6 +1,6 @@
 # A formal language for networks, operations, strategies and hypotheses
 
-*Version 0.4, 2026-12-12 (round three: work as the unit of cost, memory inside a strategy, local rules applied everywhere, schedules inside the interpreter: sections 5.5 to 5.7 and 13.8; grammar 0.4 in section 8; schedules in section 13, task descriptions in section 14). Written by the agent `language`. Version 0.1 (a
+*Version 0.5, 2026-12-12 (round four: the standard names and mathematics of `wiki/Formal definitions.md` throughout; "rule state" for "memory"; optimisers written as data and checked against PyTorch (section 15); work as compute and memory (5.7); addresses and regions (5.1); a per-node activation function and delayed connections (5.8); a consistency page (section 17); where the definitions page was corrected (section 16). The interpreter is language 0.5 and still runs every 0.4 strategy file unchanged: old spellings (`memory`, `remember`, `dependence`, `pull`, `squash`) are kept as aliases and say the same thing as the new names. Version 0.4 was: round three: work as the unit of cost, memory inside a strategy, local rules applied everywhere, schedules inside the interpreter: sections 5.5 to 5.7 and 13.8; grammar 0.4 in section 8; schedules in section 13, task descriptions in section 14). Written by the agent `language`. Version 0.1 (a
 first design) is in the git history. This version has an interpreter that runs
 every example below. It is the design of the "teaching strategy" part in
 `docs/components.md`.*
@@ -50,22 +50,33 @@ something, and that is a finding. Section 11 lists what it cannot say yet.
   written as strategies and run by the interpreter (section 13.8), and the question left open at the end of round two (is "go back only to a slipped task"
   still cheapest once looking costs something?) is answered in section 13.9.
 
+- **0.5 (round four):**
+  - **Names.** The language now uses the standard names of `wiki/Formal definitions.md`: *loss* (was "error"), *accuracy* (was "score"), *gradient* (was "slope" and "pull"), *ablation effect* (was "dependence"), *attribution* (new), *activation function* (was "squashing function"), *rule state* (was "memory"). The interpreter accepts both spellings in strategy files, so every 0.4 file runs as before (a test runs the old growth strategies and checks they still give the same numbers, work included). The table is in section 3.
+  - **Optimisers as data (section 15).** Gradient descent, momentum, RMSProp, Adam, AdamW and sign descent are strategy files (`strategies/opt-*.json`). After 100 steps from the same start they give the same weights as `torch.optim` to within 9.1e-15, on ten runs each (record `l020`, supported).
+  - **Work is compute plus memory (5.7).** Every result now reports the multiplications and additions actually performed (`compute`, split into forward, backward and update) and the stored numbers (`memory`, rule state included). The old count (questions times connections) is kept as `work`.
+  - **Addresses and regions (5.1).** Depth, input cone, output cone, ball, channel, union, intersection and difference, and the quantities attribution and ablation effect, as set forms any action can use; three rules use them.
+  - **A per-node activation function (operation 11) and connections with a delay (5.8).** Operation 11 runs inside the interpreter on an extended network; delays run in the extension network, with the first task that needs memory ("is this input the same as the one before?") learned by a network with one delayed connection (record `l022`, supported on 10 of 10 runs; a control without the delay is stuck at 0.5).
+
 ## 1. A network
 
 A network is a list of nodes and a list of connections.
 
 | Thing | Has |
 |---|---|
-| Node | an id that never changes; a kind (input, hidden, output); a bias; a bias plasticity from 0 to 1 |
-| Connection | the node it comes from; the node it goes to; a strength (any number, may be negative); a plasticity from 0 to 1 |
+| Node | an id that never changes; a kind (input, hidden, output); a bias $b_v$; a bias plasticity from 0 to 1; since 0.5 on the extended network, an **activation function** $\varphi_v$ of its own, chosen from tanh, ReLU, sigmoid, identity (section 5.8) |
+| Connection | the node it comes from; the node it goes to; a strength $w_{uv}$ (any number, may be negative); a plasticity $p_{uv}$ from 0 to 1; since 0.5 on the extended network, a **delay** $d_{uv}$ (a whole number of steps; 0 means "arrives in the same step") |
 
-Signals flow one way, from inputs through hidden nodes to outputs. Each node
-adds up (strength × incoming signal) over its connections, adds its bias, and
-passes the total through a activation function. The activation function is a
-setting of the strategy (`hidden_squash`) and of the way the task is shown to
-the network (the output squashing). A network is saved as plain data
-(`Network.to_dict()`), so any network that appears in a result can be rebuilt
-exactly.
+The network is a directed graph $G = (V, E)$ with $V = V_{in} \cup V_{hid} \cup V_{out}$. For a question $x$ the input nodes take the encoded
+values, and every other node computes its **pre-activation** $z_v = b_v + \sum_{(u \to v) \in E} w_{uv}\, a_u$ and its **activation**
+$a_v = \varphi_v(z_v)$. The activation function is a setting of the strategy (`hidden_squash`, or `hidden_activation`) and of the way the
+task is shown to the network (the output activation function of the representation). A network is saved as plain data
+(`Network.to_dict()`), so any network that appears in a result can be rebuilt exactly.
+
+**Which connections are allowed.** Any node may connect to any later node (a hidden node may read another hidden node: the core network
+has always allowed this, and the interpreter's `add_node` and `add_connection` use it; it is only that the strategies of rounds one to
+three never did). The connections with delay 0 contain no loop, which the order of the nodes guarantees. A loop is allowed only through a
+connection of delay 1 or more (section 5.8). There is at most one connection for an ordered pair of nodes, so a pair cannot carry a
+present and a past value at once; to read both, use an extra node.
 
 ## 2. The operations: the only ways a network may change
 
@@ -78,6 +89,11 @@ exactly.
 | 5, 6 | Strengthen, weaken | `change_weight(from, to, amount)` | the connection exists; the actual change is amount × plasticity |
 | 7, 8 | Raise, lower a bias | `change_bias(node, amount)` | the node is not an input; the actual change is amount × plasticity |
 | 9, 10 | Raise, lower plasticity | `change_plasticity(amount, from, to)` or `(amount, node)` | result is held between 0 and 1 |
+| 11 | Set a node's activation function (0.5) | `set_activation(node, name)`; in a strategy `{"set_activation": {"on": nodes, "to": "relu"}}` | the node is not an input; the name is tanh, relu, sigmoid or identity; needs `"extended": true` in the strategy's `network` |
+| 12 | Change a node vector (filed) | not implemented here | the node vector belongs to the agent `vectors`; this document has no place for it until it exists |
+
+Operations 1 to 10 are in `growing_networks/core/network.py`. Operation 11 and the delay of a connection (an optional argument of operation 3) are in
+`growing_networks/work/language/extnet.py`, a subclass of the core network in this agent's folder; the proposal to move them into the core is on the board.
 
 These are implemented in `growing_networks/core/network.py`. Gradient descent
 is not on this list. It is a recipe that computes an amount for every
@@ -107,11 +123,28 @@ passes: one pass is every question of one task going through the network once.
 | `age(thing)` | steps since a node or connection was added | free |
 | `step`, `steps_on_task`, `steps_since_change` | the clock | free |
 | `coactivity`, `mean_act`, `mean_sq` | what the two ends of a connection do together; a node's mean and mean-square output | 1 pass (shared with `activity`) |
-| `memory(name)` | the number a strategy kept for this item (section 5.5) | free |
+| `memory(name)` (0.5: `rule_state(name)` is the same) | the rule state: the number a strategy kept for this item (section 5.5) | free |
+| `attribution(node, task)` (0.5) | $A(v,T) = \frac{1}{n_T}\sum_i \lvert a_v(x_i)\,\partial\ell_i/\partial a_v \rvert$, with $\ell_i$ the loss of question $i$ alone | 1 forward and 1 backward pass for all nodes together |
+| `ablation(node, task)` (0.5) | $D(v,T) = \mathrm{acc}_T - \mathrm{acc}_T\rvert_{a_v := 0}$; the same as `dependence` | 1 pass per node |
+| `depth(node)` (0.5) | length of the longest delay-0 path to the node, counted from the nodes that have no delay-0 connection arriving | free |
 | `gain(task, n)` | how far the task's error has fallen over the last n completed steps (20 unless said); infinite while the task is younger than n | 1 pass per task, kept each step |
 | `mastered_for(task, n)` | the task has been mastered at each of the last n completed steps | 1 pass per task, kept each step |
 | `n_tasks(set)` | how many tasks are in a set such as `slipped_ever` | the passes the set needs |
 | `tasks_left` | tasks not yet introduced | free |
+
+**The standard names (0.5).** Where machine learning already has a name, this document uses it, and the interpreter accepts it
+as a spelling of the old word (`gnlang.KEY_ALIASES`):
+
+| Used until 0.4 | Now | Meaning |
+|---|---|---|
+| `error` | **loss** $L_T = \frac{1}{n_T}\sum_i \ell(x_i, y_i)$ | the interpreter's loss is half the squared difference between outputs and encoded answers, summed over outputs; cross-entropy is the default of the project from round four but is only in the extension network (section 5.8); the interpreter's observation of it is a gap (section 11) |
+| `score`, `mastered` | **accuracy** $\mathrm{acc}_T$; a task is **learned** when $\mathrm{acc}_T = 1$ | `mastery` is now the mean accuracy over held-back tasks of a skill, which no strategy computes yet |
+| `slope`, `pull` | **gradient** $g^T_{uv} = \partial L_T/\partial w_{uv}$ | by backpropagation; also given for a connection that does not exist, where it says what a new connection would do |
+| `dependence` | **ablation effect** $D(v,T)$ | |
+| (none) | **attribution** $A(v,T)$ | the cheap stand-in for the ablation effect |
+| `memory`, `remember` | **rule state** | numbers a rule keeps between steps; not memory of experience, not the node vector |
+| squashing function | **activation function** | |
+| `work` (connection uses) | **work** = compute and memory (section 5.7) | the old count is still returned as `work`, and as `work_connection_uses` |
 
 Every measure is cached until the network changes, so a rule that asks for the
 error three times pays once. The interpreter counts the steps, the passes and
@@ -240,6 +273,40 @@ The "every connection into a hidden node that an old task depends on" form is
 how a **region** is written (open question 6 in 0.1): a region is a set chosen
 by a dependence test.
 
+#### 5.1.1 Addresses and regions in graph terms (0.5)
+
+A network is a graph, so a place in it is said in graph terms (`regions.py`; the interpreter reads the forms below wherever a node set is
+expected). Nodes are written by their permanent id; the quantities below are computed from the connections.
+
+| Written | Means | Notes |
+|---|---|---|
+| `{"depth": n}` or `{"depth": [lo, hi]}` | nodes whose depth is $n$ (or between): the longest delay-0 path ending at the node, from a node with no delay-0 connection arriving | "which layer" without fixed layers; inputs have depth 0 |
+| `{"input_cone": S}` | $\mathrm{anc}(S)$: every node with a path to a node of $S$, along connections of any delay | does not include the members of $S$ themselves; add `"inclusive": true` to include them |
+| `{"output_cone": S}` | $\mathrm{desc}(S)$: every node a node of $S$ has a path to | same |
+| `{"ball": {"of": S, "k": k}}` | $N_k(S)$: nodes within $k$ connections of a node of $S$, either direction, **including the members of $S$** | |
+| `{"channel": "in"}`, `"out"`, or a task name | the input nodes, the output nodes, or the output nodes of that task | in the `per_task_outputs` layout a task's outputs are its channel |
+| `{"intersection": [S, ...]}`, `{"difference": [S, T]}`, `{"union": [S, ...]}` | set operations | |
+| `{"of": S, "where": [q, op, v]}`, `"top"`, `"bottom"`, `"sorted"` | sets given by a condition on a quantity | the quantities now include `attribution`, `ablation`, `depth` |
+
+A set of connections is made from sets of nodes with `{"pairs": {"from": S, "to": T}, "which": "existing"}`. The set "every connection into
+a node of $R$" is `{"pairs": {"from": "all", "to": R}, "which": "existing"}`.
+
+**Three rules that use them** (`strategies/region-*.json`, made by `make_region_strategies.py`, tested in `test_regions.py`):
+
+1. *Freeze the input cone of the output of the task just learned.* When the current task is learned, set to 0 the plasticity of every
+   connection into a node of `{"input_cone": {"outputs_of": "current"}, "inclusive": true}` and of those nodes' biases, then bring in the next task.
+   Checked on 3 of 3 runs (two tasks, `same` then `and`): the answers of the first task are bit-for-bit the same after the second task is learned
+   as at the moment the first was learned, because nothing that feeds that output can move. (Plain gradient descent would not guarantee this.)
+2. *Add a node that reads the five nodes with the largest attribution for the task.* `{"add_node": {"connect_from": {"of": {"union": ["inputs",
+   "hidden"]}, "top": 5, "by": {"attribution": "current"}}, "connect_to": "outputs", ...}}`. Checked on 3 of 3 runs against an independent
+   computation of the attributions: the five sources are exactly the five largest.
+3. *Grow a node that reads the neighbourhood of the unlearned output.* `connect_from` is `{"difference": [{"ball": {"of": {"outputs_of": "current"}, "k": 1}}, "outputs"]}`:
+   at first the inputs, later the inputs and the hidden nodes already there, so a later new node reads hidden nodes. In the two runs tried (seeds 0 and 1) one node was enough
+   and it learned `same`, so the reading of hidden nodes is not exercised by this strategy; the region form that makes it possible (the ball) is checked on a hand-built network.
+
+Attribution is checked against a finite difference of the loss with respect to a forced activation (`test_regions.py`, agreement to 1e-6),
+and the cones, depth and balls against a hand-built network. **Not built:** clusters and modules (filed on the definitions page), and node vectors as an address.
+
 ### 5.2 The actions
 
 | Action | Written | Does |
@@ -252,6 +319,7 @@ by a dependence test.
 | Change strengths | `{"change_weight": {"on": set, "by": number}}` | operations 5 and 6; the number is worked out for each member |
 | Change biases | `{"change_bias": {"on": nodes, "by": number}}` | operations 7 and 8 |
 | Change plasticity | `{"change_plasticity": {"on": set, "by": number}}`, `{"change_bias_plasticity": {"on": nodes, "by": number}}` | operations 9 and 10 |
+| Set an activation function (0.5) | `{"set_activation": {"on": nodes, "to": "relu"}}` | operation 11; extended network only (5.8) |
 | Bring in the next task | `{"introduce_next_task": {}}` | the next task becomes current |
 | Practise another | `{"set_current": T}` | the named single task becomes current |
 | Try it on a copy | `{"attempt": {...}}` | see 5.3 |
@@ -304,7 +372,11 @@ Every existing connection moves by minus one half times its slope, every bias
 of a hidden or output node likewise. This is exactly what the network's own
 gradient step does, number for number.
 
-### 5.5 Memory: a number kept per connection or per node
+### 5.5 Rule state: a number kept per connection or per node (called "memory" until 0.4)
+
+*Renamed in 0.5. Version 0.4 called this "memory", which suggested memory of experience; it is bookkeeping for a learning rule (a running
+average of past gradients, a step count), it is not the node vector, and it counts toward the memory $M$ of work (5.7). The words `memory`, `remember` and
+`{"memory": name}` still work in strategy files and mean the same as `rule_state`, `set_rule_state`, `{"rule_state": name}`. The rest of this section keeps the 0.4 spelling of the code.*
 
 A strategy may declare numbers that the interpreter keeps between steps, one for every connection or one for every node (it is the node's bias that is meant):
 
@@ -394,6 +466,42 @@ It reads the output at each end and its own strength. The interpreter reports th
 The interpreter has counted steps, passes and questions. Round three adds **work**: every question put to the network, whether for training or only for testing, costs one use of every connection the network has at that moment, so a pass over a task of `q` questions on a network of `c` connections costs `q x c`.
 `result["work"]` is the sum; `result["work_per_answer"]` is `c`, the cost of one answer once trained. A look is a pass: a score, an error, a slope, a dependence, an activity, a `breaks`. Failed attempts and trials on copies count, and so does the candidate training of an aligned node
 (`restarts x steps x questions x the number of connections each candidate has`). Looks are cached while the network does not change, so asking twice in one step costs once. What is not charged: the outside scorer.
+
+### 5.7.1 Work is compute and memory (0.5)
+
+The connection-use count above charges every connection whether or not it does anything, and ignores storage. From 0.5 every result also carries
+(definitions page, section 4; `work2.py`):
+
+- **Compute** $C$: the multiplications and additions actually performed. A connection from a node whose activation is exactly 0 on a question costs nothing on that
+  question; a node switched off for an ablation is not computed at all. Forward: 1 multiplication and 1 addition per connection per question with a non-zero source, plus 1 addition per
+  computed node for its bias. Backward (by backpropagation): per output 1 subtraction; per node with a non-zero error signal 1 multiplication by the slope of its activation function;
+  per connection into such a node, 1 multiplication and 1 addition for the weight's gradient (if the source is non-zero) and 1 multiplication and 1 addition to pass the error back
+  (if the source is not an input); 1 addition for the bias gradient. **Update**: the arithmetic of a rule's own expressions at every place it is applied (`work2.expr_ops`: a product of $k$ factors is $k-1$
+  multiplications, a sum of $k$ terms $k-1$ additions, a division, root or power 1 multiplication; reading a quantity, a sign flip and a comparison are free) plus 1 multiplication (by the plasticity) and 1 addition
+  per weight or bias changed. Not counted: evaluating the activation function, the division by the number of questions, memory traffic. The result has `compute_forward`, `compute_backward`, `compute_update`, `mults` and `adds` (by kind) and their sum `compute`.
+  A first version of this count left the update out; it then charged Adam the same as gradient descent. The update is in because it is real arithmetic.
+- **Memory** $M$: stored numbers at the end of the run: one per connection, one per bias, node vectors (none yet), and every number of rule state (`result["memory"]`: `weights`, `biases`, `node_vectors`, `rule_state`, `total`; plasticities are reported as `plasticity_numbers` and are not in the total, because the definitions page does not list them).
+- **Work** $= 0.6\, C/C_{ref} + 0.4\, M/M_{ref}$, `work2.combined`, against a reference arm of the same experiment. $C$ and $M$ are always reported separately.
+
+Example (`work_table.py`; 100 steps on the two-input task `same`, 15 weights and biases, 4 questions, one start): compute 29,700 for gradient descent and sign descent, 32,700 momentum, 41,700 RMSProp, 56,700 Adam, 61,200 AdamW;
+memory 15, 30, 30, 45, 45, 15; combined against gradient descent 1.00, 1.46, 1.64, 2.35, 2.44, 1.00. Counting can be switched off for speed with the budget `{"count": false}`; a test checks that it changes nothing else
+(same network, same old `work`) and that the old count equals version 0.4's on a growth strategy. A candidate node trained by `aligned` is charged densely (nothing skipped), which overstates its cost.
+
+### 5.8 A per-node activation function and connections with a delay (0.5)
+
+**Operation 11** sets one node's activation function from the menu tanh, ReLU, sigmoid, identity. **A delay** $d_{uv} \ge 0$ on a connection makes the target read the source's activation from $d$ steps earlier (0 before step $d$).
+A connection with delay 0 must still run from an earlier node to a later one, so the delay-0 connections contain no loop; a connection with delay 1 or more may run between any two nodes, including from a node to itself.
+The core network (`core/network.py`, 0.2) has neither; they are implemented as `extnet.ExtNetwork`, a subclass in this agent's folder (the core is not edited). Its exact gradient through time (backpropagation through time)
+is checked against finite differences to 1e-6 on both losses, including a self-loop through a delay and a ReLU node (`test_ext.py`). The proposal for what should change in the core is on the message board.
+
+Inside the interpreter, a strategy whose `network` has `"extended": true` runs on the extended network, and `set_activation` is an action; delays are not yet an action there, because the interpreter's questions are single steps
+(a delayed connection would always read zeros). The strategy `activation-grow-and-choose-relu.json` adds a node when learning stalls and sets that node, and only that node, to ReLU; it learns `same`, and its trace (which now contains `set_activation`) replays to the identical network
+(`test_ext_interpreter.py`). An extended network with no changes gives the same answers as the core to rounding (1e-10) and the same steps and counts exactly.
+
+**The first task that needs memory.** `same_as_last`: a question is a whole stream of four inputs, each +1 or -1; at each step after the first the answer is +1 if the input equals the one before, else -1. The task is complete (all 16 streams, 48 answers).
+A network that sees only the present input cannot do better than half of the answers (a test checks all four functions of one input). The network of `extnet.memory_network` has an input $x$; node $a$ reading $x$ now; node $b$ reading $x$ through **one delayed connection**; six
+nodes that read both $a$ and $b$ (hidden nodes reading hidden nodes); and an output. Trained with Adam (the update of `opt-adam.json`) on cross-entropy for 1,500 steps it answers every step of every stream correctly in 10 of 10 runs (record `l022`, supported); with the delay set to 0 it reaches at most 0.5 of the answers
+in 10 of 10 runs. A first attempt with three middle nodes (record `l021`, refuted) learned it in 4 of 10 runs: the failures were local minima, not a language problem. Reproduce: `OMP_NUM_THREADS=1 taskset -c 12 .venv/bin/python growing_networks/work/language/l022_memory_with_a_delayed_connection_settled.py run`.
 
 ## 6. The two arms of the first experiment, whole
 
@@ -634,14 +742,19 @@ be run again and checked to be the same.
 **Now sayable (0.4):** state inside a strategy, per connection or per node (momentum, per-connection step sizes, counters; section 5.5); one small rule applied at every place, checked to be local, with a size that does not
 grow with the network (5.6); work as the unit of cost, tests included (5.7); the schedules of round two, with their looks and their memory of "once mastered" (13.7, 13.8).
 
-**Still not sayable:**
+**Now sayable (0.5):** the six common optimisers as data, checked against PyTorch (15); work as compute and memory (5.7.1); regions in graph terms (5.1.1); a node's own activation function (operation 11, in a strategy, on the extended network) and delayed connections (extended network; 5.8).
 
-1. **Memory inside the network.** No connection loops, no state that persists between questions. Needs a new operation. (The memory of 5.5 belongs to the strategy, not to the network's answers.)
+**Still not sayable (0.5):** (a) a **cross-entropy loss** in the interpreter: only the extension network has it, and the interpreter's observations (`error`, `slope`) are squared error; (b) **delays and streams inside a strategy**: no action adds a delayed connection, and
+tasks are not streams, so the memory task is run by `extnet.py`, not by a strategy file; (c) **mastery of a skill** (accuracy on held-back tasks) as an observation; (d) **node vectors** (operation 12) and clusters and modules as regions; (e) operations 11 and the delay are not in the core network.
+
+**Still not sayable (from 0.4):**
+
+1. ~~**Memory inside the network.**~~ *Settled in 0.5 for the extension network (5.8): a connection with a delay. Not in the core, and not an action of a strategy (see (b) above).*
 2. **A local rule that reaches further than one step**, or that adds or removes a node or connection by a local test. A local rule can change strengths, biases and plasticities; shape changes are still made by set actions with `where`/`top`/`bottom`, which look across a set.
    This is the main gap for the theme "one rule applied everywhere": growth and removal, the part of the rules that matters most to scale, are not yet local. A first form would be a kernel action `{"split": ...}` / `{"drop": ...}` guarded by a local condition.
 3. **Choosing which questions to show.** Every step shows the whole task. A strategy cannot pick a subset, a batch, or an order. Fine for tasks of a handful of questions, wrong for tasks that cannot be listed in full (and the work unit would then charge only for the questions shown).
 4. **Training on a copy with another objective.** `aligned` is built in because there is no way to say "train these new connections to agree with the remaining error" from the listed observations. (A kernel on a copy would do it; `attempt` already makes copies but does not accept a different objective.)
-5. **Changing the activation function of one node**, or the representation during a run (a learned code).
+5. ~~**Changing the activation function of one node**~~ (settled in 0.5, operation 11); **changing the representation during a run** (a learned code) is still not sayable.
 6. **Writing the tasks.** A strategy orders the tasks it is given; it cannot produce a new one.
 7. **Different budgets for different tasks, or for a practice phase.** One budget per run (steps, passes, questions, and now work could be added to it; the interpreter counts work but a budget in work is not yet a stop rule).
 8. **Calling one strategy from another by name** (a choice, section 9 question 7). A kernel is the first named, reusable piece; whole strategies are not.
@@ -649,7 +762,7 @@ grow with the network (5.6); work as the unit of cost, tests included (5.7); the
    for kernels is a step toward networks of thousands of connections, but the interpreter's network is still the core's node-by-node one (a 128-hidden-node run takes about 0.04 seconds a step).
 10. **A learned number on an input line** (section 14): a task description that the error signal moves has no operation here.
 11. **A cheap test for "can this many nodes hold all these skills"** is not a language gap but is blocked on one: it needs an objective on a copy (item 4).
-12. **Memory costs are not charged.** The numbers a strategy keeps are reported, not counted in work; a rule with a memory per connection doubles or triples the space of the network.
+12. ~~**Memory costs are not charged.**~~ *Settled in 0.5: rule state counts toward the memory $M$ of work (5.7.1). The older records (rounds one to three) still report only connection uses.*
 
 ## 12. How this was checked, and what was assumed
 
@@ -670,6 +783,13 @@ come in that order); that "mastered" means what the protected scorer says.
 locality is enforced; kernel size does not grow with the network; memory goes with its connection; bulk trace entries replay); `test_language.py` and `test_sched.py` still pass on the changed interpreter; l016, l017, l018, l019 (sections 5.5, 13.8, 13.9).
 **Assumed in 0.4:** that a look costs `questions x connections` however it is made (a look at a different task asks different questions; here all six tasks share the same eight inputs, so one joint look at all the tasks so far would cost a K-th of the figure used for K tasks looked at: the work of looking is, if anything, overstated, and a cheaper schedule that looks at all tasks together is not measured here); that freezing a hidden node's incoming strengths and bias is
 what "protect" means (the other half of protection, a node's output to old outputs, is never changed by new-task training here because each task has its own output); that the numbers kept in a memory are free in work.
+
+**Checked in 0.5** (all with `PYTHONPATH=. taskset -c 12 .venv/bin/python -m pytest growing_networks/work/language -q`, 122 tests in total, all passing at the time of writing): `test_work2.py` (the forward count equals a count by explicit loops; a zero source, a zero ReLU and a switched-off node cost nothing; the update arithmetic; the old count equals 0.4's);
+`test_regions.py` (cones, depth, balls on a hand-built network; every set form read by the interpreter; attribution against a finite difference; the three region rules); `test_ext.py` (delays, operation 11, gradient through time against finite differences, the memory task);
+`test_ext_interpreter.py` (extended network equals the core to rounding; operation 11 in a strategy, with replay); `test_names.py` (the new names run identically); l020 (optimisers against PyTorch), l021 and l022 (the memory task).
+**Assumed in 0.5:** that the interpreter's squared-error loss is an acceptable stand-in for cross-entropy when checking update rules (it is not a stand-in for any claim about learning); that counting one multiplication and one addition per update of a weight (for the plasticity) is the right level of detail; that a sign flip and a comparison are free;
+that the combined work figure's weights (0.6, 0.4) are the person's; that the 100 steps and the two tasks of l020 are enough to expose a wrong update rule (they exposed none; a wrong sign or a missing bias correction would have shown at the first step). Not checked: optimisers on a task they are meant for (bracket or ladder tasks), and
+under cross-entropy.
 
 ## 13. Schedules: what to practise next
 
@@ -857,3 +977,231 @@ What was built: three question inputs and `d` description numbers feed 16 tanh n
 - **Cost.** Even if it had worked, the shared network costs 3,000 steps over 256 questions (768,000 questions) before the first new task, against about 8 questions times a few hundred steps for a fresh network.
 
 What it means for the language: a learned description is a number on an input line that the error signal moves. The language has no operation for that (section 11, item 11b); the experiments run in separate code.
+
+## 15. The common optimisers, written as data and checked against PyTorch (0.5)
+
+**What was asked.** Gradient descent, momentum, RMSProp, Adam, AdamW and sign descent should each be writable in the language, and shown to give the same weights as the reference implementation after 100 steps from the same start.
+
+**How each is written.** One *kernel* (section 5.6) is applied to every connection (it changes the weight) and another to every non-input node (it changes the bias). The kernel reads only the gradient (`slope`), the step number (`step`), its own weight or bias, its
+parameters and its rule state (5.5), and does one `change_weight` or `change_bias`. The files are `strategies/opt-*.json`, made by `make_optimiser_strategies.py`. With $g$ the gradient, $\eta$ the learning rate and the rest as on the definitions page (section 7):
+
+| Optimiser | File | Rule state per weight and per bias | Update |
+|---|---|---|---|
+| Gradient descent | `opt-gradient-descent.json` | none | $\Delta = -\eta g$ |
+| Momentum | `opt-momentum.json` | $m$ | $m \leftarrow \beta m + g$; $\Delta = -\eta m$ (the form PyTorch uses) |
+| RMSProp | `opt-rmsprop.json` | $v$ | $v \leftarrow \alpha v + (1-\alpha)g^2$; $\Delta = -\eta g/(\sqrt v + \epsilon)$ |
+| Adam | `opt-adam.json` | $m, v$ | $m \leftarrow \beta_1 m + (1-\beta_1)g$; $v \leftarrow \beta_2 v + (1-\beta_2)g^2$; $\Delta = -\eta\,\frac{m/(1-\beta_1^t)}{\sqrt{v/(1-\beta_2^t)} + \epsilon}$ |
+| AdamW | `opt-adamw.json` | $m, v$ | Adam's $\Delta$ plus $-\eta \lambda w$ (decay of the weight or bias before the step) |
+| Sign descent | `opt-sign-descent.json` | none | $\Delta = -\eta\,\mathrm{sign}(g)$ |
+
+Nothing needed to be added to the language for this: the rule state, the step number, `sign`, `sqrt` and `pow` of 0.4 are enough. (The question "if something they need is not tracked, add it" had the answer: nothing was missing. The step number $t$ for Adam's bias correction is `step`.)
+
+**What was compared.** `optim_check.py` takes a strategy and a seed. It runs the interpreter for 0 steps to read out the starting network that the strategy's own setup draws from the seed (a two-input task with three hidden nodes, direct input-to-output connections: 15 weights and biases for `same`, more for the three-input task), then runs the interpreter for 100 steps; and it
+runs `torch.optim` (`SGD` with and without momentum, `RMSprop`, `Adam`, `AdamW`) for 100 steps from the same starting numbers, with the same loss (half the squared difference between outputs and encoded answers, averaged over the questions) and the same forward pass written in PyTorch, all in 64-bit floating point.
+Sign descent has no `torch.optim` implementation; its reference is a hand-written step `p -= lr * torch.sign(p.grad)` on the gradient PyTorch's autograd computes. The comparison is the largest absolute difference over every weight and bias.
+
+**Result (record `l020-optimisers-vs-torch`, registered before running, verdict supported).** Ten runs per optimiser (tasks `same` and `and_then_or`, five seeds each, 100 steps). The registered prediction was a largest difference below $10^{-9}$ for every optimiser.
+Largest difference over the ten runs: gradient descent $2.1\times10^{-15}$, momentum $2.7\times10^{-15}$, RMSProp $2.4\times10^{-15}$, Adam $8.9\times10^{-16}$, AdamW $9.1\times10^{-15}$, sign descent $0$. That is rounding: the two sides agree to about 15 decimal digits (the weights move by 0.26 to 1.4 in these runs, so the agreement is not trivial: the smallest distance any run moved from its start was 0.26).
+Reproduce: `OMP_NUM_THREADS=1 PYTHONPATH=. taskset -c 12 .venv/bin/python growing_networks/work/language/l020_optimisers_vs_torch.py run` (about 1 minute).
+
+**What this shows and what it does not.** It shows the language can say these update rules, and that its interpreter computes them as PyTorch does. It does not show the optimisers are good at the tasks of this project; their costs are in 5.7.1 (on one small task Adam costs about 2.3 times gradient descent in combined work). The loss is the interpreter's squared error. The update rules do not depend on the loss, but the project's default is cross-entropy, which the interpreter does not have (section 11); the same check under cross-entropy has not been run.
+
+## 16. Where `wiki/Formal definitions.md` had to be corrected or made precise
+
+Found while implementing it. None of these changes a result; each is a place where the page was silent or could not be implemented as written.
+
+1. **Hidden nodes reading hidden nodes.** The page (section 1) says that until round three every hidden node read only the inputs. That was a habit of the strategies; the core network has always allowed any earlier node to feed a later one.
+2. **One connection per ordered pair.** With a delay on each connection, a pair $(u, v)$ cannot have both a delay-0 and a delay-1 connection; it carries one weight and one delay. To read a value now and from a step ago, go through an extra node. The page should say so.
+3. **Depth when delays are present.** "Longest delay-0 path from an input node" gives nothing for a node fed only through delays. The implementation counts from the nodes that have no delay-0 connection arriving (the inputs and any such node).
+4. **Cones and balls.** The page does not say whether $\mathrm{anc}(v)$ and $N_k(v)$ contain $v$. Implemented: cones do not (add `inclusive`), balls do.
+5. **Compute leaves out the update.** Section 4 counts the forward and backward passes. The update of a weight is also multiplications and additions, and for Adam it is about ten per weight per step against three for gradient descent. Counting only the passes charged the optimisers the same; the update is now counted (5.7.1).
+6. **Backward-pass cost needs a convention.** "A connection whose source node is inactive performs no multiplication" is clear for the forward pass. For the backward pass the implementation counts a multiplication only where the error signal and the source activation are both non-zero (details in 5.7.1).
+7. **Memory leaves out plasticities and delays.** The page lists weights, biases, node vectors and rule state. A plasticity is a stored number too. The total here follows the page; plasticities are reported separately (and a delay would be one number per connection).
+8. **Attribution needs the loss of one question.** $A(v,T)$ uses $\partial\ell_i/\partial a_v$, the derivative of one question's loss, not of the task's mean loss; the implementation sums over questions the absolute value of activation times that derivative and divides by the number of questions. It is available for input nodes too.
+9. **Cross-entropy is the default but the interpreter's loss is squared error.** The page lists both. The interpreter's `error` and `slope` are squared error; cross-entropy is implemented only in the extension network (5.8), where it is read as $\log(1+e^{-y a})$ on an identity output with answers +1 and -1. A cross-entropy observation in the interpreter would change the output node's activation function and is not built.
+10. **AdamW and PyTorch.** The page's AdamW (Adam's step plus $-\eta\lambda w$) matches `torch.optim.AdamW` exactly, and the decay is applied to biases too, as PyTorch does by default. Momentum is the form $m \leftarrow \beta m + g$, not an average; that is also PyTorch's. Sign descent is not in `torch.optim`.
+11. **Operation 11 needs a menu check and an input rule.** Setting the activation function of an input node is an error (inputs have none). The menu is the four functions of the page.
+12. **A step is one question set.** The page's delay is in steps; a task whose questions are single inputs has no steps to delay across. A delay only means something for a task whose question is a stream (5.8). The page should say that a task may be a stream and how its answers are scored (here: all answered steps must be right).
+
+## 17. Consistency page (0.5): what is exercised, and by what
+
+Generated by `growing_networks/work/language/consistency_scan.py` from the files in `strategies/`. A construct is *exercised* when its name appears in a strategy file; every file is run and replayed by `test_language.py`, and the additions of 0.4 and 0.5 have tests of their own, named in the last column. "**none**" means no file and no test is known to exercise it; it does not mean the construct is broken.
+
+### 17.1 Operations
+
+| # | Operation | Written as | Strategy files that use it | Test |
+|---|---|---|---|---|
+| 1 | add a node | `add_node` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 26 more | `test_language.py` runs and replays every file |
+| 2 | remove a node | `remove_node` | `grow-then-prune`, `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| 3 | add a connection | `add_connection` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| 4 | remove a connection | `remove_connection` | `grow-then-prune` | `test_language.py` runs and replays every file |
+| 5, 6 | change a weight | `change_weight` | `activation-grow-and-choose-relu`, `gradient-only` and 26 more | `test_language.py` runs and replays every file |
+| 7, 8 | change a bias | `change_bias` | `activation-grow-and-choose-relu`, `gradient-only` and 25 more | `test_language.py` runs and replays every file |
+| 9, 10 | change a plasticity | `change_plasticity`, `change_bias_plasticity` | `region-freeze-the-input-cone-of-the-learned-output`, `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| 11 | set an activation function | `set_activation` | `activation-grow-and-choose-relu` | `test_ext_interpreter.py`, `test_ext.py` |
+| 12 | change a node vector | not implemented | **none** | **none** (belongs to the agent `vectors`) |
+| delay on a connection | | `extnet` only | **none** (no action; streams are not a task layout) | `test_ext.py`, `l022` |
+
+### 17.2 Observations (what a rule may read)
+
+| Name | Strategy files that use it | Test |
+|---|---|---|
+| `ablation` | `grow-then-prune` | `test_regions.py` (alias of `dependence`) |
+| `abs_slope` | **none** | **none** |
+| `abs_weight` | `grow-then-prune` | `test_language.py` runs and replays every file |
+| `activity` | **none** | **none** |
+| `age` | `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| `attribution` | `region-add-a-node-reading-the-five-nodes-with-the-largest-attribution` | `test_regions.py` |
+| `bias` | `grow-gate-big-start`, `grow-then-prune` and 3 more | `test_language.py` runs and replays every file |
+| `breaks` | `sequence-reuse-protect-prune` | `test_language.py` |
+| `coactivity` | `local-oja-no-error-signal` | `test_local.py` |
+| `dependence` | `grow-then-prune` | `test_language.py` |
+| `depth` | **none** | `test_regions.py` |
+| `mean_act` | **none** | **none** |
+| `mean_sq` | `local-oja-no-error-signal` | `test_local.py` |
+| `plasticity` | `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| `slope` | `activation-grow-and-choose-relu`, `gradient-only` and 25 more | `test_language.py` runs and replays every file |
+| `step` | `local-per-connection-step-from-running-averages`, `opt-adam` and 2 more | `test_language.py` runs and replays every file |
+| `weight` | `local-oja-no-error-signal`, `opt-adamw` | `test_language.py` runs and replays every file |
+| `error` | **none** | **none** |
+| `score` | **none** | **none** |
+| `size` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 15 more | `test_language.py` runs and replays every file |
+| `tasks_left` | `region-freeze-the-input-cone-of-the-learned-output`, `sched-fastest` and 8 more | `test_language.py` runs and replays every file |
+| `tasks_seen` | **none** | **none** |
+| `steps_since_change` | **none** | **none** |
+| `slope_norm` | **none** | **none** |
+| `slope_norm_allowed` | `grow-aligned-node`, `grow-gate-big-start` | `test_language.py` runs and replays every file |
+| `ago` | `grow-aligned-node`, `grow-gate-big-start` | `test_language.py` runs and replays every file |
+| `steps_on_task` | `sched-fastest`, `sched-fixed_mix_P2` and 6 more | `test_language.py` runs and replays every file |
+| `gain` | **none** | **none** |
+| `n_tasks` | `sched-slipped_first` | `test_language.py` runs and replays every file |
+| `count` | **none** | **none** |
+| `max` | **none** | **none** |
+| `min` | **none** | **none** |
+
+### 17.3 Conditions
+
+| Name | Strategy files that use it | Test |
+|---|---|---|
+| `all` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 15 more | `test_language.py` runs and replays every file |
+| `any` | `sched-fastest`, `sched-fixed_mix_P2` and 6 more | `test_language.py` runs and replays every file |
+| `every` | `local-oja-no-error-signal`, `sched-fixed_mix_P2` | `test_language.py` runs and replays every file |
+| `mastered` | `activation-grow-and-choose-relu`, `gradient-only` and 19 more | `test_language.py` runs and replays every file |
+| `mastered_for` | `sched-stable_intro` | `test_language.py` runs and replays every file |
+| `not` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 15 more | `test_language.py` runs and replays every file |
+| `shape_changed` | `activation-grow-and-choose-relu`, `region-freeze-the-input-cone-of-the-learned-output` and 2 more | `test_language.py` runs and replays every file |
+| `stalled` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 15 more | `test_language.py` |
+| `!=` | **none** | **none** |
+| `<` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 15 more | `test_language.py` runs and replays every file |
+| `<=` | **none** | **none** |
+| `==` | `region-add-a-node-reading-the-five-nodes-with-the-largest-attribution`, `region-freeze-the-input-cone-of-the-learned-output` and 9 more | `test_language.py` runs and replays every file |
+| `>` | `grow-aligned-node`, `grow-gate-big-start` and 9 more | `test_language.py` runs and replays every file |
+| `>=` | `sched-fastest`, `sched-fixed_mix_P2` and 6 more | `test_language.py` runs and replays every file |
+
+### 17.4 Number expressions
+
+| Name | Strategy files that use it | Test |
+|---|---|---|
+| `abs` | **none** | **none** |
+| `at` | `local-oja-no-error-signal` | `test_local.py` |
+| `div` | `local-per-connection-step-from-running-averages`, `opt-adam` and 2 more | `l020` |
+| `floor` | **none** | **none** |
+| `max_in` | **none** | **none** |
+| `max_out` | **none** | **none** |
+| `maximum` | **none** | **none** |
+| `memory` | `local-momentum`, `local-per-connection-step-from-running-averages` and 4 more | `test_local.py`, `test_names.py` |
+| `minimum` | **none** | **none** |
+| `neg` | `local-gradient-descent-as-a-local-rule`, `local-momentum` and 8 more | `test_language.py` runs and replays every file |
+| `normal` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `param` | `local-gradient-descent-as-a-local-rule`, `local-momentum` and 8 more | `test_language.py` runs and replays every file |
+| `plus` | `local-momentum`, `local-oja-no-error-signal` and 5 more | `test_language.py` runs and replays every file |
+| `pow` | `local-per-connection-step-from-running-averages`, `opt-adam` and 2 more | `l020` |
+| `round` | **none** | **none** |
+| `sign` | `opt-sign-descent` | `test_work2.py`, `l020` |
+| `sqrt` | `local-per-connection-step-from-running-averages`, `opt-adam` and 2 more | `l020` |
+| `sum_in` | **none** | **none** |
+| `sum_out` | **none** | **none** |
+| `times` | `activation-grow-and-choose-relu`, `gradient-only` and 26 more | `test_language.py` runs and replays every file |
+
+### 17.5 Actions
+
+| Name | Strategy files that use it | Test |
+|---|---|---|
+| `add_connection` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `add_node` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 26 more | `test_language.py` runs and replays every file |
+| `again` | `sched-fastest`, `sched-fixed_mix_P2` and 6 more | `test_language.py` runs and replays every file |
+| `apply` | `local-gradient-descent-as-a-local-rule`, `local-momentum` and 16 more | `test_local.py` |
+| `attempt` | `grow-then-prune` | `test_language.py` runs and replays every file |
+| `change_bias` | `activation-grow-and-choose-relu`, `gradient-only` and 25 more | `test_language.py` runs and replays every file |
+| `change_bias_plasticity` | `region-freeze-the-input-cone-of-the-learned-output`, `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| `change_plasticity` | `region-freeze-the-input-cone-of-the-learned-output`, `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| `change_weight` | `activation-grow-and-choose-relu`, `gradient-only` and 26 more | `test_language.py` runs and replays every file |
+| `end_step` | `sched-fastest`, `sched-fixed_mix_P2` and 6 more | `test_language.py` runs and replays every file |
+| `introduce_next_task` | `region-freeze-the-input-cone-of-the-learned-output`, `sched-fastest` and 9 more | `test_language.py` runs and replays every file |
+| `remember` | `local-momentum`, `local-per-connection-step-from-running-averages` and 4 more | `test_local.py` |
+| `remove_connection` | `grow-then-prune` | `test_language.py` runs and replays every file |
+| `remove_node` | `grow-then-prune`, `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| `set_activation` | `activation-grow-and-choose-relu` | `test_ext_interpreter.py`, `test_ext.py` |
+| `set_current` | **none** | **none** |
+| `stop` | `activation-grow-and-choose-relu`, `gradient-only` and 19 more | `test_language.py` runs and replays every file |
+
+### 17.6 Node sets, task references and region forms
+
+| Name | Strategy files that use it | Test |
+|---|---|---|
+| `all` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 15 more | `test_language.py` runs and replays every file |
+| `computing` | `activation-grow-and-choose-relu`, `gradient-only` and 25 more | `test_language.py` runs and replays every file |
+| `hidden` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 16 more | `test_language.py` runs and replays every file |
+| `inputs` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `item` | `grow-then-prune`, `local-gradient-descent-as-a-local-rule` and 17 more | `test_language.py` runs and replays every file |
+| `newest_hidden` | `activation-grow-and-choose-relu`, `sched-fastest` and 7 more | `test_language.py` runs and replays every file |
+| `outputs` | `activation-grow-and-choose-relu`, `gradient-only` and 17 more | `test_language.py` runs and replays every file |
+| `all` | `activation-grow-and-choose-relu`, `grow-aligned-node` and 15 more | `test_language.py` runs and replays every file |
+| `current` | `activation-grow-and-choose-relu`, `gradient-only` and 12 more | `test_language.py` runs and replays every file |
+| `fastest` | `sched-fastest` | `test_language.py` runs and replays every file |
+| `highest_error` | `sched-fastest`, `sched-fixed_mix_P2` and 6 more | `test_language.py` runs and replays every file |
+| `lowest_seen` | **none** | **none** |
+| `lowest_slipped` | `sched-slipped_first` | `test_language.py` runs and replays every file |
+| `newest` | `region-freeze-the-input-cone-of-the-learned-output`, `sched-fastest` and 8 more | `test_language.py` runs and replays every file |
+| `old` | `sched-seq_mix_0.25`, `two-tasks-revisit` | `test_language.py` runs and replays every file |
+| `seen` | `region-freeze-the-input-cone-of-the-learned-output`, `sched-fastest` and 9 more | `test_language.py` runs and replays every file |
+| `slipped` | `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| `slipped_ever` | `sched-slipped_first`, `sched-stable_intro` | `test_language.py` runs and replays every file |
+| `unmastered` | `sched-unfinished_first` | `test_language.py` runs and replays every file |
+| `ball` | `region-grow-a-node-that-reads-the-neighbourhood-of-the-output` | `test_regions.py` |
+| `channel` | **none** | `test_regions.py` |
+| `depth` | **none** | `test_regions.py` |
+| `difference` | `region-grow-a-node-that-reads-the-neighbourhood-of-the-output` | `test_regions.py` |
+| `input_cone` | `region-freeze-the-input-cone-of-the-learned-output` | `test_regions.py` |
+| `intersection` | `region-freeze-the-input-cone-of-the-learned-output` | `test_regions.py` |
+| `output_cone` | **none** | `test_regions.py` |
+| `outputs_of` | `region-freeze-the-input-cone-of-the-learned-output`, `region-grow-a-node-that-reads-the-neighbourhood-of-the-output` and 9 more | `test_language.py` runs and replays every file |
+| `union` | `grow-then-prune`, `region-add-a-node-reading-the-five-nodes-with-the-largest-attribution` and 8 more | `test_language.py` runs and replays every file |
+| `pairs` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `of` | `grow-aligned-node`, `grow-gate-big-start` and 4 more | `test_language.py` runs and replays every file |
+| `top` | `region-add-a-node-reading-the-five-nodes-with-the-largest-attribution` | `test_language.py` runs and replays every file |
+| `bottom` | `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+| `sorted` | `grow-then-prune` | `test_language.py` runs and replays every file |
+| `random` | **none** | **none** |
+| `where` | `sequence-reuse-protect-prune` | `test_language.py` runs and replays every file |
+
+### 17.7 Strategy parts
+
+| Name | Strategy files that use it | Test |
+|---|---|---|
+| `language` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `name` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `network` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `params` | `local-gradient-descent-as-a-local-rule`, `local-momentum` and 8 more | `test_language.py` runs and replays every file |
+| `setup` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `rules` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `kernels` | `local-gradient-descent-as-a-local-rule`, `local-momentum` and 16 more | `test_language.py` runs and replays every file |
+| `memory` | `local-momentum`, `local-per-connection-step-from-running-averages` and 4 more | `test_local.py`, `test_names.py` |
+| `watch` | `sched-fastest`, `sched-fixed_mix_P2` and 6 more | `test_language.py` runs and replays every file |
+| `extended` | `activation-grow-and-choose-relu` | `test_language.py` runs and replays every file |
+| `layout` | `activation-grow-and-choose-relu`, `gradient-only` and 27 more | `test_language.py` runs and replays every file |
+| `hidden_squash` | `activation-grow-and-choose-relu`, `gradient-only` and 26 more | `test_language.py` runs and replays every file |
+
+**Not exercised by any strategy file in `strategies/`:** `abs_slope`, `activity`, `mean_act`, `error`, `score`, `tasks_seen`, `steps_since_change`, `slope_norm`, `gain`, `count`, `max`, `min`, `!=`, `<=`, `abs`, `floor`, `max_in`, `max_out`, `maximum`, `minimum`, `round`, `sum_in`, `sum_out`, `set_current`, `lowest_seen`, `random`.
+
+`test_language.py` runs and replays every file in `strategies/`; `test_local.py`, `test_work2.py`, `test_regions.py`, `test_ext.py`, `test_ext_interpreter.py` and `test_names.py` test the 0.4 and 0.5 additions as named. The generated strategies of section 8 (`gnlang`'s generator, tested by `test_generated_strategies_are_valid_run_and_replay`) exercise more of the conditions and set forms than the files do.

@@ -42,7 +42,14 @@ condition: the connections with delay 0 must contain no loop. A loop is
 allowed only if at least one connection in it has delay 1 or more. So a
 hidden node may read another hidden node (this is *not* recurrence; it is an
 ordinary deeper network), and a recurrent connection is simply a connection
-with a delay. Until round three every hidden node read only the inputs.
+with a delay. The network code has always allowed a hidden node to read
+another; until round three the strategies simply never did it.
+
+A pair of nodes carries at most one connection, with one weight and one
+delay. To use a value both now and from a step ago, go through an extra
+node. A delay only means something for a task whose question is a
+**stream**: a sequence of inputs shown one step after another. Such a task
+is learned when every answered step of every stream is right.
 
 ## 2. Questions, tasks, skills (in use)
 
@@ -73,7 +80,7 @@ These are the only quantities a rule may read. All are standard.
 | $\lVert g^T \rVert$ | gradient norm | $\sqrt{\sum_{uv} (g^T_{uv})^2}$ | free once $g$ is known |
 | $\mathrm{stalled}(T; W, \delta)$ | plateau test | $L_T(t) > (1 - \delta)\, L_T(t - W)$ and not learned | free |
 | $D(v, T)$ | ablation effect (was "dependence") | $\mathrm{acc}_T - \mathrm{acc}_T\rvert_{a_v := 0}$ | $n_T$ forward passes per node |
-| $A(v, T)$ | attribution (**new**) | $\frac{1}{n_T} \sum_i \left\lvert a_v(x_i)\, \frac{\partial \ell_i}{\partial a_v} \right\rvert$ | free during a backward pass |
+| $A(v, T)$ | attribution (**new**) | $\frac{1}{n_T} \sum_i \left\lvert a_v(x_i)\, \frac{\partial \ell_i}{\partial a_v} \right\rvert$, where $\ell_i$ is the loss of question $i$ alone | free during a backward pass |
 | $\bar{a}_v$ | mean activation, and the share of questions on which $v$ is saturated | | free during a forward pass |
 | $\mathrm{age}(v)$, $t$ | steps since the node was added; step count | | free |
 
@@ -96,12 +103,18 @@ expensive one in 97 of 97 cases.
 Work is the cost of running and storing a network. It has two parts.
 
 - **Compute** $C$: the number of multiplications and additions the computer
-  actually performs, in forward and backward passes, for training and for
-  testing. A connection whose source node is inactive ($a_u = 0$, or gated
-  off) performs no multiplication and is not counted. So a large network of
-  which only a part fires is charged only for the part that fires.
+  actually performs, for training and for testing. It has three parts: the
+  forward pass, the backward pass, and the **update** of the weights. The
+  update matters: Adam does about ten operations per weight per step where
+  plain gradient descent does three. A connection whose source node is
+  inactive ($a_u = 0$, or gated off) performs no multiplication in the
+  forward pass and is not counted; in the backward pass a multiplication is
+  counted only where the error signal and the source activation are both
+  non-zero. So a large network of which only a part fires is charged only
+  for the part that fires.
 - **Memory** $M$: the number of stored numbers needed to keep the network:
-  weights, biases, node vectors, and any rule state.
+  weights, biases, node vectors, and any rule state. Plasticities and delays
+  are stored numbers too; they are reported beside $M$, not yet inside it.
 
 They are different kinds of quantity (one accumulates, one is a size), so
 they are combined relative to a reference arm of the same experiment:
@@ -170,9 +183,13 @@ operations 5 to 8. $\eta$ is the learning rate.
 | AdamW | as Adam | Adam's $\Delta$, plus $-\eta \lambda w$ (weight decay) |
 | Sign descent | none | $\Delta = -\eta\, \mathrm{sign}(g)$ |
 
-Requirement for round four: each of these is written as data in the formal
-language and shown to give the same numbers as the reference implementation
-in PyTorch, to within rounding.
+**Checked in round four** (experiment `l020`, and again by the coordinator
+on fresh seeds). Each of these is written as data in the formal language.
+After 100 steps from the same starting weights, the interpreter and
+PyTorch's own optimisers differ by less than $10^{-14}$, which is rounding.
+Momentum is PyTorch's form ($m \leftarrow \beta m + g$, not an average), and
+AdamW applies its decay to biases as PyTorch does. Sign descent has no
+PyTorch version and was checked against a hand-written step.
 
 ## 8. Saying where: addresses and regions (new)
 
@@ -183,10 +200,10 @@ be computed from the graph:
 
 | Quantity | Definition | Use |
 |---|---|---|
-| $\mathrm{depth}(v)$ | length of the longest delay-0 path from an input node to $v$ | "which layer" in a network without fixed layers |
-| $\mathrm{anc}(v)$ | all nodes with a path to $v$ (its input cone) | everything $v$ can be influenced by |
-| $\mathrm{desc}(v)$ | all nodes $v$ has a path to (its output cone) | everything a change to $v$ can affect |
-| $N_k(v)$ | nodes within $k$ connections of $v$, in either direction | "the neighbourhood" for a local rule |
+| $\mathrm{depth}(v)$ | length of the longest delay-0 path to $v$ from a node that has no delay-0 connection arriving (the inputs, and any node fed only through delays) | "which layer" in a network without fixed layers |
+| $\mathrm{anc}(v)$ | all nodes with a path to $v$ (its input cone), not counting $v$ itself | everything $v$ can be influenced by |
+| $\mathrm{desc}(v)$ | all nodes $v$ has a path to (its output cone), not counting $v$ itself | everything a change to $v$ can affect |
+| $N_k(v)$ | nodes within $k$ connections of $v$, in either direction, including $v$ | "the neighbourhood" for a local rule |
 | $\mathrm{dist}(u, v)$ | number of connections on the shortest path | how far apart two nodes are |
 | $e_v$ | the node vector | where the node sits in meaning, as opposed to wiring |
 
@@ -206,6 +223,14 @@ The simple forms (predicate, cone, ball, channel) are for round four.
 Clusters and modules are filed until networks are large enough to need them.
 
 ## 9. What is not here yet
+
+- Cross-entropy inside the interpreter. It is the default loss by decision,
+  but the interpreter's own loss is still squared error; cross-entropy
+  exists only in an extension. Until that is closed, an experiment must say
+  which loss it used.
+- Per-node activation functions and delays in the core network. They work
+  in an extension (`growing_networks/work/language/extnet.py`) and a
+  proposal to move them into the core is on the board.
 
 - A multiplicative connection, where one node scales the signal on a
   connection between two others. This is needed for steering and for

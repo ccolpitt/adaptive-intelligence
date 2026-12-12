@@ -1,0 +1,392 @@
+{
+ "language": "0.5",
+ "name": "optimiser-adam",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "params": {
+  "rate": 0.01,
+  "b1": 0.9,
+  "b2": 0.999,
+  "eps": 1e-08
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.3
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "memory": {
+  "m": {
+   "on": "connection"
+  },
+  "mb": {
+   "on": "node"
+  },
+  "v": {
+   "on": "connection"
+  },
+  "vb": {
+   "on": "node"
+  }
+ },
+ "kernels": {
+  "w": {
+   "item": "connection",
+   "do": [
+    {
+     "remember": {
+      "name": "m",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b1"
+          },
+          {
+           "memory": "m"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b1"
+             }
+            }
+           ]
+          },
+          "slope"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "remember": {
+      "name": "v",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b2"
+          },
+          {
+           "memory": "v"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b2"
+             }
+            }
+           ]
+          },
+          {
+           "pow": [
+            "slope",
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "change_weight": {
+      "by": {
+       "neg": {
+        "times": [
+         {
+          "param": "rate"
+         },
+         {
+          "div": [
+           {
+            "div": [
+             {
+              "memory": "m"
+             },
+             {
+              "plus": [
+               1,
+               {
+                "neg": {
+                 "pow": [
+                  {
+                   "param": "b1"
+                  },
+                  "step"
+                 ]
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "plus": [
+             {
+              "sqrt": {
+               "div": [
+                {
+                 "memory": "v"
+                },
+                {
+                 "plus": [
+                  1,
+                  {
+                   "neg": {
+                    "pow": [
+                     {
+                      "param": "b2"
+                     },
+                     "step"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             },
+             {
+              "param": "eps"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "b": {
+   "item": "node",
+   "do": [
+    {
+     "remember": {
+      "name": "mb",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b1"
+          },
+          {
+           "memory": "mb"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b1"
+             }
+            }
+           ]
+          },
+          "slope"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "remember": {
+      "name": "vb",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b2"
+          },
+          {
+           "memory": "vb"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b2"
+             }
+            }
+           ]
+          },
+          {
+           "pow": [
+            "slope",
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "by": {
+       "neg": {
+        "times": [
+         {
+          "param": "rate"
+         },
+         {
+          "div": [
+           {
+            "div": [
+             {
+              "memory": "mb"
+             },
+             {
+              "plus": [
+               1,
+               {
+                "neg": {
+                 "pow": [
+                  {
+                   "param": "b1"
+                  },
+                  "step"
+                 ]
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "plus": [
+             {
+              "sqrt": {
+               "div": [
+                {
+                 "memory": "vb"
+                },
+                {
+                 "plus": [
+                  1,
+                  {
+                   "neg": {
+                    "pow": [
+                     {
+                      "param": "b2"
+                     },
+                     "step"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             },
+             {
+              "param": "eps"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "apply": {
+      "kernel": "w",
+      "over": "existing"
+     }
+    },
+    {
+     "apply": {
+      "kernel": "b",
+      "over": "computing"
+     }
+    }
+   ]
+  }
+ ]
+}

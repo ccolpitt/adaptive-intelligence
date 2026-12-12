@@ -1,0 +1,87 @@
+{
+ "language": "0.5",
+ "name": "add-a-node-reading-the-five-nodes-with-the-largest-attribution",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.3
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "when": {
+    "==": [
+     "step",
+     1
+    ]
+   },
+   "do": [
+    {
+     "add_node": {
+      "connect_from": {
+       "of": {
+        "union": [
+         "inputs",
+         "hidden"
+        ]
+       },
+       "top": 5,
+       "by": {
+        "attribution": "current"
+       }
+      },
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.2
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

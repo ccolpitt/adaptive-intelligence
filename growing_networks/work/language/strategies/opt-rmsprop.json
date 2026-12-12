@@ -1,0 +1,237 @@
+{
+ "language": "0.5",
+ "name": "optimiser-rmsprop",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "params": {
+  "rate": 0.01,
+  "b2": 0.99,
+  "eps": 1e-08
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.3
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "memory": {
+  "v": {
+   "on": "connection"
+  },
+  "vb": {
+   "on": "node"
+  }
+ },
+ "kernels": {
+  "w": {
+   "item": "connection",
+   "do": [
+    {
+     "remember": {
+      "name": "v",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b2"
+          },
+          {
+           "memory": "v"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b2"
+             }
+            }
+           ]
+          },
+          {
+           "pow": [
+            "slope",
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "change_weight": {
+      "by": {
+       "neg": {
+        "times": [
+         {
+          "param": "rate"
+         },
+         {
+          "div": [
+           "slope",
+           {
+            "plus": [
+             {
+              "sqrt": {
+               "memory": "v"
+              }
+             },
+             {
+              "param": "eps"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "b": {
+   "item": "node",
+   "do": [
+    {
+     "remember": {
+      "name": "vb",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b2"
+          },
+          {
+           "memory": "vb"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b2"
+             }
+            }
+           ]
+          },
+          {
+           "pow": [
+            "slope",
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "by": {
+       "neg": {
+        "times": [
+         {
+          "param": "rate"
+         },
+         {
+          "div": [
+           "slope",
+           {
+            "plus": [
+             {
+              "sqrt": {
+               "memory": "vb"
+              }
+             },
+             {
+              "param": "eps"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "apply": {
+      "kernel": "w",
+      "over": "existing"
+     }
+    },
+    {
+     "apply": {
+      "kernel": "b",
+      "over": "computing"
+     }
+    }
+   ]
+  }
+ ]
+}

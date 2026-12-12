@@ -1,0 +1,114 @@
+{
+ "language": "0.5",
+ "name": "grow-and-choose-relu",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh",
+  "extended": true
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "when": {
+    "all": [
+     {
+      "stalled": {
+       "window": 50,
+       "drop": 0.01
+      }
+     },
+     {
+      "not": {
+       "mastered": "current"
+      }
+     },
+     {
+      "<": [
+       {
+        "size": "hidden"
+       },
+       3
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "set_activation": {
+      "on": "newest_hidden",
+      "to": "relu"
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "not": {
+     "shape_changed": "this_step"
+    }
+   },
+   "do": [
+    {
+     "change_weight": {
+      "on": "existing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "on": "computing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  }
+ ]
+}

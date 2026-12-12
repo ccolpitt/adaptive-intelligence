@@ -23,8 +23,9 @@ sys.path.insert(0, str(ROOT))
 
 from growing_networks.core import evaluator  # noqa: E402
 from growing_networks.core.network import Network  # noqa: E402
+from growing_networks.work.language import work2, regions  # noqa: E402
 
-LANGUAGE_VERSION = "0.4"
+LANGUAGE_VERSION = "0.5"
 
 
 class StrategyError(ValueError):
@@ -154,6 +155,7 @@ class TableRNG:
 
 class Run:
     def __init__(self, strategy, tasks, rep, seed, budget):
+        strategy = normalise(strategy)
         check(strategy)
         self.s = strategy
         self.tasks = list(tasks)
@@ -162,16 +164,20 @@ class Run:
         self.rng = seed if isinstance(seed, TableRNG) else np.random.default_rng(seed)
         net_cfg = strategy.get("network", {})
         self.layout = Layout(net_cfg.get("layout", "single"), self.tasks, rep)
-        self.net = Network(self.layout.n_in, self.layout.n_out,
+        from growing_networks.work.language.extnet import ExtNetwork
+        self.net = (ExtNetwork if net_cfg.get("extended") else Network)(self.layout.n_in, self.layout.n_out,
                            hidden_squash=net_cfg.get("hidden_squash", "tanh"),
                            output_squash=rep.output_squash)
         self.start_spec = {"n_inputs": self.layout.n_in, "n_outputs": self.layout.n_out,
                            "hidden_squash": self.net.hidden_squash,
-                           "output_squash": self.net.output_squash}
+                           "output_squash": self.net.output_squash, "extended": bool(net_cfg.get("extended"))}
         self.trace = []
         self.step = 0
         self.passes = 0
         self.questions = 0
+        self.count = self.budget.get("count", True)     # 0.5: count multiplications and additions actually performed (work2.py)
+        self.mults = {"fwd": 0, "bwd": 0, "upd": 0}     # upd: the arithmetic of rules' own expressions and of applying a change (0.5)
+        self.adds = {"fwd": 0, "bwd": 0, "upd": 0}
         self.work = 0               # connection uses: every question costs one use of every connection there is at that moment
         self.introduced = [0]
         self.current = 0
@@ -256,6 +262,29 @@ class Run:
             return [self.introduced[min(sc)[1]]]
         raise StrategyError(f"bad task reference {ref!r}")
 
+    def tally(self, net, kind, target=None, off=()):
+        """Add the multiplications and additions of one pass over the activations the network last computed (net._act)."""
+        if not self.count:
+            return
+        a = net._act
+        m, ad = work2.forward_cost(net, a, off)
+        self.mults["fwd"] += m; self.adds["fwd"] += ad
+        if "bwd" in kind:
+            m, ad = work2.backward_cost(net, a, target, off)
+            self.mults["bwd"] += m; self.adds["bwd"] += ad
+
+    def tally_update(self, expr, n_items, applied):
+        """Arithmetic of a rule's expression, evaluated at n_items places, plus `applied` changes to a weight or bias
+        (each: 1 multiplication by the plasticity, 1 addition)."""
+        if not self.count:
+            return
+        m, a = work2.expr_ops(expr)
+        self.mults["upd"] += (m + applied) * n_items
+        self.adds["upd"] += (a + applied) * n_items
+
+    def rule_state_numbers(self):
+        return sum(len(m) for m in self.mem.values())
+
     def _count(self, idx, mult=1):
         for i in idx:
             self.passes += mult
@@ -278,7 +307,9 @@ class Run:
             err, gw, gb = 0.0, np.zeros_like(self.net.weight), np.zeros_like(self.net.bias)
             for i in idx:
                 t = self.tasks[i]
-                e, w, b = self.net.error_and_slopes(self.layout.inputs(t), self.layout.targets(self.net, t))
+                yt = self.layout.targets(self.net, t)
+                e, w, b = self.net.error_and_slopes(self.layout.inputs(t), yt)
+                self.tally(self.net, "fwd+bwd", yt)
                 err, gw, gb = err + e, gw + w, gb + b
             self._count(idx)
             self.cache[key] = (err, gw, gb, list(self.net.node_id))
@@ -287,7 +318,10 @@ class Run:
     def score_of(self, idx, silence=()):
         key = ("score", tuple(idx), tuple(silence))
         if key not in self.cache:
-            res = [self.layout.score(self.net, self.tasks[i], silence) for i in idx]
+            res = []
+            for i in idx:
+                res.append(self.layout.score(self.net, self.tasks[i], silence))
+                self.tally(self.net, "fwd", off=tuple(self.net.index(s) for s in silence))
             self._count(idx)
             if not silence:
                 for i, r in zip(idx, res):
@@ -329,8 +363,11 @@ class Run:
             if key not in self.cache:
                 trial = self.net.copy()
                 trial.remove_connection(*item)
-                self.cache[key] = sum(self.mastered_of([i]) and not self.layout.score(trial, self.tasks[i])["mastered"]
-                                      for i in idx)
+                def _trial_score(i):
+                    r = self.layout.score(trial, self.tasks[i])
+                    self.tally(trial, "fwd")
+                    return r["mastered"]
+                self.cache[key] = sum(self.mastered_of([i]) and not _trial_score(i) for i in idx)
                 self._count(idx)
             return self.cache[key]
         return sum(self.mastered_of([i]) and not self.mastered_after_silence(i, item) for i in idx)
@@ -456,6 +493,7 @@ class Run:
             t = self.tasks[self.current]
             self.net.run(self.layout.inputs(t))
             self.cache[key] = self.net._act.copy()
+            self.tally(self.net, "fwd")
             self._count([self.current])
         return self.cache[key]
 
@@ -628,8 +666,12 @@ class Run:
         if name == "age":
             born = self.born_conn.get(item, 0) if is_conn else self.born_node.get(item, 0)
             return float(self.step - born)
-        if name == "dependence":
+        if name in ("dependence", "ablation"):           # 0.5: "ablation" is the standard name for "dependence"
             return float(self.dependence(item, task))
+        if name == "attribution":
+            return self.attribution_of(item, task)
+        if name == "depth":
+            return float(regions.depth(self.net.exists)[self.net.index(item)])
         if name == "activity":
             return self.activity(item)
         if name == "mean_act":
@@ -730,6 +772,8 @@ class Run:
             outs = self.net.output_ids
             cols = sorted({c for i in self.refs(spec["outputs_of"]) for c in self.layout.cols[self.tasks[i].key]})
             return [outs[c] for c in cols]
+        if isinstance(spec, dict) and (set(spec) & REGION_FORMS):
+            return self.region(spec)
         if isinstance(spec, dict) and "of" in spec:
             base = self.items(spec["of"], kind)
             if "where" in spec:
@@ -754,6 +798,59 @@ class Run:
                     base = []
             return base
         raise StrategyError(f"cannot read set {spec!r}")
+
+    # ------------------------------------------------ addresses and regions (0.5, design section 5.1)
+    def region(self, spec):
+        """A set of nodes written in graph terms: depth, cones, balls, channels, intersections, differences."""
+        n = self.net
+        ids = n.node_id
+        pos = lambda S: [n.index(v) for v in self.items(S, "node")]
+        back = lambda P: [ids[i] for i in sorted(P)]
+        if "depth" in spec:
+            d = regions.depth(n.exists)
+            lo, hi = (spec["depth"], spec["depth"]) if isinstance(spec["depth"], int) else spec["depth"]
+            return [ids[i] for i in range(len(ids)) if lo <= d[i] <= hi]
+        if "input_cone" in spec:
+            return back(regions.input_cone(n.exists, pos(spec["input_cone"]), bool(spec.get("inclusive"))))
+        if "output_cone" in spec:
+            return back(regions.output_cone(n.exists, pos(spec["output_cone"]), bool(spec.get("inclusive"))))
+        if "ball" in spec:
+            b = spec["ball"]
+            return back(regions.ball(n.exists, pos(b["of"]), int(b["k"])))
+        if "channel" in spec:
+            c = spec["channel"]
+            if c == "in":
+                return list(n.input_ids)
+            if c == "out":
+                return list(n.output_ids)
+            return self.items({"outputs_of": c}, "node")
+        if "intersection" in spec:
+            got = None
+            for part in spec["intersection"]:
+                cur = set(self.items(part, "node"))
+                got = cur if got is None else got & cur
+            return [v for v in ids if v in got]
+        if "difference" in spec:
+            a, b = spec["difference"]
+            drop = set(self.items(b, "node"))
+            return [v for v in self.items(a, "node") if v not in drop]
+        raise StrategyError(f"cannot read region {spec!r}")
+
+    def attribution_of(self, node, ref="current"):
+        """A(v, T), averaged over the tasks of `ref`. One backward pass per task."""
+        key = ("attribution", json.dumps(ref))
+        if key not in self.cache:
+            idx = self.refs(ref)
+            tot = np.zeros(self.net.n_nodes)
+            for i in idx:
+                t = self.tasks[i]
+                yt = self.layout.targets(self.net, t)
+                tot += regions.attribution(self.net, self.layout.inputs(t), yt)
+                self.tally(self.net, "fwd+bwd", yt)
+            self._count(idx)
+            self.cache[key] = (tot / max(len(idx), 1), list(self.net.node_id))
+        a, ids = self.cache[key]
+        return float(a[ids.index(node)])
 
     # ------------------------------------------------ the basic operations
     # Every change of the network goes through apply(); it writes the trace.
@@ -782,6 +879,8 @@ class Run:
             n.change_weight(kw["src"], kw["dst"], kw["delta"])
         elif op == "change_bias":
             n.change_bias(kw["node"], kw["delta"])
+        elif op == "set_activation":                         # operation 11 (needs "extended": true in the strategy's network)
+            n.set_activation(kw["node"], kw["name"])
         elif op == "change_plasticity":
             if "node" in kw:
                 n.change_plasticity(kw["delta"], node=kw["node"])
@@ -836,6 +935,9 @@ class Run:
         sign = np.sign(cov[best])
         self.passes += restarts * steps
         self.questions += restarts * steps * len(t.cases)
+        if self.count:      # a candidate node has len(feed) inputs: a forward pass and a backward pass cost 2 mults and 2 adds each per input (dense, nothing skipped)
+            m = restarts * steps * len(t.cases) * len(feed) * 2
+            self.mults["fwd"] += m // 2; self.adds["fwd"] += m // 2; self.mults["bwd"] += m // 2; self.adds["bwd"] += m // 2
         self.work += restarts * steps * len(t.cases) * len(feed)       # each candidate node has one connection from every non-output node
         ids = [net.node_id[j] for j in feed]
         outs = list(net.output_ids)
@@ -859,6 +961,7 @@ class Run:
             raise StrategyError(f"no memory {name!r} in 'memory'")
         targets = items if items is not None else self.items(v["on"], "node" if self.s["memory"][name]["on"] == "node" else "conn")
         vals = [self.num(v["to"], t) for t in targets]
+        self.tally_update(v["to"], len(targets), 0)
         for t, x in zip(targets, vals):
             self.mem[name][t] = float(x)
 
@@ -918,6 +1021,7 @@ class Run:
 
     def apply_vector(self, ctx, k, body, over):
         x = ctx.value(body["to"] if k == "remember" else body["by"])
+        self.tally_update(body["to"] if k == "remember" else body["by"], len(ctx.items), 1 if k in ("change_weight", "change_bias") else 0)
         x = np.broadcast_to(np.asarray(x, float), (len(ctx.items),)).copy()
         if k == "remember":
             m = self.mem[body["name"]]
@@ -979,11 +1083,13 @@ class Run:
         elif k == "change_weight":
             targets = self.items(v["on"], "conn")
             deltas = [self.num(v["by"], t) for t in targets]
+            self.tally_update(v["by"], len(targets), 1)
             for (s, d), x in zip(targets, deltas):
                 self.apply("change_weight", src=s, dst=d, delta=x)
         elif k == "change_bias":
             targets = self.items(v["on"], "node")
             deltas = [self.num(v["by"], t) for t in targets]
+            self.tally_update(v["by"], len(targets), 1)
             for t, x in zip(targets, deltas):
                 self.apply("change_bias", node=t, delta=x)
         elif k == "change_plasticity":
@@ -996,6 +1102,9 @@ class Run:
             deltas = [self.num(v["by"], t) for t in targets]
             for t, x in zip(targets, deltas):
                 self.apply("change_plasticity", node=t, delta=x)
+        elif k == "set_activation":
+            for t in self.items(v["on"], "node"):
+                self.apply("set_activation", node=t, name=v["to"])
         elif k == "attempt":
             self.attempt(v)
         elif k == "end_step":
@@ -1093,6 +1202,12 @@ class Run:
                 "hidden": n.n_hidden, "nodes": n.n_nodes, "connections": n.n_connections,
                 "passes": self.passes, "questions": self.questions, "work": self.work,
                 "work_per_answer": int(n.n_connections),
+                "work_connection_uses": self.work,      # 0.5: the old count, under a name that says what it is ("work" still holds it)
+                "mults": dict(self.mults), "adds": dict(self.adds),
+                "compute": sum(self.mults.values()) + sum(self.adds.values()),
+                "compute_forward": self.mults["fwd"] + self.adds["fwd"], "compute_backward": self.mults["bwd"] + self.adds["bwd"],
+                "compute_update": self.mults["upd"] + self.adds["upd"],
+                "memory": work2.memory_cost(n, self.rule_state_numbers()),
                 "final_scores": final, "network": n.to_dict(),
                 "start": self.start_spec, "trace": self.trace}
 
@@ -1224,12 +1339,13 @@ class VecCtx:
 # ----------------------------------------------------------------- checking
 ACTIONS = {"add_node", "remove_node", "add_connection", "remove_connection", "change_weight",
            "change_bias", "change_plasticity", "change_bias_plasticity", "introduce_next_task",
-           "set_current", "stop", "attempt", "remember", "apply", "again", "end_step"}
+           "set_current", "stop", "attempt", "remember", "apply", "again", "end_step", "set_activation"}
 CONDS = {"all", "any", "not", "mastered", "mastered_for", "stalled", "every", "shape_changed", *CMP}
 EXPRS = {"n_tasks", "gain", "abs", "sqrt", "pow", "sign", "maximum", "minimum", "memory", "at", "sum_in", "sum_out", "max_in", "max_out",
          "times", "plus", "neg", "param", "div", "round", "floor", "normal", "error", "score", "size", "tasks_left", "tasks_seen", "steps_since_change",
          "slope_norm", "slope_norm_allowed", "ago", "steps_on_task", "slope", "pull", "max", "min", "count"}
-QUANTITIES = {"slope", "abs_slope", "weight", "abs_weight", "plasticity", "bias", "age", "dependence",
+REGION_FORMS = {"depth", "input_cone", "output_cone", "ball", "channel", "intersection", "difference"}
+QUANTITIES = {"attribution", "ablation", "depth", "slope", "abs_slope", "weight", "abs_weight", "plasticity", "bias", "age", "dependence",
               "breaks", "activity", "step", "mean_act", "mean_sq", "coactivity"}
 NODE_SETS = {"inputs", "hidden", "outputs", "computing", "all", "item", "newest_hidden"}
 TASK_REFS = {"current", "seen", "all", "old", "slipped", "newest", "lowest_seen", "unmastered", "slipped_ever", "lowest_slipped", "highest_error", "fastest"}
@@ -1296,8 +1412,18 @@ def _check_set(x):
         if x not in NODE_SETS and x != "existing":
             _bad("set", x)
         return
-    if not isinstance(x, dict) or not ({"of", "pairs", "outputs_of", "union"} & set(x)):
+    if not isinstance(x, dict) or not (({"of", "pairs", "outputs_of", "union"} | REGION_FORMS) & set(x)):
         _bad("set", x)
+    if set(x) & REGION_FORMS:
+        for k in ("input_cone", "output_cone"):
+            if k in x:
+                _check_set(x[k])
+        if "ball" in x:
+            _check_set(x["ball"]["of"])
+        for k in ("intersection", "difference"):
+            for part in x.get(k, []):
+                _check_set(part)
+        return
     if "outputs_of" in x:
         return
     if "union" in x:
@@ -1348,6 +1474,10 @@ def _check_action(a):
         _check_set(v["over"])
     elif k in ("remove_node", "remove_connection"):
         _check_set(v["on"])
+    elif k == "set_activation":
+        _check_set(v["on"])
+        if v["to"] not in ("tanh", "relu", "sigmoid", "identity"):
+            _bad("activation function", v["to"])
     elif k == "add_connection":
         _check_set(v["on"]); _check_expr(v["strength"])
     elif k in ("change_weight", "change_bias", "change_plasticity", "change_bias_plasticity"):
@@ -1429,8 +1559,37 @@ def kernel_size(strategy, name):
     return check_kernel(strategy, name, strategy["kernels"][name])
 
 
+#: Version 0.5: the standard names, each an alias for the spelling of 0.4 (which stays valid). A key is renamed wherever it appears
+#: in a rule, except directly under "memory", "rule_state", "params" and "kernels", whose keys are names the strategy's author chose.
+KEY_ALIASES = {"rule_state": "memory", "set_rule_state": "remember", "hidden_activation": "hidden_squash", "loss": "error",
+               "accuracy": "score", "learned": "mastered", "gradient": "slope", "ablation_effect": "dependence"}
+VALUE_ALIASES = {"gradient": "slope", "abs_gradient": "abs_slope", "ablation_effect": "dependence", "ablation": "dependence"}
+OWN_NAMES = {"memory", "rule_state", "params", "kernels"}
+
+
+def normalise(x, own=False):
+    """A copy of the strategy with the 0.5 names replaced by the 0.4 spellings the interpreter reads."""
+    if isinstance(x, list):
+        return [normalise(v) for v in x]
+    if isinstance(x, str):
+        return x if own else VALUE_ALIASES.get(x, x)
+    if not isinstance(x, dict):
+        return x
+    out = {}
+    for k, v in x.items():
+        key = k if own else KEY_ALIASES.get(k, k)
+        if isinstance(v, str) and k in ("param", "memory", "rule_state", "name", "item", "kernel", "on", "over", "by"):
+            out[key] = v if k in ("param", "memory", "rule_state", "name", "kernel") else normalise(v)
+        elif k in OWN_NAMES and isinstance(v, dict) and not own:
+            out[key] = {name: normalise(body) for name, body in v.items()}
+        else:
+            out[key] = normalise(v)
+    return out
+
+
 def check(strategy):
     """Reject a strategy that is not well formed, without running it."""
+    strategy = normalise(strategy)
     for key in ("name", "rules"):
         if key not in strategy:
             raise StrategyError(f"strategy needs {key!r}")
@@ -1457,7 +1616,11 @@ def replay(result):
     """Rebuild the final network from the trace alone, using only the ten
     basic operations. Returns the network."""
     st = result["start"]
-    net = Network(st["n_inputs"], st["n_outputs"], st["hidden_squash"], st["output_squash"])
+    if st.get("extended"):
+        from growing_networks.work.language.extnet import ExtNetwork
+        net = ExtNetwork(st["n_inputs"], st["n_outputs"], st["hidden_squash"], st["output_squash"])
+    else:
+        net = Network(st["n_inputs"], st["n_outputs"], st["hidden_squash"], st["output_squash"])
     for t in result["trace"]:
         op = t["op"]
         if op == "add_node":
@@ -1479,6 +1642,8 @@ def replay(result):
         elif op == "change_biases":
             for a, d in zip(t["node"], t["delta"]):
                 net.change_bias(a, d)
+        elif op == "set_activation":
+            net.set_activation(t["node"], t["name"])
         elif op == "change_plasticity":
             if "node" in t:
                 net.change_plasticity(t["delta"], node=t["node"])

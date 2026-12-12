@@ -3,8 +3,10 @@
 *Written by the coordinator. For the live picture at no cost, run
 `python swarm/status.py` from the repository root.*
 
-**Last updated:** 2026-12-12, 21:20 UTC. **Round four is running: seven
-agents, started about 21:20 UTC, due by about 23:50 UTC.** The person set
+**Last updated:** 2026-12-12, 21:25 UTC. **Round four is running: seven
+agents, started at 20:42 UTC, due by about 23:15 UTC.** (An earlier version
+of this page gave the start as 21:20; that was the coordinator's guess and it
+was wrong.) One agent, `language`, has finished. The person set
 its direction (`swarm/ROUND4.md`). Rounds one to three are reported below.
 For explanations in full sentences, read the wiki: `wiki/Home.md`.
 
@@ -19,6 +21,43 @@ For explanations in full sentences, read the wiki: `wiki/Home.md`.
 | `open-weights` | Open weights with review against freezing, at 8, 16 and 32 tasks; the best timetable of mixed lessons | 0 |
 | `games` | A small game first, then Connect Four, on one network; then both games in turns | 1, 2, 9, 10 |
 | `perception` | The Connect Four policy playing from a picture of the board | 8 |
+
+## Round four findings so far
+
+### The formal system (`language`, experiments `l020` to `l022`)
+
+What was done and why. The person asked for the formal language to be made
+mathematical and consistent, and for proof that it can express the
+optimisers people actually use. The agent brought the language to version
+0.5 against `wiki/Formal definitions.md`.
+
+- **All six optimisers match PyTorch to about fifteen digits.** Gradient
+  descent, momentum, RMSProp, Adam, AdamW and sign descent are each written
+  as a strategy file. After 100 steps from the same starting weights, the
+  largest difference from PyTorch's own optimiser was below 0.00000000000001.
+  *Rechecked by the coordinator on three fresh random seeds, same result.*
+  Nothing had to be added to the language to say them.
+- **Work is now counted as compute and memory.** Example: 100 steps on the
+  task "same" cost 29,700 operations and 15 stored numbers with gradient
+  descent, and 56,700 operations and 45 stored numbers with Adam. So Adam
+  costs 2.35 times as much work per step here. Whether it pays for itself
+  by needing fewer steps is a question for each experiment.
+- **Places and regions in the network can be named in a rule.** Three rules
+  use them. Freezing everything that feeds the output of a task just
+  learned kept that task's answers identical, digit for digit, on 3 of 3
+  runs.
+- **A connection with a delay gives the network memory.** A new task, "is
+  this input the same as the one before?", was learned on 10 of 10 runs by
+  a network with one delayed connection. Without the delay the network gets
+  at most half the answers right, which is guessing. A first design with
+  three middle nodes learned it on only 4 of 10 runs.
+- **A neuron's activation function can be set by a rule.** This and the
+  delay live in an extension of the network, not yet in the shared core.
+- **Twelve corrections to the definitions page**, all applied. The main one:
+  compute must include the arithmetic of the weight update, or Adam looks as
+  cheap as plain gradient descent.
+- *Not done:* cross-entropy inside the interpreter (it still uses squared
+  error); the optimisers were not tried on the bracket tasks.
 
 **Changes since round three.**
 - A network trained from random weights reached about the champion's level

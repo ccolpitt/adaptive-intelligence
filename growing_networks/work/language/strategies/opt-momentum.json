@@ -1,0 +1,170 @@
+{
+ "language": "0.5",
+ "name": "optimiser-momentum",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "params": {
+  "rate": 0.1,
+  "b1": 0.9
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.3
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "memory": {
+  "m": {
+   "on": "connection"
+  },
+  "mb": {
+   "on": "node"
+  }
+ },
+ "kernels": {
+  "w": {
+   "item": "connection",
+   "do": [
+    {
+     "remember": {
+      "name": "m",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b1"
+          },
+          {
+           "memory": "m"
+          }
+         ]
+        },
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_weight": {
+      "by": {
+       "neg": {
+        "times": [
+         {
+          "param": "rate"
+         },
+         {
+          "memory": "m"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "b": {
+   "item": "node",
+   "do": [
+    {
+     "remember": {
+      "name": "mb",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b1"
+          },
+          {
+           "memory": "mb"
+          }
+         ]
+        },
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "by": {
+       "neg": {
+        "times": [
+         {
+          "param": "rate"
+         },
+         {
+          "memory": "mb"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "apply": {
+      "kernel": "w",
+      "over": "existing"
+     }
+    },
+    {
+     "apply": {
+      "kernel": "b",
+      "over": "computing"
+     }
+    }
+   ]
+  }
+ ]
+}

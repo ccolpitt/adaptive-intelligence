@@ -1,0 +1,200 @@
+{
+ "language": "0.5",
+ "name": "freeze-the-input-cone-of-the-learned-output",
+ "network": {
+  "layout": "per_task_outputs",
+  "hidden_squash": "tanh"
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": {
+         "outputs_of": "current"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "when": {
+    "all": [
+     {
+      "stalled": {
+       "window": 50,
+       "drop": 0.01
+      }
+     },
+     {
+      "not": {
+       "mastered": "current"
+      }
+     },
+     {
+      "<": [
+       {
+        "size": "hidden"
+       },
+       3
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "connect_to": {
+       "outputs_of": "seen"
+      },
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "not": {
+     "shape_changed": "this_step"
+    }
+   },
+   "do": [
+    {
+     "change_weight": {
+      "on": "existing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "on": "computing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "change_plasticity": {
+      "on": {
+       "pairs": {
+        "from": "all",
+        "to": {
+         "input_cone": {
+          "outputs_of": "current"
+         },
+         "inclusive": true
+        }
+       },
+       "which": "existing"
+      },
+      "by": -1
+     }
+    },
+    {
+     "change_bias_plasticity": {
+      "on": {
+       "intersection": [
+        {
+         "input_cone": {
+          "outputs_of": "current"
+         },
+         "inclusive": true
+        },
+        "computing"
+       ]
+      },
+      "by": -1
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "mastered": "current"
+     },
+     {
+      ">": [
+       {
+        "tasks_left": null
+       },
+       0
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "introduce_next_task": {}
+    },
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": {
+         "outputs_of": "newest"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "==": [
+       {
+        "tasks_left": null
+       },
+       0
+      ]
+     },
+     {
+      "mastered": "seen"
+     }
+    ]
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  }
+ ]
+}

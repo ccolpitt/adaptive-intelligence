@@ -1,0 +1,119 @@
+{
+ "language": "0.5",
+ "name": "grow-a-node-that-reads-the-neighbourhood-of-the-output",
+ "network": {
+  "layout": "single",
+  "hidden_squash": "tanh"
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": "inputs",
+        "to": "outputs"
+       }
+      },
+      "strength": {
+       "normal": 0.1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "when": {
+    "all": [
+     {
+      "stalled": {
+       "window": 50,
+       "drop": 0.01
+      }
+     },
+     {
+      "not": {
+       "mastered": "current"
+      }
+     },
+     {
+      "<": [
+       {
+        "size": "hidden"
+       },
+       4
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "add_node": {
+      "connect_from": {
+       "difference": [
+        {
+         "ball": {
+          "of": {
+           "outputs_of": "current"
+          },
+          "k": 1
+         }
+        },
+        "outputs"
+       ]
+      },
+      "connect_to": "outputs",
+      "strength": {
+       "normal": 0.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "not": {
+     "shape_changed": "this_step"
+    }
+   },
+   "do": [
+    {
+     "change_weight": {
+      "on": "existing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "on": "computing",
+      "by": {
+       "times": [
+        -0.5,
+        "slope"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "when": {
+    "mastered": "current"
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  }
+ ]
+}

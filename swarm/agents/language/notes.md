@@ -52,3 +52,8 @@ Start: Sat Dec 12 00:44:59 UTC 2026 (150 min => hand off by 03:10 UTC)
 - Step 5: `make_schedule_strategies.py` -> `strategies/sched-*.json`; `check_sched_inside.py`; `l018` refuted (slipped_first 0.575: two practice rules ran in one step); fix = `end_step`; `l019` supported (all 8 >= 0.975). Old slipped_first strategy kept in `strategies_old/`.
 - Gotchas: observations inside one rule come from before its actions, but the cache clears between rules; a rule that changes the network makes the NEXT rule see the new network (use `end_step`). `again` re-runs the rules in the same step without advancing `step` (history gets another entry).
 - Time: sleep waits on core 13 are slow because the machine load is about 18; three jobs on one core were 3x slower each.
+
+## Round four start: 2026-12-12 20:42 UTC (150 minutes; core 12 only)
+- 20:48 optimisers vs torch done (l020 supported, max diff 9.1e-15); work2.py compute/memory counting added to gnlang 0.5 (results: compute, compute_forward, compute_backward, mults, adds, memory; old count still in 'work' and 'work_connection_uses'); tests: test_work2.py plus all older tests pass. Note: long shell heredocs trip a host rule; write files with the file tool.
+- 20:51 regions.py + gnlang set forms (depth, input_cone, output_cone, ball, channel, intersection, difference) + quantities attribution/ablation/depth; three strategies region-*.json; test_regions.py 9 pass
+- 21:10 handoff-round4.md written; all six brief items done; 122 tests pass

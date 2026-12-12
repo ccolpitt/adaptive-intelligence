@@ -222,6 +222,31 @@ size is unknown.
 
 **How sure.** Solid.
 
+### C7. Positive. The formal language can express the standard optimisers exactly.
+
+**What was done.** Gradient descent, momentum, RMSProp, Adam, AdamW and sign
+descent were each written as a rule in the formal language and compared with
+PyTorch's own versions on the same small network and data.
+
+**Evidence.** After 100 steps the weights differ by less than $10^{-14}$,
+which is rounding (`l020`, ten runs each). The coordinator repeated it on
+three fresh seeds with the same result.
+
+**How sure.** Solid. Two independent runs against an outside reference.
+
+**What it means.** Any way of changing weights that people use today can be
+written in our system and compared fairly with the new rules we invent.
+
+### C8. Positive. One connection with a delay is enough for a first memory task.
+
+**Evidence.** "Is this input the same as the one before?" was learned on 10
+of 10 runs with one delayed connection, and on none without it, where the
+best possible is half right (`l022`). A larger first design learned it on 4
+of 10 runs (`l021`).
+
+**How sure.** Fair. One task, one agent's code, in an extension of the
+network.
+
 ---
 
 ## D. How the task is shown (representation)
