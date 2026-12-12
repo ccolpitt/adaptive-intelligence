@@ -167,3 +167,5 @@ SANITY: results need explaining.
 [c4zero-par] cycle 105  games   200 (total  21200)  score 0.631  vs champion 0.57  rejected  vs random 99%  (9.3 min)
 [c4zero-par] cycle 106  games   200 (total  21400)  score 0.571  vs champion 0.58  rejected  vs random 100%  (9.3 min)
 [c4zero-par] cycle 107  games   200 (total  21600)  score 0.652  vs champion 0.54  rejected  vs random 100%  (9.4 min)
+/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

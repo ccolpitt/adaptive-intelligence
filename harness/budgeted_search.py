@@ -654,3 +654,30 @@ def make_search(
         uniform_priors=spend_rule in ("ucb", "uniform"),
     )
     return BudgetedSearch(evaluator, PerfectConnect4Model(rows, cols), cfg)
+
+
+def make_two_head_search(
+    policy_value_fn,
+    budget: int,
+    n_actions: int = 7,
+    rows: int = 6,
+    cols: int = 7,
+    c_puct: float = 1.4,
+    gamma: float = 0.99,
+    seed: int = 0,
+) -> BudgetedSearch:
+    """A search over a two-headed network, built the way the learner builds
+    the search it trains with: the move head sets where to look
+    (PolicyValueEvaluator turns it into priors), the value head says what was
+    found, no exploration noise, and the move played is the one visited most.
+
+    ``make_search`` is for one-output networks. Giving it a two-headed
+    network's move scores treats them as position values and, with its default
+    ``select_by="value"``, plays the best backed-up value: on the champion
+    that scores 0.589 where this scores 0.815 (200 positions per move)."""
+    return BudgetedSearch(
+        PolicyValueEvaluator(policy_value_fn, n_actions),
+        PerfectConnect4Model(rows, cols),
+        SearchConfig(node_budget=budget, c_puct=c_puct, gamma=gamma,
+                     dirichlet_noise=0.0, seed=seed, select_by="visits"),
+    )

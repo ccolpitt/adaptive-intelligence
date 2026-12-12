@@ -58,12 +58,18 @@ def seed_everything(seed: int) -> None:
     torch.manual_seed(seed)
 
 
+# Most positions remembered between weight changes when fast_inference is on.
+LOOK_CACHE_LIMIT = 400_000
+
+
 class PolicyValueNet(nn.Module):
     """Shared trunk, then a move head and a value head."""
 
     def __init__(self, rows: int, cols: int, n_actions: int, channels: int = 64,
-                 hidden: int = 128, conv_layers: int = 3):
+                 hidden: int = 128, conv_layers: int = 3,
+                 head_kind: str = "dense"):
         super().__init__()
+        self.head_kind = head_kind
         layers: list = []
         in_ch = 2
         for _ in range(conv_layers):
@@ -73,12 +79,26 @@ class PolicyValueNet(nn.Module):
         self.trunk = nn.Sequential(*layers)
         flat = channels * rows * cols
 
-        # Which moves are worth considering.
-        self.policy_fc = nn.Linear(flat, hidden)
-        self.policy_out = nn.Linear(hidden, n_actions)
-        # How good this position is for whoever moves next.
-        self.value_fc = nn.Linear(flat, hidden)
-        self.value_out = nn.Linear(hidden, 1)
+        if head_kind == "conv1x1":
+            # The board keeps its shape through each head: a 1x1 convolution
+            # squeezes the channels at every cell (it cannot detect a pattern,
+            # the trunk already did), and only then is the small grid flattened.
+            self.policy_conv = nn.Sequential(
+                nn.Conv2d(channels, 2, 1), nn.BatchNorm2d(2), nn.ReLU())
+            self.policy_out = nn.Linear(2 * rows * cols, n_actions)
+            self.value_conv = nn.Sequential(
+                nn.Conv2d(channels, 1, 1), nn.BatchNorm2d(1), nn.ReLU())
+            self.value_fc = nn.Linear(rows * cols, hidden)
+            self.value_out = nn.Linear(hidden, 1)
+        elif head_kind != "dense":
+            raise ValueError(f"unknown head_kind {head_kind!r}")
+        else:
+            # Which moves are worth considering.
+            self.policy_fc = nn.Linear(flat, hidden)
+            self.policy_out = nn.Linear(hidden, n_actions)
+            # How good this position is for whoever moves next.
+            self.value_fc = nn.Linear(flat, hidden)
+            self.value_out = nn.Linear(hidden, 1)
 
         for module in self.modules():
             if isinstance(module, (nn.Conv2d, nn.Linear)):
@@ -87,6 +107,12 @@ class PolicyValueNet(nn.Module):
                     nn.init.zeros_(module.bias)
 
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        if self.head_kind == "conv1x1":
+            t = self.trunk(x)
+            logits = self.policy_out(self.policy_conv(t).flatten(1))
+            value = torch.tanh(self.value_out(
+                F.relu(self.value_fc(self.value_conv(t).flatten(1))))).squeeze(-1)
+            return logits, value
         h = self.trunk(x).flatten(1)
         logits = self.policy_out(F.relu(self.policy_fc(h)))
         # Squashed: no position can be worth more than winning.
@@ -105,6 +131,8 @@ class PolicyValueConfig:
     channels: int = 64
     hidden: int = 128
     conv_layers: int = 3
+    # "dense" (the original) or "conv1x1" (heads keep the board's shape).
+    head_kind: str = "dense"
     # How many positions the search may examine per move while training.
     # The move head is trained toward where the search spent its attention,
     # so this also sets how finely that target can be expressed: with seven
@@ -123,6 +151,18 @@ class PolicyValueConfig:
     value_loss_weight: float = 1.0
     # Connect 4 is left-right symmetric, so every position teaches its mirror.
     mirror_augmentation: bool = True
+    # Speed only, never behaviour: skip re-entering evaluation mode on every
+    # single-position look and run it without autograd bookkeeping. The
+    # numbers produced are bit-for-bit those of the default path (a test
+    # proves it). Off by default.
+    fast_inference: bool = False
+    # Varied starting positions. When above zero, each self-play game begins
+    # with a random number of uniformly random legal moves, drawn from 0 up to
+    # and including this value. Those moves are not searched and are not
+    # recorded as training examples; training starts from the position they
+    # leave. Zero (the default) draws nothing and changes nothing, so a run
+    # with the switch off is exactly the run before this setting existed.
+    random_opening_max: int = 0
 
 
 # (observation, visit distribution over moves, final outcome for the mover)
@@ -160,7 +200,8 @@ class PolicyValueTrainer:
         self.rows, self.cols, self.n_actions = rows, cols, n_actions
         seed_everything(config.seed)
         self.net = PolicyValueNet(rows, cols, n_actions, config.channels,
-                                  config.hidden, config.conv_layers)
+                                  config.hidden, config.conv_layers,
+                                  config.head_kind)
         self.optimizer = torch.optim.Adam(self.net.parameters(), lr=config.lr,
                                           weight_decay=config.weight_decay)
         self.buffer: Deque[Example] = deque(maxlen=config.buffer_capacity)
@@ -172,11 +213,38 @@ class PolicyValueTrainer:
         self.search_moves = 0
         self.search_deepest = 0
         self._search = None
+        self._look_cache: Dict[bytes, Tuple[np.ndarray, float]] = {}
+        self.look_calls = 0
+        self.look_hits = 0
 
     # -- inference ------------------------------------------------------
 
     def policy_value(self, obs: np.ndarray) -> Tuple[np.ndarray, float]:
         """One look: which moves are worth considering, and how good is this."""
+        if self.cfg.fast_inference:
+            # Same network, same input, same answer: a position already looked
+            # at since the weights last changed is served from memory. The
+            # search's own accounting of looks is unaffected, because this sits
+            # underneath it. The weights change only in _train_step and when
+            # weights are loaded, and both empty the memory.
+            key = obs.tobytes()
+            hit = self._look_cache.get(key)
+            self.look_calls += 1
+            if hit is not None:
+                self.look_hits += 1
+                return hit[0].copy(), hit[1]
+            # nn.Module.eval() walks every sub-module; it is only needed after
+            # a training step has put the network back in training mode.
+            if self.net.training:
+                self.net.eval()
+            with torch.inference_mode():
+                t = torch.from_numpy(obs).float().unsqueeze(0)
+                logits, value = self.net(t)
+                out = (logits.squeeze(0).numpy(), float(value.item()))
+            if len(self._look_cache) >= LOOK_CACHE_LIMIT:
+                self._look_cache.clear()
+            self._look_cache[key] = (out[0].copy(), out[1])
+            return out
         self.net.eval()
         with torch.no_grad():
             t = torch.from_numpy(obs).float().unsqueeze(0)
@@ -222,6 +290,7 @@ class PolicyValueTrainer:
         return self._search
 
     def load_weights_from(self, module: torch.nn.Module) -> None:
+        self._look_cache.clear()
         self.net.load_state_dict(module.state_dict())
 
     # -- stopping and continuing ----------------------------------------
@@ -277,6 +346,7 @@ class PolicyValueTrainer:
                 f"checkpoint is for a network of shape {state['shape']}, but "
                 f"this trainer builds {shape}; a lineage cannot change shape "
                 f"mid-run")
+        self._look_cache.clear()
         self.net.load_state_dict(state["net"])
         self.optimizer.load_state_dict(state["optimizer"])
         buffer = state.get("buffer") or {}
@@ -319,6 +389,22 @@ class PolicyValueTrainer:
         learner_is_p1 = self.games_done % 2 == 0
         pending: List[Tuple[np.ndarray, np.ndarray, int]] = []  # obs, visits, mover
         moves = 0
+        random_plies = 0
+        if self.cfg.random_opening_max > 0:
+            wanted = int(self.rng.integers(0, self.cfg.random_opening_max + 1))
+            for _ in range(wanted):
+                legal_now = env.legal_actions()
+                action = int(self.rng.choice(legal_now))
+                step = env.step(action)
+                moves += 1
+                random_plies += 1
+                obs = step.next_obs
+                if step.done:
+                    # Cannot happen with fewer than seven plies; if the limit
+                    # is raised past that, abandon the game rather than
+                    # train on a game with no searched move in it.
+                    raise ValueError("random opening ended the game; "
+                                     "random_opening_max is too large")
         stats_states = stats_hits = 0
         deepest = 0
 
@@ -338,7 +424,8 @@ class PolicyValueTrainer:
                 # Where the search spent its attention IS the move head's
                 # target. Early in a game the move is sampled from it so games
                 # differ; later the best is taken.
-                temperature = 1.0 if moves < self.cfg.sampling_moves else 0.0
+                temperature = (1.0 if moves - random_plies < self.cfg.sampling_moves
+                               else 0.0)
                 visit_policy = result.visit_policy(temperature=1.0)
                 pending.append((obs.copy(), visit_policy, mover))
 
@@ -405,6 +492,7 @@ class PolicyValueTrainer:
     def _train_step(self) -> Optional[Tuple[float, float, float, float, float]]:
         if len(self.buffer) < self.cfg.batch_size:
             return None
+        self._look_cache.clear()  # the weights are about to change
         batch = random.sample(self.buffer, self.cfg.batch_size)
         obs = torch.from_numpy(np.stack([b[0] for b in batch])).float()
         target_policy = torch.from_numpy(np.stack([b[1] for b in batch])).float()
@@ -451,7 +539,7 @@ class PolicyValueTrainer:
     def scripted(self) -> torch.jit.ScriptModule:
         cpu_net = PolicyValueNet(self.rows, self.cols, self.n_actions,
                                  self.cfg.channels, self.cfg.hidden,
-                                 self.cfg.conv_layers)
+                                 self.cfg.conv_layers, self.cfg.head_kind)
         cpu_net.load_state_dict({k: v.cpu() for k, v in self.net.state_dict().items()})
         cpu_net.eval()
         example = torch.zeros(1, 2, self.rows, self.cols, dtype=torch.float32)

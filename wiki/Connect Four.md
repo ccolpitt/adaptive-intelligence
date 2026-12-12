@@ -1,43 +1,78 @@
 # Connect Four
 
-Where the Connect Four work stands, how strong the policies are, and how to
-play against one. Terms: [[Glossary]].
+What the Connect Four policy is, how it was trained, how strong it is, what
+worked and what did not, and whether to keep training it. Terms:
+[[Glossary]]. A **policy** is a trained network that chooses moves.
 
-## How to play against the strongest policy
+## How to play against it
 
 The strongest policy is the champion, `connect4-L5-pol-00190`. Its weights
-are in the repository, so this works on any machine with the repository set
-up (see `README.md`).
+are in the repository.
 
 ```bash
 cd /local/home/cmcol/projects/adaptive-intelligence
 source .venv/bin/activate
-
-# The champion looks at the board once and moves. This is how it is scored.
-python -m harness play
-
-# The champion thinks before each move (up to 200 positions). Much stronger.
-python -m harness play --lookahead 200
-
-# Let the champion move first.
-python -m harness play --first policy --lookahead 200
+python -m harness play                     # it looks at the board once and moves
+python -m harness play --lookahead 200     # it thinks: up to 200 positions per move
+python -m harness play --first policy      # it moves first
+python -m harness play-solver --depth 8    # play a perfect-play program that looks 8 moves ahead
 ```
 
-You type a column number from 0 to 6. `q` quits.
+You type a column from 0 to 6, and `q` to quit.
 
-To feel what the yardstick's opponents are like, play a solver:
+## The network
 
-```bash
-python -m harness play-solver --depth 4
-python -m harness play-solver --depth 10
-```
+The policy is one network with a shared body and two outputs.
 
-## How strong is it? Would an ordinary person lose?
+| Part | What it is |
+|---|---|
+| Input | The 6 by 7 board as two grids: "my pieces" and "their pieces", from the point of view of the player about to move |
+| Body | Three convolution layers. Each slides 64 small 3 by 3 detectors over the board. Each is followed by batch normalisation and a ReLU activation function |
+| Move output | The body's 2,688 numbers go through one layer of 128 nodes, then to 7 numbers: a preference for each column |
+| Value output | The same 2,688 numbers go through another layer of 128 nodes, then to one number between -1 and +1: how good the position is for the player to move |
+| Size | 764,872 weights. About 90% of them are in the two layers of 128 nodes, not in the body |
 
-This has not been tested against people, so what follows is inference from
-its scores.
+Compared with the networks in the growing-networks stream, which have tens
+of weights, this is large. Compared with published game-playing networks,
+which have millions, it is small.
 
-| Player | Score on the standard ladder | Score on fresh openings |
+## How it was trained
+
+**It learned only by playing against itself.** It was never trained against
+a solver or shown a correct move. Perfect-play solvers are used only to
+*score* it.
+
+One round of training (a **cycle**) is:
+
+1. **Play 200 games against itself.** Before each move it runs a search of
+   up to 200 positions. The move output suggests which moves to look at, and
+   the value output judges the positions reached. For the first 12 moves of a
+   game it picks among moves in proportion to how much the search looked at
+   each, with some random noise mixed in, so that games differ. After that
+   it plays the move the search looked at most.
+2. **Learn from those games.** The move output is trained toward where the
+   search spent its attention. The value output is trained toward who
+   actually won. Each position is also used mirrored left to right. The
+   optimiser is Adam with a learning rate of 0.001.
+3. **Score the new network** with no search, on the fixed yardstick below.
+4. **Keep it only if it is better**: it must beat the current champion head
+   to head and also score higher on the yardstick.
+
+The champion came out of 220 such cycles: 44,000 games.
+
+This is the method published as AlphaZero, at a small scale. The search
+makes each move better than the network's first instinct, and the network is
+trained to make that better move its first instinct.
+
+## How strong it is
+
+**The yardstick.** 168 games against perfect-play programs that look 1 to 6
+moves ahead, from 14 fixed openings, playing both sides. The score is the
+share of points won. A score of 1.0 cannot be reached, because some of the
+forced openings are lost positions. A second yardstick uses 120 fresh
+openings that were never used to choose the champion.
+
+| Player | Standard openings | Fresh openings |
 |---|---|---|
 | Random player | 0.000 | |
 | Solver looking 4 moves ahead | 0.488 | 0.531 |
@@ -46,75 +81,123 @@ its scores.
 | **Champion, thinking (200 positions)** | **0.815** | not measured |
 | Solver looking 10 moves ahead | 0.830 | |
 
-- **Without thinking**, the champion is a little above a program that looks
-  four moves ahead on openings it was not selected on. It takes a win when
-  one is available and blocks an obvious threat most of the time in positions
-  like those from its own games. An earlier champion was measured missing
-  almost half of the available wins in unfamiliar positions, and this one has
-  not been re-measured there. An attentive person who looks two or three
-  moves ahead should beat it fairly often, especially by steering into odd
-  positions.
-- **With `--lookahead 200`**, it scores close to a program that looks ten
-  moves ahead. Most casual players would lose most games to that. A strong
-  player who knows the game's theory would still win, because the game is a
-  win for the first player with perfect play.
+The 0.705 flatters it. The champion was picked as the best of 220 tries on
+exactly those 14 openings. On openings it was never selected on it scores
+0.600.
 
-## How close are the policies to perfect play?
+**Against a person.** The person played it three times on 2026-12-12, with
+200 positions of thinking, with 2, and with none, and lost all three. That is
+the only test against a person so far.
 
-Connect Four is solved, so for a position late enough in the game, every move
-has a known true result. We measure how often a policy's move keeps the best
-result available, in the positions where moves differ in outcome.
+**Against perfect play.** The game is solved, so in positions late enough to
+solve exactly, every move has a known true result. In the positions where the
+choice of move changes the result, the champion picks a move that keeps the
+best result 74.9% of the time. A random player does so 32.0% of the time. So
+it throws away the right result in about one decisive position in four. It
+is a strong casual player and well short of perfect.
 
-| Player | True result kept |
-|---|---|
-| Perfect play | 1.00 |
-| Champion | 0.749 |
-| The two new runs from random weights (at about 3,500 games) | 0.618 to 0.635 |
-| Random player | 0.32 |
+## Two new networks trained from nothing
 
-So the champion throws away the right result in about one of every four
-decisive positions. That is far from perfect play.
+Round three started two runs from random weights, to see how long reaching
+the champion's level takes with the faster training loop.
 
-## What is running now
+| Run | What differs | Games | Hours | Score, last three cycles | Best |
+|---|---|---|---|---|---|
+| `par` | Same network as the champion | 21,600 | 9.8 | 0.618 | 0.673 |
+| `head` | Outputs that keep the board's shape | 34,600 | 9.5 | 0.661 | 0.696 |
 
-Two training runs from random weights, started in round three:
-
-| Run | What differs | Score, last three cycles | Best | Games |
-|---|---|---|---|---|
-| `par` | usual outputs | about 0.36 to 0.38 | 0.461 | about 4,800 |
-| `head` | outputs that keep the board's shape | about 0.37 to 0.38 | 0.438 | about 5,400 |
-
-The earlier champion needed about 44,000 games to reach 0.705. A cycle of 200
-games now takes about five minutes, so if the new runs follow the earlier
-curve, a policy at that level is roughly a day of this machine away. Mastery
-is further, and nobody knows how much further.
-
-Check progress: `python swarm/agents/c4-zero/analyze.py`, run from
-`.worktrees/c4-zero`. Restart a stopped run:
+For comparison, the champion's own run averaged 0.620 over its last 60
+cycles. **So a network now goes from random weights to about the champion's
+level in roughly ten hours on three processor cores.** The earlier estimate
+of "days" was wrong. `par` was paused at 20:30 UTC to free processor cores;
+`head` is still running. Both resume from where they stopped with
 `swarm/agents/c4-zero/resume.sh`.
 
-## What "mastery" should mean (a proposal, not yet agreed)
+## What worked
 
-Today mastery is defined as 0.90 against every opponent on the ladder. No
-known player reaches that; the best reference scores 0.830. The proposal
-(`swarm/agents/c4-zero/mastery-proposal.md`) is both of:
+| What | Effect | Experiment |
+|---|---|---|
+| Two outputs trained on what a search concluded | 0.113 to 0.705. By far the largest gain in the project | `exp-028` |
+| Letting the policy think at move time | An unchanged network went from 0.071 to 0.310 with three moves of lookahead; the champion goes from 0.705 to 0.815 | `exp-020`, `exp-030` |
+| Limiting thinking by positions examined, not by moves ahead | Strictly better at equal cost | `exp-023` |
+| Learning from both players' moves in each game | Small but consistent gain | `exp-004`, `exp-014` |
+| A faster training loop | 2.6 times faster with identical results; about twice as fast again with three games played at once | `exp-031`, `exp-035` |
+| Outputs that keep the board's shape | No gain per game, but each cycle is about 30% faster, and after ten hours that run is ahead | `exp-036` |
+| Showing the board as "mine and theirs" | In tic-tac-toe, five times fewer games than "red and yellow" | `exp-050` |
 
-1. At least 0.74 on the 120 fresh openings with no thinking. That is the
-   score of a program that looks eight moves ahead.
-2. The true result kept in at least 0.90 of decisive positions.
+## What did not work
 
-## What has been learned
+| What | Result | Experiment |
+|---|---|---|
+| One output for both jobs (value learning in the style of DQN) | Four lines of policies, best 0.113 | `exp-001` to `exp-026` |
+| Mixing in games against the solver | Hurt | `exp-003` |
+| A quota of end-of-game positions in each batch | Hurt | `exp-007` |
+| Three times more training of the old kind | No gain | `exp-008` |
+| A bigger network of the old kind | No gain; size was not the limit | `exp-010`, `exp-018` |
+| Hand-made rewards for tactics | Helped only in one lucky run; did not reproduce | `exp-011` to `exp-017` |
+| Learning from whole-game outcomes with one output | Worse | `exp-019` |
+| Random opening moves in self-play | +0.031, below the +0.06 bar set in advance | `exp-030-random-openings` |
+| Reward shaping with PPO | No effect in half an hour | `exp-041` |
+| Starting the search-trained recipe from PPO's weights | No head start | `exp-042` |
+| A2C | Collapsed onto one opening; not pursued | `exp-040` |
 
-See section G of [[Findings]]. In brief: the two-output, search-trained
-recipe is the only one that has produced a strong policy; thinking helps;
-training can be made several times faster; policy-gradient methods, random
-opening moves and board-shaped outputs did not help; and how the board is
-shown has not been varied yet, although in tic-tac-toe it mattered five-fold.
+## PPO: a correction
+
+PPO learns moves directly from wins and losses, with no search. An earlier
+report said it was behind. With its runs now finished, that is not right.
+
+| Core-hours of training | Search-trained recipe (3 runs, mean) | PPO, second setup (2 runs) |
+|---|---|---|
+| 1 | 0.114 | 0.101, 0.042 |
+| 4 | 0.280 | 0.408, 0.315 |
+
+After four core-hours PPO is at or above the search-trained recipe. It plays
+about 90,000 games an hour against under a thousand. The comparison is
+rough: the search-trained runs were timed by the clock on a busy machine,
+and the first PPO setup collapsed completely. Where PPO levels off is not
+known. It deserves a proper comparison at 10 and 20 core-hours.
+
+## How much the architecture was explored
+
+Very little.
+
+- Early: two convolution layers of 32 detectors against three of 64, with a
+  single output. No difference.
+- The split into two outputs. The big gain.
+- Outputs that keep the board's shape against flat outputs. No difference
+  per game.
+
+Never tried: a deeper body with skip connections, as published game networks
+use; any form of attention; any other way of showing the board.
+
+## Should we keep training it?
+
+**The coordinator's view: no more from-nothing training for its own sake.**
+
+- The question "can we get from nothing to a strong policy" is answered: ten
+  hours.
+- The policy is strong enough to be the first mastered game in the
+  experiments that matter, which are about carrying skill from one task to
+  the next.
+- The curve has flattened. The champion's line gained nothing in its last 32
+  cycles, and the two new runs are near the same level. Getting close to
+  perfect play would take a different network and many more days, and would
+  teach us little about learning faster.
+
+**What to do with Connect Four instead:**
+
+1. **Small game first.** Train one network on tic-tac-toe or three-in-a-row,
+   then on Connect Four, with the search-trained recipe. Measure whether
+   Connect Four is reached in fewer games. Then train both games in turns on
+   the same network.
+2. **A different view of the board.** Give the policy a picture of the board
+   instead of the symbols, and train a front end that turns the picture into
+   the board ([[Channels and shared outputs]]).
+3. **A fair PPO comparison**, because it is far cheaper per game.
+
+Both the first and second are started in round four.
 
 ## Where the code is
 
-Everything from this work is on branches, not yet merged into the main line:
-`swarm/connect-four` (verdict, speed-ups, fixed scoring, fresh-openings
-yardstick), `swarm/c4-zero` and `swarm/c4-zero-head` (the two runs),
-`swarm/c4-methods` (PPO and A2C), `swarm/bridge` (tic-tac-toe and the
-falling-piece game).
+All of it is on the branch `swarm/games`, which combines every Connect Four
+branch from rounds one to three. It is not yet merged into `main`.

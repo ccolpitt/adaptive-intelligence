@@ -123,7 +123,14 @@ alone, and "calc" nine where thirteen are. Over the whole ladder the one
 network used 216 hidden nodes where sixteen separate networks used 301, so
 reuse saved about 28% of the nodes.
 
-**What was not measured.** Every answer node is *connected* to every earlier
+**A check made on 2026-12-12.** The coordinator re-ran the climb up to the
+first bracket task and cut each task's answer nodes off from the hidden nodes
+added for earlier tasks. "Add" then got 0% of its questions right, the
+calculator task 2%, and the first bracket task 7%. So those tasks do run on
+earlier neurons. "Add" needs only 1 new node in the climb because 6 useful
+ones are already there; alone it must build 3 from nothing.
+
+**What is still not measured.** Every answer node is *connected* to every earlier
 hidden node. How many of those connections it actually *depends on* was not
 measured. So we cannot yet say "X percent of nodes are reused by later
 tasks". That measurement is filed as idea `i100`, at high priority.

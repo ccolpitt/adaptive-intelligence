@@ -19,6 +19,14 @@ round.
 
 ## Then, by interest
 
+- [[Formal definitions]]. The mathematics: the network, loss, gradient,
+  work, rules, optimisers, and how to say "where" in a network.
+- [[Node vectors and steering]]. The hypothesis that every node should carry
+  a vector saying what it is for; how meaning arises in a language model;
+  attention.
+- [[Channels and shared outputs]]. How one fixed set of inputs and outputs
+  can serve every skill; curricula for seeing, hearing and physics.
+
 - [[Representations]]. Every way a task has been shown to the network, and
   what each did to the results.
 - [[The ladder climb]]. One network taught 16 tasks in order, with a drawing.

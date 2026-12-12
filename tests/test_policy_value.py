@@ -268,3 +268,47 @@ def test_a_learning_rate_of_zero_moves_nothing():
     assert max(stats.grad_norms) > 0.0, (
         "the gradient was non-zero, which is exactly why the gradient norm "
         "cannot be used to detect a network that has stopped moving")
+
+
+# ---------------------------------------------------------------------------
+# random openings: one switch, off by default
+# ---------------------------------------------------------------------------
+
+
+def _one_game_buffer(random_opening_max, seed=3):
+    trainer = PolicyValueTrainer(6, 7, 7, PolicyValueConfig(
+        seed=seed, search_budget=8, channels=8, hidden=16, conv_layers=1,
+        batch_size=10_000, random_opening_max=random_opening_max,
+        mirror_augmentation=False))
+    env = Connect4Env()
+    trainer.play_game(env)
+    return trainer, list(trainer.buffer)
+
+
+def test_random_openings_are_off_by_default():
+    assert PolicyValueConfig().random_opening_max == 0
+    # Off: the first recorded position is the empty board, and the switch
+    # being absent or explicitly zero gives the same games.
+    _, default = _one_game_buffer(0)
+    assert default[0][0].sum() == 0
+    t_default = PolicyValueTrainer(6, 7, 7, PolicyValueConfig(
+        seed=3, search_budget=8, channels=8, hidden=16, conv_layers=1,
+        batch_size=10_000, mirror_augmentation=False))
+    t_default.play_game(Connect4Env())
+    other = list(t_default.buffer)
+    assert len(other) == len(default)
+    for a, b in zip(default, other):
+        assert np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1])
+
+
+def test_random_opening_moves_are_not_training_targets():
+    starts = set()
+    for seed in range(12):
+        _, buf = _one_game_buffer(6, seed=seed)
+        pieces = int(buf[0][0].sum())
+        assert 0 <= pieces <= 6
+        starts.add(pieces)
+        # Every recorded example is a searched position: its visit target is
+        # a distribution over columns.
+        assert all(abs(b[1].sum() - 1.0) < 1e-5 for b in buf)
+    assert len(starts) > 1, "opening length should vary between games"

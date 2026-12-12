@@ -31,6 +31,11 @@
 > `swarm/bridge`), **not merged**, so the text below this box is out of date
 > on those points.
 >
+> **2026-12-12, evening.** Round four started at about 21:20 UTC with seven
+> agents (`swarm/ROUND4.md`). The working branch is now `research`; all
+> Connect Four branches are merged into it. Explanations for a human reader
+> are in `wiki/Home.md`.
+>
 > **Ideas not yet tested** are in one place: `python swarm/ideas.py list`.
 >
 > **The next task** is the person's: read `swarm/STATUS.md`, decide the open

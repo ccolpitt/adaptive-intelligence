@@ -82,6 +82,30 @@ class CycleLoopConfig:
     store_opponent_transitions: bool = True
     diverse_opponents: bool = True
     verbose: bool = True
+    # Speed settings. None of them changes what is trained, searched or
+    # scored; all are off by default, and with all off the loop is the loop it
+    # always was. See harness/parallel.py for what each one does.
+    fast_inference: bool = False   # same numbers, less per-look overhead
+    scoring_workers: int = 0       # ladder games spread over this many processes
+    # Self-play games played this many at a time, in processes. Unlike the two
+    # above this is NOT the same computation: games in a group are played with
+    # weights up to workers-1 games out of date (see harness/parallel.py).
+    selfplay_workers: int = 0
+    # Treat numbers smaller than 1.2e-38 as zero in the processor's arithmetic.
+    # Weight decay leaves about 7% of a trained network's weights that small,
+    # and arithmetic on them is many times slower on x86 processors (measured:
+    # one training step 896 ms with them, 82 ms without). Not bit-identical
+    # in training, so off by default; see the faster-loop handoff for evidence.
+    flush_denormals: bool = False
+    # Behaviour change, off by default so recorded runs stay reproducible
+    # (exp-032). For a two-headed policy, "score with thinking" (eval_budget)
+    # and the thinking head-to-head (h2h_budget) are searched by the learner's
+    # own kind of search: guided by the head that judges positions, playing the
+    # most-visited move. Off, they feed the move head's scores to the search as
+    # if they were position values and play the best backed-up value, which
+    # measures something else (champion 0.589 against 0.815). No effect on
+    # one-headed learners.
+    two_head_search: bool = False
 
 
 def _q_of(module: torch.jit.ScriptModule) -> QFunction:
@@ -95,6 +119,36 @@ def _q_of(module: torch.jit.ScriptModule) -> QFunction:
                 out = out[0]
             return out.squeeze(0).numpy()
     return q
+
+
+def _pv_of(module: torch.jit.ScriptModule):
+    """A saved two-headed policy as (move scores, position value)."""
+    def pv(obs: np.ndarray):
+        with torch.no_grad():
+            logits, value = module(torch.from_numpy(obs).float().unsqueeze(0))
+            return logits.squeeze(0).numpy(), float(value.item())
+    return pv
+
+
+def _thinking_player(cfg, learner_kind: str, pv_fn, q_fn, budget: int,
+                     n_actions: int, rows: int, cols: int, seed: int,
+                     legacy_select_by: str = "value"):
+    """The player that searches ``budget`` positions per move, for the
+    "score with thinking" and the thinking head-to-head. With two_head_search
+    on, a two-headed policy is searched by its own kind of search; otherwise
+    (and for one-headed learners) the move scores are searched as values, the
+    way every recorded run before exp-032 did it (``legacy_select_by`` is what
+    that path picked by: "value" for the score, "visits" for the match)."""
+    if cfg.two_head_search and learner_kind == "policy-value":
+        from .budgeted_search import make_two_head_search
+
+        return make_two_head_search(pv_fn, budget, n_actions=n_actions,
+                                    rows=rows, cols=cols, seed=seed)
+    from .budgeted_search import make_search
+
+    return make_search(q_fn, budget=budget, spend_rule="puct", n_actions=n_actions,
+                       rows=rows, cols=cols, dirichlet_noise=0.0, seed=seed,
+                       select_by=legacy_select_by)
 
 
 def _make_trainer(rubric: TrainingRubric, task: Task, seed: int, cfg):
@@ -114,6 +168,7 @@ def _make_trainer(rubric: TrainingRubric, task: Task, seed: int, cfg):
             channels=h.get("channels", 64),
             hidden=h.get("hidden", 128),
             conv_layers=h.get("conv_layers", 3),
+            head_kind=h.get("head_kind", "dense"),
             search_budget=rubric.search_budget,
             spend_rule=rubric.spend_rule,
             c_puct=h.get("c_puct", 1.4),
@@ -122,6 +177,8 @@ def _make_trainer(rubric: TrainingRubric, task: Task, seed: int, cfg):
             sampling_moves=h.get("sampling_moves", 12),
             value_loss_weight=h.get("value_loss_weight", 1.0),
             mirror_augmentation=h.get("mirror_augmentation", True),
+            fast_inference=cfg.fast_inference,
+            random_opening_max=int(h.get("random_opening_max", 0)),
         )
         return PolicyValueTrainer(rows, cols, task.action_spec.n, pv), "policy-value"
 
@@ -348,6 +405,10 @@ def run_cycles(task: Task, store_root: Union[str, Path],
                         reason="run_cycles called with a different rubric")
 
     renderer = cfg.renderer or latest_for(lineage.task_id)
+    if cfg.flush_denormals:
+        from .parallel import set_flush_denormals
+
+        set_flush_denormals(True)
     seed_everything(cfg.seed)
     rows, cols = task.obs_spec.shape[1], task.obs_spec.shape[2]
     trainer, learner_kind = _make_trainer(rubric, task, cfg.seed, cfg)
@@ -470,7 +531,34 @@ def run_cycles(task: Task, store_root: Union[str, Path],
                                     "weight_delta")}
         states_before = trainer.search_states_examined
 
-        for game in range(cfg.games_per_cycle):
+        def record_game(measured, unique_count, spent):
+            for key in ("loss", "grad_norm", "q_mean_abs", "result"):
+                series[key].append(measured[key])
+            for key in ("policy_loss", "value_loss"):
+                if measured[key] is not None:
+                    series.setdefault(key, []).append(measured[key])
+            series["unique_states"].append(unique_count)
+            series["epsilon"].append(round(getattr(trainer, "eps", 0.0), 5))
+            series["search_states"].append(
+                spent if trainer.cfg.search_budget else None)
+            series["moves"].append(measured.get("moves"))
+            series["weight_delta"].append(measured.get("weight_delta"))
+
+        parallel_selfplay = (cfg.selfplay_workers > 1 and learner_kind == "policy-value"
+                             and diverse is None)
+        game = 0
+        while game < cfg.games_per_cycle:
+            if parallel_selfplay:
+                from .parallel import play_games_in_processes
+
+                group = min(cfg.selfplay_workers, cfg.games_per_cycle - game)
+                for measured in play_games_in_processes(
+                        trainer, group, cfg.selfplay_workers):
+                    record_game(measured, measured["unique_states"],
+                                measured["search_states"])
+                game += group
+                states_before = trainer.search_states_examined
+                continue
             env = task.make_env()
             opponent_act = None
             if diverse is not None and game % 4 == 1:
@@ -478,24 +566,27 @@ def run_cycles(task: Task, store_root: Union[str, Path],
             elif diverse is not None and game % 4 == 3:
                 opponent_act = diverse["random"].act
             measured = _play_one(trainer, learner_kind, env, champion_q, opponent_act)
-            for key in ("loss", "grad_norm", "q_mean_abs", "result"):
-                series[key].append(measured[key])
-            for key in ("policy_loss", "value_loss"):
-                if measured[key] is not None:
-                    series.setdefault(key, []).append(measured[key])
-            series["unique_states"].append(len(trainer.unique_states_seen))
-            series["epsilon"].append(round(getattr(trainer, "eps", 0.0), 5))
             spent = trainer.search_states_examined - states_before
             states_before = trainer.search_states_examined
-            series["search_states"].append(
-                spent if trainer.cfg.search_budget else None)
-            series["moves"].append(measured.get("moves"))
-            series["weight_delta"].append(measured.get("weight_delta"))
+            record_game(measured, len(trainer.unique_states_seen), spent)
+            game += 1
 
         # Measurement. The policy alone first, which is the definition every
         # score in the project's history was produced under.
         bare_q = trainer.q_function()
-        bench = task.benchmark.score(bare_q)
+        # Scoring games are independent, so with workers they are played in
+        # separate processes. The numbers are the same (tests/test_parallel.py).
+        parallel_scoring = cfg.scoring_workers > 1 and learner_kind == "policy-value"
+        if parallel_scoring:
+            from .parallel import score_ladders
+
+            budgets = (0, cfg.eval_budget) if cfg.eval_budget > 0 else (0,)
+            scored = score_ladders(task, trainer, cfg.scoring_workers,
+                                   budgets=budgets, seed=cfg.seed,
+                                   two_head=cfg.two_head_search)
+            bench = scored[0]
+        else:
+            bench = task.benchmark.score(bare_q)
         wr_random = win_rate_vs_random(task, bare_q, cfg.random_eval_games,
                                        seed=cfg.seed + 101)
 
@@ -504,11 +595,13 @@ def run_cycles(task: Task, store_root: Union[str, Path],
         if cfg.eval_budget > 0:
             from .budgeted_search import make_search
 
-            thinking_q = make_search(bare_q, budget=cfg.eval_budget,
-                                     spend_rule="puct", n_actions=task.action_spec.n,
-                                     rows=rows, cols=cols, dirichlet_noise=0.0,
-                                     seed=cfg.seed)
-            bench_with_lookahead = task.benchmark.score(thinking_q)
+            if parallel_scoring:
+                bench_with_lookahead = scored[1]
+            else:
+                thinking_q = _thinking_player(
+                    cfg, learner_kind, getattr(trainer, "policy_value", None), bare_q,
+                    cfg.eval_budget, task.action_spec.n, rows, cols, cfg.seed)
+                bench_with_lookahead = task.benchmark.score(thinking_q)
 
         challenger_id = archive.next_policy_id(lineage.lineage_id)
 
@@ -516,16 +609,15 @@ def run_cycles(task: Task, store_root: Union[str, Path],
         # same allowance, so what is being compared stays skill and not
         # compute.
         if cfg.h2h_budget > 0:
-            from .budgeted_search import make_search
-
-            challenger_player = make_search(
-                bare_q, budget=cfg.h2h_budget, spend_rule="puct",
-                n_actions=task.action_spec.n, rows=rows, cols=cols,
-                dirichlet_noise=0.0, seed=cfg.seed, select_by="visits")
-            champion_player = make_search(
-                champion_q, budget=cfg.h2h_budget, spend_rule="puct",
-                n_actions=task.action_spec.n, rows=rows, cols=cols,
-                dirichlet_noise=0.0, seed=cfg.seed + 1, select_by="visits")
+            two = cfg.two_head_search and learner_kind == "policy-value"
+            challenger_player = _thinking_player(
+                cfg, learner_kind, getattr(trainer, "policy_value", None), bare_q,
+                cfg.h2h_budget, task.action_spec.n, rows, cols, cfg.seed,
+                legacy_select_by="visits")
+            champion_player = _thinking_player(
+                cfg, learner_kind, _pv_of(champion_module) if two else None, champion_q,
+                cfg.h2h_budget, task.action_spec.n, rows, cols, cfg.seed + 1,
+                legacy_select_by="visits")
         else:
             challenger_player, champion_player = bare_q, champion_q
 

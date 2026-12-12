@@ -1,0 +1,163 @@
+# Node vectors and steering
+
+This page states a major hypothesis of the project, proposed by the person on
+2026-12-12, and the theory around it. Symbols are defined in
+[[Formal definitions]]. Plain-word meanings are in [[Glossary]].
+
+## The hypothesis
+
+> **Every node should carry a vector that says what the node is for. With
+> that vector, a network can be grown in the right place, protected in the
+> right place, and switched on only where it is needed, so that it learns
+> many skills without forgetting and without wasting work.**
+
+The reasoning. When the network is stuck on a task, it must decide where to
+put a new node and what to connect it to. Today it decides blindly: a new
+node is connected to all the inputs, and every later task reads every node.
+If we knew which nodes are involved in the skill at hand and which belong to
+other skills, we could build on the first and leave the second alone.
+
+## How the meaning-space of a language model arises
+
+A language model starts with a random vector for every word piece (token).
+It is trained on one exercise: predict the next token. Nobody tells it what
+any word means.
+
+Words that appear in similar surroundings need to make similar predictions.
+"Cat" and "dog" are both followed by "barked" rarely and "ate" often. The
+cheapest way for the model to make similar predictions for two words is to
+give them similar vectors. So training pushes words used alike toward each
+other. After enough text, direction and distance in that space carry
+meaning. Meaning was never put in. It is what is left when prediction forces
+similar things to share.
+
+**The lesson for us.** A space of meaning appears when (1) each thing has a
+vector, (2) the vector affects how well the system does its job, and (3)
+things that play similar roles are rewarded for having similar vectors.
+
+## The same idea for nodes and tasks
+
+Give each node $v$ a vector $e_v$ and each task $T$ a vector $z_T$, both in
+$\mathbb{R}^k$.
+
+**Version 1: a record (simplest, being tested first).** The node vector is a
+running record of which tasks the node has mattered to. During training on
+task $T$, the backward pass gives the attribution $A(v, T)$ for free (how
+much node $v$ contributed to the loss on $T$). Update
+
+$$e_v \leftarrow (1 - \eta)\, e_v + \eta\, A(v, T)\, z_T .$$
+
+With one coordinate per task ($z_T$ a one-hot vector) $e_v$ is literally a
+list: "how much each task leans on me". This satisfies condition (1) only.
+It is a memory of the node's experience, as the person described.
+
+**Version 2: a key (the real proposal).** Let the node vector decide when the
+node is active. For task $T$, each hidden node gets a **gate**
+
+$$\gamma_v(T) = \sigma\!\left(\beta\, (e_v \cdot z_T) - \theta\right) \in (0, 1), \qquad a_v = \gamma_v(T)\, \varphi_v(z_v).$$
+
+A node whose vector points the same way as the task's vector is switched on.
+A node whose vector points elsewhere is switched off for that task. Now all
+three conditions hold: the vectors affect the answer, so gradient descent
+shapes them, and tasks that need the same nodes are pushed toward similar
+vectors. Similar tasks end up near each other for the same reason similar
+words do.
+
+## What the vectors would buy
+
+| Problem today | What the vectors do about it |
+|---|---|
+| A new node is wired blindly | Connect it to the nodes whose vectors are closest to the task's vector, and let it read them |
+| Old tasks are protected by freezing whole nodes for ever | A node that is switched off for a task receives no gradient from it. Protection becomes automatic and graded, and the node stays free to change for the tasks that do use it |
+| Every task reads every node, so compute grows with the size of the network | Only the switched-on part fires, and only that part is charged as compute |
+| Nothing says which tasks are related | Distance between task vectors says it |
+| No specialised regions | Nodes with similar vectors form a region. Regions should appear as the number and variety of skills grows, as they did in the brain, without being designed |
+
+This is one mechanism for five things we have been treating separately:
+where to grow, what to protect, what to share, what to compute, and how
+tasks relate.
+
+## What "steering" means
+
+Until now the only way to tell the network about the task was to add extra
+input numbers. An input can only *add* to a node's total. It cannot change
+what the node does with its other inputs.
+
+**Steering** means the task description *multiplies*. It turns nodes up or
+down. The gate $\gamma_v(T)$ above is steering.
+
+A small example of why this matters. "Same" and "different" are opposite
+tasks that need the same hidden node. To answer both from **one** output
+node, the output must read that hidden node with a positive weight for one
+task and a negative weight for the other. No added input can flip the sign
+of a weight. A multiplier can. This is why, in round one, a shared output
+with an added task signal failed on a quarter of runs (45 of 60) where a
+separate output per task never failed (60 of 60).
+
+It is also why steering is the route to **shared outputs**: if the same
+output nodes must serve many tasks, something has to change what they
+compute from one task to the next. See [[Channels and shared outputs]].
+
+## Attention, and where it fits
+
+**What attention is.** In a language model, each token asks a question (a
+*query* vector). Every token also offers a label (a *key* vector) and a
+content (a *value* vector). The query is compared with every key. Where they
+match, that token's value is passed along, in proportion to the match:
+
+$$\mathrm{out}_i = \sum_j \alpha_{ij}\, v_j, \qquad \alpha_{ij} = \mathrm{softmax}_j\!\left(q_i \cdot k_j\right).$$
+
+Attention is content-based routing: what flows where is decided by
+similarity of vectors, on the fly, for each input.
+
+**The key-value cache** is an engineering detail of running such a model.
+When it produces text one token at a time, the keys and values of all
+earlier tokens do not change, so they are stored instead of recomputed. It
+matters only for long sequences.
+
+**The connection to this page.** The gate above *is* attention at the level
+of nodes: the task vector is the query, each node vector is a key, and the
+node's activation is the value. So if node vectors work, a first form of
+attention has arisen from the growth mechanism itself.
+
+**What our primitives lack.** Attention needs multiplication of one signal
+by another. Our connections only add. A network of adding nodes can imitate
+a product, but only with many nodes, which is expensive. So attention cannot
+arise cheaply until there is a multiplicative primitive: a connection whose
+signal is scaled by a third node. The gate is the first, restricted form of
+it.
+
+**When it should arise on its own.** Three conditions: (1) the
+multiplicative primitive exists; (2) tasks contain several items, and which
+item matters depends on the others (bracket expressions, sequences, game
+boards); (3) work is being minimised, so routing a signal is preferred to
+building a wider network. Conditions (2) and (3) are already present on the
+bracket tasks, which is one reason they are so expensive today.
+
+**Attention over time** needs sequences, which need connections with a
+delay. It is filed until the first tasks with several steps are on the
+ladder.
+
+## Published work this resembles (from memory, not checked)
+
+Gating hidden units by task to prevent forgetting; "hard attention to the
+task"; scaling a network's features by a description of the task; mixtures of
+experts; networks that produce another network's weights. As far as the
+coordinator knows, none of these also grows the network using the same
+vectors.
+
+## The experiments
+
+| # | Question | How it is answered |
+|---|---|---|
+| 1 | Does the cheap record (version 1) say the same as the expensive test? | Compare $A(v,T)$ with the ablation effect $D(v,T)$ on the ladder network |
+| 2 | Does wiring a new node by vector similarity beat wiring it to everything? | Same tasks, same rule, two ways of wiring. Compare tasks learned, then work |
+| 3 | Does protection by vector beat freezing? | Scale each node's plasticity by how little other tasks lean on it. Compare with freezing and with nothing frozen, at 8, 16 and 32 tasks |
+| 4 | Do gates (version 2) let one set of outputs serve many tasks? | See [[Channels and shared outputs]] |
+| 5 | Do related tasks end up with nearby vectors, and does a new task learn faster when started from a nearby vector? | Hold tasks back; find only the new task's vector with the network fixed |
+| 6 | Do regions form? | Cluster the node vectors after many tasks of several skills |
+
+Experiments 1 to 4 are in round four. What would refute the hypothesis:
+wiring by vector does no better than wiring to everything (experiment 2),
+and protection by vector keeps tasks no better than plain training
+(experiment 3).

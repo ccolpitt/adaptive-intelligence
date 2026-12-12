@@ -389,10 +389,10 @@
       ]
     },
     "work measure": {
-      "version": "0.1",
+      "version": "0.2",
       "stream": "growing networks",
-      "path": "swarm/ROUND3.md (rule 3); growing_networks/work/language/ (work harness)",
-      "what": "The unit of cost: connection uses. Every question put to a network, for training or only for testing, costs one use of every connection it has at that moment. Reported as work to reach mastery and work per answer afterwards. It replaces counting examples, which left tests and network size out.",
+      "path": "wiki/Formal definitions.md (section 4)",
+      "what": "The cost we minimise. Compute: the multiplications and additions actually performed, in training and testing; a part of the network that does not fire costs nothing. Memory: the stored numbers needed to keep the network, rule state included. Combined as 0.6 compute plus 0.4 memory, each measured against a reference arm; both always reported separately.",
       "works_with": [
         "teaching strategy",
         "task schedule",
@@ -401,7 +401,8 @@
       ],
       "protected": false,
       "history": [
-        "0.1 (2026-12-12): adopted for round three after the person's minimum-energy idea. Agents do not all count it identically yet (some leave out backward passes or charge shared inputs twice)"
+        "0.1 (2026-12-12): adopted for round three after the person's minimum-energy idea. Agents do not all count it identically yet (some leave out backward passes or charge shared inputs twice)",
+        "0.2 (2026-12-12): redefined by the person as compute actually performed plus memory used. Version 0.1 (questions times connections) charged for connections that did nothing and ignored memory; results from rounds one to three use 0.1 and are not comparable"
       ]
     },
     "small-game yardsticks": {
@@ -433,7 +434,7 @@
       ]
     },
     "wiki": {
-      "version": "0.2",
+      "version": "0.3",
       "stream": "shared",
       "path": "wiki/ (open as an Obsidian vault), swarm/wiki_experiments.py",
       "what": "The explanation of the project for a human reader, in full sentences: a glossary of every term, the tasks, the representations, how a network is taught, the findings (positive and negative, with evidence and how sure we are), the ladder climb, the formal language, theory notes, Connect Four, and a generated list of every experiment. The coordinator updates it at the end of every round.",
@@ -446,7 +447,8 @@
       "protected": false,
       "history": [
         "0.1 (2026-12-12): first version, written after the person said the status page was not readable",
-        "0.2 (2026-12-12): the person's vocabulary adopted: a skill is a family of tasks, a task is one member, a question is one set of inputs; 'activation function' replaces 'squashing function'"
+        "0.2 (2026-12-12): the person's vocabulary adopted: a skill is a family of tasks, a task is one member, a question is one set of inputs; 'activation function' replaces 'squashing function'",
+        "0.3 (2026-12-12): formal definitions, node vectors and steering, channels and shared outputs; the Connect Four page rewritten with the network, the training method, what worked and what did not"
       ]
     }
   }

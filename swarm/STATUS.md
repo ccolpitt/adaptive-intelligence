@@ -3,10 +3,38 @@
 *Written by the coordinator. For the live picture at no cost, run
 `python swarm/status.py` from the repository root.*
 
-**Last updated:** 2026-12-12, 12:55 UTC. **Three rounds are finished. No
-agent is running.** Nineteen agent runs in all, none failed. Two Connect Four
-training runs from random weights, and three policy-gradient runs, are still
-going on their own. Nothing more starts without the person.
+**Last updated:** 2026-12-12, 21:20 UTC. **Round four is running: seven
+agents, started about 21:20 UTC, due by about 23:50 UTC.** The person set
+its direction (`swarm/ROUND4.md`). Rounds one to three are reported below.
+For explanations in full sentences, read the wiki: `wiki/Home.md`.
+
+## Round four: who is doing what
+
+| Agent | Question | Cores |
+|---|---|---|
+| `ladder` | How much does each task on the ladder reuse earlier neurons; why did the climb cost more; what happens when hidden nodes may read hidden nodes | 3 |
+| `vectors` | The person's hypothesis: a vector at every node saying what it is for, used to decide where to grow and what to protect | 4 |
+| `shared-io` | One set of outputs for every task, with the task named in the input and steering the network; mastery of a skill on tasks never trained on | 11 |
+| `language` | The formal system made mathematical and consistent; Adam and other optimisers as rules, checked against PyTorch; work as compute plus memory; addresses and regions | 12 |
+| `open-weights` | Open weights with review against freezing, at 8, 16 and 32 tasks; the best timetable of mixed lessons | 0 |
+| `games` | A small game first, then Connect Four, on one network; then both games in turns | 1, 2, 9, 10 |
+| `perception` | The Connect Four policy playing from a picture of the board | 8 |
+
+**Changes since round three.**
+- A network trained from random weights reached about the champion's level
+  in roughly ten hours (0.618 and 0.661 against the champion run's 0.620).
+  One of the two runs (`par`) was paused at 20:30 UTC to free cores; the
+  other (`head`) continues.
+- PPO finished: 0.408 and 0.315 after four core-hours, against 0.280 for
+  the search-trained recipe. The earlier "did not help" was wrong.
+- A check by the coordinator shows later ladder tasks really run on
+  neurons built for earlier ones ("add" falls from 100% to 0% right when
+  cut off from them).
+- All Connect Four branches are merged into one (`swarm/games`, 333 tests
+  pass) and its code is now on the main working branch, `research`.
+- Weights and raw run folders are no longer in git. A clean branch,
+  `research`, replaces `two-research-streams`, whose history held them.
+  **It has not reached GitHub: pushing needs a sign-in on this machine.**
 
 | Round | When (UTC) | Agents | Credits |
 |---|---|---|---|

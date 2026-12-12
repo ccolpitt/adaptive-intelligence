@@ -116,13 +116,17 @@ then adjusting it.
 **Example.** One question shown to the network during training. An early
 measure of cost, replaced by work.
 
-**Work (connection uses).** Our measure of cost, standing in for energy.
-Every time a question is put to the network, for training or just to test
-it, every connection is used once. Work is the total number of connection
-uses. A bigger network costs more per question, and tests are not free.
+**Work.** The cost we want to keep small. It has two parts. **Compute** is
+the number of multiplications and additions the computer actually performs,
+in training and in testing. A part of the network that does not fire costs
+nothing. **Memory** is the number of stored numbers needed to keep the
+network. They are combined 60% compute and 40% memory, each measured against
+a reference run. The exact formula is in [[Formal definitions]].
 
-**Work per answer.** The cost of answering one question once the network is
-trained: its number of connections.
+**Work in older reports ("connection uses").** Before 2026-12-12, work meant
+questions asked times connections in the network. It charged for every
+connection whether or not it did anything, and it left memory out. Results
+from rounds one to three use that older measure.
 
 **Experiment.** A test that was written down before it ran: the question, the
 prediction, the arms, the seeds, the budget, the exact command.
@@ -144,7 +148,13 @@ found, and used afterwards to test it honestly.
 
 ## How the network learns
 
-**Error.** A number saying how wrong the network's outputs are on a task.
+**Loss (older reports: "error").** A number saying how wrong the network's
+outputs are on a task. Two kinds are used: squared error, and cross-entropy,
+which is the default from round four because its correction does not fade
+when an output is confidently wrong.
+
+**Accuracy (older reports: "score").** The share of a task's questions
+answered correctly.
 
 **Gradient descent, backpropagation.** The standard way to train a network.
 For every connection, work out which way its strength should move to reduce
@@ -152,8 +162,29 @@ the error, and move it a little. "Backpropagation" is the bookkeeping that
 passes the error backwards from the outputs to the earlier connections. In
 this project it does almost all of the learning.
 
-**Pull.** Which way, and how hard, a task wants one connection's strength to
-move. (The technical word is gradient.)
+**Gradient (older reports: "pull").** Which way, and how hard, a task wants
+one connection's weight to move.
+
+**Ablation effect (older reports: "dependence").** How far a task's accuracy
+falls when one node is switched off.
+
+**Attribution.** A cheap estimate of the same thing, read off during
+training at no extra cost.
+
+**Rule state (round three called this "memory").** Numbers a learning rule
+keeps for itself between steps, such as a running average of past gradients.
+It is bookkeeping. It is not memory of experience.
+
+**Node vector.** A short list of numbers kept at each node that says what
+the node is for: which tasks lean on it. See [[Node vectors and steering]].
+
+**Steering, gate.** Letting the description of the task multiply a node's
+output, so that the node is turned up or down for that task. An ordinary
+input can only add.
+
+**Channel.** A named group of input or output nodes that carries one kind of
+information, such as symbols or a picture. See
+[[Channels and shared outputs]].
 
 **Step size (rate).** How far strengths move each step.
 

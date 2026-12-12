@@ -1,0 +1,54 @@
+onehot 10 done
+onehot 11 done
+onehot 12 done
+binary 10 done
+binary 11 done
+binary 12 done
+magnitude 10 done
+magnitude 11 done
+magnitude 12 done
+
+onehot: task | old nodes | new nodes | right | right with old nodes cut | right with own nodes cut
+  copy          0    0    1.00     -       -  
+  not          16    0    1.00    1.00     -  
+  and          16    0    1.00    1.00     -  
+  or           16    0    1.00    1.00     -  
+  same         15    1    1.00    1.00    0.25
+  different    16    0    1.00    0.50     -  
+  expr3        16    0    1.00    1.00     -  
+  equal        13    3    1.00    1.00    0.77
+  less         16    0    1.00    0.78     -  
+  one_more     14    2    1.00    0.70    0.75
+  add          15    1    1.00    0.00    0.31
+  calc          7    9    1.00    0.02    0.00
+  B1           16    0    1.00    0.07     -  
+
+binary: task | old nodes | new nodes | right | right with old nodes cut | right with own nodes cut
+  copy          0    0    1.00     -       -  
+  not          20    0    1.00    1.00     -  
+  and          20    0    1.00    1.00     -  
+  or           20    0    1.00    1.00     -  
+  same         19    1    1.00    1.00    0.25
+  different    20    0    1.00    0.25     -  
+  expr3        20    0    1.00    1.00     -  
+  equal        18    2    1.00    0.95    0.66
+  less         20    0    1.00    0.81    0.92
+  one_more     18    3    1.00    0.89    0.67
+  add          18    1    1.00    0.00    0.38
+  calc          8   13    1.00    0.00    0.04
+  B1           20    0    1.00    0.07     -  
+
+magnitude: task | old nodes | new nodes | right | right with old nodes cut | right with own nodes cut
+  copy          0    0    1.00     -       -  
+  not          23    0    1.00    1.00     -  
+  and          23    0    1.00    1.00     -  
+  or           23    0    1.00    1.00     -  
+  same         22    1    1.00    1.00    0.25
+  different    23    0    1.00    0.25     -  
+  expr3        23    0    1.00    0.97     -  
+  equal        21    2    1.00    0.89    0.88
+  less         23    0    1.00    0.91     -  
+  one_more     22    1    1.00    0.33    0.56
+  add          17    6    1.00    0.06    0.00
+  calc         10   13    1.00    0.00    0.00
+  B1           23    0    1.00    0.04     -  

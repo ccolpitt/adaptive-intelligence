@@ -130,6 +130,22 @@ nothing; faster on 3 of 3 paired runs (`exp-052`).
 up to Connect Four could not be measured: every run stayed at noise level
 (`exp-053`).
 
+### B5. Positive. On the ladder, later tasks really do run on neurons built for earlier ones.
+
+**What was done.** The coordinator re-ran the ladder climb up to the first
+bracket task and then cut each task's answer nodes off from the hidden nodes
+that had been added for earlier tasks, to see what broke.
+
+**Evidence.** With the earlier nodes cut off, the share of questions still
+answered correctly fell from 100% to 0% for "add", to 2% for the calculator
+task, and to 7% for the first bracket task (one node per value; three runs;
+the other two number codes agree). "Add" arrived when the network already
+had 6 hidden nodes and needed 1 more; alone it needs 3. Script:
+`growing_networks/work/coordinator/reuse_check.py`.
+
+**How sure.** Fair for the tasks checked. It is a check, not a registered
+experiment, and it stops before the three large bracket tasks.
+
 ### B4. Negative. One network climbing a ladder of 16 tasks cost more than 16 separate networks.
 
 **Evidence.** All 16 kept on 3 of 3 runs, with 216 hidden nodes against 301
@@ -308,6 +324,9 @@ was the best of 220 tries; 0.600 on 120 openings it was never selected on
 true result in 0.749 of the positions where moves differ; a random player
 keeps 0.32.
 
+A person played it three times (with 200 positions of thinking, with 2, and
+with none) and lost all three.
+
 **How sure.** Solid.
 
 ### G2. Positive. Thinking helps, and training can be made several times faster.
@@ -317,20 +336,41 @@ keeps 0.32.
 times faster with results identical to the last digit, and about twice as
 fast again with three games played at a time (`exp-031`, `exp-035`).
 
-### G3. Negative. From random weights, mastery is days away on this machine.
+### G3. Positive. A network now goes from random weights to about the champion's level in roughly ten hours.
 
-**Evidence.** Two runs are at about 0.37 after about 5,000 games (`exp-035`,
-`exp-036`). The earlier policy needed 44,000 games for 0.705.
+**What was done.** Two networks were started from random weights with the
+faster training loop and left to run.
 
-### G4. Negative. Policy-gradient methods did not help.
+**Evidence.** After 9.8 hours and 21,600 games, the run with the champion's
+own network design averaged 0.618 over its last three cycles (best 0.673).
+After 9.5 hours and 34,600 games, the run with outputs that keep the board's
+shape averaged 0.661 (best 0.696). The champion's own run averaged 0.620
+over its last 60 cycles (`exp-035`, `exp-036`).
 
-**Evidence.** PPO reached 0.101 and 0.042 after one core-hour, against 0.114
-for the search-trained recipe, while playing about a hundred times more
-games. The first setups of PPO and A2C collapsed onto one opening. Starting
-the search-trained recipe from PPO's weights gave no head start. Reward
-shaping moved nothing in half an hour (`exp-040` to `exp-042`).
+**How sure.** Fair. One run of each kind.
 
-**How sure.** Thin. Two setups, one or two runs each.
+**A correction.** An earlier version of this page said mastery was "days
+away". That was a guess from the first 5,000 games and it was wrong about
+reaching the champion's level. How long *near-perfect* play would take is
+still unknown.
+
+### G4. Mixed. PPO, which uses no search, was slow to start and then caught up.
+
+**What was done.** PPO learns moves directly from wins and losses. It was
+compared with the search-trained recipe at equal processor time.
+
+**Evidence.** After one core-hour: PPO 0.101 and 0.042, search-trained 0.114.
+After four core-hours: PPO 0.408 and 0.315, search-trained 0.280 (mean of
+three runs). PPO played about 90,000 games an hour. Its first setup, and
+A2C, collapsed onto a single opening. Starting the search-trained recipe
+from PPO's half-hour weights gave no head start. Reward shaping moved
+nothing in half an hour (`exp-040` to `exp-042`).
+
+**How sure.** Thin. Two runs of one setup, and the two methods were timed
+differently (processor time against clock time on a busy machine).
+
+**A correction.** An earlier version of this page filed this as "did not
+help", from the one-hour numbers alone.
 
 ### G5. Negative. Three smaller ideas did not pay off.
 

@@ -1,0 +1,216 @@
+# Formal definitions
+
+This page fixes the mathematics of the project in one place. Every other
+page, every rule and every experiment record must use these symbols and
+these names. Where an idea already has a standard name in machine learning,
+the standard name is used. Plain-word meanings are in [[Glossary]].
+
+Status of each part is marked: **in use** (code exists and experiments use
+it), **new** (decided on 2026-12-12, being built in round four), or
+**filed** (agreed direction, not yet being built).
+
+---
+
+## 1. The network (in use, except where marked)
+
+A network is a directed graph $G = (V, E)$.
+
+- $V = V_{in} \cup V_{hid} \cup V_{out}$: input, hidden and output nodes.
+  Every node has a permanent identifier.
+- Each connection $(u \to v) \in E$ carries
+  - a **weight** $w_{uv} \in \mathbb{R}$,
+  - a **plasticity** $p_{uv} \in [0, 1]$ (0 means frozen),
+  - a **delay** $d_{uv} \in \{0, 1, 2, \dots\}$ (**new**; 0 means "arrives
+    in the same step").
+- Each non-input node $v$ carries
+  - a **bias** $b_v$ with its own plasticity,
+  - an **activation function** $\varphi_v \in \{\tanh, \mathrm{ReLU},
+    \mathrm{sigmoid}, \mathrm{identity}\}$ (**new** as a per-node choice;
+    until now one choice per network),
+  - a **node vector** $e_v \in \mathbb{R}^k$ (**new**; see
+    [[Node vectors and steering]]).
+
+**Forward pass.** For an input $x$, input nodes take the encoded values of
+$x$, and every other node computes
+
+$$z_v = b_v + \sum_{(u \to v) \in E} w_{uv}\, a_u, \qquad a_v = \varphi_v(z_v).$$
+
+$z_v$ is the node's **pre-activation** and $a_v$ its **activation**.
+
+**Which connections are allowed.** Any node may connect to any node, with one
+condition: the connections with delay 0 must contain no loop. A loop is
+allowed only if at least one connection in it has delay 1 or more. So a
+hidden node may read another hidden node (this is *not* recurrence; it is an
+ordinary deeper network), and a recurrent connection is simply a connection
+with a delay. Until round three every hidden node read only the inputs.
+
+## 2. Questions, tasks, skills (in use)
+
+- A **question** is a pair $(x, y)$: an input and its correct answer.
+- A **task** is a finite, complete set of questions
+  $T = \{(x_i, y_i)\}_{i=1}^{n_T}$.
+- A **skill** is a family of related tasks $S = \{T_1, T_2, \dots\}$.
+- A **representation** is a pair of maps $\rho = (\mathrm{enc},
+  \mathrm{dec})$: $\mathrm{enc}$ turns plain values into numbers on input
+  nodes and target numbers for output nodes; $\mathrm{dec}$ turns output
+  numbers back into a plain answer.
+- A **channel** (**new**) is a named, typed group of input or output nodes.
+  See [[Channels and shared outputs]].
+
+The network's answer to $x$ is $\hat{y}(x) = \mathrm{dec}(a_{V_{out}}(x))$.
+
+## 3. What can be measured (the observations)
+
+These are the only quantities a rule may read. All are standard.
+
+| Symbol | Standard name | Definition | Cost |
+|---|---|---|---|
+| $\ell(x, y)$ | per-example loss | squared error $\tfrac12 \lVert a_{out}(x) - \mathrm{enc}(y) \rVert^2$, or **cross-entropy** (the default from round four) | 1 forward pass |
+| $L_T$ | task loss (was "error") | $\frac{1}{n_T} \sum_{i} \ell(x_i, y_i)$ | $n_T$ forward passes |
+| $\mathrm{acc}_T$ | accuracy (was "score") | $\frac{1}{n_T} \sum_i \mathbb{1}[\hat{y}(x_i) = y_i]$ | $n_T$ forward passes |
+| $\mathrm{learned}(T)$ | | $\mathrm{acc}_T = 1$ (was "mastered") | as above |
+| $g^T_{uv}$ | gradient (was "pull" or "slope") | $\partial L_T / \partial w_{uv}$, computed by backpropagation | 1 backward pass |
+| $\lVert g^T \rVert$ | gradient norm | $\sqrt{\sum_{uv} (g^T_{uv})^2}$ | free once $g$ is known |
+| $\mathrm{stalled}(T; W, \delta)$ | plateau test | $L_T(t) > (1 - \delta)\, L_T(t - W)$ and not learned | free |
+| $D(v, T)$ | ablation effect (was "dependence") | $\mathrm{acc}_T - \mathrm{acc}_T\rvert_{a_v := 0}$ | $n_T$ forward passes per node |
+| $A(v, T)$ | attribution (**new**) | $\frac{1}{n_T} \sum_i \left\lvert a_v(x_i)\, \frac{\partial \ell_i}{\partial a_v} \right\rvert$ | free during a backward pass |
+| $\bar{a}_v$ | mean activation, and the share of questions on which $v$ is saturated | | free during a forward pass |
+| $\mathrm{age}(v)$, $t$ | steps since the node was added; step count | | free |
+
+**Mastery of a skill** $S$ is the mean accuracy over tasks of the skill that
+were held back from training:
+
+$$\mathrm{mastery}(S) = \frac{1}{\lvert H \rvert} \sum_{T \in H} \mathrm{acc}_T, \qquad H \subset S \text{ held back}.$$
+
+It is a number that approaches 1. Until round three we measured only whether
+individual tasks were learned.
+
+**On "dependence".** It is the ablation effect, the oldest tool in
+neuroscience (remove a part, see what breaks). It is exact and expensive.
+Attribution $A(v, T)$ is the cheap stand-in: it comes for free from the
+backward pass. In round two the cheap version picked the same nodes as the
+expensive one in 97 of 97 cases.
+
+## 4. Work: what we want to minimise (new definition)
+
+Work is the cost of running and storing a network. It has two parts.
+
+- **Compute** $C$: the number of multiplications and additions the computer
+  actually performs, in forward and backward passes, for training and for
+  testing. A connection whose source node is inactive ($a_u = 0$, or gated
+  off) performs no multiplication and is not counted. So a large network of
+  which only a part fires is charged only for the part that fires.
+- **Memory** $M$: the number of stored numbers needed to keep the network:
+  weights, biases, node vectors, and any rule state.
+
+They are different kinds of quantity (one accumulates, one is a size), so
+they are combined relative to a reference arm of the same experiment:
+
+$$\mathrm{Work} = 0.6 \cdot \frac{C}{C_{ref}} + 0.4 \cdot \frac{M}{M_{ref}}.$$
+
+The weights 0.6 and 0.4 are the person's starting choice (compute is the
+dearer resource in a data centre) and can be changed. $C$ and $M$ are always
+reported separately as well. Rankings put accuracy first and work second.
+
+*Before 2026-12-12* "work" meant questions asked times connections in the
+network. That counted every connection whether or not it did anything, and it
+ignored memory. Older results keep the old measure and are labelled so.
+
+## 5. What can be changed (the basic operations)
+
+| # | Operation | Effect |
+|---|---|---|
+| 1 | add a node | $V \leftarrow V \cup \{v\}$ |
+| 2 | remove a node | removes $v$ and its connections |
+| 3 | add a connection | $E \leftarrow E \cup \{(u \to v)\}$ with a weight and a delay |
+| 4 | remove a connection | |
+| 5, 6 | change a weight | $w_{uv} \leftarrow w_{uv} + p_{uv}\, \Delta$ |
+| 7, 8 | change a bias | $b_v \leftarrow b_v + p_v\, \Delta$ |
+| 9, 10 | change a plasticity | $p_{uv} \leftarrow \mathrm{clip}(p_{uv} + \Delta, 0, 1)$ |
+| 11 | set a node's activation function (**new**) | $\varphi_v \leftarrow$ one of the menu |
+| 12 | change a node vector (**new**) | $e_v \leftarrow e_v + \Delta$ |
+
+Nothing else may alter a network.
+
+## 6. Rules, rule state, strategies
+
+A **rule** is a triple (condition, action, where):
+
+- a **condition** is a formula over the observations of section 3;
+- an **action** is one basic operation with an amount, which may be an
+  expression over observations;
+- **where** is a set of nodes or connections, given by an address or a
+  region (section 8).
+
+**Rule state** (**renamed**; the round-three documents called this
+"memory"). A rule may keep numbers of its own between steps: per connection
+$s_{uv}$, per node $s_v$, or global. This is bookkeeping for the learning
+rule, such as a running average of past gradients. It is *not* memory of
+experience, and it is not the node vector. Rule state counts toward $M$.
+
+A **strategy** is $\Sigma = (G_0, R, \pi, \mathrm{stop})$: a starting network,
+an ordered list of rules, a schedule $\pi$ that chooses which task is trained
+at each step, and a stopping condition. A schedule is itself a list of rules
+whose actions are "train on task $T$" and "introduce task $T$". Running a
+strategy produces a **trace**: the list of operations applied. Replaying the
+trace on $G_0$ must rebuild the final network exactly.
+
+## 7. Gradient descent and its relatives, as rules
+
+Backpropagation is not a basic operation. It is the procedure that computes
+the observation $g_{uv}$. Each optimiser below is then one rule built from
+operations 5 to 8. $\eta$ is the learning rate.
+
+| Optimiser | Rule state | Update of each weight |
+|---|---|---|
+| Gradient descent | none | $\Delta = -\eta\, g$ |
+| Momentum | $m$ | $m \leftarrow \beta m + g$; $\Delta = -\eta\, m$ |
+| RMSProp | $v$ | $v \leftarrow \beta v + (1-\beta) g^2$; $\Delta = -\eta\, g / (\sqrt{v} + \epsilon)$ |
+| Adam | $m$, $v$, step $t$ | $m \leftarrow \beta_1 m + (1-\beta_1) g$; $v \leftarrow \beta_2 v + (1-\beta_2) g^2$; $\hat m = m/(1-\beta_1^t)$; $\hat v = v/(1-\beta_2^t)$; $\Delta = -\eta\, \hat m / (\sqrt{\hat v} + \epsilon)$ |
+| AdamW | as Adam | Adam's $\Delta$, plus $-\eta \lambda w$ (weight decay) |
+| Sign descent | none | $\Delta = -\eta\, \mathrm{sign}(g)$ |
+
+Requirement for round four: each of these is written as data in the formal
+language and shown to give the same numbers as the reference implementation
+in PyTorch, to within rounding.
+
+## 8. Saying where: addresses and regions (new)
+
+A network is a graph, so a place in it is described in graph terms.
+
+**Address of one node.** Its permanent identifier, plus quantities that can
+be computed from the graph:
+
+| Quantity | Definition | Use |
+|---|---|---|
+| $\mathrm{depth}(v)$ | length of the longest delay-0 path from an input node to $v$ | "which layer" in a network without fixed layers |
+| $\mathrm{anc}(v)$ | all nodes with a path to $v$ (its input cone) | everything $v$ can be influenced by |
+| $\mathrm{desc}(v)$ | all nodes $v$ has a path to (its output cone) | everything a change to $v$ can affect |
+| $N_k(v)$ | nodes within $k$ connections of $v$, in either direction | "the neighbourhood" for a local rule |
+| $\mathrm{dist}(u, v)$ | number of connections on the shortest path | how far apart two nodes are |
+| $e_v$ | the node vector | where the node sits in meaning, as opposed to wiring |
+
+**Regions** are sets of nodes or connections, written as a set expression:
+
+- a predicate: $\{v : A(v, T) > \theta\}$ ("the nodes task $T$ leans on");
+- a cone: $\mathrm{anc}(v_{out})$ ("everything that feeds this output");
+- a ball: $N_k(v)$;
+- a channel: the nodes of one input or output channel;
+- a cluster (**filed**): a group found by a standard graph-clustering method
+  (for example maximising modularity), or by grouping node vectors;
+- a module (**filed**): a named sub-network with declared ports, which can be
+  copied as a unit;
+- unions, intersections and differences of the above.
+
+The simple forms (predicate, cone, ball, channel) are for round four.
+Clusters and modules are filed until networks are large enough to need them.
+
+## 9. What is not here yet
+
+- A multiplicative connection, where one node scales the signal on a
+  connection between two others. This is needed for steering and for
+  attention. It is being tested in round four before it is made an
+  operation. See [[Node vectors and steering]].
+- A formal definition of an episode, a state, an action and a reward, for
+  tasks that are games. The stones game and the board games use their own
+  code for now.
