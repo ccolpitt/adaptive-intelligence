@@ -236,7 +236,13 @@ class Net:
         A = sum(n.values())
         B = A - n["other_heads"]
         C = B - n["earlier_unused"]
-        return dict(split_old=out["old"], split_new=out["new"], old=sum(out["old"].values()), A=A, B=B, C=C)
+        # frozen earlier nodes see the same questions every step, so their outputs could be kept after the first pass
+        # (cached): their own input connections would then be paid once per task instead of once per step
+        passes = max(1, a["passes"])
+        sav = a["f_ih"][:H] * (passes - 1) / passes
+        Bc = B - float(sav[earlier].sum())
+        Cc = C - float(sav[eu].sum())
+        return dict(split_old=out["old"], split_new=out["new"], old=sum(out["old"].values()), A=A, B=B, C=C, Bc=Bc, Cc=Cc)
 
     # ---- fit (freeze mode only: everything earlier is frozen, the new task's answer nodes and new nodes train)
     def fit(self, rung, max_steps, rate, window=200, gain=0.03, chunk_cap=64, max_new=200):

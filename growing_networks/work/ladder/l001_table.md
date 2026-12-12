@@ -1,5 +1,5 @@
 
-## Representation: binary (1 runs with seeds 200..200)
+## Representation: binary (10 runs with seeds 200..209)
 
 ### 1. How much each task reuses (flat climb: hidden nodes read inputs only). Medians over runs.
 
@@ -14,15 +14,15 @@
 | same | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | - |
 | different | 1 | 0 | 1 | 1 | 100 | 60 | 60 | 0.25 | 1 |
 | expr3 | 1 | 0 | 1 | 1 | 100 | 38 | 38 | 0.97 | 1 |
-| equal | 3 | 2 | 1 | 1 | 33 | 5 | 5 | 0.97 | 1 |
-| less | 3 | 0 | 3 | 3 | 100 | 71 | 71 | 0.83 | 1 |
-| one_more | 5 | 2 | 3 | 1 | 20 | 43 | 20 | 0.89 | 1 |
-| add | 7 | 2 | 5 | 5 | 71 | 54 | 54 | 0 | 1 |
-| calc | 16 | 9 | 7 | 7 | 44 | 35 | 35 | 0.02 | 1 |
-| B1 | 16 | 0 | 16 | 15 | 94 | 81 | 78 | 0.04 | 1 |
-| B2 | 79 | 63 | 16 | 13 | 16 | 17 | 13 | 0.15 | 0.92 |
-| B3 | 142 | 63 | 79 | 62 | 44 | 52 | 40 | 2.06e-03 | 0.82 |
-| B4 | 205 | 63 | 142 | 107 | 52 | 69 | 52 | 0 | 0.8 |
+| equal | 3 | 2 | 1 | 1 | 33 | 5 | 5 | 0.95 | 1 |
+| less | 3 | 0 | 3 | 2 | 73 | 71 | 69 | 0.86 | 1 |
+| one_more | 5 | 2 | 3 | 2 | 41 | 43 | 35 | 0.8 | 1 |
+| add | 7 | 2 | 5 | 5 | 75 | 57 | 57 | 0 | 1 |
+| calc | 19 | 13 | 7 | 7 | 38 | 35 | 32 | 0.02 | 1 |
+| B1 | 19 | 0 | 19 | 16 | 80 | 84 | 69 | 0.11 | 0.9 |
+| B2 | 62 | 42 | 19 | 16 | 26 | 26 | 22 | 0.09 | 0.91 |
+| B3 | 155 | 94 | 62 | 47 | 30 | 36 | 27 | 7.20e-03 | 0.81 |
+| B4 | 220 | 63 | 155 | 56 | 22 | 69 | 23 | 0 | 0.52 |
 
 ### 2. Where the climb's work goes, and what the 5.7x is (flat rule). Sums over the 16 tasks, median over runs.
 
@@ -30,63 +30,63 @@ Old = round three's count (every connection, every question). A = a connection c
 
 | measure | climb | 16 networks alone | ratio climb / alone (median of per-run ratios) | 90% range of ratio |
 |---|---|---|---|---|
-| old | 4.61e+10 | 9.25e+09 | 4.98 | 4.98 to 4.98 |
-| A | 6.92e+10 | 2.13e+10 | 3.24 | 3.24 to 3.24 |
-| B | 4.90e+10 | 2.13e+10 | 2.3 | 2.3 to 2.3 |
-| C | 4.04e+10 | 2.13e+10 | 1.89 | 1.89 to 1.89 |
+| old | 5.16e+10 | 9.30e+09 | 5.63 | 4.5 to 6.79 |
+| A | 7.79e+10 | 2.14e+10 | 3.71 | 2.92 to 4.49 |
+| B | 5.59e+10 | 2.14e+10 | 2.67 | 2.07 to 3.21 |
+| C | 3.37e+10 | 2.14e+10 | 1.57 | 1.08 to 1.91 |
 
-Memory (stored numbers): climb 9608, alone 8630, ratio 1.11.
-Combined work against the 16-alone arm (0.6 x compute ratio B + 0.4 x memory ratio): 1.82.
-Hidden nodes: climb 205, 16 alone 299.
+Memory (stored numbers): climb 1.02e+04, alone 9253, ratio 1.14.
+Combined work against the 16-alone arm (0.6 x compute ratio B + 0.4 x memory ratio): 2.07.
+Hidden nodes: climb 220, 16 alone 322.
 
 Split of the climb's old-measure work by whose connections they are (median share, %):
 
-- old: own 8.6, head inputs 3.1, earlier used 32.2, earlier unused 9.8, other heads 46.3
-- A (forward + backward): own 13.8, head inputs 3.8, earlier used 40.8, earlier unused 12.4, other heads 29.2
+- old: own 9.4, head inputs 3, earlier used 18.2, earlier unused 23.1, other heads 45.7
+- A (forward + backward): own 14.8, head inputs 3.6, earlier used 23.1, earlier unused 28.7, other heads 28.7
   (own = the task's own new hidden nodes; head inputs = the task's answer nodes reading inputs; earlier used/unused = earlier hidden nodes the task does / does not depend on; other heads = other tasks' answer nodes computed needlessly)
 
-Re-testing every earlier task after each task (not in the totals above, since nothing can change them in the frozen climb), forward only, B-style: median 7.31e+06 multiply-adds, against climb work B 4.90e+10.
+Re-testing every earlier task after each task (not in the totals above, since nothing can change them in the frozen climb), forward only, B-style: median 7.71e+06 multiply-adds, against climb work B 5.59e+10.
 
 ### 3. Work per task, climb against alone (flat rule, measure B, median over runs), and the break-even
 
 | task | steps climb | steps alone | new nodes climb | new nodes alone | work B climb | work B alone | per-task ratio | cumulative ratio (old measure) | cumulative ratio (B) | cumulative ratio (C) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | copy | 0 | 0 | 0 | 0 | 6 | 6 | 1 | 1 | 1 | 1 |
-| not | 8 | 4 | 0 | 0 | 54 | 30 | 1.8 | 3.17 | 1.67 | 1.67 |
-| and | 6 | 8 | 0 | 0 | 168 | 216 | 0.78 | 1.79 | 0.9 | 0.9 |
-| or | 31 | 8 | 0 | 0 | 768 | 216 | 3.56 | 5.88 | 2.13 | 2.13 |
-| same | 207 | 206 | 1 | 1 | 5244 | 5184 | 1.01 | 4.06 | 1.1 | 1.1 |
-| different | 8 | 205 | 0 | 1 | 396 | 5124 | 0.08 | 2.27 | 0.62 | 0.62 |
-| expr3 | 49 | 46 | 0 | 0 | 3.20e+04 | 2.26e+04 | 1.42 | 3.61 | 1.16 | 1.16 |
-| equal | 1126 | 1245 | 2 | 3 | 2.66e+06 | 3.23e+06 | 0.82 | 2.18 | 0.83 | 0.83 |
-| less | 163 | 41 | 0 | 0 | 4.09e+05 | 4.84e+04 | 8.46 | 2.62 | 0.94 | 0.94 |
-| one_more | 1284 | 2276 | 2 | 4 | 4.51e+06 | 8.68e+06 | 0.52 | 2.05 | 0.64 | 0.55 |
-| add | 1043 | 1654 | 2 | 4 | 3.81e+06 | 3.61e+06 | 1.06 | 2.03 | 0.73 | 0.67 |
-| calc | 3137 | 3259 | 9 | 13 | 1.09e+08 | 6.78e+07 | 1.61 | 2.23 | 1.45 | 1.43 |
-| B1 | 160 | 2448 | 0 | 6 | 3.89e+06 | 2.09e+07 | 0.19 | 1.84 | 1.19 | 1.18 |
-| B2 | 6258 | 6924 | 63 | 63 | 3.22e+09 | 2.40e+09 | 1.34 | 2.42 | 1.33 | 1.25 |
-| B3 | 6761 | 8482 | 63 | 141 | 1.71e+10 | 1.21e+10 | 1.41 | 2.79 | 1.4 | 1.21 |
-| B4 | 8204 | 8300 | 63 | 63 | 2.85e+10 | 6.73e+09 | 4.24 | 4.98 | 2.3 | 1.89 |
+| not | 0 | 4 | 0 | 0 | 6 | 33 | 0.18 | 0.92 | 0.69 | 0.69 |
+| and | 8 | 14 | 0 | 0 | 228 | 360 | 0.63 | 1.24 | 0.64 | 0.64 |
+| or | 18 | 14 | 0 | 0 | 468 | 360 | 1.3 | 2.37 | 0.97 | 0.97 |
+| same | 207 | 207 | 1 | 1 | 5244 | 5244 | 1 | 3.65 | 0.99 | 0.99 |
+| different | 17 | 208 | 0 | 1 | 792 | 5274 | 0.15 | 2.24 | 0.6 | 0.6 |
+| expr3 | 51 | 48 | 0 | 0 | 3.33e+04 | 2.38e+04 | 1.4 | 3.52 | 1.14 | 1.14 |
+| equal | 933 | 1003 | 2 | 2 | 2.15e+06 | 2.11e+06 | 1.02 | 2.59 | 0.93 | 0.93 |
+| less | 72 | 62 | 0 | 0 | 1.83e+05 | 7.20e+04 | 2.55 | 2.96 | 1.03 | 1.01 |
+| one_more | 1274 | 1316 | 2 | 3 | 4.46e+06 | 3.36e+06 | 1.33 | 3.67 | 1.19 | 1.16 |
+| add | 1088 | 1654 | 2 | 4 | 4.13e+06 | 3.60e+06 | 1.15 | 3.11 | 1.14 | 1.09 |
+| calc | 3170 | 3705 | 13 | 19 | 1.11e+08 | 8.40e+07 | 1.32 | 2 | 1.27 | 1.24 |
+| B1 | 108 | 2140 | 0 | 6 | 2.96e+06 | 1.80e+07 | 0.16 | 1.68 | 1.07 | 1.04 |
+| B2 | 5662 | 6262 | 42 | 63 | 2.67e+09 | 2.11e+09 | 1.26 | 2.45 | 1.27 | 1.22 |
+| B3 | 6996 | 8144 | 94 | 141 | 1.70e+10 | 1.17e+10 | 1.46 | 2.89 | 1.46 | 1.19 |
+| B4 | 9430 | 9066 | 63 | 94 | 3.64e+10 | 7.21e+09 | 5.04 | 5.63 | 2.67 | 1.57 |
 
-First task (after the first two) where the cumulative climb work is at or below the cumulative work of learning alone: {'old': None, 'A': 'equal', 'B': 'and', 'C': 'and'}. Per-task break-even (B): tasks where climb work per task is below alone: ['and', 'different', 'equal', 'one_more', 'B1'].
+First task (after the first two) where the cumulative climb work is at or below the cumulative work of learning alone: {'old': None, 'A': 'and', 'B': 'and', 'C': 'and'}. Per-task break-even (B): tasks where climb work per task is below alone: ['not', 'and', 'different', 'B1'].
 
 ### 4. Letting a new hidden node read earlier hidden nodes (deep) against inputs only (flat). Medians over runs.
 
 | task | new nodes flat climb | new nodes deep climb | new nodes flat alone | new nodes deep alone | steps flat climb | steps deep climb | steps flat alone | steps deep alone |
 |---|---|---|---|---|---|---|---|---|
-| equal | 2 | 2 | 3 | 2 | 1126 | 924 | 1245 | 849 |
-| one_more | 2 | 2 | 4 | 3 | 1284 | 836 | 2276 | 1402 |
-| add | 2 | 1 | 4 | 4 | 1043 | 415 | 1654 | 1845 |
-| calc | 9 | 9 | 13 | 13 | 3137 | 3739 | 3259 | 3729 |
-| B1 | 0 | 0 | 6 | 6 | 160 | 117 | 2448 | 2041 |
-| B2 | 63 | 28 | 63 | 42 | 6258 | 5997 | 6924 | 6700 |
-| B3 | 63 | 63 | 141 | 94 | 6761 | 7281 | 8482 | 8218 |
-| B4 | 63 | 63 | 63 | 28 | 8204 | 1.12e+04 | 8300 | 8918 |
+| equal | 2 | 2 | 2 | 3 | 933 | 910 | 1003 | 1222 |
+| one_more | 2 | 2 | 3 | 3 | 1274 | 1040 | 1316 | 1254 |
+| add | 2 | 2 | 4 | 4 | 1088 | 1094 | 1654 | 1844 |
+| calc | 13 | 9 | 19 | 13 | 3170 | 3238 | 3705 | 3646 |
+| B1 | 0 | 0 | 6 | 6 | 108 | 116 | 2140 | 2388 |
+| B2 | 42 | 35 | 63 | 42 | 5662 | 6546 | 6262 | 7017 |
+| B3 | 94 | 63 | 141 | 94 | 6996 | 7650 | 8144 | 9130 |
+| B4 | 63 | 42 | 94 | 35 | 9430 | 1.00e+04 | 9066 | 8835 |
 
-- flat climb: tasks kept 16 (min of 1 runs); hidden nodes 205; bracket-task new nodes (B2+B3+B4) 189; memory 9608; work old/A/B/C 4.61e+10 / 6.92e+10 / 4.90e+10 / 4.04e+10
-- deep climb: tasks kept 16 (min of 1 runs); hidden nodes 169; bracket-task new nodes (B2+B3+B4) 154; memory 9660; work old/A/B/C 5.27e+10 / 7.76e+10 / 5.86e+10 / 4.04e+10
-- flat alone: tasks kept 16 (min of 1 runs); hidden nodes 299; bracket-task new nodes (B2+B3+B4) 267; memory 8630; work old/A/B/C 9.25e+09 / 2.13e+10 / 2.13e+10 / 2.13e+10
-- deep alone: tasks kept 16 (min of 1 runs); hidden nodes 194; bracket-task new nodes (B2+B3+B4) 164; memory 7603; work old/A/B/C 7.72e+09 / 1.85e+10 / 1.85e+10 / 1.85e+10
-- Climb/alone ratio with the deep rule (old / A / B / C): 6.82 / 4.19 / 3.16 / 2.18
-- Reuse in the deep climb, earlier nodes depended on (median): add 5, calc 6, B1 15, B2 15, B3 39, B4 46
-- Reuse in the flat climb, earlier nodes depended on (median): add 5, calc 7, B1 15, B2 13, B3 62, B4 107
+- flat climb: tasks kept 16 (min of 10 runs); hidden nodes 220; bracket-task new nodes (B2+B3+B4) 199; memory 1.02e+04; work old/A/B/C 5.16e+10 / 7.79e+10 / 5.59e+10 / 3.37e+10
+- deep climb: tasks kept 16 (min of 10 runs); hidden nodes 166; bracket-task new nodes (B2+B3+B4) 150; memory 9790; work old/A/B/C 5.90e+10 / 8.57e+10 / 6.37e+10 / 4.54e+10
+- flat alone: tasks kept 16 (min of 10 runs); hidden nodes 322; bracket-task new nodes (B2+B3+B4) 288; memory 9253; work old/A/B/C 9.30e+09 / 2.14e+10 / 2.14e+10 / 2.14e+10
+- deep alone: tasks kept 16 (min of 10 runs); hidden nodes 204; bracket-task new nodes (B2+B3+B4) 171; memory 7975; work old/A/B/C 8.87e+09 / 2.16e+10 / 2.16e+10 / 2.16e+10
+- Climb/alone ratio with the deep rule (old / A / B / C): 6.75 / 4.13 / 3.11 / 2.14
+- Reuse in the deep climb, earlier nodes depended on (median): add 6, calc 8, B1 17, B2 17, B3 42, B4 63
+- Reuse in the flat climb, earlier nodes depended on (median): add 5, calc 7, B1 16, B2 16, B3 47, B4 56

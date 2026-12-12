@@ -21,3 +21,10 @@ Every arm keeps every task at 8, 16, 32 on both families. Work at 32 random: rev
 mixed 2.52, joint8 3.89, together 3.14. Related 32: review 2.25, mixed 4.07, joint8 5.04,
 together 3.77. Hidden at 32 random: freeze 21, joint8 14, together 11. Related 32: freeze 9.5,
 joint8 7, together 6.
+
+## Later (see handoff.md for the full account)
+- ow002 supported, ow003 refuted (rare tests make growth explode), ow004 partly refuted
+  (only joint re-teaching moves old tasks onto newer nodes), ow005 supported (cascade, same
+  picture), ow006 supported, ow007 refuted on 1 of 8 parts (at a fixed size, mixed lessons of
+  the weakest old tasks keep more tasks than freezing for 0.88-0.91 of its work in 3 of 4 settings).
+- Ideas logged: i140-i143. Handoff written 22:05 UTC. Nothing running.

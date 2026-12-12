@@ -6,7 +6,8 @@
 **Last updated:** 2026-12-12, 21:25 UTC. **Round four is running: seven
 agents, started at 20:42 UTC, due by about 23:15 UTC.** (An earlier version
 of this page gave the start as 21:20; that was the coordinator's guess and it
-was wrong.) Three agents, `language`, `vectors` and `shared-io`, have finished. The person set
+was wrong.) Four agents have finished: `language`, `vectors`, `shared-io` and
+`open-weights`. Three are still working: `ladder`, `games`, `perception`. The person set
 its direction (`swarm/ROUND4.md`). Rounds one to three are reported below.
 For explanations in full sentences, read the wiki: `wiki/Home.md`.
 
@@ -146,6 +147,57 @@ Ten runs of each.
   right" is a weak test at this size. Mastery is not complete: 2.7 of the 6
   held-back tasks were answered fully right. Related number tasks did not
   share nodes more than unrelated ones.
+
+### Open weights against freezing (`open-weights`, experiments `ow001` to `ow007`)
+
+What was done and why. Freezing means that once a task is learned, the
+hidden nodes it depends on are fixed for ever. The person expects that
+leaving weights open and reviewing old tasks will do better, and asked for
+the evidence to decide. The agent taught one network 8, 16 and 32 tasks one
+after another, each task a full truth table on five true-or-false inputs,
+ten runs of each arm, with the new work measure.
+
+**The answer depends on whether the network is allowed to grow.**
+
+Thirty-two random tasks, medians of ten runs. "Work" is relative to
+freezing, lower is better.
+
+| Setting | Arm | Runs that kept all 32 | Hidden nodes | Work |
+|---|---|---|---|---|
+| May grow | Freeze | 10 of 10 | 21 | 1.00 |
+| May grow | Open, lessons mix in the 2 weakest old tasks | 10 of 10 | 15.5 | 1.70 |
+| May grow | Open, all tasks re-taught together every 8 tasks | 10 of 10 | 14 | 3.89 |
+| May grow | All tasks together from the start | 10 of 10 | 11 | 3.14 |
+| Size fixed at 11 | Freeze | 0 of 10 (20.5 of 32 kept) | 11 | 1.00 |
+| Size fixed at 11 | Open, lessons mix in the 2 weakest old tasks | 10 of 10 | 11 | 0.88 |
+
+- **While there is room to grow, freezing is cheaper.** Every arm keeps
+  every task. Open weights reach a smaller network (15 hidden nodes against
+  21) but cost 1.7 times the work, because every step passes the error
+  back through every old node and old tasks must be tested.
+- **At a fixed size, open weights win.** Freezing never forgets, but it
+  runs out of room and cannot learn the late tasks. Open weights with mixed
+  lessons kept all 32 on 10 of 10 runs, for less work.
+  *Rechecked by the coordinator on three new seeds:* freezing kept 22, 25
+  and 21 of 32; open weights kept 32, 32 and 20. So it held on two of three,
+  and failed on one.
+- **The best timetable** mixes into every step the old tasks with the
+  lowest accuracy, and tests old tasks every 5 to 10 steps. Testing rarely
+  is a trap: a slipped task goes unnoticed, learning stalls, and the growth
+  rule keeps adding nodes (174 hidden nodes against 21).
+- **Do old tasks come to use newer neurons?** The person's multiplication
+  question. Only when all tasks are re-taught together now and then: 84% of
+  old tasks then lean on at least one newer node, and the network ends with
+  14 hidden nodes against 20. With review or mixed lessons alone, old tasks
+  stay where they were.
+- *Limits:* the agent's own small network code, five inputs, one step size.
+  The same pattern held for related tasks and when hidden nodes may read
+  hidden nodes.
+
+**What it means.** The person's concern is a network with finite room and
+an endless stream of skills. That is the fixed-size case, and there the
+evidence favours open weights. Freezing is the cheaper choice only while the
+network can keep growing.
 
 **Changes since round three.**
 - A network trained from random weights reached about the champion's level
