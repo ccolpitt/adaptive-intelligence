@@ -1,0 +1,108 @@
+{"seed": 7101, "reader": "narrow", "condition": "narrow view (size 6, shift 2, noise <=0.1)", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7101, "reader": "narrow", "condition": "size 4", "cell": 0.8805714285714286, "board": 0.19, "pair_score": 0.05357142857142857}
+{"seed": 7101, "reader": "narrow", "condition": "size 5", "cell": 0.9921904761904762, "board": 0.832, "pair_score": 0.43154761904761907}
+{"seed": 7101, "reader": "narrow", "condition": "size 7", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7101, "reader": "narrow", "condition": "size 8", "cell": 1.0, "board": 1.0}
+{"seed": 7101, "reader": "narrow", "condition": "size 9", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7101, "reader": "narrow", "condition": "size 10", "cell": 1.0, "board": 1.0}
+{"seed": 7101, "reader": "narrow", "condition": "shift 0", "cell": 1.0, "board": 1.0}
+{"seed": 7101, "reader": "narrow", "condition": "shift 3", "cell": 0.9266666666666666, "board": 0.482}
+{"seed": 7101, "reader": "narrow", "condition": "shift 4", "cell": 0.841952380952381, "board": 0.288, "pair_score": 0.05357142857142857}
+{"seed": 7101, "reader": "narrow", "condition": "shift 5", "cell": 0.7869047619047619, "board": 0.19}
+{"seed": 7101, "reader": "narrow", "condition": "noise 0.2", "cell": 0.9833809523809524, "board": 0.52}
+{"seed": 7101, "reader": "narrow", "condition": "noise 0.3", "cell": 0.8780476190476191, "board": 0.014, "pair_score": 0.011904761904761904}
+{"seed": 7101, "reader": "narrow", "condition": "noise 0.4", "cell": 0.6746666666666666, "board": 0.0}
+{"seed": 7101, "reader": "narrow", "condition": "brightness -0.3", "cell": 0.7436666666666667, "board": 0.002, "pair_score": 0.005952380952380952}
+{"seed": 7101, "reader": "narrow", "condition": "brightness +0.3", "cell": 0.13842857142857143, "board": 0.0}
+{"seed": 7101, "reader": "narrow", "condition": "contrast 0.5", "cell": 0.48014285714285715, "board": 0.0}
+{"seed": 7101, "reader": "narrow", "condition": "contrast 0.3", "cell": 0.1499047619047619, "board": 0.0, "pair_score": 0.0}
+{"seed": 7101, "reader": "broad", "condition": "narrow view (size 6, shift 2, noise <=0.1)", "cell": 0.9998571428571429, "board": 0.994, "pair_score": 0.7023809523809524}
+{"seed": 7101, "reader": "broad", "condition": "size 4", "cell": 0.8673333333333333, "board": 0.106, "pair_score": 0.023809523809523808}
+{"seed": 7101, "reader": "broad", "condition": "size 5", "cell": 0.927, "board": 0.438, "pair_score": 0.06547619047619047}
+{"seed": 7101, "reader": "broad", "condition": "size 7", "cell": 0.9998571428571429, "board": 0.994, "pair_score": 0.7083333333333334}
+{"seed": 7101, "reader": "broad", "condition": "size 8", "cell": 0.9999047619047619, "board": 0.996}
+{"seed": 7101, "reader": "broad", "condition": "size 9", "cell": 1.0, "board": 1.0, "pair_score": 0.6994047619047619}
+{"seed": 7101, "reader": "broad", "condition": "size 10", "cell": 0.9999523809523809, "board": 0.998}
+{"seed": 7101, "reader": "broad", "condition": "shift 0", "cell": 0.9998571428571429, "board": 0.994}
+{"seed": 7101, "reader": "broad", "condition": "shift 3", "cell": 0.940952380952381, "board": 0.51}
+{"seed": 7101, "reader": "broad", "condition": "shift 4", "cell": 0.8484761904761905, "board": 0.308, "pair_score": 0.047619047619047616}
+{"seed": 7101, "reader": "broad", "condition": "shift 5", "cell": 0.7884761904761904, "board": 0.202}
+{"seed": 7101, "reader": "broad", "condition": "noise 0.2", "cell": 0.9883809523809524, "board": 0.638}
+{"seed": 7101, "reader": "broad", "condition": "noise 0.3", "cell": 0.9582857142857143, "board": 0.228, "pair_score": 0.09523809523809523}
+{"seed": 7101, "reader": "broad", "condition": "noise 0.4", "cell": 0.9106190476190477, "board": 0.058}
+{"seed": 7101, "reader": "broad", "condition": "brightness -0.3", "cell": 0.8458095238095238, "board": 0.014, "pair_score": 0.023809523809523808}
+{"seed": 7101, "reader": "broad", "condition": "brightness +0.3", "cell": 0.7243809523809523, "board": 0.008}
+{"seed": 7101, "reader": "broad", "condition": "contrast 0.5", "cell": 0.9277619047619048, "board": 0.086}
+{"seed": 7101, "reader": "broad", "condition": "contrast 0.3", "cell": 0.7915714285714286, "board": 0.014, "pair_score": 0.0}
+{"seed": 7102, "reader": "narrow", "condition": "narrow view (size 6, shift 2, noise <=0.1)", "cell": 0.9999523809523809, "board": 0.998, "pair_score": 0.7053571428571428}
+{"seed": 7102, "reader": "narrow", "condition": "size 4", "cell": 0.8841428571428571, "board": 0.162, "pair_score": 0.04166666666666666}
+{"seed": 7102, "reader": "narrow", "condition": "size 5", "cell": 0.993, "board": 0.836, "pair_score": 0.46428571428571425}
+{"seed": 7102, "reader": "narrow", "condition": "size 7", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7102, "reader": "narrow", "condition": "size 8", "cell": 1.0, "board": 1.0}
+{"seed": 7102, "reader": "narrow", "condition": "size 9", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7102, "reader": "narrow", "condition": "size 10", "cell": 1.0, "board": 1.0}
+{"seed": 7102, "reader": "narrow", "condition": "shift 0", "cell": 1.0, "board": 1.0}
+{"seed": 7102, "reader": "narrow", "condition": "shift 3", "cell": 0.9242380952380952, "board": 0.486}
+{"seed": 7102, "reader": "narrow", "condition": "shift 4", "cell": 0.8383333333333334, "board": 0.284, "pair_score": 0.05059523809523809}
+{"seed": 7102, "reader": "narrow", "condition": "shift 5", "cell": 0.7843333333333333, "board": 0.194}
+{"seed": 7102, "reader": "narrow", "condition": "noise 0.2", "cell": 0.9857619047619047, "board": 0.584}
+{"seed": 7102, "reader": "narrow", "condition": "noise 0.3", "cell": 0.8932857142857142, "board": 0.012, "pair_score": 0.0}
+{"seed": 7102, "reader": "narrow", "condition": "noise 0.4", "cell": 0.7068095238095238, "board": 0.0}
+{"seed": 7102, "reader": "narrow", "condition": "brightness -0.3", "cell": 0.731, "board": 0.002, "pair_score": 0.017857142857142856}
+{"seed": 7102, "reader": "narrow", "condition": "brightness +0.3", "cell": 0.13838095238095238, "board": 0.0}
+{"seed": 7102, "reader": "narrow", "condition": "contrast 0.5", "cell": 0.5667619047619048, "board": 0.0}
+{"seed": 7102, "reader": "narrow", "condition": "contrast 0.3", "cell": 0.1499047619047619, "board": 0.0, "pair_score": 0.0}
+{"seed": 7102, "reader": "broad", "condition": "narrow view (size 6, shift 2, noise <=0.1)", "cell": 0.9995238095238095, "board": 0.98, "pair_score": 0.6577380952380952}
+{"seed": 7102, "reader": "broad", "condition": "size 4", "cell": 0.8916666666666667, "board": 0.158, "pair_score": 0.05654761904761904}
+{"seed": 7102, "reader": "broad", "condition": "size 5", "cell": 0.9533809523809523, "board": 0.5, "pair_score": 0.14285714285714288}
+{"seed": 7102, "reader": "broad", "condition": "size 7", "cell": 0.9997142857142857, "board": 0.988, "pair_score": 0.6964285714285715}
+{"seed": 7102, "reader": "broad", "condition": "size 8", "cell": 0.9999523809523809, "board": 0.998}
+{"seed": 7102, "reader": "broad", "condition": "size 9", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7102, "reader": "broad", "condition": "size 10", "cell": 0.9999523809523809, "board": 0.998}
+{"seed": 7102, "reader": "broad", "condition": "shift 0", "cell": 0.9994285714285714, "board": 0.976}
+{"seed": 7102, "reader": "broad", "condition": "shift 3", "cell": 0.934, "board": 0.504}
+{"seed": 7102, "reader": "broad", "condition": "shift 4", "cell": 0.844047619047619, "board": 0.29, "pair_score": 0.026785714285714284}
+{"seed": 7102, "reader": "broad", "condition": "shift 5", "cell": 0.7884761904761904, "board": 0.196}
+{"seed": 7102, "reader": "broad", "condition": "noise 0.2", "cell": 0.9851904761904762, "board": 0.526}
+{"seed": 7102, "reader": "broad", "condition": "noise 0.3", "cell": 0.958952380952381, "board": 0.192, "pair_score": 0.05357142857142857}
+{"seed": 7102, "reader": "broad", "condition": "noise 0.4", "cell": 0.9177142857142857, "board": 0.052}
+{"seed": 7102, "reader": "broad", "condition": "brightness -0.3", "cell": 0.9081428571428571, "board": 0.11, "pair_score": 0.029761904761904757}
+{"seed": 7102, "reader": "broad", "condition": "brightness +0.3", "cell": 0.6958571428571428, "board": 0.0}
+{"seed": 7102, "reader": "broad", "condition": "contrast 0.5", "cell": 0.9385714285714286, "board": 0.164}
+{"seed": 7102, "reader": "broad", "condition": "contrast 0.3", "cell": 0.7853333333333333, "board": 0.016, "pair_score": 0.005952380952380952}
+{"seed": 7103, "reader": "narrow", "condition": "narrow view (size 6, shift 2, noise <=0.1)", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7103, "reader": "narrow", "condition": "size 4", "cell": 0.8924761904761904, "board": 0.208, "pair_score": 0.05654761904761905}
+{"seed": 7103, "reader": "narrow", "condition": "size 5", "cell": 0.9951428571428571, "board": 0.888, "pair_score": 0.48214285714285715}
+{"seed": 7103, "reader": "narrow", "condition": "size 7", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7103, "reader": "narrow", "condition": "size 8", "cell": 1.0, "board": 1.0}
+{"seed": 7103, "reader": "narrow", "condition": "size 9", "cell": 1.0, "board": 1.0, "pair_score": 0.7053571428571428}
+{"seed": 7103, "reader": "narrow", "condition": "size 10", "cell": 1.0, "board": 1.0}
+{"seed": 7103, "reader": "narrow", "condition": "shift 0", "cell": 1.0, "board": 1.0}
+{"seed": 7103, "reader": "narrow", "condition": "shift 3", "cell": 0.9272380952380952, "board": 0.486}
+{"seed": 7103, "reader": "narrow", "condition": "shift 4", "cell": 0.8398571428571429, "board": 0.286, "pair_score": 0.05357142857142857}
+{"seed": 7103, "reader": "narrow", "condition": "shift 5", "cell": 0.7853333333333333, "board": 0.192}
+{"seed": 7103, "reader": "narrow", "condition": "noise 0.2", "cell": 0.9873333333333333, "board": 0.59}
+{"seed": 7103, "reader": "narrow", "condition": "noise 0.3", "cell": 0.9095714285714286, "board": 0.044, "pair_score": 0.011904761904761904}
+{"seed": 7103, "reader": "narrow", "condition": "noise 0.4", "cell": 0.8077619047619048, "board": 0.0}
+{"seed": 7103, "reader": "narrow", "condition": "brightness -0.3", "cell": 0.7134285714285714, "board": 0.002, "pair_score": 0.0}
+{"seed": 7103, "reader": "narrow", "condition": "brightness +0.3", "cell": 0.13838095238095238, "board": 0.0}
+{"seed": 7103, "reader": "narrow", "condition": "contrast 0.5", "cell": 0.7472380952380953, "board": 0.002}
+{"seed": 7103, "reader": "narrow", "condition": "contrast 0.3", "cell": 0.15342857142857144, "board": 0.0, "pair_score": 0.0}
+{"seed": 7103, "reader": "broad", "condition": "narrow view (size 6, shift 2, noise <=0.1)", "cell": 0.9996666666666667, "board": 0.986, "pair_score": 0.6904761904761904}
+{"seed": 7103, "reader": "broad", "condition": "size 4", "cell": 0.8833333333333333, "board": 0.144, "pair_score": 0.008928571428571428}
+{"seed": 7103, "reader": "broad", "condition": "size 5", "cell": 0.9531428571428572, "board": 0.482, "pair_score": 0.11011904761904763}
+{"seed": 7103, "reader": "broad", "condition": "size 7", "cell": 0.9993333333333333, "board": 0.972, "pair_score": 0.6785714285714287}
+{"seed": 7103, "reader": "broad", "condition": "size 8", "cell": 0.9994761904761905, "board": 0.978}
+{"seed": 7103, "reader": "broad", "condition": "size 9", "cell": 0.9997142857142857, "board": 0.988, "pair_score": 0.6815476190476191}
+{"seed": 7103, "reader": "broad", "condition": "size 10", "cell": 0.9997619047619047, "board": 0.99}
+{"seed": 7103, "reader": "broad", "condition": "shift 0", "cell": 0.9998095238095238, "board": 0.992}
+{"seed": 7103, "reader": "broad", "condition": "shift 3", "cell": 0.9395238095238095, "board": 0.51}
+{"seed": 7103, "reader": "broad", "condition": "shift 4", "cell": 0.8445714285714285, "board": 0.308, "pair_score": 0.047619047619047616}
+{"seed": 7103, "reader": "broad", "condition": "shift 5", "cell": 0.786952380952381, "board": 0.198}
+{"seed": 7103, "reader": "broad", "condition": "noise 0.2", "cell": 0.9885714285714285, "board": 0.63}
+{"seed": 7103, "reader": "broad", "condition": "noise 0.3", "cell": 0.9588571428571429, "board": 0.232, "pair_score": 0.05059523809523809}
+{"seed": 7103, "reader": "broad", "condition": "noise 0.4", "cell": 0.914047619047619, "board": 0.058}
+{"seed": 7103, "reader": "broad", "condition": "brightness -0.3", "cell": 0.9426666666666667, "board": 0.214, "pair_score": 0.06845238095238095}
+{"seed": 7103, "reader": "broad", "condition": "brightness +0.3", "cell": 0.8071428571428572, "board": 0.0}
+{"seed": 7103, "reader": "broad", "condition": "contrast 0.5", "cell": 0.9667619047619047, "board": 0.37}
+{"seed": 7103, "reader": "broad", "condition": "contrast 0.3", "cell": 0.8056190476190476, "board": 0.016, "pair_score": 0.014880952380952382}

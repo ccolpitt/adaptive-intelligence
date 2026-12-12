@@ -255,3 +255,60 @@
 {"agent": "perception", "cost": "medium", "event": "added", "id": "i145", "source": "exp-072, perception", "stream": "both", "text": "Make the reader also work on boards whose picture size is unknown: add a learned step that finds the board's frame and shift before reading, instead of fixing the blank margin in the format; expect it to remove the break at large shifts.", "theme": "Shared inputs and shared outputs", "time": "2026-12-12T21:45:37Z"}
 {"agent": "ladder", "cost": "small", "event": "added", "id": "i146", "source": "ladder round four: l001, l004", "stream": "growing networks", "text": "Let each new task's answer nodes read only the few earlier hidden nodes with the largest attribution after a short pilot (say 200 steps), instead of every earlier node, and cut the rest before the long training. Expect the climb to cost near 1.5 times 16 separate networks instead of 2.7 (definition B) while the climb keeps all 16 tasks; l004 shows the answer nodes' reads of about 155 old nodes dominate the cost of B4.", "theme": "", "time": "2026-12-12T22:10:16Z"}
 {"agent": "ladder", "cost": "small", "event": "added", "id": "i147", "source": "ladder round four: l001, l004", "stream": "growing networks", "text": "After a climb, retrain nothing but re-find, for the task B4, how many of its 56 depended-on earlier nodes are also needed by B3 (share between brackets): is there a small common core of nodes the three large bracket tasks all use? If yes, that core is the shareable skill; if no, brackets reuse each other's nodes only incidentally.", "theme": "", "time": "2026-12-12T22:10:16Z"}
+{"event": "tested", "experiment": "l001-ladder-reuse-cost-deep", "id": "i100", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "l005-removal-in-a-sequence", "id": "i102", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "l002-prune-climb-rescore", "id": "i071", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "v001-record-against-ablation to v006 (simplest form; record accurate, acting on it did not help yet)", "id": "i110", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "s001-name-the-task", "id": "i111", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "s009-instruction-scale and s010-forty-tasks", "id": "i108", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "wiki/Formal definitions.md section 4; implemented by language (work2.py), ladder, open-weights", "id": "i113", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "l020-optimisers-vs-torch", "id": "i114", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "language round four: regions.py, three rules using addresses", "id": "i115", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "ow001-open-weights-vs-freezing to ow007-confirm-open-wins-at-fixed-size", "id": "i121", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "language round four: operation 11 in extnet.py (not yet in the core)", "id": "i107", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "l022-memory-with-a-delayed-connection", "id": "i046", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "exp-060 (search-trained recipe, small game first)", "id": "i099", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "exp-070 to exp-074 (board from a picture; edges and discs first did not help in a weak form)", "id": "i118", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "ow001-open-weights-vs-freezing", "id": "i070", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "ow001-open-weights-vs-freezing and ow004-old-tasks-use-newer-nodes", "id": "i101", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "ow007-confirm-open-wins-at-fixed-size", "id": "i079", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "gr020-wall-one-fixed-size made the default in ROUND4", "id": "i069", "time": "2026-12-12T23:08:41Z"}
+{"event": "tested", "experiment": "ROUND4 defaults (cross-entropy, zero-centred codes); round-one results not rerun", "id": "i105", "time": "2026-12-12T23:08:41Z"}
+{"event": "merged", "id": "i130", "into": "i146", "time": "2026-12-12T23:08:41Z"}
+{"event": "merged", "id": "i131", "into": "i146", "time": "2026-12-12T23:08:41Z"}
+{"event": "merged", "id": "i141", "into": "i146", "time": "2026-12-12T23:08:41Z"}
+{"event": "merged", "id": "i132", "into": "i133", "time": "2026-12-12T23:08:41Z"}
+{"event": "merged", "id": "i142", "into": "i101", "time": "2026-12-12T23:08:41Z"}
+{"event": "merged", "id": "i126", "into": "i046", "time": "2026-12-12T23:08:41Z"}
+{"agent": "coordinator", "cost": "large", "event": "added", "id": "i148", "source": "round four: s001, ow007, l005, v001", "stream": "growing networks", "text": "Put the round-four pieces into one learner and test it whole: one set of outputs with a signed gate, structured instructions, open weights with mixed lessons at a fixed size, hidden nodes reading hidden nodes, and each task touching only the few neurons it needs. Target: more tasks kept than freezing at the same size, for less compute than separate networks.", "theme": "", "time": "2026-12-12T23:08:41Z"}
+{"agent": "coordinator", "cost": "medium", "event": "added", "id": "i149", "source": "s009, s010 (zero-shot 83 to 86 percent from a structured instruction); v005, s001 vector arms", "stream": "growing networks", "text": "Node vectors as keys: compute each task's vector from its structured instruction, and let each node's own vector set a signed gate by its match with the task vector. Test whether tasks never trained on are answered, and whether the network can learn the structure of the instruction instead of being given it.", "theme": "", "time": "2026-12-12T23:08:41Z"}
+{"agent": "coordinator", "cost": "medium", "event": "added", "id": "i150", "source": "l005 (brackets need 83 neurons with hidden reading hidden); wiki Node vectors, attention", "stream": "growing networks", "text": "A multiplying connection on the calculator and bracket tasks: let the operator inputs scale (with sign) the signals between other nodes. Expect far fewer neurons than an adding-only network. This is the first test of whether attention-like routing pays.", "theme": "", "time": "2026-12-12T23:08:41Z"}
+{"agent": "coordinator", "cost": "large", "event": "added", "id": "i151", "source": "every round-four agent wrote its own network code", "stream": "growing networks", "text": "One shared network implementation: bring per-node activation functions, delays, the signed gate, cross-entropy and the compute-and-memory count into the core network, and reproduce three round-four headlines on it.", "theme": "", "time": "2026-12-12T23:08:41Z"}
+{"agent": "coordinator", "cost": "medium", "event": "added", "id": "i152", "source": "exp-060, exp-061, ow003", "stream": "both", "text": "Two games on one network with mixed lessons: every cycle trains the new game plus the old game's weakest positions, with frequent tests. Three runs. Does the small game stay above 0.90 without slowing Connect Four?", "theme": "", "time": "2026-12-12T23:08:41Z"}
+{"agent": "coordinator", "cost": "medium", "event": "added", "id": "i153", "source": "exp-071, exp-072 (reader breaks when the board shifts by half a cell)", "stream": "both", "text": "A reader that first finds where the board is, then reads it; and a seeing curriculum taught to 0.99 before the board, to test properly whether edges and discs first make the board cheaper.", "theme": "", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i148", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i149", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i150", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i151", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i152", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i153", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i146", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i133", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i140", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i139", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i135", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i128", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i124", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i137", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i145", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i123", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i117", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i112", "priority": "high", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i125", "priority": "low", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i127", "priority": "medium", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i129", "priority": "low", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i136", "priority": "medium", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i138", "priority": "medium", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i143", "priority": "low", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i144", "priority": "low", "time": "2026-12-12T23:08:41Z"}
+{"event": "ranked", "id": "i147", "priority": "low", "time": "2026-12-12T23:08:41Z"}

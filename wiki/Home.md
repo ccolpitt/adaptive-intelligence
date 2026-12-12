@@ -52,7 +52,7 @@ A swarm of AI agents runs experiments in rounds of about two and a half
 hours. Each agent owns one question. Every experiment is written down before
 it runs, with a prediction a program can check. A coordinator assigns the
 work, re-runs a sample of the results, and writes this wiki. Three rounds
-have run so far, all on 2026-12-12: nineteen agent runs and more than 80
+Four rounds were run on 2026-12-12: twenty-six agent runs and more than 130
 recorded experiments.
 
 ## Other places to look

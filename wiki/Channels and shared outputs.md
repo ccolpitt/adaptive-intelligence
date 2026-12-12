@@ -95,6 +95,14 @@ in parts that other tasks share.
 Experiments `s001` to `s011`; full account in
 `swarm/agents/shared-io/handoff.md`.
 
+**The first sensory channel.** The Connect Four champion plays as well
+from a picture of the board as from symbols (0.705 either way), once a
+small reader has been trained on about 300 pictures. The reader breaks when
+the board is shifted by half a cell. Learning to play straight from the
+picture needed thousands of pictures and still played badly, which supports
+the two-step design: one skill turns the picture into symbols, another
+works on the symbols. Experiments `exp-070` to `exp-074`.
+
 ## Naming the task
 
 With shared inputs and outputs the network must be told, or must work out,

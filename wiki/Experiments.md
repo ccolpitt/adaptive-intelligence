@@ -4,7 +4,7 @@
 
 Every experiment was written down before it ran, with a prediction that a program checks. **Supported** means the prediction held. **Refuted** means it did not, which very often means the agent's guess was wrong and the measured result is still useful. What each experiment showed is summarised in [[Findings]].
 
-**72 experiments:** 36 supported, 35 refuted, 1 no result.
+**104 experiments:** 57 refuted, 46 supported, 1 no result.
 
 Connect Four experiments (`exp-…`) that are recorded in the older registry are listed by `python -m harness story`.
 
@@ -52,6 +52,16 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `gr021-nodes-against-skills` | no result | How many hidden nodes does one network need for 8, 16 and 32 skills (random truth tables of 4 and 5 inputs) when each skill gets its own node, when skills are learned in a row with old skills frozen and readable, with a rethink before growing, or all at once?… | signed@0.1 (zero_one@0.1 in the zero_one arms) | 10 |
 | `gr023-nodes-against-skills` | refuted | How many hidden nodes does one network need for 8, 16 and 32 skills (random truth tables of 4 and 5 inputs) when each skill gets its own node, when skills are learned in a row with old skills frozen and readable, with a rethink before growing, or all at once?… | signed@0.1 (zero_one@0.1 in the zero_one arms) | 10 |
 
+## Agent `ladder`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `l001-ladder-reuse-cost-deep` | refuted | How much of each ladder task runs on nodes built for earlier tasks, how much of the 5.7x climb cost is the old way of counting, and does letting hidden nodes read hidden nodes make the bracket tasks cheaper? | binary (primary, 10 seeds); onehot as many seeds as time al… | 10 |
+| `l002-prune-climb-rescore` | refuted | After the climb, how much can be cut (reads of earlier nodes a task does not need, then nodes nobody reads) while every one of the 16 tasks stays exactly right when scored by the protected evaluator? | binary | 3 |
+| `l003-how-many-sources` | refuted | Does the number of earlier hidden nodes a new hidden node may read (4, 12, 40, all) change how many nodes the bracket tasks B2 to B4 need in the climb? | binary | 5 |
+| `l004-cache-frozen-nodes` | refuted | How much of the climb's work is frozen earlier nodes being recomputed on the same questions at every training step? | binary | 10 |
+| `l005-read-all-earlier-nodes` | supported | On seven fresh seeds (203-209), does letting each new hidden node read EVERY earlier hidden node (plus the inputs) cut the new nodes added by the bracket tasks B2+B3+B4 to well under the inputs-only rule's, as the three runs of l003 suggest? | binary | 7 |
+
 ## Agent `language`
 
 | Experiment | Verdict | Question | Representation | Runs |
@@ -76,6 +86,21 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `l017-step-rule-as-data-on-brackets` | refuted | Can the per-connection step rule that mastered the bracket tasks be written as data in the strategy language (memory per connection, one local rule everywhere), and does it reproduce tasks' result? | one_hot (identity outputs) | 5 |
 | `l018-schedules-inside-the-interpreter` | refuted | Do the schedules, written as strategies and run by the interpreter, agree with round two's separate schedule harness? | signed@0.1; one output per task | 40 |
 | `l019-schedules-inside-the-interpreter-with-else` | supported | Do the schedules, written as strategies and run by the interpreter, agree with round two's separate schedule harness? | signed@0.1; one output per task | 40 |
+| `l020-optimisers-vs-torch` | supported | Can the language write gradient descent, momentum, RMSProp, Adam, AdamW and sign descent so that they give the same weights as PyTorch? | signed | 5 |
+| `l021-memory-with-a-delayed-connection` | refuted | Does one delayed connection give a network the memory needed to say whether the input is the same as the one before it? | +1/-1 inputs and targets; output read by its sign | 10 |
+| `l022-memory-with-a-delayed-connection` | supported | Does one delayed connection give a network the memory needed to say whether the input is the same as the one before it? | +1/-1 inputs and targets; output read by its sign | 10 |
+
+## Agent `open-weights`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `ow001-open-weights-vs-freezing` | refuted | Taught 8, 16 and 32 tasks one after another, does keeping weights open and reviewing old tasks keep as many tasks as freezing, for less work? | signed (+1/-1), cross-entropy on a logit | 10 |
+| `ow002-fixed-size-cap` | supported | If the network may not grow beyond the size that teaching everything together needed, does freezing still keep every task, and do open weights? | signed (+1/-1), cross-entropy | 10 |
+| `ow003-timetables` | refuted | Which timetable of old lessons, and which test frequency for review, keeps 32 tasks for the least work, and does any of them beat freezing? | signed (+1/-1), cross-entropy | 10 |
+| `ow004-old-tasks-use-newer-nodes` | refuted | With open weights, do old tasks come to rely on hidden nodes grown later for other tasks? | signed (+1/-1), cross-entropy | 10 |
+| `ow005-open-vs-freeze-hidden-reads-hidden` | supported | With hidden nodes allowed to read earlier hidden nodes, does freezing still beat open weights on work with every task kept? | signed (+1/-1), cross-entropy | 10 |
+| `ow006-freeze-then-open-at-cap` | supported | At a fixed size, does 'freeze while there is room, open when full' keep as many tasks as open weights with review, for less work? | signed (+1/-1), cross-entropy | 10 |
+| `ow007-confirm-open-wins-at-fixed-size` | refuted | At a fixed size, do open weights with mixed lessons of the weakest old tasks keep more tasks than freezing for less work? | signed (+1/-1), cross-entropy | 10 |
 
 ## Agent `search`
 
@@ -87,6 +112,22 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `s201-local-rule-scales-ablations` | supported | Does the local per-node rule found in s200 still hold on 12 four-input skills and on five-input skills, and is the local rule (not its other choices) what holds it up? Does the no-backprop learner hold too? | signed, one output per skill | 5 |
 | `s202-search-at-wall-one` | supported | Can search over strategies (including the new strength rules) find one that breaks the one-question-wrong plateau on held-back three-input functions, ranked on mastery and then work? | signed, one output | 5 |
 | `s203-what-breaks-the-plateau` | refuted | Which single choice of s202's best gradient strategy is what breaks the one-question-wrong plateau? | signed, one output | 5 |
+
+## Agent `shared-io`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `s001-name-the-task` | refuted | Can ONE shared yes/no output node serve 8 and 16 logic tasks, and which way of naming the task lets it? | logic bits +1/-1 (0 = absent input), cross-entropy on one l… | 10 |
+| `s002-mastery-held-back-tasks` | supported | Mastery of the logic skill: after training on some tasks, can a held-back task be found by changing only that task's own parameters (gate row, vector, new output column, new input row), and how much does it cost compared with learning it from nothing? | logic bits +-1 (0 absent), numbers as 3-node thermometer +-… | 10 |
+| `s003-gating-protects-old-tasks` | refuted | Does a gate protect old tasks on its own when tasks are taught one after another and nothing is frozen? | logic bits +-1 (0 absent), numbers as 3-node thermometer +-… | 10 |
+| `s004-two-skills-one-output` | supported | With one set of inputs and one yes/no output node shared by a logic skill (8 tasks) and a number-comparison skill (8 tasks), do the two skills end up using different parts of the network? | logic bits +-1 (0 absent), numbers as 3-node thermometer +-… | 10 |
+| `s005-mastery-structured-family` | refuted | On a skill whose tasks have structure (a base function of three bits after negating some inputs), can a held-back combination be found from a few of its questions by changing only its own gate row or vector, and does that predict its other questions better th… | logic bits +-1 (0 absent), numbers as 3-node thermometer +-… | 10 |
+| `s006-hard-gates` | refuted | Do gates that are exactly 0/1 (or -1/0/+1) in the forward pass, so that a switched-off node gets exactly zero gradient, name tasks as well as soft gates and protect old tasks taught later? | logic bits +-1; one logit; cross-entropy | 10 |
+| `s007-shared-number-output` | refuted | Can one shared 7-node number output channel serve six tasks whose answers are small numbers (add, one more, double, max, min, absolute difference), and do related tasks (add, one more, double) share nodes? | numbers 0..3 as 3-node thermometer +-1 codes (absent = 0); … | 10 |
+| `s008-structured-instruction` | refuted | If the task is named by a structured instruction (base function and negation pattern as separate coordinates), does a steered network answer combinations it was never trained on, zero-shot? | logic bits +-1; instruction nodes +-1; one logit; cross-ent… | 10 |
+| `s009-instruction-scale` | supported | Does zero-shot accuracy on never-trained combinations rise with the number of trained combinations (6, 12, 18, 26 of 32)? | logic bits +-1; instruction nodes +-1; one logit | 10 |
+| `s010-forty-tasks` | refuted | Does one shared yes/no output keep serving 40 logic tasks, and does the number of hidden nodes needed grow more slowly than the number of tasks? | logic bits +-1 (0 absent); one logit; cross-entropy | 10 |
+| `s011-fewshot-instruction` | refuted | Starting from a structured instruction, can a held-back combination be made fully right from 2 to 4 of its questions by changing a small offset, better than zero-shot and better than learning it from nothing on those questions? | logic bits +-1; instruction nodes +-1; one logit | 10 |
 
 ## Agent `tasks`
 
@@ -109,3 +150,14 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `t015-stones-state-and-action` | supported | Can a network learn, from the result of whole games only, the rule for the stones game (several moves, an early mistake cannot be repaired), and does the way the pile and the move are shown decide it? | onehot / magnitude / binary (pile); nodes / number (move) | 5 |
 | `t016-where-the-climb-stops` | refuted | Where does a climb with nothing frozen stop, is it room, the rule, forgetting or the way numbers are shown, and does freezing pass that rung? | onehot / magnitude / binary | 5 |
 | `t017-plain-full-climb` | refuted | Does the whole ladder climb without freezing, if rungs are revisited only when they slip? | onehot | 3 |
+
+## Agent `vectors`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `v001-record-against-ablation` | supported | Does the free record of attribution (version 1 of the node vector) pick out the same nodes as the expensive test of switching each node off? | signed, complete question lists, one output node per task | 10 |
+| `v002-wiring-by-vector` | refuted | When a task stalls and a node is added, does connecting the new node to the hidden nodes that earlier, related tasks lean on beat connecting it to the inputs only, and beat connecting it to everything? | signed, complete question lists, one output node per task | 10 |
+| `v003-protection-by-vector` | refuted | Instead of freezing a node for good, does scaling how easily it can change by how little other tasks lean on it (read from its vector) keep as many tasks as freezing, with fewer hidden nodes or less work? | signed, complete question lists, one output node per task | 10 |
+| `v006-regions` | refuted | After 32 tasks from three clearly different skills, do hidden nodes with similar vectors fall into groups that match the skills? | signed, complete question lists, one output node per task | 10 |
+| `v004-prune-by-record` | refuted | Does a node's record for a task say which of the task's reads of hidden nodes can be removed without losing the task? | signed, complete question lists, one output node per task | 10 |
+| `v005-gates` | refuted | Does a gate from the node vector (version 2) protect old tasks better than the step-size scaling of version 1, and does it let part of the network be switched off? | signed, complete question lists, one output node per task | 10 |

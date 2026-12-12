@@ -73,13 +73,23 @@ class PolicyValueNet(nn.Module):
         layers: list = []
         in_ch = 2
         for _ in range(conv_layers):
-            layers += [nn.Conv2d(in_ch, channels, 3, padding=1),
-                       nn.BatchNorm2d(channels), nn.ReLU()]
+            norm = (nn.GroupNorm(8, channels) if head_kind == "fcn"
+                    else nn.BatchNorm2d(channels))
+            layers += [nn.Conv2d(in_ch, channels, 3, padding=1), norm, nn.ReLU()]
             in_ch = channels
         self.trunk = nn.Sequential(*layers)
         flat = channels * rows * cols
 
-        if head_kind == "conv1x1":
+        if head_kind == "fcn":
+            # Fully convolutional: no weight depends on the board's size, so
+            # the same network plays a 4 by 4 board and a 6 by 7 board.
+            # Normalisation is per position (GroupNorm), so no running
+            # statistics are shared between games of different sizes.
+            self.move_cells = nn.Conv2d(channels, 1, 1)   # one number per cell
+            self.value_cells = nn.Sequential(nn.Conv2d(channels, 8, 1), nn.ReLU())
+            self.value_fc = nn.Linear(16, hidden)          # 8 channels, mean and max over cells
+            self.value_out = nn.Linear(hidden, 1)
+        elif head_kind == "conv1x1":
             # The board keeps its shape through each head: a 1x1 convolution
             # squeezes the channels at every cell (it cannot detect a pattern,
             # the trunk already did), and only then is the small grid flattened.
@@ -107,6 +117,15 @@ class PolicyValueNet(nn.Module):
                     nn.init.zeros_(module.bias)
 
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        if self.head_kind == "fcn":
+            t = self.trunk(x)
+            # Column preference: a soft maximum over the cells of each column
+            # (the cell a piece would land in carries the signal).
+            logits = torch.logsumexp(self.move_cells(t).squeeze(1), dim=1)
+            v = self.value_cells(t)
+            pooled = torch.cat([v.mean(dim=(2, 3)), v.amax(dim=(2, 3))], dim=1)
+            value = torch.tanh(self.value_out(F.relu(self.value_fc(pooled)))).squeeze(-1)
+            return logits, value
         if self.head_kind == "conv1x1":
             t = self.trunk(x)
             logits = self.policy_out(self.policy_conv(t).flatten(1))
@@ -133,6 +152,8 @@ class PolicyValueConfig:
     conv_layers: int = 3
     # "dense" (the original) or "conv1x1" (heads keep the board's shape).
     head_kind: str = "dense"
+    # Pieces in a row needed to win (4 is Connect Four, 3 the small game).
+    connect_n: int = 4
     # How many positions the search may examine per move while training.
     # The move head is trained toward where the search spent its attention,
     # so this also sets how finely that target can be expressed: with seven
@@ -279,7 +300,7 @@ class PolicyValueTrainer:
 
             self._search = BudgetedSearch(
                 PolicyValueEvaluator(self.policy_value, self.n_actions),
-                PerfectConnect4Model(self.rows, self.cols),
+                PerfectConnect4Model(self.rows, self.cols, self.cfg.connect_n),
                 SearchConfig(node_budget=self.cfg.search_budget,
                              c_puct=self.cfg.c_puct, gamma=self.cfg.gamma,
                              dirichlet_noise=self.cfg.dirichlet_noise,

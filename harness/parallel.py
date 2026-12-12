@@ -242,7 +242,7 @@ def _play_job(job):
         from .scripted_opponents import OneStepWinOpponent, RandomOpponent
         opponent_act = {"tactic": OneStepWinOpponent, "random": RandomOpponent}[opponent[0]](
             seed=opponent[1]).act
-    env = Connect4Env(rows=rows, cols=cols)
+    env = Connect4Env(rows=rows, cols=cols, connect_n=cfg.connect_n)
     stats = trainer.play_game(env, opponent_act=opponent_act)
     entries = list(trainer.buffer)
     step = 2 if cfg.mirror_augmentation else 1

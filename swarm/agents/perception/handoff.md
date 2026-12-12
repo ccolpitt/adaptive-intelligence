@@ -77,7 +77,7 @@ size, same pictures as above, 2,000 held-out positions:
 | 300 | 28.7% | 0.533 | 0.018 |
 | 1,000 | 33.0% | 0.424 | 0.036 |
 | 3,000 | 38.7% | 0.388 | 0.042 |
-| 10,000 | still running at the time of writing; see "Still running" | | |
+| 10,000 | 56.3% | 0.301 | 0.202 |
 
 The two-step route (read the board, then let the champion play) is far better
 with the same pictures: at 300 pictures it scores 0.705 against 0.018. The
@@ -111,7 +111,7 @@ Registered in `store/registry` of the working copy (commit on `swarm/perception`
 | exp-070 | First reader (pooled over the whole picture) | refuted: about 95% of cells, 20 to 30% of boards, champion 0.08 to 0.12; the 3,000-picture size was not run |
 | exp-071 | Second reader (per-pixel evidence averaged over the board area): how many pictures | supported |
 | exp-072 | Which views does it read | inconclusive: the prediction that the narrow reader fails at 9 px was wrong (it reads 9 px perfectly); the broad reader fails at 5 px (it is undertrained) |
-| exp-073 | Learn straight from the picture | prediction text said "about 60,000 weights"; the body has 84,000. Prediction (80% agreement with 1,000 pictures) failed; no verdict recorded yet, waiting for the 10,000 run |
+| exp-073 | Learn straight from the picture | prediction text said "about 60,000 weights"; the body has 84,000. Prediction (80% agreement with 1,000 pictures) failed; inconclusive: the absolute prediction failed, but the comparison held (direct 0.036 against two-step 0.705 at 1,000 pictures) |
 | exp-074 | Rungs first | refuted (with the caveat above) |
 
 Reproduce (from `.worktrees/perception`, with `PYTHONPATH=$PWD`, one thread,
@@ -145,13 +145,9 @@ direct policy), `experiments/exp_07*.py`. No weights are committed.
   it is; that is an extra thing to read.
 - Reading at yardstick time draws a fresh noise and shift for every move.
 
-## Still running when I wrote this
+## Still running
 
-The direct route at 10,000 pictures (one run, about 20 minutes) was still
-running on core 8 under `queue3.sh`. Its line will be appended to
-`/home/cmcol/.kiro/crew/scratch/ff10f478/perception/exp073.jsonl`
-(`python -m perception.summarise <that folder>` prints it). It is the only
-thing left running from me; kill with `pkill -f exp_073_direct`.
+Nothing. The 10,000-picture direct run finished at about 23:05 UTC.
 
 ## What I would do next
 

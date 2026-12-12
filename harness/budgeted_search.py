@@ -544,8 +544,9 @@ class PerfectConnect4Model:
     """The real rules as a search model. Confidence is always 1.0: there is
     no simulation-to-reality gap when the simulation IS the rules."""
 
-    def __init__(self, rows: int = 6, cols: int = 7):
+    def __init__(self, rows: int = 6, cols: int = 7, connect_n: int = 4):
         self.rows, self.cols = rows, cols
+        self.connect_n = connect_n
 
     def root_state(self, obs: np.ndarray) -> Tuple[np.ndarray, int]:
         # Canonical obs: plane 0 = mover's pieces, plane 1 = opponent's.
@@ -567,7 +568,8 @@ class PerfectConnect4Model:
         from .tasks.connect4 import Connect4Env
 
         board, player = state
-        env = Connect4Env(rows=self.rows, cols=self.cols)
+        env = Connect4Env(rows=self.rows, cols=self.cols,
+                          connect_n=self.connect_n)
         env.board = board.copy()
         env.current_player = player
         env.done = False

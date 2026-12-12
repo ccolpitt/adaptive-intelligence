@@ -565,6 +565,36 @@ deal: tic-tac-toe fell from 0.97 to 0.85 after the next game (`exp-052`).
 
 ---
 
+## I. Seeing
+
+### I1. Positive. The Connect Four policy plays as well from a picture of the board as from symbols.
+
+**What was done.** Positions were drawn as small pictures. A reader of 7,891
+weights was trained to turn a picture into the symbolic board, and the
+unchanged champion played from what the reader saw.
+
+**Evidence.** After 300 training pictures the reader gets 100% of whole
+boards right on 2,000 positions it never saw, and the champion scores 0.705
+behind it, the same as from symbols. With 30 pictures: 98% of boards and a
+score of 0.665 (`exp-071`).
+
+**How sure.** Fair. Three runs; not repeated by the coordinator.
+
+### I2. Negative. The reader breaks when the board moves by half a cell, and learning to play straight from pictures is far worse.
+
+**Evidence.** A shift of 3 pixels or more, cells of 4 pixels, or strong
+changes of brightness, contrast or noise make it fail (`exp-072`). A new
+body trained to copy the champion's moves directly from pictures scored
+0.202 with 10,000 pictures (`exp-073`).
+
+### I3. Negative so far. Teaching edges and discs first did not make the board cheaper to read.
+
+**Evidence.** 77% of boards right against 84% from nothing, at 10 pictures
+(`exp-074`). The two small tasks were themselves only learned to 93% and
+96%, so the idea has not had a fair test.
+
+---
+
 ## H. Findings about how we work
 
 ### H1. Positive. Writing a rule in the formal language catches mistakes.

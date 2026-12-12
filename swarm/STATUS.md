@@ -3,26 +3,46 @@
 *Written by the coordinator. For the live picture at no cost, run
 `python swarm/status.py` from the repository root.*
 
-**Last updated:** 2026-12-12, 21:25 UTC. **Round four is running: seven
-agents, started at 20:42 UTC, due by about 23:15 UTC.** (An earlier version
-of this page gave the start as 21:20; that was the coordinator's guess and it
-was wrong.) Six agents have finished. One is still working: `perception`. The person set
-its direction (`swarm/ROUND4.md`). Rounds one to three are reported below.
-For explanations in full sentences, read the wiki: `wiki/Home.md`.
+**Last updated:** 2026-12-12, 23:20 UTC. **Round four is finished: seven
+agents, 20:42 to 23:07 UTC, none failed, about 261 credits. Round five
+started at 23:20 UTC and is due by about 01:50 UTC** (`swarm/ROUND5.md`). For explanations in full
+sentences, read the wiki: `wiki/Home.md` and `wiki/Findings.md`.
 
-## Round four: who is doing what
+## Round four in seven sentences
+
+1. **One set of outputs can serve every task**, if the task multiplies each
+   hidden neuron by a number from -1 to +1.
+2. **A network answered tasks it was never trained on**, at 83% to 86%, when
+   tasks were described by an instruction built from shared parts.
+3. **Open weights beat freezing when the network cannot grow**, and lose
+   when it can.
+4. **Later tasks on the ladder really run on earlier neurons**, and letting
+   hidden neurons read hidden neurons halved the network. Compute is still
+   2.4 to 2.7 times that of separate networks, because every task reads
+   every old neuron.
+5. **A vector at every neuron, in its simplest form, did not help** growth
+   or protection, though the record it keeps is accurate.
+6. **A small game first gives Connect Four an early head start that fades**;
+   two networks trained from nothing now match the champion on a fair test.
+7. **The Connect Four policy plays as well from a picture of the board as
+   from symbols**, after a small reader is trained on about 300 pictures.
+
+The formal system now expresses Adam and five other optimisers exactly as
+PyTorch computes them.
+
+## Round five: who is doing what
 
 | Agent | Question | Cores |
 |---|---|---|
-| `ladder` | How much does each task on the ladder reuse earlier neurons; why did the climb cost more; what happens when hidden nodes may read hidden nodes | 3 |
-| `vectors` | The person's hypothesis: a vector at every node saying what it is for, used to decide where to grow and what to protect | 4 |
-| `shared-io` | One set of outputs for every task, with the task named in the input and steering the network; mastery of a skill on tasks never trained on | 11 |
-| `language` | The formal system made mathematical and consistent; Adam and other optimisers as rules, checked against PyTorch; work as compute plus memory; addresses and regions | 12 |
-| `open-weights` | Open weights with review against freezing, at 8, 16 and 32 tasks; the best timetable of mixed lessons | 0 |
-| `games` | A small game first, then Connect Four, on one network; then both games in turns | 1, 2, 9, 10 |
-| `perception` | The Connect Four policy playing from a picture of the board | 8 |
+| `combine` | The round-four pieces as one learner: shared outputs, signed gate, open weights with mixed lessons, fixed size | 3 |
+| `ladder` | The 16-task ladder with shared outputs and each task touching only the neurons it needs; can it cost less than separate networks | 4 |
+| `instructions` | Mastery of a skill from instructions: larger skills, learned structure, and neuron vectors as keys | 11 |
+| `core` | One shared network implementation with activation per neuron, delays, the signed gate and cross-entropy | 12 |
+| `brackets` | A multiplying connection on the calculator and bracket tasks: the first test of attention-like routing | 0 |
+| `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
+| `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round four findings so far
+## Round four findings
 
 ### The formal system (`language`, experiments `l020` to `l022`)
 
@@ -310,6 +330,41 @@ time. Three runs started from the small game and three from random weights.
   Connect Four games; the small game reached 0.92 to 0.94, not the 0.95
   planned; tic-tac-toe as a first rung was not done. 338 tests pass on the
   branch `swarm/games`.
+
+### The Connect Four policy playing from a picture (`perception`, experiments `exp-070` to `exp-074`)
+
+What was done and why. Every task so far was handed to the network as clean
+symbols. The person wants one model to take in different representations of
+the same situation, starting as simply as possible. The agent drew Connect
+Four positions as small pictures (6 pixels per cell, shifted by up to 2
+pixels, with pixel noise) and trained a small reader, 7,891 weights, to turn
+a picture into the symbolic board. The unchanged champion then played from
+what the reader saw.
+
+- **From a picture, the champion plays exactly as well as from symbols.**
+  It scores 0.705 either way, once the reader has seen about 300 pictures.
+
+  | Pictures the reader was trained on | Whole boards read right | Champion's score |
+  |---|---|---|
+  | 3 | 32% | 0.062 |
+  | 10 | 61% | 0.389 |
+  | 30 | 98% | 0.665 |
+  | 100 | 99.8% | 0.701 |
+  | 300 | 100% | 0.705 |
+
+- **Where it breaks.** A shift of 3 pixels or more, which is half a cell.
+  Cells of 4 pixels. Strong noise, brightness or contrast changes. It reads
+  cells of 7 to 10 pixels perfectly although it was trained only on 6.
+- **Learning to play straight from the picture is far worse.** A new body
+  trained to copy the champion's moves from pictures scored 0.018 with 300
+  pictures and 0.202 with 10,000. Reading first and then playing needs far
+  fewer pictures.
+- **Teaching edges and discs first did not help**, in a weak form: 77% of
+  boards right against 84% from nothing, at 10 pictures. The two small
+  tasks themselves were only learned to 93% and 96%, so this is not yet a
+  fair test of the idea.
+- *Limits:* three runs per setting; one run per size for the direct route.
+  Not repeated by the coordinator.
 
 **Changes since round three.**
 - A network trained from random weights reached about the champion's level

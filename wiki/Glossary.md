@@ -182,6 +182,27 @@ the node is for: which tasks lean on it. See [[Node vectors and steering]].
 output, so that the node is turned up or down for that task. An ordinary
 input can only add.
 
+**Signed gate.** A gate whose multiplier runs from -1 to +1, so it can
+reverse a node's effect as well as turn it down. Shared outputs needed this.
+
+**Instruction.** The part of the input that tells the network which task is
+meant. A **structured instruction** is built from parts that several tasks
+share (for example "which basic function" and "which inputs are flipped").
+
+**Mixed lessons.** A way of teaching tasks one after another with nothing
+frozen: each step trains the new task together with the few old tasks
+currently doing worst.
+
+**Fixed size.** An experiment in which the network may not add neurons.
+This is the honest setting for the question "limited neurons, unlimited
+tasks".
+
+**Reader (front end).** A small network that turns a raw signal, such as a
+picture of a board, into the symbols another network works on.
+
+**Stream.** A task whose question is a sequence of inputs shown one step
+after another. Needed for memory.
+
 **Channel.** A named group of input or output nodes that carries one kind of
 information, such as symbols or a picture. See
 [[Channels and shared outputs]].
