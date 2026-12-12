@@ -179,6 +179,37 @@ had 6 hidden nodes and needed 1 more; alone it needs 3. Script:
 **How sure.** Fair for the tasks checked. It is a check, not a registered
 experiment, and it stops before the three large bracket tasks.
 
+### B6. Positive. Letting hidden neurons read hidden neurons halves what the bracket tasks need.
+
+**What was done.** In the ladder climb a new hidden node could only read the
+inputs. The climb was re-run with a new hidden node allowed to read every
+earlier hidden node.
+
+**Evidence.** The three large bracket tasks together added 83 new hidden
+nodes against 199, and the whole 16-task network ended at 99 hidden nodes
+against 219. The third and fourth bracket tasks took fewer steps in the
+climb than alone (7,326 and 7,219 against 8,285 and 8,972). All 16 tasks
+stayed exactly right on 7 of 7 runs (`l005-read-all-earlier-nodes`).
+
+**How sure.** Fair. Seven runs, one agent's code, not repeated by the
+coordinator.
+
+**Limit.** Compute did not fall (2.4 times separate networks against 2.6),
+because every earlier node is still read at every step. Reading only the 12
+most useful earlier nodes helped far less (`l003-how-many-sources`).
+
+### B7. Mixed. The ladder still costs more than separate networks, but about half of the earlier figure was the way work was counted.
+
+**Evidence.** Ratio of the climb's work to 16 separate networks: 5.6 under
+round three's count; 3.7 counting only connections that carry a signal; 2.7
+counting only the path of the task being asked. The climb uses 220 hidden
+nodes against 322. There is no task on the ladder after which the climb
+becomes cheaper in total (`l001-ladder-reuse-cost-deep`,
+`l004-cache-frozen-nodes`).
+
+**What it means.** The cost is each new task being connected to, and trained
+against, every old node. Reuse itself is working: see B5.
+
 ### B4. Negative. One network climbing a ladder of 16 tasks cost more than 16 separate networks.
 
 **Evidence.** All 16 kept on 3 of 3 runs, with 216 hidden nodes against 301

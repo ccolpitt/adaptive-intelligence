@@ -28,3 +28,17 @@ for thr in (0.10, 0.20, 0.30):
     sc = [cross(curve(f"scratch_s{s}"), thr) for s in (1, 2, 3)]
     ca = [cross(curve(f"carry_s{s}"), thr) for s in (1, 2, 3)]
     print(f"threshold {thr}: scratch {sc}  carry {ca}")
+
+print("\nSmall-game exact score (share of 23,930 positions kept) while training Connect Four")
+for n in ("carry_s1", "carry_s2", "carry_s3", "scratch_s3", "mix_s1"):
+    rows = load(n)
+    pts = []
+    for r in rows:
+        if r["game"] == "small" and r["total_games"]["c4"] == 0:
+            last = r["small"]["exact"]
+        elif "small" in r and (r["game"] == "c4" or r["game"].startswith("mix")):
+            pts.append((r["total_games"]["c4"], round(r["small"]["exact"], 3)))
+    pre = [r for r in rows if r["game"] == "small"]
+    head = f"after small-game training {pre[-1]['small']['exact']:.3f}" if pre else "no small-game training"
+    pick = [p for p in pts if p[0] in (200, 400, 800, 1600, 2400)]
+    print(f"{n:11s} {head};  (Connect Four games, small exact): {pick}")

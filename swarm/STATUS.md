@@ -6,8 +6,8 @@
 **Last updated:** 2026-12-12, 21:25 UTC. **Round four is running: seven
 agents, started at 20:42 UTC, due by about 23:15 UTC.** (An earlier version
 of this page gave the start as 21:20; that was the coordinator's guess and it
-was wrong.) Four agents have finished: `language`, `vectors`, `shared-io` and
-`open-weights`. Three are still working: `ladder`, `games`, `perception`. The person set
+was wrong.) Five agents have finished: `language`, `vectors`, `shared-io`,
+`open-weights` and `ladder`. Two are still working: `games`, `perception`. The person set
 its direction (`swarm/ROUND4.md`). Rounds one to three are reported below.
 For explanations in full sentences, read the wiki: `wiki/Home.md`.
 
@@ -198,6 +198,72 @@ freezing, lower is better.
 an endless stream of skills. That is the fixed-size case, and there the
 evidence favours open weights. Freezing is the cheaper choice only while the
 network can keep growing.
+
+### Reuse on the ladder, and why the climb cost more (`ladder`, experiments `l001-ladder-reuse-cost-deep` to `l005`)
+
+What was done and why. In round three one network learned 16 tasks in
+order and kept them all, but it cost 5.7 times the work of 16 separate
+networks, and the big bracket tasks got no faster. The person asked whether
+later tasks really use earlier neurons, why it cost more, and when learning
+in sequence starts to pay. The agent re-ran the climb on ten new seeds and
+took it apart.
+
+- **Later tasks do use earlier neurons, heavily up to the first bracket
+  task and less after.** "Depends on" means that switching the neuron off
+  makes at least one question wrong.
+
+  | Task | Earlier neurons it depends on | Share of its computation spent in them |
+  |---|---|---|
+  | different | 1 | 60% |
+  | add | 5 | 57% |
+  | calculator | 7 | 32% |
+  | first bracket task | 16 of 19 | 69% |
+  | second bracket task | 16 | 22% |
+  | third bracket task | 47 | 27% |
+  | fourth bracket task | 56 | 23% |
+
+  This agrees with the coordinator's earlier check. For the three big
+  bracket tasks about three quarters of the work is in the task's own new
+  neurons, which is why reuse did not make them faster.
+- **About half of the "5.7 times" was the old way of counting work.** Ratio
+  of the climb's work to 16 separate networks:
+
+  | How work is counted | Ratio |
+  |---|---|
+  | Round three's count: every connection, every question | 5.6 |
+  | Only connections that carry a signal, backward pass included | 3.7 |
+  | And only the path of the task being asked | 2.7 |
+  | And with unneeded earlier neurons switched off | 1.6 |
+
+  So the climb still costs 2.7 times the compute under the new measure,
+  though it uses 220 hidden neurons where separate networks use 322. The
+  cost comes from each new task's answer neurons being connected to, and
+  trained against, 150 or more old neurons at every step.
+- **There is no break-even point yet.** The climb is cheaper than learning
+  alone only for four tasks ("not", "and", "different" and the first
+  bracket task, which costs 0.16 times as much). The running total is about
+  level up to the second bracket task and then climbs to 2.7 times.
+- **Letting hidden neurons read hidden neurons halved the neurons the
+  brackets need.** The three big bracket tasks added 83 new neurons against
+  199, and the whole network ended at 99 hidden neurons against 219, with
+  all 16 tasks still exactly right on 7 of 7 runs. The third and fourth
+  bracket tasks now take fewer steps in the climb than alone. This is the
+  coordinator's prediction from the theory notes, confirmed on nodes and
+  steps. **But compute did not fall** (2.4 times against 2.6), because every
+  old neuron is still read at every step.
+- **Reading only the 12 most useful earlier neurons helped much less** (150
+  bracket neurons against 199). The agent's prediction for that rule was
+  refuted.
+- **Tidying up afterwards does not rescue the cost**: removing unneeded
+  connections cut only 6% of them. All 16 tasks stayed right under the
+  protected scorer, which round three had not checked.
+- *Limits:* squared-error loss, to match round three. The hidden-reads-
+  hidden result is from 7 runs and the pruning result from 3. The
+  coordinator did not repeat the long runs.
+
+**What it means.** Reuse is real. The cost problem is not reuse failing, it
+is that every task reads every old neuron. The next step is for a new task
+to connect to only the few old neurons it needs.
 
 **Changes since round three.**
 - A network trained from random weights reached about the champion's level

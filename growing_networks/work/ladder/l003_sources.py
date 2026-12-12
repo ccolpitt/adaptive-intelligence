@@ -7,9 +7,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import lcore
-OUT = HERE / "l003_partial.json"
-SEEDS = [200, 201, 202, 203, 204]
-VARIANTS = {"deep4": 4, "deep40": 40, "deepall": 0}      # 0 = every alive earlier node
+OUT = HERE / "l003_partial.json"   # seeds 200-202 were run first (deepall, deep40); then this file was edited to run deepall on seeds 203-209
+SEEDS = list(range(203, 210))
+VARIANTS = {"deepall": 0}      # 0 = every alive earlier node
 done = json.loads(OUT.read_text()) if OUT.exists() else {}
 for v, k in VARIANTS.items():
     for s in SEEDS:

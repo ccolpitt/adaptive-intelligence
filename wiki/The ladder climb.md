@@ -158,6 +158,24 @@ and on this ladder that is not yet shown. The network is acting more like a
 bookshelf than a brain: it stores each task safely and mostly beside the
 others.
 
+## Round four: the climb taken apart
+
+The agent `ladder` re-ran the climb on ten new seeds.
+
+- **Reuse is real.** "Add" depends on 5 earlier neurons, the calculator task
+  on 7, the first bracket task on 16 of the 19 that existed. For the three
+  big bracket tasks, about three quarters of the work is in their own new
+  neurons.
+- **About half of the 5.7 times was the old way of counting work.** Counting
+  only the operations actually needed for the task being asked, the climb
+  costs 2.7 times the compute of 16 separate networks.
+- **Letting hidden neurons read hidden neurons halved the network**: 99
+  hidden neurons against 219, all 16 tasks still right. The prediction made
+  on this page before the experiment held for neurons and steps. It did not
+  hold for compute, which stayed at about 2.4 times.
+- **Why compute stays high:** each new task's answer neurons are connected
+  to every old neuron and trained against all of them at every step.
+
 ## What to do next
 
 1. Let new hidden nodes read old hidden nodes, so that a task can be built
