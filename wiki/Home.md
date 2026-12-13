@@ -27,7 +27,8 @@ reached that day, twice.
 | Tasks | One network over separate networks | Finding |
 |---|---|---|
 | The four bracket tasks | 0.71 to 0.85, depending on how each side is tuned | K1 |
-| All 16 tasks of the task ladder | about 0.85, below 1 on 33 of 40 runs | L4 |
+| All 16 tasks of the task ladder, against separate networks of the same kind of neuron | about 0.65, below 1 on 50 of 50 runs | L4, M4 |
+| The same, against separate networks that may use product neurons | about 1: even | M4 |
 
 On this ladder the ratio was 5.7 in round three, 2.2 in round five and 1.03
 in round six. What moved it: weights left open, tasks taught easy to hard,

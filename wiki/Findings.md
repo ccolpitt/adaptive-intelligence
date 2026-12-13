@@ -1862,3 +1862,102 @@ is partly built in.
 **How sure.** High for the rungs and counting. Moderate for the ladder
 result (six runs, a three-seed recheck and the coordinator's four). The
 sounds are pure tones with gaps between classes by design.
+
+### M4. A correction to the milestone on the whole ladder. Against separate networks built from the same kind of neuron, one network is clearly cheaper (about 0.65 times). If the separate networks may use product neurons, they become as cheap as the one network, and it is about even.
+
+**What was done.** The agent `deepladder` asked whether two layers of
+product neurons would push the whole task ladder clearly below separate
+networks. It let both sides use adding neurons or product neurons, in one
+or two layers, and tuned both sides.
+
+**Evidence.** Compute of one network over the compute of 16 separate
+networks, all 16 tasks right on every run.
+
+| Shared network | Separate networks | Agent, 30 seeds | Coordinator, 20 other seeds |
+|---|---|---|---|
+| One layer of 80 adding neurons, tuned more widely than in round seven | Adding neurons only (round seven's tuned bill) | 0.68, below 1 on 30 of 30 | 0.62, below 1 on 20 of 20 |
+| The same | Product neurons and two layers allowed | 0.95, below 1 on 22 of 30 | 1.01, below 1 on 10 of 20 |
+| Two layers, with product neurons | Product neurons and two layers allowed | 2.3 to 4.7 | not rerun |
+
+- **Product neurons cut the separate bill** to 0.85 of its adding-only
+  figure (0.65 on the coordinator's seeds), because B2 to B4 alone are much
+  cheaper with them (finding L2).
+- **Product neurons did not help the shared network.** They are cheap in
+  networks of 16 to 32 neurons; the shared network must be larger to hold
+  16 tasks, and the second layer then costs more than it saves.
+- **Better tuning of the shared side** (80 neurons, a learning rate of
+  0.07, lessons on up to three slipped tasks) lowered its bill, which is
+  why the like-for-like ratio is 0.62 to 0.68 and not round seven's 0.85.
+- **Where the saving comes from:** B3 costs 0.40 times its cost alone when
+  taught in sequence; B2 0.85 times; B4 1.07 times. Nearly every neuron B2
+  needs is also needed by B3 and B4.
+- **Answering afterwards costs more on the one network**: 1.2 to 1.9 times
+  the multiplications per bracket question, and 7 to 9 times per question
+  of a small task. The saving is in training.
+
+**What it means.** Finding L4 stands in its own terms and is stronger than
+reported: with the same building blocks on both sides, teaching 16 tasks
+in sequence on one network takes about two thirds of the compute. But a
+better building block for the separate networks wipes out the gap. So the
+claim to make is the careful one: **sharing saves about a third of the
+training compute for a given kind of neuron on these nested tasks; it has
+not yet beaten the best separate networks that can be built.** The open
+step is a shared network that can use product neurons without paying for a
+large second layer, for example product neurons added only where a task
+needs them.
+
+**How sure.** Fairly sure of both rows: fifty runs on five sets of seeds.
+Single runs range from 0.41 to 1.5.
+
+### M5. Positive, partly found and partly designed. A hard gate lets a network discover for itself which inputs its shape output should ignore, and it then names shape-and-colour pairs never shown. Binding two unseen pairs in one picture works once both the locator and the colour reader are kept apart.
+
+**What was done.** In round seven a person removed colour from the shape
+output's picture. The agent `binding` tried pressures that might make the
+network do that for itself, on the same pictures (one object, four shapes,
+four colours, some pairs never shown). The input was split into a
+brightness plane and two colour planes, which is a designed choice. Four
+runs each.
+
+**Evidence.** Never-shown pairs with shape and colour both right, 12 of 16
+pairs shown.
+
+| Method | Both right | Designed or found |
+|---|---|---|
+| Both outputs read the whole picture | 0.2% | |
+| Colour removed from the shape output's picture | 88.5% | designed |
+| A hard gate on each input plane of the shape output, with a cost on open gates | 82.8% (76 to 87) | which planes to close was found |
+| The shape output's training pictures recoloured at random | 74.1% | designed |
+| A soft gate; a squeezed shape path; a penalty for hidden activity that predicts colour | 1.0%; 2.5%; 9.2% | |
+
+The coordinator's rerun of the hard gate on another seed: 83.3% and 86.7%
+at two gate costs, against 0.1% for the plain network.
+
+- **Only gates that close fully work.** A soft gate that fell to 0.02 was
+  scaled back up by the next layer. A hard gate, which is exactly 0 or 1,
+  closed both colour planes on 3 of 4 runs.
+- **Squeezing did not find this separation.** This is a limit on finding
+  M2: a small network still took the colour shortcut.
+- **The designed separation needs few pairs**: 80% with 6 of 36 pairs
+  shown. Random recolouring needs most pairs shown.
+- **Two objects, both never-shown pairs**, "what colour is the triangle?":
+  4.6% for the plain network; 62.3% when only the locator cannot see
+  colour; 96.2 to 99.5% when in addition the colour is read from the
+  pixels and not through the shared body.
+- **A third property, size**: 85 to 92% of never-shown triples right,
+  against 0.0% for one output per combination, with 10 answer neurons
+  against 32.
+
+**What it means.** The hard gate is the one building block so far that
+found a useful structure by itself: given a cost on open gates, the shape
+output stopped reading colour, and combinations never shown could then be
+named. It is the same block that made silence free (finding L5) and that
+let one output serve opposite tasks (finding D5). What a person still
+chose was how the input is divided into planes; the gate chose among
+them. Recognising an object as a combination of known properties works,
+and its cost grows with the number of properties, not the number of
+combinations.
+
+**How sure.** High on these synthetic pictures for the hard gate, the
+designed separation and the failures. The hard gate's success varies with
+its cost setting (40 to 84% at a lower cost). Nobody knows yet whether a
+gate would find colour where colour does not arrive on its own planes.

@@ -121,7 +121,9 @@ nested    8  a2     s1   10    0.18 (0.15-0.35)  10/10  10/10 | nc 0.48 | pq 0.9
 nested    8  b      s1    5    1.56 (1.22-1.97)   0/5   5/5 | nc 1.63 | pq 1.15 mem 0.85 | reuse 3.4 new 32.8
 nested    8  b0     s1   10    0.18 (0.12-0.69)  10/10  10/10 | nc 0.50 | pq 1.03 mem 0.25 | reuse 11.8 new 8.5
 nested    8  bcap   s1    5    1.86 (1.56-2.28)   0/5   5/5 | nc 1.86 | pq 0.92 mem 0.90 | reuse 0.4 new 36.2
+nested    8  c      s1    5    2.79 (2.46-3.21)   0/5   5/5 | nc 2.79 | pq 0.93 mem 0.90 | reuse 2.7 new 34.8
 nested    8  fresh_w s1   10    1.91 (1.56-2.30)   0/10  10/10 | nc 1.91 | pq 0.89 mem 0.89 | reuse 0.0 new 36.2
+nested    8  open   s1    5   55.32 (54.90-62.83)   0/5   0/5 | nc 55.32 | pq 4.50 mem 2.02 | reuse 49.5 new 38.6
 skills    4  a2     s1   10  140.03 (31.55-427.73)   0/10   1/10 | nc 152.42 | pq 5.13 mem 3.76 | reuse 14.3 new 42.8
 skills    4  b      s1   10   15.76 (0.16-690.44)   4/10   5/10 | nc 17.12 | pq 2.52 mem 2.18 | reuse 4.2 new 31.6
 skills    4  bcap   s1   10    0.92 (0.10-9.45)   6/10  10/10 | nc 0.94 | pq 0.85 mem 0.85 | reuse 0.0 new 18.0

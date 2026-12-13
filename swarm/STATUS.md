@@ -42,7 +42,7 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round eight findings so far (updated 19:45 UTC 13 Dec)
+## Round eight findings so far (updated 20:00 UTC 13 Dec)
 
 Round eight started at 17:55 UTC with seven agents: `decide`
 1fe3ca34286d0977 (core 0), `scaling` da1a7d8304a9a239 (1), `deepladder`
@@ -75,6 +75,22 @@ Round eight started at 17:55 UTC with seven agents: `decide`
    first made a harder one quicker: counting took 200 steps after the
    rungs against 550 from nothing (coordinator's rerun: 200 against 300 to
    500), though teaching the rungs cost more than it saved. Finding M3.
+
+4. **The whole-ladder milestone, corrected** (agent `deepladder`). With
+   adding neurons on both sides and the shared network tuned more widely,
+   one network costs 0.68 times 16 separate networks, below 1 on 30 of 30
+   runs (coordinator's 20 seeds: 0.62, 20 of 20). But if the separate
+   networks may use product neurons they get as cheap as the one network:
+   0.95 (coordinator: 1.01, below 1 on 10 of 20). Product neurons did not
+   help the shared network. Sharing saves a third for a given kind of
+   neuron; it has not beaten the best separate networks. Finding M4.
+5. **A hard gate finds for itself which inputs to ignore** (agent
+   `binding`). With a cost on open gates, the shape output closed its
+   colour inputs and named 82.8% of never-shown shape-and-colour pairs,
+   against 0.2% for a plain network and 88.5% for the separation a person
+   designed (coordinator's rerun: 83 to 87%). Soft gates, squeezing and a
+   penalty did not work. Two unseen pairs in one picture: 96 to 99.5%.
+   Finding M5.
 
 ## Round seven findings
 

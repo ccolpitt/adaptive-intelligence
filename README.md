@@ -24,9 +24,11 @@ round is in [`swarm/STATUS.md`](swarm/STATUS.md).
 
 - **One network can now be cheaper than separate ones.** Teaching the 16
   tasks of the task ladder to one network, one after another, took about
-  0.85 times the compute of 16 separately tuned networks, with every task
-  still right and about a third of the stored weights. Three rounds earlier
-  the same comparison stood at 5.7 times.
+  two thirds of the compute of 16 separately tuned networks built from the
+  same kind of neuron, with every task still right and about a third of
+  the stored weights. Four rounds earlier the same comparison stood at 5.7
+  times. Against separate networks given a better kind of neuron it is
+  about even.
 - **This holds only where each task builds on the one before.** For tasks
   that share less, one network still costs 2 to 50 times more, and the cost
   rises as tasks are added. That is the main open problem.
