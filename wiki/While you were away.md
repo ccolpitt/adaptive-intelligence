@@ -40,6 +40,43 @@ place.
 
 ---
 
+## 13 December 2026, 22:15 UTC: the plan you set before sleeping
+
+**After the next round of agents we stop and talk.** You asked for a
+recap of what we have learned and a reminder of where we want to go, and
+you want to be able to give demonstrations and share a document. So the
+next round is the last before that conversation, and nothing is started
+after it.
+
+**Two things you added to the next round.**
+
+- **Double the bank of skills and tasks.** The new ones should be related
+  and build on each other. For every task we will record which tasks it
+  builds on, so the bank can be drawn as a map (idea i286).
+- **Make every document impossible to misread**: dates, terms explained
+  inside each document, every number labelled. An agent is given to this
+  each round from now on (idea i287).
+
+**When the next round starts.** When the three agents still running have
+reported, because two of the new agents depend on their results, and when
+the credits spent in the last 24 hours leave room under the limit of
+1,500. That will be between about 00:00 and 02:00 UTC on 14 December.
+
+**The next round, as it now stands (ten agents).** The first eight are in
+the table further down this page, with these two added:
+
+| # | Agent | What it would work on | Which of your directions it serves |
+|---|---|---|---|
+| 9 | `taskbank` | About twice as many skills and tasks, related and building on each other, with a record of which task builds on which, every question listed, and the smallest network known for each | Double the task bank |
+| 10 | `clarity` | Go through the wiki, the status page and the documents and make each clear by itself: dates, terms explained in place, numbers labelled, complete sentences | Documents that cannot be misread |
+
+**What the coordinator will prepare for the conversation**, after the
+round: one dated recap document, a short list of demonstrations that can
+be run on the remote machine, and the findings report brought up to date
+(only with your say, since you are editing it).
+
+---
+
 ## 13 December 2026, 22:08 UTC: a rule you set, "no acts of god", and where we break it
 
 You wrote that the system must work by itself in an ordinary framework
