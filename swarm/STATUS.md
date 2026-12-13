@@ -42,6 +42,39 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
+## Round five findings so far (updated 00:45 UTC 13 Dec)
+
+Six of the seven agents are still working. Three things are finished.
+
+1. **The shared network is now version 0.3** (agent `core`). It has an
+   activation function per neuron, delayed connections, the gate,
+   cross-entropy and counts of compute and memory. The round-four results
+   were repeated on it: the gate from -1 to +1 learns eight tasks on one
+   shared output on 10 of 10 runs, the gate from 0 to 1 on 0 of 10. The
+   coordinator reran this on other seeds (10 of 10, 0 of 10, and 2 of 10 for
+   the task added as inputs) and ran all 162 tests, which pass. Finding J1.
+2. **A stored node vector is no better than recomputing it** (coordinator's
+   check, asked for by the project owner). Just watching which neurons are
+   active is close to a coin toss in the small tanh networks. Finding J2.
+3. **The Connect Four champion fires sparsely and is oversized**
+   (coordinator's check, asked for by the project owner). 12.6% of units
+   fire on a position; a network nine times smaller plays as well.
+   Finding J3.
+
+**Decisions taken from the project owner's message of 13 Dec.**
+
+- Recurrent and delayed connections are added only for a task that cannot
+  be done without remembering earlier inputs. They are not a default.
+- "Ladder" alone now means the task ladder. The Connect Four yardstick is
+  the "solver ladder".
+- "Steering" is retired in favour of "gate".
+- Games needed to reach a set score becomes a headline number for Connect
+  Four.
+- **The one-network milestone is named.** Teaching N skills to one network
+  with less work than N separate networks, all tasks kept, is the milestone
+  the growing-networks stream reports against every round. Present figure:
+  2.4 to 2.7 times the compute of separate networks, so not reached.
+
 ## Round four findings
 
 ### The formal system (`language`, experiments `l020` to `l022`)

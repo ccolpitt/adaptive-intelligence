@@ -79,20 +79,55 @@ tasks relate.
 
 ## What "steering" means
 
-Until now the only way to tell the network about the task was to add extra
-input numbers. An input can only *add* to a node's total. It cannot change
-what the node does with its other inputs.
+"Steering" was this page's word for one specific thing: letting the signal
+that says *which task is being asked* switch hidden neurons on, off, or
+upside down. The standard name is **gating**, and the connection that does
+it is a **gate**. The rest of the wiki uses "gate".
 
-**Steering** means the task description *multiplies*. It turns nodes up or
-down. The gate $\gamma_v(T)$ above is steering.
+**First, what a neuron computes.** A neuron takes each of its inputs,
+multiplies it by the weight of the connection it arrived on, and adds the
+results up. That is its **weighted sum**. It then passes the weighted sum
+through its activation function to get its output.
 
-A small example of why this matters. "Same" and "different" are opposite
-tasks that need the same hidden node. To answer both from **one** output
-node, the output must read that hidden node with a positive weight for one
-task and a negative weight for the other. No added input can flip the sign
-of a weight. A multiplier can. This is why, in round one, a shared output
-with an added task signal failed on a quarter of runs (45 of 60) where a
-separate output per task never failed (60 of 60).
+**The ordinary way to tell the network which task is being asked.** Give it
+one extra input neuron per task. The neuron for the task being asked is set
+to 1 and the others to 0. Like any input, that 1 is multiplied by a weight
+and added into the weighted sums of the neurons it connects to. So all it
+can do is push a neuron's weighted sum up or down by a fixed amount.
+
+**The gate.** Here the task's input neuron does not add to anything.
+Instead, a hidden neuron's output is multiplied by a number that the task
+sets: +1 leaves the output as it is, 0 switches the neuron off, and -1
+turns its output upside down.
+
+**Why adding is not enough: a worked example.** Take two tasks on two
+inputs. "Same" answers yes when the inputs are equal. "Different" answers
+yes when they are not. One hidden neuron `h` is enough for both: it gives +1
+when the inputs are equal and -1 when they are not.
+
+Now suppose both tasks must be answered by **one shared output neuron**,
+which reads `h` through a weight `w`, plus an amount `c` added by the task's
+input neuron. The output says yes when `w x h + c` is above zero.
+
+| | "Same" needs | "Different" needs |
+|---|---|---|
+| Inputs equal (`h = +1`) | `w + c` above zero | `w + c` below zero |
+| Inputs not equal (`h = -1`) | `-w + c` below zero | `-w + c` above zero |
+
+With `w` positive, "same" works with `c = 0`. But "different" needs `c`
+below `-w` and above `+w` at once, which no number satisfies. Whatever is
+added, the output still rises when `h` rises, and "different" needs it to
+fall.
+
+With a gate, "different" multiplies `h` by -1 before the output reads it.
+The output then sees `-h`, and the same weight `w` gives the right answer.
+
+**What was measured.** In round one, a shared output with the task added as
+extra inputs learned the tasks on 45 of 60 runs, where a separate output per
+task never failed (60 of 60). In round four, with a gate that can go from -1
+to +1, a shared output learned all eight tasks on 10 of 10 runs; with the
+task added as inputs, on 4 of 10; and with a gate that can only go from 0 to
+1, which cannot turn anything upside down, on 0 of 10 (`s001`).
 
 It is also why steering is the route to **shared outputs**: if the same
 output nodes must serve many tasks, something has to change what they

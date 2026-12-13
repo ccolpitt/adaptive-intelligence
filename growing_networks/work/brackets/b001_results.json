@@ -1,0 +1,810 @@
+{
+ "calc|add": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 38,
+    "steps_med": null,
+    "work_med": null,
+    "params": 38
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 64,
+    "steps_med": null,
+    "work_med": null,
+    "params": 64
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 90,
+    "steps_med": null,
+    "work_med": null,
+    "params": 90
+   },
+   "4": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 117,
+    "steps_med": null,
+    "work_med": null,
+    "params": 117
+   },
+   "5": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 144,
+    "steps_med": null,
+    "work_med": null,
+    "params": 144
+   },
+   "6": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 172,
+    "steps_med": null,
+    "work_med": null,
+    "params": 172
+   },
+   "8": {
+    "ok": 7,
+    "tried": 10,
+    "conns": 229,
+    "steps_med": 4000.0,
+    "work_med": 45726720.0,
+    "params": 229
+   },
+   "10": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 288,
+    "steps_med": 812.5,
+    "work_med": 11681280.0,
+    "params": 288
+   },
+   "12": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 349,
+    "steps_med": 575.0,
+    "work_med": 10017696.0,
+    "params": 349
+   }
+  },
+  "done": true,
+  "smallest": 10
+ },
+ "calc|gate": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 43,
+    "steps_med": null,
+    "work_med": null,
+    "params": 43
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 74,
+    "steps_med": null,
+    "work_med": null,
+    "params": 74
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 105,
+    "steps_med": null,
+    "work_med": null,
+    "params": 105
+   },
+   "4": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 137,
+    "steps_med": null,
+    "work_med": null,
+    "params": 137
+   },
+   "5": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 169,
+    "steps_med": null,
+    "work_med": null,
+    "params": 169
+   },
+   "6": {
+    "ok": 3,
+    "tried": 6,
+    "conns": 202,
+    "steps_med": 3850.0,
+    "work_med": 38822784.0,
+    "params": 202
+   },
+   "8": {
+    "ok": 2,
+    "tried": 5,
+    "conns": 269,
+    "steps_med": 2475.0,
+    "work_med": 33235488.0,
+    "params": 269
+   },
+   "10": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 338,
+    "steps_med": 712.5,
+    "work_med": 12021984.0,
+    "params": 338
+   },
+   "12": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 409,
+    "steps_med": 550.0,
+    "work_med": 11229504.0,
+    "params": 409
+   }
+  },
+  "done": true,
+  "smallest": 10
+ },
+ "B1|add": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 40,
+    "steps_med": null,
+    "work_med": null,
+    "params": 40
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 74,
+    "steps_med": null,
+    "work_med": null,
+    "params": 74
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 108,
+    "steps_med": null,
+    "work_med": null,
+    "params": 108
+   },
+   "4": {
+    "ok": 1,
+    "tried": 4,
+    "conns": 143,
+    "steps_med": 1925.0,
+    "work_med": 7729722.0,
+    "params": 143
+   },
+   "5": {
+    "ok": 5,
+    "tried": 8,
+    "conns": 178,
+    "steps_med": 1400.0,
+    "work_med": 6997536.0,
+    "params": 178
+   },
+   "6": {
+    "ok": 9,
+    "tried": 10,
+    "conns": 214,
+    "steps_med": 1425.0,
+    "work_med": 8562996.0,
+    "params": 214
+   },
+   "8": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 287,
+    "steps_med": 375.0,
+    "work_med": 3022110.0,
+    "params": 287
+   }
+  },
+  "done": true,
+  "smallest": 6
+ },
+ "B1|gate": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 45,
+    "steps_med": null,
+    "work_med": null,
+    "params": 45
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 84,
+    "steps_med": null,
+    "work_med": null,
+    "params": 84
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 123,
+    "steps_med": null,
+    "work_med": null,
+    "params": 123
+   },
+   "4": {
+    "ok": 1,
+    "tried": 4,
+    "conns": 163,
+    "steps_med": 1650.0,
+    "work_med": 7552116.0,
+    "params": 163
+   },
+   "5": {
+    "ok": 3,
+    "tried": 6,
+    "conns": 203,
+    "steps_med": 2350.0,
+    "work_med": 13395564.0,
+    "params": 203
+   },
+   "6": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 244,
+    "steps_med": 912.5,
+    "work_med": 6252012.0,
+    "params": 244
+   },
+   "8": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 327,
+    "steps_med": 250.0,
+    "work_med": 2295540.0,
+    "params": 327
+   }
+  },
+  "done": true,
+  "smallest": 6
+ },
+ "B2|add": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 50,
+    "steps_med": null,
+    "work_med": null,
+    "params": 50
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 89,
+    "steps_med": null,
+    "work_med": null,
+    "params": 89
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 128,
+    "steps_med": null,
+    "work_med": null,
+    "params": 128
+   },
+   "4": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 168,
+    "steps_med": null,
+    "work_med": null,
+    "params": 168
+   },
+   "5": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 208,
+    "steps_med": null,
+    "work_med": null,
+    "params": 208
+   },
+   "6": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 249,
+    "steps_med": null,
+    "work_med": null,
+    "params": 249
+   },
+   "8": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 332,
+    "steps_med": null,
+    "work_med": null,
+    "params": 332
+   },
+   "10": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 417,
+    "steps_med": null,
+    "work_med": null,
+    "params": 417
+   },
+   "12": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 504,
+    "steps_med": null,
+    "work_med": null,
+    "params": 504
+   },
+   "16": {
+    "ok": 9,
+    "tried": 10,
+    "conns": 684,
+    "steps_med": 2075.0,
+    "work_med": 358685496.0,
+    "params": 684
+   },
+   "20": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 872,
+    "steps_med": 975.0,
+    "work_med": 214862544.0,
+    "params": 872
+   }
+  },
+  "done": true,
+  "smallest": 16
+ },
+ "B2|gate": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 58,
+    "steps_med": null,
+    "work_med": null,
+    "params": 58
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 105,
+    "steps_med": null,
+    "work_med": null,
+    "params": 105
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 152,
+    "steps_med": null,
+    "work_med": null,
+    "params": 152
+   },
+   "4": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 200,
+    "steps_med": null,
+    "work_med": null,
+    "params": 200
+   },
+   "5": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 248,
+    "steps_med": null,
+    "work_med": null,
+    "params": 248
+   },
+   "6": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 297,
+    "steps_med": null,
+    "work_med": null,
+    "params": 297
+   },
+   "8": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 396,
+    "steps_med": null,
+    "work_med": null,
+    "params": 396
+   },
+   "10": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 497,
+    "steps_med": null,
+    "work_med": null,
+    "params": 497
+   },
+   "12": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 600,
+    "steps_med": null,
+    "work_med": null,
+    "params": 600
+   },
+   "16": {
+    "ok": 7,
+    "tried": 10,
+    "conns": 812,
+    "steps_med": 3425.0,
+    "work_med": 702839592.0,
+    "params": 812
+   },
+   "20": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 1032,
+    "steps_med": 1162.5,
+    "work_med": 303188184.0,
+    "params": 1032
+   },
+   "24": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 1260,
+    "steps_med": 625.0,
+    "work_med": 199017000.0,
+    "params": 1260
+   }
+  },
+  "done": true,
+  "smallest": 20
+ },
+ "B3|add": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 50,
+    "steps_med": null,
+    "work_med": null,
+    "params": 50
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 89,
+    "steps_med": null,
+    "work_med": null,
+    "params": 89
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 128,
+    "steps_med": null,
+    "work_med": null,
+    "params": 128
+   },
+   "4": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 168,
+    "steps_med": null,
+    "work_med": null,
+    "params": 168
+   },
+   "5": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 208,
+    "steps_med": null,
+    "work_med": null,
+    "params": 208
+   },
+   "6": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 249,
+    "steps_med": null,
+    "work_med": null,
+    "params": 249
+   },
+   "8": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 332,
+    "steps_med": null,
+    "work_med": null,
+    "params": 332
+   },
+   "10": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 417,
+    "steps_med": null,
+    "work_med": null,
+    "params": 417
+   },
+   "12": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 504,
+    "steps_med": null,
+    "work_med": null,
+    "params": 504
+   },
+   "16": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 684,
+    "steps_med": null,
+    "work_med": null,
+    "params": 684
+   },
+   "20": {
+    "ok": 6,
+    "tried": 9,
+    "conns": 872,
+    "steps_med": 5687.5,
+    "work_med": 2506729680.0,
+    "params": 872
+   },
+   "24": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 1068,
+    "steps_med": 1562.5,
+    "work_med": 843453000.0,
+    "params": 1068
+   },
+   "32": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 1484,
+    "steps_med": 837.5,
+    "work_med": 628186104.0,
+    "params": 1484
+   }
+  },
+  "done": true,
+  "smallest": 24
+ },
+ "B3|gate": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 60,
+    "steps_med": null,
+    "work_med": null,
+    "params": 60
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 109,
+    "steps_med": null,
+    "work_med": null,
+    "params": 109
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 158,
+    "steps_med": null,
+    "work_med": null,
+    "params": 158
+   },
+   "4": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 208,
+    "steps_med": null,
+    "work_med": null,
+    "params": 208
+   },
+   "5": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 258,
+    "steps_med": null,
+    "work_med": null,
+    "params": 258
+   },
+   "6": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 309,
+    "steps_med": null,
+    "work_med": null,
+    "params": 309
+   },
+   "8": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 412,
+    "steps_med": null,
+    "work_med": null,
+    "params": 412
+   },
+   "10": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 517,
+    "steps_med": null,
+    "work_med": null,
+    "params": 517
+   },
+   "12": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 624,
+    "steps_med": null,
+    "work_med": null,
+    "params": 624
+   },
+   "16": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 844,
+    "steps_med": null,
+    "work_med": null,
+    "params": 844
+   },
+   "20": {
+    "ok": 9,
+    "tried": 10,
+    "conns": 1072,
+    "steps_med": 2800.0,
+    "work_med": 1517128704.0,
+    "params": 1072
+   },
+   "24": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 1308,
+    "steps_med": 1675.0,
+    "work_med": 1107368496.0,
+    "params": 1308
+   }
+  },
+  "done": true,
+  "smallest": 20
+ },
+ "B4|add": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 42,
+    "steps_med": null,
+    "work_med": null,
+    "params": 42
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 77,
+    "steps_med": null,
+    "work_med": null,
+    "params": 77
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 112,
+    "steps_med": null,
+    "work_med": null,
+    "params": 112
+   },
+   "4": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 148,
+    "steps_med": null,
+    "work_med": null,
+    "params": 148
+   }
+  },
+  "done": false
+ },
+ "B1|pre": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 45,
+    "steps_med": null,
+    "work_med": null,
+    "params": 45
+   },
+   "2": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 84,
+    "steps_med": null,
+    "work_med": null,
+    "params": 84
+   },
+   "3": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 123,
+    "steps_med": null,
+    "work_med": null,
+    "params": 123
+   },
+   "4": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 163,
+    "steps_med": null,
+    "work_med": null,
+    "params": 163
+   },
+   "5": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 203,
+    "steps_med": null,
+    "work_med": null,
+    "params": 203
+   },
+   "6": {
+    "ok": 4,
+    "tried": 7,
+    "conns": 244,
+    "steps_med": 725.0,
+    "work_med": 4967352.0,
+    "params": 244
+   },
+   "8": {
+    "ok": 9,
+    "tried": 10,
+    "conns": 327,
+    "steps_med": 800.0,
+    "work_med": 7345728.0,
+    "params": 327
+   },
+   "10": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 412,
+    "steps_med": 150.0,
+    "work_med": 1735344.0,
+    "params": 412
+   }
+  },
+  "done": true,
+  "smallest": 8
+ },
+ "B2|pre": {
+  "sizes": {
+   "1": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 58,
+    "steps_med": null,
+    "work_med": null,
+    "params": 58
+   }
+  },
+  "done": false
+ }
+}

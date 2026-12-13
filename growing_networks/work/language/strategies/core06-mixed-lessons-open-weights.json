@@ -1,0 +1,573 @@
+{
+ "language": "0.6",
+ "name": "core06-mixed-lessons-open-weights",
+ "network": {
+  "layout": "per_task_outputs",
+  "hidden_squash": "tanh",
+  "output_activation": "identity",
+  "loss_function": "cross_entropy"
+ },
+ "params": {
+  "rate": 0.05,
+  "b1": 0.9,
+  "b2": 0.999,
+  "eps": 1e-08
+ },
+ "setup": [
+  {
+   "when": "always",
+   "do": [
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    },
+    {
+     "add_node": {
+      "connect_from": "inputs",
+      "strength": {
+       "normal": 1.0
+      }
+     }
+    },
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": {
+         "union": [
+          "inputs",
+          "hidden"
+         ]
+        },
+        "to": {
+         "outputs_of": "newest"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "memory": {
+  "m": {
+   "on": "connection"
+  },
+  "v": {
+   "on": "connection"
+  },
+  "mb": {
+   "on": "node"
+  },
+  "vb": {
+   "on": "node"
+  }
+ },
+ "kernels": {
+  "w": {
+   "item": "connection",
+   "do": [
+    {
+     "remember": {
+      "name": "m",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b1"
+          },
+          {
+           "memory": "m"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b1"
+             }
+            }
+           ]
+          },
+          {
+           "slope": {
+            "mix": [
+             [
+              "newest",
+              1
+             ],
+             [
+              {
+               "lowest_old": {
+                "k": 2,
+                "every": 10
+               }
+              },
+              1
+             ]
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "remember": {
+      "name": "v",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b2"
+          },
+          {
+           "memory": "v"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b2"
+             }
+            }
+           ]
+          },
+          {
+           "pow": [
+            {
+             "slope": {
+              "mix": [
+               [
+                "newest",
+                1
+               ],
+               [
+                {
+                 "lowest_old": {
+                  "k": 2,
+                  "every": 10
+                 }
+                },
+                1
+               ]
+              ]
+             }
+            },
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "change_weight": {
+      "by": {
+       "neg": {
+        "times": [
+         {
+          "param": "rate"
+         },
+         {
+          "div": [
+           {
+            "div": [
+             {
+              "memory": "m"
+             },
+             {
+              "plus": [
+               1,
+               {
+                "neg": {
+                 "pow": [
+                  {
+                   "param": "b1"
+                  },
+                  "step"
+                 ]
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "plus": [
+             {
+              "sqrt": {
+               "div": [
+                {
+                 "memory": "v"
+                },
+                {
+                 "plus": [
+                  1,
+                  {
+                   "neg": {
+                    "pow": [
+                     {
+                      "param": "b2"
+                     },
+                     "step"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             },
+             {
+              "param": "eps"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "b": {
+   "item": "node",
+   "do": [
+    {
+     "remember": {
+      "name": "mb",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b1"
+          },
+          {
+           "memory": "mb"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b1"
+             }
+            }
+           ]
+          },
+          {
+           "slope": {
+            "mix": [
+             [
+              "newest",
+              1
+             ],
+             [
+              {
+               "lowest_old": {
+                "k": 2,
+                "every": 10
+               }
+              },
+              1
+             ]
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "remember": {
+      "name": "vb",
+      "to": {
+       "plus": [
+        {
+         "times": [
+          {
+           "param": "b2"
+          },
+          {
+           "memory": "vb"
+          }
+         ]
+        },
+        {
+         "times": [
+          {
+           "plus": [
+            1,
+            {
+             "neg": {
+              "param": "b2"
+             }
+            }
+           ]
+          },
+          {
+           "pow": [
+            {
+             "slope": {
+              "mix": [
+               [
+                "newest",
+                1
+               ],
+               [
+                {
+                 "lowest_old": {
+                  "k": 2,
+                  "every": 10
+                 }
+                },
+                1
+               ]
+              ]
+             }
+            },
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "change_bias": {
+      "by": {
+       "neg": {
+        "times": [
+         {
+          "param": "rate"
+         },
+         {
+          "div": [
+           {
+            "div": [
+             {
+              "memory": "mb"
+             },
+             {
+              "plus": [
+               1,
+               {
+                "neg": {
+                 "pow": [
+                  {
+                   "param": "b1"
+                  },
+                  "step"
+                 ]
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "plus": [
+             {
+              "sqrt": {
+               "div": [
+                {
+                 "memory": "vb"
+                },
+                {
+                 "plus": [
+                  1,
+                  {
+                   "neg": {
+                    "pow": [
+                     {
+                      "param": "b2"
+                     },
+                     "step"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             },
+             {
+              "param": "eps"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "when": {
+    "all": [
+     {
+      "==": [
+       {
+        "tasks_left": 0
+       },
+       0
+      ]
+     },
+     {
+      "mastered": "seen"
+     }
+    ]
+   },
+   "do": [
+    {
+     "stop": "mastered"
+    }
+   ]
+  },
+  {
+   "when": {
+    "all": [
+     {
+      ">": [
+       {
+        "tasks_left": 0
+       },
+       0
+      ]
+     },
+     {
+      "any": [
+       {
+        "mastered": "newest"
+       },
+       {
+        ">=": [
+         {
+          "steps_on_task": 0
+         },
+         1500
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "do": [
+    {
+     "introduce_next_task": {}
+    },
+    {
+     "add_connection": {
+      "on": {
+       "pairs": {
+        "from": {
+         "union": [
+          "inputs",
+          "hidden"
+         ]
+        },
+        "to": {
+         "outputs_of": "newest"
+        }
+       }
+      },
+      "strength": {
+       "normal": 0.3
+      }
+     }
+    },
+    {
+     "again": true
+    }
+   ]
+  },
+  {
+   "when": "always",
+   "do": [
+    {
+     "apply": {
+      "kernel": "w",
+      "over": "existing"
+     }
+    },
+    {
+     "apply": {
+      "kernel": "b",
+      "over": "computing"
+     }
+    }
+   ]
+  }
+ ]
+}

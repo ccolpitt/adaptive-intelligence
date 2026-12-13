@@ -178,9 +178,38 @@ It is bookkeeping. It is not memory of experience.
 **Node vector.** A short list of numbers kept at each node that says what
 the node is for: which tasks lean on it. See [[Node vectors and steering]].
 
-**Steering, gate.** Letting the description of the task multiply a node's
-output, so that the node is turned up or down for that task. An ordinary
-input can only add.
+**Weighted sum.** What a neuron computes before its activation function:
+each input multiplied by the weight of the connection it arrived on, all
+added up.
+
+**Gate.** A connection that multiplies a neuron's output instead of adding
+to its weighted sum. It is how the signal that says which task is being
+asked can switch a hidden neuron on, off or upside down. Earlier pages
+called this "steering". Worked example: [[Node vectors and steering]].
+
+**Feeds.** Neuron A feeds neuron B when a signal can travel from A to B
+along connections, either straight across one connection or through other
+neurons on the way. "Everything that feeds an output" is every input and
+hidden neuron with such a path to that output neuron. Exact definition:
+[[Formal definitions]], section 8.
+
+**The one-network milestone.** Showing that teaching N skills to one network
+takes less work than teaching the same N skills to N separate networks, with
+every task still answered correctly. Not reached yet: the best figure so far
+is 2.4 to 2.7 times the compute of separate networks.
+
+**Fires, firing rate.** A neuron fires on a question when its output is not
+zero. Its firing rate is the share of questions on which it fires. A neuron
+that does not fire costs no compute. Tanh neurons always fire; ReLU neurons
+and gated neurons can be silent.
+
+**Task ladder.** The ordered list of 16 tasks, easiest first, on which one
+small network is taught one task after another: copy, not, and, or, same,
+different, three-term expression, equal, less, one more, add, calc, and four
+bracket tasks (B1 to B4). Each task is a **rung**. What each task asks is in
+[[Tasks and skills]]; what happened when one network climbed it is in
+[[The ladder climb]]. Unless a page says "solver ladder", "the ladder" means
+this one.
 
 **Signed gate.** A gate whose multiplier runs from -1 to +1, so it can
 reverse a node's effect as well as turn it down. Shared outputs needed this.
@@ -323,15 +352,18 @@ nodes. Full list with results: [[Representations]].
 score of record.
 
 **Search, lookahead.** The policy tries moves in its head before choosing. A
-"200-position search" examines up to 200 positions per move.
+"200-position search" examines up to 200 positions per move. The method is
+Monte Carlo tree search as AlphaZero uses it: the move output suggests which
+moves to try and the value output judges each position reached.
 
 **Solver, ply.** A solver is a program that plays by looking ahead perfectly
 for a set number of moves. One ply is one move by one player.
 
-**Ladder.** The yardstick: games against solvers of increasing depth. The
-score runs from 0 to 1, and 1.0 is not reachable.
+**Solver ladder.** The Connect Four yardstick: games against solvers that
+look 1, 2, 3, 4, 5 and 6 moves ahead. The score runs from 0 to 1, and 1.0 is
+not reachable. It has nothing to do with the task ladder.
 
-**Standard openings, fresh openings.** The ladder starts games from 14 fixed
+**Standard openings, fresh openings.** The solver ladder starts games from 14 fixed
 openings. The champion was selected on those, so it looks better on them than
 it is. The 120 fresh openings were never used for selection.
 

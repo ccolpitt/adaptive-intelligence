@@ -1,0 +1,318 @@
+{
+ "champion": "store/archive/connect4-L5-pol-00190.pt",
+ "weights": 764872,
+ "rebuild_gap": 0.0,
+ "games": 300,
+ "positions": 7459,
+ "mean_game_length": 24.863333333333333,
+ "layers": {
+  "conv1": {
+   "units": 2688,
+   "share_firing_per_position": 0.17138561606407166,
+   "never_fire": 754,
+   "fire_under_1pct": 844,
+   "fire_over_99pct": 0,
+   "detectors_never_firing": 17,
+   "detectors_firing_under_1pct": 17
+  },
+  "conv2": {
+   "units": 2688,
+   "share_firing_per_position": 0.13966777920722961,
+   "never_fire": 95,
+   "fire_under_1pct": 170,
+   "fire_over_99pct": 0,
+   "detectors_never_firing": 2,
+   "detectors_firing_under_1pct": 2
+  },
+  "conv3": {
+   "units": 2688,
+   "share_firing_per_position": 0.06742434203624725,
+   "never_fire": 0,
+   "fire_under_1pct": 49,
+   "fire_over_99pct": 0,
+   "detectors_never_firing": 0,
+   "detectors_firing_under_1pct": 0
+  },
+  "move_dense": {
+   "units": 128,
+   "share_firing_per_position": 0.17809231579303741,
+   "never_fire": 5,
+   "fire_under_1pct": 6,
+   "fire_over_99pct": 0
+  },
+  "value_dense": {
+   "units": 128,
+   "share_firing_per_position": 0.06534052640199661,
+   "never_fire": 25,
+   "fire_under_1pct": 36,
+   "fire_over_99pct": 0
+  }
+ },
+ "share_of_all_units_firing_per_position": 0.1260225474834442,
+ "units_total": 8320,
+ "multiplications_per_position": {
+  "written": 3834112,
+  "with_nonzero_input": 536155.4676504135,
+  "share": 0.13983823833273873,
+  "share_of_inputs_nonzero": {
+   "conv1": 0.16515204310417175,
+   "conv2": 0.17138561606407166,
+   "conv3": 0.13966777920722961,
+   "dense": 0.06742434203624725,
+   "out_move": 0.17809231579303741,
+   "out_value": 0.06534052640199661
+  },
+  "by_layer": {
+   "conv1": 48384,
+   "conv2": 1548288,
+   "conv3": 1548288,
+   "dense": 688128,
+   "out_move": 896,
+   "out_value": 128
+  }
+ },
+ "switch_off": {
+  "conv1": {
+   "64": {
+    "kept": 64,
+    "of": 64,
+    "same_move": 1.0,
+    "mean_value_change": 0.0
+   },
+   "48": {
+    "kept": 48,
+    "of": 64,
+    "same_move": 1.0,
+    "mean_value_change": 0.0
+   },
+   "32": {
+    "kept": 32,
+    "of": 64,
+    "same_move": 0.9619251910443759,
+    "mean_value_change": 0.02460308186709881
+   },
+   "16": {
+    "kept": 16,
+    "of": 64,
+    "same_move": 0.7321356750234616,
+    "mean_value_change": 0.20291009545326233
+   },
+   "8": {
+    "kept": 8,
+    "of": 64,
+    "same_move": 0.5485990079099075,
+    "mean_value_change": 0.5393216609954834
+   }
+  },
+  "conv2": {
+   "64": {
+    "kept": 64,
+    "of": 64,
+    "same_move": 1.0,
+    "mean_value_change": 0.0
+   },
+   "48": {
+    "kept": 48,
+    "of": 64,
+    "same_move": 0.8946239442284488,
+    "mean_value_change": 0.08194155246019363
+   },
+   "32": {
+    "kept": 32,
+    "of": 64,
+    "same_move": 0.8101622201367475,
+    "mean_value_change": 0.2070845067501068
+   },
+   "16": {
+    "kept": 16,
+    "of": 64,
+    "same_move": 0.7035795683067435,
+    "mean_value_change": 0.4294590950012207
+   },
+   "8": {
+    "kept": 8,
+    "of": 64,
+    "same_move": 0.5498056039683604,
+    "mean_value_change": 0.701921284198761
+   }
+  },
+  "conv3": {
+   "64": {
+    "kept": 64,
+    "of": 64,
+    "same_move": 1.0,
+    "mean_value_change": 0.0
+   },
+   "48": {
+    "kept": 48,
+    "of": 64,
+    "same_move": 0.94261965410913,
+    "mean_value_change": 0.04234772548079491
+   },
+   "32": {
+    "kept": 32,
+    "of": 64,
+    "same_move": 0.8939536130848639,
+    "mean_value_change": 0.09209512919187546
+   },
+   "16": {
+    "kept": 16,
+    "of": 64,
+    "same_move": 0.7913929481163695,
+    "mean_value_change": 0.2591816782951355
+   },
+   "8": {
+    "kept": 8,
+    "of": 64,
+    "same_move": 0.6779729186217992,
+    "mean_value_change": 0.4577110707759857
+   }
+  },
+  "move_dense": {
+   "128": {
+    "kept": 128,
+    "of": 128,
+    "same_move": 1.0,
+    "mean_value_change": 0.0
+   },
+   "96": {
+    "kept": 96,
+    "of": 128,
+    "same_move": 0.9538812173213568,
+    "mean_value_change": 0.0
+   },
+   "64": {
+    "kept": 64,
+    "of": 128,
+    "same_move": 0.8427403137149752,
+    "mean_value_change": 0.0
+   },
+   "32": {
+    "kept": 32,
+    "of": 128,
+    "same_move": 0.6242123609062877,
+    "mean_value_change": 0.0
+   },
+   "16": {
+    "kept": 16,
+    "of": 128,
+    "same_move": 0.4476471376860169,
+    "mean_value_change": 0.0
+   }
+  },
+  "value_dense": {
+   "128": {
+    "kept": 128,
+    "of": 128,
+    "same_move": 1.0,
+    "mean_value_change": 0.0
+   },
+   "96": {
+    "kept": 96,
+    "of": 128,
+    "same_move": 1.0,
+    "mean_value_change": 1.1367154995056694e-09
+   },
+   "64": {
+    "kept": 64,
+    "of": 128,
+    "same_move": 1.0,
+    "mean_value_change": 0.0017522003035992384
+   },
+   "32": {
+    "kept": 32,
+    "of": 128,
+    "same_move": 1.0,
+    "mean_value_change": 0.049564339220523834
+   },
+   "16": {
+    "kept": 16,
+    "of": 128,
+    "same_move": 1.0,
+    "mean_value_change": 0.11214479804039001
+   }
+  }
+ },
+ "zero_small_weights": {
+  "0.5": {
+   "same_move": 0.9773428073468293,
+   "mean_value_change": 0.001333556487224996
+  },
+  "0.8": {
+   "same_move": 0.8821557849577691,
+   "mean_value_change": 0.021695775911211967
+  },
+  "0.9": {
+   "same_move": 0.8310765518165975,
+   "mean_value_change": 0.04184214770793915
+  },
+  "0.95": {
+   "same_move": 0.7849577691379541,
+   "mean_value_change": 0.0714111477136612
+  },
+  "0.98": {
+   "same_move": 0.7425928408633865,
+   "mean_value_change": 0.11652228981256485
+  }
+ },
+ "histogram": {
+  "convolution units": {
+   "edges_log10": [
+    -9,
+    -4,
+    -3,
+    -2,
+    -1.5,
+    -1,
+    -0.5,
+    -0.25,
+    -0.1,
+    -0.01,
+    0.0001
+   ],
+   "counts": [
+    849,
+    16,
+    198,
+    849,
+    3104,
+    2282,
+    429,
+    275,
+    62,
+    0
+   ],
+   "units": 8064
+  },
+  "dense nodes": {
+   "edges_log10": [
+    -9,
+    -4,
+    -3,
+    -2,
+    -1.5,
+    -1,
+    -0.5,
+    -0.25,
+    -0.1,
+    -0.01,
+    0.0001
+   ],
+   "counts": [
+    30,
+    2,
+    10,
+    18,
+    82,
+    96,
+    17,
+    1,
+    0,
+    0
+   ],
+   "units": 256
+  }
+ },
+ "png": "wiki/images/c4_firing.png",
+ "head_run_network_error": "RuntimeError('PytorchStreamReader failed reading zip archive: failed finding central directory')"
+}

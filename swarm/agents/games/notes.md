@@ -13,3 +13,6 @@ Start: 2026-12-12 20:42 UTC (150 min -> stop by 23:10 UTC)
 - score_long.sh (nice, cores 1,9): fresh-opening ladder + exact agreement (800 positions, seed 11) for par pol-00103, head pol-00150.
   The best policies were chosen by the standard 14-opening ladder score recorded in each cycle (not the fresh groups).
 - Tests: first run overlapped my edits (invalid); rerun log in $KIROCREW_SCRATCH/tests2.log.
+Round five start: Sat Dec 12 23:18:47 UTC 2026
+- 23:35 round five: mix_s2/mix_s3 (exp-062) running (cores 1,9 / 2,10). queue.sh A/B (ml_s1..3 = exp-063/064 to 3,200 Connect Four games; scratch_s1..3 extended with --extend --no-cap) and queue_c.sh (three games, exp-065, after queue B) are waiting behind them. Patch scripts patch_ml.py, patch_cells.py were one-off edits to the working copy (long heredocs are refused by the host). Fine yardstick: harness/tasks/connect4_fine_yardstick.py.
+- Restart after a crash: nohup swarm/agents/games/queue.sh A &, queue.sh B &, queue_c.sh & (all resumable, finished runs skipped).

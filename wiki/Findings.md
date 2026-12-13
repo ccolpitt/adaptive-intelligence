@@ -615,3 +615,68 @@ working, but a reader of an early report would have been misled.
 
 Many results rest on three to ten runs, one representation, and one agent's
 code. The entries above say which.
+
+## J. Round five (in progress, 2026-12-13)
+
+### J1. Positive. The round-four pieces are now in one shared network, and the round-four results reproduce on it.
+
+**What was done.** The agent `core` rebuilt the shared network
+(`growing_networks/core/network.py`, version 0.3) so that it has an
+activation function per neuron, connections with a delay, the gate, the
+cross-entropy loss and counts of compute and memory. It then repeated three
+round-four results on it, each registered beforehand with the old number as
+the prediction.
+
+**Evidence.**
+
+| Result | Round four | On the shared network | Coordinator's rerun on other seeds |
+|---|---|---|---|
+| Six optimisers against PyTorch (`c001`) | agree to 9.1e-15 | agree to 1.0e-14 | not rerun |
+| Shared output, eight tasks, gate from -1 to +1 (`c002b`) | 10 of 10 | 10 of 10 | 10 of 10 |
+| The same with a gate from 0 to 1 | 0 of 10 | 0 of 10 | 0 of 10 |
+| The same with the task added as inputs | 4 of 10 | 4 of 10 | 2 of 10 |
+| One delayed connection learns "same as the one before" (`c003`) | 10 of 10 | 9 of 10 | not rerun |
+
+All 162 tests pass when the coordinator runs them. The backward pass is 2.8
+to 5.8 times faster on wide networks.
+
+**How sure.** High for the gate and the optimisers. The gate result has now
+been obtained by two agents' code and three sets of seeds.
+
+### J2. Negative for the stored node vector. Recomputing it when needed is as good, and just watching which neurons are active does not work in these networks.
+
+**What was done.** For each task and each hidden neuron, five ways of saying
+"this neuron supports this task" were compared with switching the neuron off
+and counting the questions that go wrong. Script:
+`growing_networks/work/coordinator/probe_vs_vector.py`, ten runs.
+
+**Evidence.** The score is the chance that a neuron which matters is ranked
+above one which does not. Stored node vector: 0.939 and 0.931 on two sets of
+tasks. Gradient probe on the finished network: 0.945 and 0.964. Watching
+which neurons are active: 0.601 and 0.509, close to a coin toss. Activity
+times the connection to the answer: 0.807 and 0.903.
+
+**What it means.** The vector is a measurement to make when a rule needs
+it, not something each neuron must store. Watching activity fails here
+because every task is asked on the same questions and tanh neurons are never
+silent. It has not been tried on a network whose neurons can be silent. Full
+table and reasoning: [[From skills to language]].
+
+**How sure.** Fair. Ten runs, coordinator's script on the `vectors` agent's
+network code, tanh networks with separate outputs only.
+
+### J3. Positive. The Connect Four champion fires sparsely, and it is much bigger than it needs to be.
+
+**Evidence.** On 7,459 positions from 300 games, 12.6% of the champion's
+8,320 units fire on a given position, and 879 never fire. A network with
+81,885 weights (the `head` run) reaches the same strength as the champion's
+764,872. Without retraining, half of the weights in the two big layers can
+be zeroed with the move changing in 2.3% of positions. Script:
+`swarm/agents/coordinator/c4_firing.py`. Details: [[Connect Four]].
+
+**What it means for the small networks.** ReLU neurons go silent without
+being asked to. The small networks use tanh, where no neuron is ever silent,
+so the work measure cannot reward a task for using only part of the network.
+
+**How sure.** High for the firing counts. The pruning figures are without
+retraining and measure whether the move changes, not playing strength.

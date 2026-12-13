@@ -17,6 +17,18 @@ round.
    schedules, and how it knows which task it is doing.
 4. [[Findings]]. What we now believe, positive and negative, with evidence.
 
+## The milestone the growing-networks stream is aiming at
+
+**Teach N skills to one network with less work than teaching them to N
+separate networks, and keep every task right.** The project owner named this
+a huge milestone on 2026-12-13, and expects it to be reachable. It is not
+reached yet: one shared network holds all 16 tasks of the task ladder and
+needs fewer neurons than 16 separate networks (99 against about 300), but it
+still does 2.4 to 2.7 times the compute, because every question pays for
+every neuron. The plan for closing the gap is in section 4 of
+[[From skills to language]]: neurons that can be silent, a gate per task,
+and a cost on activity. Each round reports this ratio.
+
 ## Then, by interest
 
 - [[Formal definitions]]. The mathematics: the network, loss, gradient,
@@ -24,6 +36,9 @@ round.
 - [[Node vectors and steering]]. The hypothesis that every node should carry
   a vector saying what it is for; how meaning arises in a language model;
   attention.
+- [[From skills to language]]. How the vector at a neuron relates to the
+  vector of a token in a language model; whether attention and language can
+  grow out of this; sparse firing; curiosity; ladders for the senses.
 - [[Channels and shared outputs]]. How one fixed set of inputs and outputs
   can serve every skill; curricula for seeing, hearing and physics.
 

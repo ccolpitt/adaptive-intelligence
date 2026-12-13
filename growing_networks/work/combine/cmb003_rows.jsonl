@@ -1,0 +1,240 @@
+{"arm": "together", "family": "random", "n": 16, "seed": 700, "kept": 16, "hidden": 21, "compute": 89755936.0, "memory": 1518, "added": 22, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 700, "kept": 16, "hidden": 21, "compute": 135990144.0, "memory": 903, "added": 21, "grew_tasks": 14, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 700, "kept": 16, "hidden": 23, "compute": 156247840.0, "memory": 1656, "added": 21, "grew_tasks": 14, "extra_compute": 20257696.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 700, "kept": 16, "hidden": 24, "compute": 53946432.0, "memory": 1032, "added": 24, "grew_tasks": 12, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 701, "kept": 16, "hidden": 21, "compute": 90018400.0, "memory": 1518, "added": 22, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 701, "kept": 16, "hidden": 20, "compute": 117783392.0, "memory": 860, "added": 20, "grew_tasks": 11, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 701, "kept": 16, "hidden": 21, "compute": 131881856.0, "memory": 1518, "added": 20, "grew_tasks": 11, "extra_compute": 14098464.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 701, "kept": 16, "hidden": 22, "compute": 52400960.0, "memory": 946, "added": 22, "grew_tasks": 11, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 702, "kept": 16, "hidden": 20, "compute": 78310048.0, "memory": 1518, "added": 22, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 702, "kept": 16, "hidden": 20, "compute": 105703040.0, "memory": 860, "added": 20, "grew_tasks": 11, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 702, "kept": 16, "hidden": 21, "compute": 114621472.0, "memory": 1449, "added": 20, "grew_tasks": 11, "extra_compute": 8918432.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 702, "kept": 16, "hidden": 22, "compute": 46829728.0, "memory": 946, "added": 22, "grew_tasks": 10, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 703, "kept": 16, "hidden": 22, "compute": 108097408.0, "memory": 1725, "added": 25, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 703, "kept": 16, "hidden": 20, "compute": 133071104.0, "memory": 860, "added": 20, "grew_tasks": 10, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 703, "kept": 16, "hidden": 24, "compute": 167503680.0, "memory": 1725, "added": 20, "grew_tasks": 10, "extra_compute": 34432576.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 703, "kept": 16, "hidden": 24, "compute": 53472416.0, "memory": 1032, "added": 24, "grew_tasks": 9, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 704, "kept": 16, "hidden": 23, "compute": 104878368.0, "memory": 1656, "added": 24, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 704, "kept": 16, "hidden": 21, "compute": 113669760.0, "memory": 903, "added": 21, "grew_tasks": 14, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 704, "kept": 16, "hidden": 23, "compute": 135197952.0, "memory": 1656, "added": 21, "grew_tasks": 14, "extra_compute": 21528192.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 704, "kept": 16, "hidden": 25, "compute": 58212224.0, "memory": 1075, "added": 25, "grew_tasks": 13, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 705, "kept": 16, "hidden": 19, "compute": 81820640.0, "memory": 1311, "added": 19, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 705, "kept": 16, "hidden": 21, "compute": 133756992.0, "memory": 903, "added": 21, "grew_tasks": 11, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 705, "kept": 16, "hidden": 23, "compute": 161444992.0, "memory": 1725, "added": 21, "grew_tasks": 11, "extra_compute": 27688000.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 705, "kept": 16, "hidden": 25, "compute": 61217696.0, "memory": 1075, "added": 25, "grew_tasks": 13, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 706, "kept": 16, "hidden": 20, "compute": 80989952.0, "memory": 1380, "added": 20, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 706, "kept": 16, "hidden": 21, "compute": 121937248.0, "memory": 903, "added": 21, "grew_tasks": 13, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 706, "kept": 16, "hidden": 22, "compute": 136466208.0, "memory": 1587, "added": 21, "grew_tasks": 13, "extra_compute": 14528960.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 706, "kept": 16, "hidden": 22, "compute": 49351584.0, "memory": 946, "added": 22, "grew_tasks": 12, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 707, "kept": 16, "hidden": 21, "compute": 91078560.0, "memory": 1518, "added": 22, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 707, "kept": 16, "hidden": 22, "compute": 135908384.0, "memory": 946, "added": 22, "grew_tasks": 13, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 707, "kept": 16, "hidden": 23, "compute": 150836032.0, "memory": 1656, "added": 22, "grew_tasks": 13, "extra_compute": 14927648.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 707, "kept": 16, "hidden": 25, "compute": 58860992.0, "memory": 1075, "added": 25, "grew_tasks": 14, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 708, "kept": 16, "hidden": 22, "compute": 110595200.0, "memory": 1656, "added": 24, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 708, "kept": 16, "hidden": 21, "compute": 123591232.0, "memory": 903, "added": 21, "grew_tasks": 12, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 708, "kept": 16, "hidden": 24, "compute": 150029632.0, "memory": 1725, "added": 21, "grew_tasks": 12, "extra_compute": 26438400.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 708, "kept": 16, "hidden": 26, "compute": 62384640.0, "memory": 1118, "added": 26, "grew_tasks": 12, "fails": 0}
+{"arm": "together", "family": "random", "n": 16, "seed": 709, "kept": 16, "hidden": 22, "compute": 103542848.0, "memory": 1587, "added": 23, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 16, "seed": 709, "kept": 16, "hidden": 20, "compute": 107148832.0, "memory": 860, "added": 20, "grew_tasks": 14, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 16, "seed": 709, "kept": 16, "hidden": 22, "compute": 126319424.0, "memory": 1587, "added": 20, "grew_tasks": 14, "extra_compute": 19170592.0}
+{"arm": "grow_stall", "family": "random", "n": 16, "seed": 709, "kept": 16, "hidden": 22, "compute": 55154976.0, "memory": 946, "added": 22, "grew_tasks": 13, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 700, "kept": 16, "hidden": 8, "compute": 9654720.0, "memory": 552, "added": 8, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 700, "kept": 16, "hidden": 7, "compute": 15044192.0, "memory": 301, "added": 7, "grew_tasks": 4, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 700, "kept": 16, "hidden": 9, "compute": 20520800.0, "memory": 690, "added": 7, "grew_tasks": 4, "extra_compute": 5476608.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 700, "kept": 16, "hidden": 8, "compute": 7176416.0, "memory": 344, "added": 8, "grew_tasks": 6, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 701, "kept": 16, "hidden": 9, "compute": 18624960.0, "memory": 621, "added": 9, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 701, "kept": 16, "hidden": 7, "compute": 13544032.0, "memory": 301, "added": 7, "grew_tasks": 6, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 701, "kept": 16, "hidden": 7, "compute": 13789760.0, "memory": 483, "added": 7, "grew_tasks": 6, "extra_compute": 245728.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 701, "kept": 16, "hidden": 9, "compute": 8007040.0, "memory": 387, "added": 9, "grew_tasks": 7, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 702, "kept": 16, "hidden": 12, "compute": 25577280.0, "memory": 828, "added": 12, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 702, "kept": 16, "hidden": 10, "compute": 29013344.0, "memory": 430, "added": 10, "grew_tasks": 6, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 702, "kept": 16, "hidden": 12, "compute": 37343744.0, "memory": 828, "added": 10, "grew_tasks": 6, "extra_compute": 8330400.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 702, "kept": 16, "hidden": 13, "compute": 20203424.0, "memory": 559, "added": 13, "grew_tasks": 7, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 703, "kept": 16, "hidden": 8, "compute": 12040704.0, "memory": 552, "added": 8, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 703, "kept": 16, "hidden": 8, "compute": 19365056.0, "memory": 344, "added": 8, "grew_tasks": 5, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 703, "kept": 16, "hidden": 9, "compute": 23490784.0, "memory": 690, "added": 8, "grew_tasks": 5, "extra_compute": 4125728.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 703, "kept": 16, "hidden": 10, "compute": 10482368.0, "memory": 430, "added": 10, "grew_tasks": 5, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 704, "kept": 16, "hidden": 11, "compute": 23323552.0, "memory": 759, "added": 11, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 704, "kept": 16, "hidden": 10, "compute": 24982496.0, "memory": 430, "added": 10, "grew_tasks": 5, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 704, "kept": 16, "hidden": 11, "compute": 29760768.0, "memory": 828, "added": 10, "grew_tasks": 5, "extra_compute": 4778272.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 704, "kept": 16, "hidden": 12, "compute": 14424384.0, "memory": 516, "added": 12, "grew_tasks": 5, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 705, "kept": 16, "hidden": 8, "compute": 11071360.0, "memory": 552, "added": 8, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 705, "kept": 16, "hidden": 11, "compute": 37194432.0, "memory": 473, "added": 11, "grew_tasks": 6, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 705, "kept": 16, "hidden": 11, "compute": 39960608.0, "memory": 828, "added": 11, "grew_tasks": 6, "extra_compute": 2766176.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 705, "kept": 16, "hidden": 12, "compute": 14269184.0, "memory": 516, "added": 12, "grew_tasks": 6, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 706, "kept": 16, "hidden": 9, "compute": 21415296.0, "memory": 621, "added": 9, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 706, "kept": 16, "hidden": 9, "compute": 24783776.0, "memory": 387, "added": 9, "grew_tasks": 7, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 706, "kept": 16, "hidden": 9, "compute": 25318176.0, "memory": 621, "added": 9, "grew_tasks": 7, "extra_compute": 534400.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 706, "kept": 16, "hidden": 12, "compute": 13192640.0, "memory": 516, "added": 12, "grew_tasks": 6, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 707, "kept": 16, "hidden": 10, "compute": 21863104.0, "memory": 690, "added": 10, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 707, "kept": 16, "hidden": 10, "compute": 29825248.0, "memory": 430, "added": 10, "grew_tasks": 6, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 707, "kept": 16, "hidden": 11, "compute": 32421728.0, "memory": 759, "added": 10, "grew_tasks": 6, "extra_compute": 2596480.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 707, "kept": 16, "hidden": 13, "compute": 14618272.0, "memory": 559, "added": 13, "grew_tasks": 6, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 708, "kept": 16, "hidden": 8, "compute": 15233568.0, "memory": 621, "added": 9, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 708, "kept": 16, "hidden": 8, "compute": 16084192.0, "memory": 344, "added": 8, "grew_tasks": 6, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 708, "kept": 16, "hidden": 10, "compute": 21627136.0, "memory": 690, "added": 8, "grew_tasks": 6, "extra_compute": 5542944.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 708, "kept": 16, "hidden": 11, "compute": 9046272.0, "memory": 473, "added": 11, "grew_tasks": 6, "fails": 0}
+{"arm": "together", "family": "related", "n": 16, "seed": 709, "kept": 16, "hidden": 11, "compute": 24615936.0, "memory": 759, "added": 11, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 16, "seed": 709, "kept": 16, "hidden": 10, "compute": 28692544.0, "memory": 430, "added": 10, "grew_tasks": 8, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 16, "seed": 709, "kept": 16, "hidden": 11, "compute": 33037600.0, "memory": 759, "added": 10, "grew_tasks": 8, "extra_compute": 4345056.0}
+{"arm": "grow_stall", "family": "related", "n": 16, "seed": 709, "kept": 16, "hidden": 13, "compute": 16174240.0, "memory": 559, "added": 13, "grew_tasks": 9, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 700, "kept": 32, "hidden": 28, "compute": 285519040.0, "memory": 3393, "added": 29, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 700, "kept": 32, "hidden": 28, "compute": 356629280.0, "memory": 1711, "added": 29, "grew_tasks": 18, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 700, "kept": 32, "hidden": 28, "compute": 384101792.0, "memory": 3393, "added": 29, "grew_tasks": 18, "extra_compute": 27472512.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 700, "kept": 32, "hidden": 32, "compute": 153972320.0, "memory": 1947, "added": 33, "grew_tasks": 18, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 701, "kept": 32, "hidden": 28, "compute": 262559456.0, "memory": 3276, "added": 28, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 701, "kept": 32, "hidden": 26, "compute": 319717984.0, "memory": 1534, "added": 26, "grew_tasks": 16, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 701, "kept": 32, "hidden": 28, "compute": 393790944.0, "memory": 3510, "added": 26, "grew_tasks": 16, "extra_compute": 74072960.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 701, "kept": 32, "hidden": 35, "compute": 169121600.0, "memory": 2065, "added": 35, "grew_tasks": 17, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 702, "kept": 32, "hidden": 26, "compute": 328859680.0, "memory": 3393, "added": 29, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 702, "kept": 32, "hidden": 26, "compute": 353646400.0, "memory": 1534, "added": 26, "grew_tasks": 17, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 702, "kept": 32, "hidden": 29, "compute": 414092192.0, "memory": 3510, "added": 26, "grew_tasks": 17, "extra_compute": 60445792.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 702, "kept": 32, "hidden": 38, "compute": 178292736.0, "memory": 2242, "added": 38, "grew_tasks": 22, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 703, "kept": 32, "hidden": 26, "compute": 250553792.0, "memory": 3159, "added": 27, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 703, "kept": 32, "hidden": 28, "compute": 352660832.0, "memory": 1652, "added": 28, "grew_tasks": 18, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 703, "kept": 32, "hidden": 32, "compute": 415658624.0, "memory": 3744, "added": 28, "grew_tasks": 18, "extra_compute": 62997792.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 703, "kept": 32, "hidden": 35, "compute": 161722976.0, "memory": 2065, "added": 35, "grew_tasks": 23, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 704, "kept": 32, "hidden": 24, "compute": 266501632.0, "memory": 3159, "added": 27, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 704, "kept": 32, "hidden": 26, "compute": 317609696.0, "memory": 1534, "added": 26, "grew_tasks": 14, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 704, "kept": 32, "hidden": 28, "compute": 362383360.0, "memory": 3393, "added": 26, "grew_tasks": 14, "extra_compute": 44773664.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 704, "kept": 32, "hidden": 38, "compute": 171167968.0, "memory": 2242, "added": 38, "grew_tasks": 24, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 705, "kept": 32, "hidden": 25, "compute": 229772896.0, "memory": 3042, "added": 26, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 705, "kept": 32, "hidden": 26, "compute": 312766304.0, "memory": 1534, "added": 26, "grew_tasks": 17, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 705, "kept": 32, "hidden": 29, "compute": 389514208.0, "memory": 3627, "added": 26, "grew_tasks": 17, "extra_compute": 76747904.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 705, "kept": 32, "hidden": 31, "compute": 153520736.0, "memory": 1829, "added": 31, "grew_tasks": 20, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 706, "kept": 32, "hidden": 28, "compute": 256635104.0, "memory": 3393, "added": 29, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 706, "kept": 32, "hidden": 28, "compute": 368928224.0, "memory": 1652, "added": 28, "grew_tasks": 17, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 706, "kept": 32, "hidden": 28, "compute": 392076416.0, "memory": 3393, "added": 28, "grew_tasks": 17, "extra_compute": 23148192.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 706, "kept": 32, "hidden": 35, "compute": 186999616.0, "memory": 2065, "added": 35, "grew_tasks": 16, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 707, "kept": 32, "hidden": 25, "compute": 281183584.0, "memory": 3159, "added": 27, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 707, "kept": 32, "hidden": 27, "compute": 344403840.0, "memory": 1593, "added": 27, "grew_tasks": 17, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 707, "kept": 32, "hidden": 28, "compute": 383573632.0, "memory": 3393, "added": 27, "grew_tasks": 17, "extra_compute": 39169792.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 707, "kept": 32, "hidden": 35, "compute": 143774624.0, "memory": 2065, "added": 35, "grew_tasks": 20, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 708, "kept": 32, "hidden": 26, "compute": 245537376.0, "memory": 3276, "added": 28, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 708, "kept": 32, "hidden": 25, "compute": 311433152.0, "memory": 1475, "added": 25, "grew_tasks": 16, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 708, "kept": 32, "hidden": 26, "compute": 344486176.0, "memory": 3159, "added": 25, "grew_tasks": 16, "extra_compute": 33053024.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 708, "kept": 32, "hidden": 33, "compute": 169808544.0, "memory": 1947, "added": 33, "grew_tasks": 19, "fails": 0}
+{"arm": "together", "family": "random", "n": 32, "seed": 709, "kept": 32, "hidden": 28, "compute": 283893184.0, "memory": 3276, "added": 28, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 32, "seed": 709, "kept": 32, "hidden": 29, "compute": 343253920.0, "memory": 1711, "added": 29, "grew_tasks": 19, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 32, "seed": 709, "kept": 32, "hidden": 29, "compute": 357748736.0, "memory": 3510, "added": 29, "grew_tasks": 19, "extra_compute": 14494816.0}
+{"arm": "grow_stall", "family": "random", "n": 32, "seed": 709, "kept": 32, "hidden": 35, "compute": 170516864.0, "memory": 2065, "added": 35, "grew_tasks": 20, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 700, "kept": 32, "hidden": 16, "compute": 112006240.0, "memory": 2106, "added": 18, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 700, "kept": 32, "hidden": 17, "compute": 99912512.0, "memory": 1062, "added": 18, "grew_tasks": 11, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 700, "kept": 32, "hidden": 17, "compute": 110638048.0, "memory": 2106, "added": 18, "grew_tasks": 11, "extra_compute": 10725536.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 700, "kept": 32, "hidden": 19, "compute": 55734176.0, "memory": 1180, "added": 20, "grew_tasks": 13, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 701, "kept": 32, "hidden": 17, "compute": 87840480.0, "memory": 1989, "added": 17, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 701, "kept": 32, "hidden": 15, "compute": 121091680.0, "memory": 885, "added": 15, "grew_tasks": 8, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 701, "kept": 32, "hidden": 16, "compute": 133863232.0, "memory": 1872, "added": 15, "grew_tasks": 8, "extra_compute": 12771552.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 701, "kept": 32, "hidden": 17, "compute": 49110464.0, "memory": 1003, "added": 17, "grew_tasks": 10, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 702, "kept": 32, "hidden": 13, "compute": 69904512.0, "memory": 1638, "added": 14, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 702, "kept": 32, "hidden": 10, "compute": 53874176.0, "memory": 590, "added": 10, "grew_tasks": 8, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 702, "kept": 32, "hidden": 13, "compute": 68328736.0, "memory": 1521, "added": 10, "grew_tasks": 8, "extra_compute": 14454560.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 702, "kept": 32, "hidden": 14, "compute": 33669536.0, "memory": 826, "added": 14, "grew_tasks": 10, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 703, "kept": 32, "hidden": 14, "compute": 81700768.0, "memory": 1755, "added": 15, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 703, "kept": 32, "hidden": 12, "compute": 56420384.0, "memory": 708, "added": 12, "grew_tasks": 10, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 703, "kept": 32, "hidden": 13, "compute": 69904576.0, "memory": 1638, "added": 12, "grew_tasks": 10, "extra_compute": 13484192.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 703, "kept": 32, "hidden": 14, "compute": 33503968.0, "memory": 826, "added": 14, "grew_tasks": 13, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 704, "kept": 32, "hidden": 15, "compute": 101054112.0, "memory": 1872, "added": 16, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 704, "kept": 32, "hidden": 13, "compute": 99958496.0, "memory": 767, "added": 13, "grew_tasks": 10, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 704, "kept": 32, "hidden": 15, "compute": 124778240.0, "memory": 1872, "added": 13, "grew_tasks": 10, "extra_compute": 24819744.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 704, "kept": 32, "hidden": 17, "compute": 44240128.0, "memory": 1003, "added": 17, "grew_tasks": 11, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 705, "kept": 32, "hidden": 11, "compute": 57408384.0, "memory": 1521, "added": 13, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 705, "kept": 32, "hidden": 12, "compute": 74303168.0, "memory": 708, "added": 12, "grew_tasks": 8, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 705, "kept": 32, "hidden": 14, "compute": 87512032.0, "memory": 1638, "added": 12, "grew_tasks": 8, "extra_compute": 13208864.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 705, "kept": 32, "hidden": 14, "compute": 32245728.0, "memory": 826, "added": 14, "grew_tasks": 11, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 706, "kept": 32, "hidden": 15, "compute": 86746272.0, "memory": 1872, "added": 16, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 706, "kept": 32, "hidden": 12, "compute": 65991648.0, "memory": 708, "added": 12, "grew_tasks": 9, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 706, "kept": 32, "hidden": 16, "compute": 96935296.0, "memory": 1989, "added": 12, "grew_tasks": 9, "extra_compute": 30943648.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 706, "kept": 32, "hidden": 16, "compute": 41611712.0, "memory": 944, "added": 16, "grew_tasks": 12, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 707, "kept": 32, "hidden": 26, "compute": 243134080.0, "memory": 3276, "added": 28, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 707, "kept": 32, "hidden": 22, "compute": 197721856.0, "memory": 1298, "added": 22, "grew_tasks": 13, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 707, "kept": 32, "hidden": 25, "compute": 250597504.0, "memory": 3042, "added": 22, "grew_tasks": 13, "extra_compute": 52875648.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 707, "kept": 32, "hidden": 28, "compute": 82556256.0, "memory": 1652, "added": 28, "grew_tasks": 15, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 708, "kept": 32, "hidden": 15, "compute": 89575520.0, "memory": 1872, "added": 16, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 708, "kept": 32, "hidden": 14, "compute": 109930208.0, "memory": 826, "added": 14, "grew_tasks": 8, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 708, "kept": 32, "hidden": 16, "compute": 131917856.0, "memory": 1989, "added": 14, "grew_tasks": 8, "extra_compute": 21987648.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 708, "kept": 32, "hidden": 18, "compute": 46305216.0, "memory": 1062, "added": 18, "grew_tasks": 10, "fails": 0}
+{"arm": "together", "family": "related", "n": 32, "seed": 709, "kept": 32, "hidden": 15, "compute": 90716576.0, "memory": 1872, "added": 16, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 32, "seed": 709, "kept": 32, "hidden": 14, "compute": 102758880.0, "memory": 826, "added": 14, "grew_tasks": 11, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 32, "seed": 709, "kept": 32, "hidden": 15, "compute": 120246336.0, "memory": 1872, "added": 14, "grew_tasks": 11, "extra_compute": 17487456.0}
+{"arm": "grow_stall", "family": "related", "n": 32, "seed": 709, "kept": 32, "hidden": 21, "compute": 53437472.0, "memory": 1239, "added": 21, "grew_tasks": 12, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 700, "kept": 64, "hidden": 30, "compute": 844982240.0, "memory": 7029, "added": 33, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 700, "kept": 64, "hidden": 32, "compute": 890495712.0, "memory": 2912, "added": 32, "grew_tasks": 24, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 700, "kept": 64, "hidden": 33, "compute": 944029472.0, "memory": 7029, "added": 32, "grew_tasks": 24, "extra_compute": 53533760.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 700, "kept": 64, "hidden": 52, "compute": 536110720.0, "memory": 4732, "added": 52, "grew_tasks": 36, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 701, "kept": 64, "hidden": 31, "compute": 854351808.0, "memory": 7029, "added": 33, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 701, "kept": 64, "hidden": 34, "compute": 1096735104.0, "memory": 3094, "added": 34, "grew_tasks": 26, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 701, "kept": 64, "hidden": 35, "compute": 1171917376.0, "memory": 7668, "added": 34, "grew_tasks": 26, "extra_compute": 75182272.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 701, "kept": 64, "hidden": 51, "compute": 542357408.0, "memory": 4641, "added": 51, "grew_tasks": 35, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 702, "kept": 64, "hidden": 33, "compute": 906147104.0, "memory": 7455, "added": 35, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 702, "kept": 64, "hidden": 33, "compute": 994719008.0, "memory": 3094, "added": 34, "grew_tasks": 25, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 702, "kept": 64, "hidden": 34, "compute": 1073228768.0, "memory": 7455, "added": 34, "grew_tasks": 25, "extra_compute": 78509760.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 702, "kept": 64, "hidden": 52, "compute": 530743136.0, "memory": 4823, "added": 53, "grew_tasks": 40, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 703, "kept": 64, "hidden": 33, "compute": 799746816.0, "memory": 7668, "added": 36, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 703, "kept": 64, "hidden": 35, "compute": 1072727616.0, "memory": 3185, "added": 35, "grew_tasks": 25, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 703, "kept": 64, "hidden": 36, "compute": 1164896640.0, "memory": 8094, "added": 35, "grew_tasks": 25, "extra_compute": 92169024.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 703, "kept": 64, "hidden": 48, "compute": 472069824.0, "memory": 4368, "added": 48, "grew_tasks": 31, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 704, "kept": 64, "hidden": 32, "compute": 825085408.0, "memory": 7455, "added": 35, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 704, "kept": 64, "hidden": 32, "compute": 1020987808.0, "memory": 2912, "added": 32, "grew_tasks": 22, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 704, "kept": 64, "hidden": 33, "compute": 1093491168.0, "memory": 7242, "added": 32, "grew_tasks": 22, "extra_compute": 72503360.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 704, "kept": 64, "hidden": 49, "compute": 498251328.0, "memory": 4459, "added": 49, "grew_tasks": 37, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 705, "kept": 64, "hidden": 31, "compute": 714603392.0, "memory": 6816, "added": 32, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 705, "kept": 64, "hidden": 32, "compute": 971082016.0, "memory": 2912, "added": 32, "grew_tasks": 24, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 705, "kept": 64, "hidden": 32, "compute": 1014806560.0, "memory": 7029, "added": 32, "grew_tasks": 24, "extra_compute": 43724544.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 705, "kept": 64, "hidden": 51, "compute": 478092704.0, "memory": 4641, "added": 51, "grew_tasks": 38, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 706, "kept": 64, "hidden": 32, "compute": 898847616.0, "memory": 7455, "added": 35, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 706, "kept": 64, "hidden": 36, "compute": 1007336160.0, "memory": 3276, "added": 36, "grew_tasks": 26, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 706, "kept": 64, "hidden": 36, "compute": 1051935424.0, "memory": 7881, "added": 36, "grew_tasks": 26, "extra_compute": 44599264.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 706, "kept": 64, "hidden": 51, "compute": 486058784.0, "memory": 4641, "added": 51, "grew_tasks": 38, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 707, "kept": 64, "hidden": 33, "compute": 867395360.0, "memory": 7881, "added": 37, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 707, "kept": 64, "hidden": 33, "compute": 951717792.0, "memory": 3003, "added": 33, "grew_tasks": 19, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 707, "kept": 64, "hidden": 34, "compute": 1086715840.0, "memory": 7881, "added": 33, "grew_tasks": 19, "extra_compute": 134998048.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 707, "kept": 64, "hidden": 51, "compute": 540127040.0, "memory": 4641, "added": 51, "grew_tasks": 38, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 708, "kept": 64, "hidden": 34, "compute": 884976544.0, "memory": 7242, "added": 34, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 708, "kept": 64, "hidden": 34, "compute": 947010784.0, "memory": 3094, "added": 34, "grew_tasks": 23, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 708, "kept": 64, "hidden": 34, "compute": 1056969248.0, "memory": 7881, "added": 34, "grew_tasks": 23, "extra_compute": 109958464.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 708, "kept": 64, "hidden": 48, "compute": 490119808.0, "memory": 4368, "added": 48, "grew_tasks": 34, "fails": 0}
+{"arm": "together", "family": "random", "n": 64, "seed": 709, "kept": 64, "hidden": 32, "compute": 887518240.0, "memory": 7455, "added": 35, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "random", "n": 64, "seed": 709, "kept": 64, "hidden": 33, "compute": 985845984.0, "memory": 3003, "added": 33, "grew_tasks": 24, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "random", "n": 64, "seed": 709, "kept": 64, "hidden": 34, "compute": 1049631296.0, "memory": 7242, "added": 33, "grew_tasks": 24, "extra_compute": 63785312.0}
+{"arm": "grow_stall", "family": "random", "n": 64, "seed": 709, "kept": 64, "hidden": 53, "compute": 516723136.0, "memory": 4823, "added": 53, "grew_tasks": 42, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 700, "kept": 64, "hidden": 22, "compute": 312650592.0, "memory": 4686, "added": 22, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 700, "kept": 64, "hidden": 22, "compute": 409539168.0, "memory": 2002, "added": 22, "grew_tasks": 16, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 700, "kept": 64, "hidden": 23, "compute": 458545440.0, "memory": 5112, "added": 22, "grew_tasks": 16, "extra_compute": 49006272.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 700, "kept": 64, "hidden": 29, "compute": 184897952.0, "memory": 2639, "added": 29, "grew_tasks": 21, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 701, "kept": 64, "hidden": 23, "compute": 465674176.0, "memory": 5538, "added": 26, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 701, "kept": 64, "hidden": 25, "compute": 505949024.0, "memory": 2275, "added": 25, "grew_tasks": 15, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 701, "kept": 64, "hidden": 26, "compute": 558792352.0, "memory": 5751, "added": 25, "grew_tasks": 15, "extra_compute": 52843328.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 701, "kept": 64, "hidden": 32, "compute": 199218432.0, "memory": 2912, "added": 32, "grew_tasks": 20, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 702, "kept": 64, "hidden": 21, "compute": 398745696.0, "memory": 4899, "added": 23, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 702, "kept": 64, "hidden": 21, "compute": 397381280.0, "memory": 2002, "added": 22, "grew_tasks": 15, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 702, "kept": 64, "hidden": 21, "compute": 423477920.0, "memory": 4686, "added": 22, "grew_tasks": 15, "extra_compute": 26096640.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 702, "kept": 64, "hidden": 26, "compute": 161630848.0, "memory": 2457, "added": 27, "grew_tasks": 20, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 703, "kept": 64, "hidden": 23, "compute": 479301344.0, "memory": 5751, "added": 27, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 703, "kept": 64, "hidden": 24, "compute": 390086432.0, "memory": 2184, "added": 24, "grew_tasks": 17, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 703, "kept": 64, "hidden": 25, "compute": 482062400.0, "memory": 5751, "added": 24, "grew_tasks": 17, "extra_compute": 91975968.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 703, "kept": 64, "hidden": 32, "compute": 237173024.0, "memory": 2912, "added": 32, "grew_tasks": 24, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 704, "kept": 64, "hidden": 25, "compute": 542595232.0, "memory": 5964, "added": 28, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 704, "kept": 64, "hidden": 26, "compute": 485115200.0, "memory": 2366, "added": 26, "grew_tasks": 17, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 704, "kept": 64, "hidden": 27, "compute": 548937792.0, "memory": 5964, "added": 26, "grew_tasks": 17, "extra_compute": 63822592.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 704, "kept": 64, "hidden": 34, "compute": 228180928.0, "memory": 3094, "added": 34, "grew_tasks": 23, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 705, "kept": 64, "hidden": 22, "compute": 411241312.0, "memory": 4899, "added": 23, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 705, "kept": 64, "hidden": 24, "compute": 460719072.0, "memory": 2184, "added": 24, "grew_tasks": 18, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 705, "kept": 64, "hidden": 24, "compute": 491314336.0, "memory": 5325, "added": 24, "grew_tasks": 18, "extra_compute": 30595264.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 705, "kept": 64, "hidden": 31, "compute": 209299904.0, "memory": 2821, "added": 31, "grew_tasks": 25, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 706, "kept": 64, "hidden": 20, "compute": 287367296.0, "memory": 4473, "added": 21, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 706, "kept": 64, "hidden": 19, "compute": 329087904.0, "memory": 1729, "added": 19, "grew_tasks": 14, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 706, "kept": 64, "hidden": 22, "compute": 402342016.0, "memory": 4899, "added": 19, "grew_tasks": 14, "extra_compute": 73254112.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 706, "kept": 64, "hidden": 22, "compute": 130063424.0, "memory": 2002, "added": 22, "grew_tasks": 16, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 707, "kept": 64, "hidden": 25, "compute": 501275520.0, "memory": 5751, "added": 27, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 707, "kept": 64, "hidden": 24, "compute": 486116672.0, "memory": 2184, "added": 24, "grew_tasks": 15, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 707, "kept": 64, "hidden": 24, "compute": 512397472.0, "memory": 5325, "added": 24, "grew_tasks": 15, "extra_compute": 26280800.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 707, "kept": 64, "hidden": 34, "compute": 215082496.0, "memory": 3094, "added": 34, "grew_tasks": 23, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 708, "kept": 64, "hidden": 22, "compute": 384566016.0, "memory": 4899, "added": 23, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 708, "kept": 64, "hidden": 23, "compute": 380039424.0, "memory": 2093, "added": 23, "grew_tasks": 16, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 708, "kept": 64, "hidden": 23, "compute": 413710880.0, "memory": 5112, "added": 23, "grew_tasks": 16, "extra_compute": 33671456.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 708, "kept": 64, "hidden": 31, "compute": 208042080.0, "memory": 2821, "added": 31, "grew_tasks": 19, "fails": 0}
+{"arm": "together", "family": "related", "n": 64, "seed": 709, "kept": 64, "hidden": 24, "compute": 474802272.0, "memory": 5751, "added": 27, "grew_tasks": 0}
+{"arm": "grow_fail", "family": "related", "n": 64, "seed": 709, "kept": 64, "hidden": 22, "compute": 437146272.0, "memory": 2002, "added": 22, "grew_tasks": 18, "fails": 0}
+{"arm": "grow_fail_reteach", "family": "related", "n": 64, "seed": 709, "kept": 64, "hidden": 23, "compute": 516077376.0, "memory": 5325, "added": 22, "grew_tasks": 18, "extra_compute": 78931104.0}
+{"arm": "grow_stall", "family": "related", "n": 64, "seed": 709, "kept": 64, "hidden": 34, "compute": 215929504.0, "memory": 3094, "added": 34, "grew_tasks": 23, "fails": 0}

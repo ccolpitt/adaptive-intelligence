@@ -219,23 +219,62 @@ be computed from the graph:
   copied as a unit;
 - unions, intersections and differences of the above.
 
+**What "feeds" means, exactly.** A neuron `u` **feeds** a neuron `v` when
+there is a path from `u` to `v` that follows connections in the direction
+the signal travels. The path may be one connection (`u` connects straight to
+`v`) or several (`u` connects to `a`, `a` to `b`, `b` to `v`). Connections
+of every kind count: ordinary ones, gates, and ones with a delay. Inputs
+count as well as hidden neurons.
+
+"Everything that feeds the output of a task" is therefore the set
+$\mathrm{anc}(v_{out})$: every input and hidden neuron from which a change
+could reach that task's output neuron. A neuron with no path to the output
+does not feed it, however close it sits.
+
+The rule "freeze everything that feeds the output of the task just learned"
+takes that set, adds the output neuron itself, and sets the plasticity to 0
+for every connection arriving at a neuron in the set and for those neurons'
+biases. Nothing the output depends on can then change, so its answers on the
+old task cannot change. New neurons and new connections elsewhere are still
+free to learn. (Rule file:
+`region-freeze-the-input-cone-of-the-learned-output`; `docs/formal-language.md`
+section 5.1.)
+
 The simple forms (predicate, cone, ball, channel) are for round four.
 Clusters and modules are filed until networks are large enough to need them.
 
 ## 9. What is not here yet
 
-- Cross-entropy inside the interpreter. It is the default loss by decision,
-  but the interpreter's own loss is still squared error; cross-entropy
-  exists only in an extension. Until that is closed, an experiment must say
-  which loss it used.
-- Per-node activation functions and delays in the core network. They work
-  in an extension (`growing_networks/work/language/extnet.py`) and a
-  proposal to move them into the core is on the board.
+Three things that were on this list are now in the shared network (version
+0.3, 2026-12-13): cross-entropy loss, an activation function chosen per
+neuron, and connections with a delay.
 
-- A multiplicative connection, where one node scales the signal on a
-  connection between two others. This is needed for steering and for
-  attention. It is being tested in round four before it is made an
-  operation. See [[Node vectors and steering]].
+**The gate (in use since network 0.3).** A gate is a second kind of
+connection. An ordinary connection adds to the weighted sum that its target
+neuron computes. A gate instead multiplies the target neuron's output.
+
+- For a neuron `v` with gates arriving from neurons `u`, the gate signal is
+  `s_v = sum over gates of h_uv * a_u`, where `h_uv` is the gate's weight and
+  `a_u` is the output of the neuron the gate comes from.
+- The multiplier is `m_v = psi(s_v)`. `psi` is tanh for a signed gate (from
+  -1 to +1), sigmoid for a gate from 0 to 1, or a hard form that is exactly
+  -1, 0 or +1.
+- The neuron's output is `a_v = m_v * phi_v(z_v)`, where `z_v` is its
+  weighted sum and `phi_v` its activation function.
+- The gate weight `h_uv` is one stored number and counts in memory.
+- The gradient has two parts: `dl/dz_v = d_a * m_v * phi'(z_v)` and
+  `dl/dh_uv = a_u * d_a * phi_v(z_v) * psi'(s_v)`, where `d_a` is the
+  gradient of the loss with respect to the neuron's output.
+- A neuron whose multiplier is exactly 0 is not computed and costs nothing.
+
+The full definition is in `docs/formal-language.md` section 5.9. See
+[[Node vectors and steering]] for why it is needed.
+
+Still missing:
+
+- Attention, where one node scales the signal on a connection between two
+  other nodes. The gate scales a whole neuron; attention needs the finer
+  form. See the section on attention in [[From skills to language]].
 - A formal definition of an episode, a state, an action and a reward, for
   tasks that are games. The stones game and the board games use their own
   code for now.

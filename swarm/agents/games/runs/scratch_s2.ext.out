@@ -1,0 +1,2 @@
+resumed at {'step': 0, 'games_in_step': 2400, 'total_games': {'small': 0, 'c4': 2400}, 'elapsed': 1575.2652206420898}
+{"name": "scratch_s2", "seed": 2, "game": "c4", "step": 0, "total_games": {"small": 0, "c4": 2600}, "elapsed_s": 1700.3, "cycle_seconds": 147.5, "c4": {"ladder": 0.31845238095238093, "per_rung": {"1": 0.393, "2": 0.339, "3": 0.446, "4": 0.232, "5": 0.232, "6": 0.268}, "fine": {"d1": 0.4125, "d2": 0.3075}}, "small": {"exact": 0.7564145424153782, "exact_decisive": 0.5709553952598263, "positions": 23930, "decisive": 13586}}

@@ -1,0 +1,36 @@
+{"seed": 7801, "kind": "patch-tasks taught", "steps": {"edge": 50, "direction": 50, "disc": 50, "tone": 50}, "acc": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7801, "kind": "digits", "size": 10, "arm": "scratch", "test_acc": 0.117, "per_style": [0.13916786226685796, 0.08669656203288491, 0.12460567823343849]}
+{"seed": 7801, "kind": "digits", "size": 10, "arm": "taught", "test_acc": 0.1615, "per_style": [0.1678622668579627, 0.13901345291479822, 0.17823343848580442]}
+{"seed": 7801, "kind": "digits", "size": 30, "arm": "scratch", "test_acc": 0.157, "per_style": [0.15208034433285508, 0.19880418535127056, 0.11829652996845426]}
+{"seed": 7801, "kind": "digits", "size": 30, "arm": "taught", "test_acc": 0.15, "per_style": [0.18077474892395984, 0.12257100149476831, 0.14511041009463724]}
+{"seed": 7801, "kind": "digits", "size": 100, "arm": "scratch", "test_acc": 0.1495, "per_style": [0.15064562410329985, 0.16143497757847533, 0.13564668769716087]}
+{"seed": 7801, "kind": "digits", "size": 100, "arm": "taught", "test_acc": 0.159, "per_style": [0.18938307030129126, 0.13602391629297458, 0.1498422712933754]}
+{"seed": 7801, "kind": "digits", "size": 300, "arm": "scratch", "test_acc": 0.12, "per_style": [0.15208034433285508, 0.09118086696562033, 0.11514195583596215]}
+{"seed": 7801, "kind": "digits", "size": 300, "arm": "taught", "test_acc": 0.101, "per_style": [0.10903873744619799, 0.08968609865470852, 0.10410094637223975]}
+{"seed": 7801, "kind": "digits", "size": 1000, "arm": "scratch", "test_acc": 0.126, "per_style": [0.13773314203730272, 0.12257100149476831, 0.1167192429022082]}
+{"seed": 7801, "kind": "digits", "size": 1000, "arm": "taught", "test_acc": 0.176, "per_style": [0.19655667144906744, 0.17937219730941703, 0.1498422712933754]}
+{"seed": 7801, "kind": "digits", "size": 3000, "arm": "scratch", "test_acc": 0.155, "per_style": [0.19655667144906744, 0.14798206278026907, 0.1167192429022082]}
+{"seed": 7801, "kind": "digits", "size": 3000, "arm": "taught", "test_acc": 0.174, "per_style": [0.2152080344332855, 0.16143497757847533, 0.14195583596214512]}
+{"seed": 7801, "kind": "symbol head", "acc_all_100_pairs": 1.0}
+{"seed": 7801, "kind": "pairs", "n_pairs": 0, "arm": "joined (reader + head that knows less-than)", "acc_equal": 0.3695, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 0, "arm": "reader + fresh head", "acc_equal": 0.3695, "acc_less": 0.318}
+{"seed": 7801, "kind": "pairs", "n_pairs": 10, "arm": "joined (reader + head that knows less-than)", "acc_equal": 0.3695, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 10, "arm": "reader + fresh head", "acc_equal": 0.3695, "acc_less": 0.318}
+{"seed": 7801, "kind": "pairs", "n_pairs": 10, "arm": "body from random, pair labels only", "acc_equal": 0.6305, "acc_less": 0.594}
+{"seed": 7801, "kind": "pairs", "n_pairs": 10, "arm": "body taught on patch tasks, pair labels only", "acc_equal": 0.6305, "acc_less": 0.667}
+{"seed": 7801, "kind": "pairs", "n_pairs": 30, "arm": "joined (reader + head that knows less-than)", "acc_equal": 0.3695, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 30, "arm": "reader + fresh head", "acc_equal": 0.3695, "acc_less": 0.318}
+{"seed": 7801, "kind": "pairs", "n_pairs": 30, "arm": "body from random, pair labels only", "acc_equal": 0.6305, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 30, "arm": "body taught on patch tasks, pair labels only", "acc_equal": 0.602, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 100, "arm": "joined (reader + head that knows less-than)", "acc_equal": 0.3695, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 100, "arm": "reader + fresh head", "acc_equal": 0.3695, "acc_less": 0.318}
+{"seed": 7801, "kind": "pairs", "n_pairs": 100, "arm": "body from random, pair labels only", "acc_equal": 0.6305, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 100, "arm": "body taught on patch tasks, pair labels only", "acc_equal": 0.588, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 300, "arm": "joined (reader + head that knows less-than)", "acc_equal": 0.3695, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 300, "arm": "reader + fresh head", "acc_equal": 0.3695, "acc_less": 0.318}
+{"seed": 7801, "kind": "pairs", "n_pairs": 300, "arm": "body from random, pair labels only", "acc_equal": 0.6305, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 300, "arm": "body taught on patch tasks, pair labels only", "acc_equal": 0.625, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 1000, "arm": "joined (reader + head that knows less-than)", "acc_equal": 0.3695, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 1000, "arm": "reader + fresh head", "acc_equal": 0.3695, "acc_less": 0.318}
+{"seed": 7801, "kind": "pairs", "n_pairs": 1000, "arm": "body from random, pair labels only", "acc_equal": 0.6305, "acc_less": 0.682}
+{"seed": 7801, "kind": "pairs", "n_pairs": 1000, "arm": "body taught on patch tasks, pair labels only", "acc_equal": 0.612, "acc_less": 0.682}

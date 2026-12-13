@@ -1,0 +1,5 @@
+{"seed": 7701, "size": 1000, "arm": "two-step (board reader on each frame)", "test_acc": 0.183}
+{"seed": 7701, "size": 30, "arm": "stack", "test_acc": 0.6850000023841858}
+{"seed": 7701, "size": 30, "arm": "diff", "test_acc": 0.6470000147819519}
+{"seed": 7701, "size": 30, "arm": "late", "test_acc": 0.7250000238418579}
+{"seed": 7701, "size": 30, "arm": "late-from-board", "test_acc": 0.8880000114440918}

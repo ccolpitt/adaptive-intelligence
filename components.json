@@ -91,10 +91,10 @@
       ]
     },
     "network": {
-      "version": "0.2",
+      "version": "0.3",
       "stream": "growing networks",
       "path": "growing_networks/core/network.py",
-      "what": "A small network of nodes and connections that can be changed only through ten basic operations: add or remove a node, add or remove a connection, strengthen or weaken a connection, raise or lower a bias, raise or lower plasticity. Gradient descent is written as a recipe over those operations.",
+      "what": "A small network of neurons and connections that can be changed only through a short list of basic operations: add or remove a neuron, add or remove a connection, strengthen or weaken a connection, raise or lower a bias, raise or lower plasticity, set a neuron's activation function. A connection is ordinary (it adds to the target's weighted sum) or a gate (it multiplies the target's output), and may carry a delay. Gradient descent is written as a recipe over those operations.",
       "works_with": [
         "representation",
         "evaluator",
@@ -103,7 +103,8 @@
       "protected": false,
       "history": [
         "0.1 (2026-12-12): signals flow one way only; no memory; plasticity per connection and per bias",
-        "0.2 (2026-12-12): 'activation function' is the name in all reports; the network accepts hidden_activation and output_activation as well as the older hidden_squash and output_squash. Behaviour unchanged, so results compare with 0.1"
+        "0.2 (2026-12-12): 'activation function' is the name in all reports; the network accepts hidden_activation and output_activation as well as the older hidden_squash and output_squash. Behaviour unchanged, so results compare with 0.1",
+        "0.3 (2026-12-13): an activation function per neuron; connections with a delay (loops only through a delay), trained through time; the gate, a second kind of connection that multiplies its target neuron's output; cross-entropy loss; counts of compute and memory; a faster whole-batch path. Built by the core agent. Old names and saved networks still work. Round-four results reproduce on it (c001, c002b, c003); the coordinator reran the gate result on other seeds and all 162 tests"
       ]
     },
     "task ladder": {
@@ -152,7 +153,7 @@
       ]
     },
     "teaching strategy": {
-      "version": "0.5",
+      "version": "0.6",
       "stream": "growing networks",
       "path": "growing_networks/work/language/gnlang.py, growing_networks/work/language/grammar.py, docs/formal-language.md",
       "what": "A set of rules that says which basic operations to apply to a network, and when, in order to master a task without losing earlier ones. The output of the growing-networks stream is a good teaching strategy. A strategy is plain data (JSON) run by one interpreter that uses only the ten basic operations and a fixed list of observations. Every run keeps a list of the operations applied, and replaying that list rebuilds the identical network. A generator draws random valid strategies for search.",
@@ -168,7 +169,8 @@
         "0.2 (2026-12-12): strategies are data run by an interpreter; trace and replay; random-strategy generator (grammar 0.3); built by the language agent, proposal accepted by the coordinator",
         "0.3 (2026-12-12): design document version 0.3; generator grammar 0.4 adds the careful-protection family; the interpreter can take its random numbers from a supplied table so a fast engine can be checked against it",
         "0.4 (2026-12-12): a strategy can keep a number per connection or node between steps (so a per-connection step size is writable); local rules, one small rule applied at every node or connection, with a checker that refuses a rule that reads anything global; work (connection uses, tests included) reported with every result",
-        "0.5 (2026-12-12): standard names (loss, accuracy, gradient, ablation effect, attribution, rule state); six optimisers written as strategies and matched to PyTorch to about fifteen digits; compute and memory counted; addresses and regions; per-node activation function and delays in an extension"
+        "0.5 (2026-12-12): standard names (loss, accuracy, gradient, ablation effect, attribution, rule state); six optimisers written as strategies and matched to PyTorch to about fifteen digits; compute and memory counted; addresses and regions; per-node activation function and delays in an extension",
+        "0.6 (2026-12-13): the interpreter runs on network 0.3: tasks that are streams over time, cross-entropy as a named loss, a set form for gates, a delay on a new neuron's connections; docs/formal-language.md sections 5.9 to 5.11. Built by the core agent"
       ]
     },
     "task schedule": {
@@ -437,7 +439,7 @@
       ]
     },
     "wiki": {
-      "version": "0.4",
+      "version": "0.5",
       "stream": "shared",
       "path": "wiki/ (open as an Obsidian vault), swarm/wiki_experiments.py",
       "what": "The explanation of the project for a human reader, in full sentences: a glossary of every term, the tasks, the representations, how a network is taught, the findings (positive and negative, with evidence and how sure we are), the ladder climb, the formal language, theory notes, Connect Four, and a generated list of every experiment. The coordinator updates it at the end of every round.",
@@ -452,7 +454,8 @@
         "0.1 (2026-12-12): first version, written after the person said the status page was not readable",
         "0.2 (2026-12-12): the person's vocabulary adopted: a skill is a family of tasks, a task is one member, a question is one set of inputs; 'activation function' replaces 'squashing function'",
         "0.3 (2026-12-12): formal definitions, node vectors and steering, channels and shared outputs; the Connect Four page rewritten with the network, the training method, what worked and what did not",
-        "0.4 (2026-12-12): round four findings (shared outputs, mastery on unseen tasks, open weights against freezing, the ladder taken apart, seeing); corrections to the definitions"
+        "0.4 (2026-12-12): round four findings (shared outputs, mastery on unseen tasks, open weights against freezing, the ladder taken apart, seeing); corrections to the definitions",
+        "0.5 (2026-12-13): new page From skills to language; Connect Four page rewritten for firing, games needed, what made the difference and how far to trust each negative result; the gate explained with a worked example; task ladder and solver ladder separated in the Glossary"
       ]
     },
     "picture reader": {
