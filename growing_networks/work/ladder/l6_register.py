@@ -36,6 +36,14 @@ REC = {
     seeds=list(range(200, 210)),
     command="taskset -c 4 .venv/bin/python growing_networks/work/ladder/l6_run.py 200,201,202,203,204,205,206,207,208,209 shared:all:all climb:all:all",
     notes="Seed 200 was run once as a code test before registering. The task is named by a free label (a learned gate row per task), not a structured instruction: the ladder's tasks have no shared parts to build one from."),
+ "l009-bracket-common-core": dict(
+    question="Of the hidden neurons the fourth bracket task (B4) depends on, how many does the third (B3) also depend on?",
+    hypothesis="The bracket tasks compute the same small arithmetic, so a core of neurons serves all of them: at least half of the neurons B4 depends on are also depended on by B3. Refuted if the median share is below one half.",
+    prediction={"all": [{"measure": "share_b4_also_b3", "arm": "climb_all", "is": ">=", "value": 0.5}]},
+    arms={"climb_all": "the climb with cross-entropy, every task reads all earlier neurons; a neuron is depended on when setting it to zero makes at least one question of the task wrong (one neuron at a time)"},
+    seeds=list(range(200, 205)),
+    command="taskset -c 4 .venv/bin/python growing_networks/work/ladder/l6_overlap.py",
+    notes="Single-neuron cuts understate dependence when neurons come in redundant pairs."),
 }
 i = sys.argv[1]
 r = REC[i]

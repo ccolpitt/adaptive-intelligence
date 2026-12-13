@@ -10,3 +10,23 @@
 {"seed": 7701, "size": 30, "arm": "stack", "test_acc": 1.0}
 {"seed": 7701, "size": 30, "arm": "diff", "test_acc": 1.0}
 {"seed": 7701, "size": 30, "arm": "late", "test_acc": 0.9850000143051147}
+{"seed": 7701, "size": 30, "arm": "late-from-board", "test_acc": 0.9990000128746033}
+{"seed": 7701, "size": 100, "arm": "stack", "test_acc": 1.0}
+{"seed": 7701, "size": 100, "arm": "diff", "test_acc": 1.0}
+{"seed": 7701, "size": 100, "arm": "late", "test_acc": 1.0}
+{"seed": 7701, "size": 100, "arm": "late-from-board", "test_acc": 1.0}
+{"seed": 7702, "size": 1000, "arm": "two-step (board reader on each frame)", "test_acc": 0.997}
+{"seed": 7702, "size": 3, "arm": "stack", "test_acc": 1.0}
+{"seed": 7702, "size": 3, "arm": "diff", "test_acc": 1.0}
+{"seed": 7702, "size": 3, "arm": "late", "test_acc": 0.9829999804496765}
+{"seed": 7702, "size": 3, "arm": "late-from-board", "test_acc": 0.9589999914169312}
+{"seed": 7702, "size": 10, "arm": "stack", "test_acc": 1.0}
+{"seed": 7702, "size": 10, "arm": "diff", "test_acc": 1.0}
+{"seed": 7702, "size": 10, "arm": "late", "test_acc": 0.9760000109672546}
+{"seed": 7702, "size": 10, "arm": "late-from-board", "test_acc": 0.984000027179718}
+{"seed": 7702, "size": 30, "arm": "stack", "test_acc": 1.0}
+{"seed": 7702, "size": 30, "arm": "diff", "test_acc": 1.0}
+{"seed": 7702, "size": 30, "arm": "late", "test_acc": 1.0}
+{"seed": 7702, "size": 30, "arm": "late-from-board", "test_acc": 1.0}
+{"seed": 7702, "size": 100, "arm": "stack", "test_acc": 1.0}
+{"seed": 7702, "size": 100, "arm": "diff", "test_acc": 1.0}

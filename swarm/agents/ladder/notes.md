@@ -12,3 +12,5 @@ Round five start: Sat Dec 12 23:18:45 UTC 2026
 - Registered: l006-ce-climb, l007-pilot-keep-best, l008-shared-outputs-ladder.
 - 00:10 grid on seeds 300-302 done (11 rules). No rule beats the 16-alone control on compute (best P ratio 1.43 for 8:8). Note: alone:flat under cross-entropy fails calc at the 6000-step cap in 2 of 3 runs, so I added alone arms with a 20000-step cap (alone:*:ce:20000) as the proper control.
 - Results file l6_results.json is written by ONE process at a time (chains are sequential). Do not start another runner while a chain runs.
+- 01:25 all four experiments reported (l006 supported, l007 refuted, l008 supported, l009 supported). Handoff handoff-round5.md written and posted. Nothing running.
+- 01:25 all four experiments reported (l006 supported, l007 refuted, l008 supported, l009 supported). Handoff handoff-round5.md written and posted. Nothing running.

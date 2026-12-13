@@ -817,3 +817,47 @@ negative result (the first was finding J2).
 0.2 against a run-to-run spread of 0.04 to 0.1; the coordinator's rerun
 agrees). Not reliable for ranking the three ways on 3-input logic. Tasks are
 tiny (16 questions).
+
+### J7. Negative for the one-network milestone on the task ladder. The best rule costs 1.6 times the compute of separate networks, and the reason is now clear.
+
+**What was done.** The agent `ladder` asked the milestone question directly:
+can one network be taught the 16 tasks of the task ladder for less compute
+than 16 separate networks, if each task touches only the neurons it needs?
+Everything used cross-entropy loss. Compute counts multiplications and
+additions only on neurons that lie on a path to the asked task's answer. Ten
+runs per rule.
+
+**Evidence.**
+
+| Rule | Compute against 16 separate networks, median (range) | Hidden neurons at the end | Memory against separate networks |
+|---|---|---|---|
+| Every task reads every earlier neuron (round four's rule) | 2.22 times (1.67 to 3.37) | 30 | 1.23 times |
+| Each task keeps only the 8 earlier neurons it relies on most | 1.61 times (1.16 to 2.06) | 36 | 1.13 times |
+| The same with shared outputs and a gate per task | 1.98 times | 42 | 1.13 times |
+| 16 separate networks | 1 | 57 in total | 1 |
+
+No run of any rule came in below the separate networks. The coordinator's
+rerun of the 8-neuron rule on three other seeds gave 1.91 times, with all 16
+tasks kept and 32 hidden neurons against 58.
+
+- **Cross-entropy alone cut the network by two thirds.** Round four's climb,
+  with squared-error loss, ended at 99 hidden neurons. This one ends at 30.
+- **Why there is no break-even.** The three large bracket tasks (B2, B3, B4)
+  are 99% of the compute in every arm, and each takes about 8,000 training
+  steps whether or not earlier neurons exist. Reuse saves neurons. It does
+  not save steps, and steps are what cost.
+- **Shared outputs work on the whole ladder**: one yes-or-no output and one
+  number output, with a gate per task, kept all 16 tasks on 10 of 10 runs.
+- **The bracket tasks share a core.** B4 relies on all 30 hidden neurons, B3
+  on 26, B2 on 17 and B1 on 8, each set inside the next.
+
+**What it means.** The milestone will not be reached by trimming
+connections. It needs reuse to cut the *number of training steps* on the
+expensive tasks. There is one sign that this is possible: in the `brackets`
+agent's setting (weights left open, the Adam optimiser, a fixed size), B3
+took 362 steps after B1 and B2 against 1,300 alone (finding J5). The climb
+here freezes old neurons and grows new ones, and saw no such saving. The
+next test is the milestone on B1 to B4 only, with weights left open.
+
+**How sure.** Firm that no rule here gets below 1. The order of the rules
+between 1.4 and 2.0 is not reliable.

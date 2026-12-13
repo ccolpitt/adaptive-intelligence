@@ -85,6 +85,16 @@ Six of the seven agents are still working. Three things are finished.
    structure of the instruction for itself; a person had to write it. And
    node vectors used as keys did no better than a plain gate. Finding J6.
 
+7. **The task ladder still costs more than separate networks: 1.6 times
+   at best** (agent `ladder`). Letting each task keep only the 8 earlier
+   neurons it relies on most brought compute from 2.22 to 1.61 times that of
+   16 separate networks; no run was below 1 (coordinator's rerun on other
+   seeds: 1.91). The cause is now known: the three large bracket tasks are
+   99% of the compute and take about 8,000 training steps each with or
+   without earlier neurons. Reuse saves neurons (30 against 57), not steps.
+   Cross-entropy alone cut the climb from 99 hidden neurons to 30.
+   Finding J7.
+
 **Decisions taken from the project owner's message of 13 Dec.**
 
 - Recurrent and delayed connections are added only for a task that cannot
