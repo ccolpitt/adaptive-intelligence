@@ -40,7 +40,7 @@ place.
 
 ---
 
-## 13 December 2026, 22:15 UTC: a rule you set, "no acts of god", and where we break it
+## 13 December 2026, 22:08 UTC: a rule you set, "no acts of god", and where we break it
 
 You wrote that the system must work by itself in an ordinary framework
 such as PyTorch: once the network and its rules exist, nothing from
