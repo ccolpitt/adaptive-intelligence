@@ -4,7 +4,7 @@
 
 Every experiment was written down before it ran, with a prediction that a program checks. **Supported** means the prediction held. **Refuted** means it did not, which very often means the agent's guess was wrong and the measured result is still useful. What each experiment showed is summarised in [[Findings]].
 
-**151 experiments:** 79 refuted, 70 supported, 2 no result.
+**183 experiments:** 102 refuted, 78 supported, 2 no result, 1 inconclusive.
 
 Connect Four experiments (`exp-…`) that are recorded in the older registry are listed by `python -m harness story`.
 
@@ -114,6 +114,15 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `l008-shared-outputs-ladder` | supported | Can the 16-task ladder be kept on ONE shared yes/no output node and ONE shared number output (14 nodes), each task named by a signed gate, and what does that do to hidden neurons and compute? | binary (3 nodes per number, +1/-1 digits) | 10 |
 | `l009-bracket-common-core` | supported | Of the hidden neurons the fourth bracket task (B4) depends on, how many does the third (B3) also depend on? | binary (3 nodes per number, +1/-1 digits) | 5 |
 
+## Agent `ladder16`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `l16-001-separate-bill-tuned` | supported | How cheap can 16 separate networks be made when size (2 to 128 hidden neurons), learning rate (0.01, 0.03, 0.1) and one or two hidden layers are all tuned per task? | ladder slots, binary numbers (31 inputs), one answer group … | 10 |
+| `l16-002-ladder-ratio` | supported | Can all 16 tasks of the task ladder be taught to one network for clearly less total compute than 16 separate networks, every task right on every question at the end? | ladder slots, binary numbers (31 inputs), one answer group … | 10 |
+| `l16-003-which-part-matters` | refuted | Which ingredient of the shared learner carries the saving: two layers, lazy lessons, easy-to-hard order, or the size? | ladder slots, binary numbers (31 inputs), one answer group … | 10 |
+| `l16-004-product-neurons` | refuted | Does replacing hidden neurons by product neurons (on both sides, each retuned) move the ladder ratio? | ladder slots, binary numbers (31 inputs), one answer group … | 10 |
+
 ## Agent `language`
 
 | Experiment | Verdict | Question | Representation | Runs |
@@ -141,6 +150,19 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `l020-optimisers-vs-torch` | supported | Can the language write gradient descent, momentum, RMSProp, Adam, AdamW and sign descent so that they give the same weights as PyTorch? | signed | 5 |
 | `l021-memory-with-a-delayed-connection` | refuted | Does one delayed connection give a network the memory needed to say whether the input is the same as the one before it? | +1/-1 inputs and targets; output read by its sign | 10 |
 | `l022-memory-with-a-delayed-connection` | supported | Does one delayed connection give a network the memory needed to say whether the input is the same as the one before it? | +1/-1 inputs and targets; output read by its sign | 10 |
+| `lg001-one-network-all-kinds` | refuted | For the five sentence kinds (less, add, sub, next, max) on digits 0 to 7, does one network that learns all of them cost less compute than five networks, one per kind, each with its own size and learning rate chosen on tuning seeds? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg001b-reliable-sizes` | refuted | For the five sentence kinds (less, add, sub, next, max) on digits 0 to 7, does one network that learns all of them cost less compute than five networks, one per kind, each with its own size and learning rate chosen on tuning seeds? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg002-does-one-kind-help-another` | refuted | Does teaching one kind of sentence first (weights left open) make another kind need fewer steps, and answer more of its held-back sentences, than learning it from nothing or after a shuffled-answer lesson? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg003-held-back-sentences` | refuted | Trained on two thirds of the sentences of each kind, how many of the held-back third does one network answer, beside the commonest answer, the nearest trained sentence, and (for add) a + b = b + a? Round six figure to beat from symbols alone: 0.15. | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg004-what-the-vectors-hold` | refuted | After training on all kinds, are the digit vectors in order of value (rank correlation between difference in value and distance between vectors), and are the operator symbols apart from the digits? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg005-a-new-symbol` | refuted | After training on digits 0 to 7, if the symbol 8 is shown only in a few 'less' and 'next' sentences, can the network do sums, differences and maxima with 8? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg006-held-back-sums-size-and-decay` | refuted | Is the near-chance accuracy on held-back sums (lg003, 0.04) just a matter of network size or lack of weight decay? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg007-all-kinds-small-with-decay` | refuted | With weight decay and few hidden neurons, can one network that learns all five kinds answer held-back sums, as add alone does with 2 hidden neurons (lg006: 0.48)? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg008-milestone-ratio-with-decay` | refuted | With weight decay allowed and sizes, rates and decay chosen on tuning seeds for every design, what is the compute of one network for the five sentence kinds against five separate networks, and against one network taught the kinds in turn? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg009-pairs-small-net-with-decay` | refuted | Does teaching one kind of sentence first (weights left open) make another kind need fewer steps, and answer more of its held-back sentences, than learning it from nothing or after a shuffled-answer lesson? | symbols at fixed positions, learned vector per symbol (see … | 6 |
+| `lg010-confirm-less-helps-add` | refuted | Does teaching one kind of sentence first (weights left open) make another kind need fewer steps, and answer more of its held-back sentences, than learning it from nothing or after a shuffled-answer lesson? | symbols at fixed positions, learned vector per symbol (see … | 20 |
+| `lg011-a-new-symbol-small-net-with-decay` | refuted | After training on digits 0 to 7, if the symbol 8 is shown only in a few 'less' and 'next' sentences, can the network do sums, differences and maxima with 8? | symbols at fixed positions, learned vector per symbol (see … | 10 |
+| `lg012-add-helps-sub` | supported | Does teaching add first make sub answer more of its held-back sentences than learning sub from nothing or after a shuffled-answer lesson on add? (One pair, chosen because it stood out in lg009 and lg010, where it was one of 20; this run uses 30 new seeds.) | symbols at fixed positions, learned vector per symbol (see … | 30 |
 
 ## Agent `milestone`
 
@@ -174,6 +196,26 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `p005-product-on-calculator` | refuted | Does a true product of two weighted sums pay on the calculator task and on B1 and B2 (fewer hidden neurons or fewer connections per question than adding only), where the signed gate did not? | the layouts of growing_networks/work/brackets/data.py (one-… | 10 |
 | `p006-held-back-pairings` | supported | On the pointer task with three item values, when for pointer j the value j mod 3 is never the answer in training, do the networks answer those held-back combinations, beside the two baselines (commonest answer, nearest trained question)? | items one-hot; pointer one-hot (flat nets) or 3-bit code (a… | 10 |
 | `p007-mixed-no-penalty` | supported | Control for p002: the L1 penalty on weights may favour product neurons for a reason unrelated to selection (a product of two small weights is a small price for a large output). With no penalty at all, which kind is left after training 8 adding + 8 product neu… | one-hot items and pointer | 10 |
+
+## Agent `products`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `pr001-two-layers-of-products` | refuted | Do product neurons in two layers learn the bracket tasks B2, B3 and B4 in a smaller network, with less compute per question, than two layers of adding neurons? | the layouts of growing_networks/work/brackets/data.py | 10 |
+| `pr002-growth-tests` | refuted | When a growth rule may add an adding or a product neuron on a stall, do two better tests (a longer trial before judging; fall in loss per unit of trial work) choose product neurons more often than the p003 test, and end with a smaller or cheaper network than … | one-hot items and pointer; brackets layouts | 10 |
+| `pr003-held-back-products` | refuted | On the calculator and B1, when operator-and-number pairings are held back, do product neurons answer them better than adding neurons and than the two baselines? | brackets layouts (one-hot) | 10 |
+| `pr004-found-softmax` | supported | Can a growth rule that may add an adding neuron, a product neuron or a softmax group assemble a network that answers held-back pointer pairings, and how much of that generalisation comes from reusing one circuit at every position? | one-hot items (16) and one-hot pointer (4) | 10 |
+| `pr005-parity-degree` | supported | Is the reason one layer of product neurons fails on three-term tasks that a product has degree two, so that a task needing a degree-three term needs a second layer? | n inputs of +1/-1; two answer nodes | 10 |
+
+## Agent `router`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `r001-separate-larger-tasks` | supported | On three skills of eight tasks each (product residues, sum residues, parity of 6 or 7 bits), on 8 input bits, how many hidden neurons does one separate network need per task, and what does it cost? | 8 input bits as +1/-1, answer sign, all 256 questions | 3 |
+| `r002-gates-that-close` | refuted | On one shared network (shared hidden weights, per-task hidden bias, per-task outgoing weights, a hard 0/1 gate per task and neuron) learning all 24 tasks of the round-seven set, how far can the gates be closed with every task still right, by a soft L1 cost th… | 8 input bits +-1; answer sign; 256 questions | 3 |
+| `r004-gate-from-instruction` | refuted | If each task's gate (and its bias and outgoing weights) is computed from a structured instruction by learned linear maps, do trained tasks keep few open gates, and does a task never trained on get a useful gate and answer? | 8 input bits +-1; instruction 14 numbers | 5 |
+| `r005-sequence-with-gates` | refuted | When the parity skill is taught after the residue skills with no lessons on old tasks, do closed gates leave more old tasks right than open gates, and does freezing the weights into old tasks' open neurons keep them all at no cost to the new skill? | 8 input bits +-1 | 3 |
+| `r003-milestone-ratio` | refuted | With both sides tuned on other seeds, does the shared network with closed gates do fewer multiplications per question, and in training, than 24 separate networks? | 8 input bits +-1 | 10 |
 
 ## Agent `search`
 
@@ -242,6 +284,16 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `t015-stones-state-and-action` | supported | Can a network learn, from the result of whole games only, the rule for the stones game (several moves, an early mistake cannot be repaired), and does the way the pile and the move are shown decide it? | onehot / magnitude / binary (pile); nodes / number (move) | 5 |
 | `t016-where-the-climb-stops` | refuted | Where does a climb with nothing frozen stop, is it room, the rule, forgetting or the way numbers are shown, and does freezing pass that rung? | onehot / magnitude / binary | 5 |
 | `t017-plain-full-climb` | refuted | Does the whole ladder climb without freezing, if rungs are revisited only when they slip? | onehot | 3 |
+
+## Agent `unrelated`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `ur001-relatedness-dial-four-tasks` | supported | At 4 tasks, is one network (weights open, lessons only on slipped tasks, tasks already right not trained) cheaper than four separate networks for each of: nested tasks, the same operation on different inputs, different operations on the same numbers, tasks of… | one-hot number slots (8 values) plus a one-hot task selecto… | 10 |
+| `ur002-more-tasks` | inconclusive | As tasks are added (2, 4, 8, 16) does the ratio fall (saving grows) or rise? | one-hot number slots (8 values) plus a one-hot task selecto… | 10 |
+| `ur003-mixed-curriculum` | refuted | After other skills came in between, is the second task of a skill cheaper to teach than the first? | as ur001 | 10 |
+| `ur004-cheap-predictor` | refuted | Can the loss on task B after 20 training steps on B, on the network so far against a fresh network of the same size, predict how much B costs in sequence against alone? | as ur001 | 10 |
+| `ur005-which-neurons` | supported | In a family that pays (nested) and one that does not (different operations), which hidden neurons does each task rely on, and how much do tasks overlap? | as ur001 | 10 |
 
 ## Agent `vectors`
 
