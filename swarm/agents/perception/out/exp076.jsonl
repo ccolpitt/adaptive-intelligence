@@ -1,0 +1,6 @@
+{"seed": 7601, "kind": "pretrain", "steps": {"edge": 50, "direction": 50, "disc": 50, "tone": 50}, "acc": {"edge": 1.0, "direction": 1.0, "disc": 0.9929999709129333, "tone": 1.0}, "secs": 13.299010038375854}
+{"seed": 7601, "kind": "board", "size": 3, "arm": "scratch", "test_cell": 0.8990952372550964, "test_board": 0.2549999952316284, "patch_acc_after": null}
+{"seed": 7601, "kind": "board", "size": 3, "arm": "taught-mixed", "test_cell": 0.9094047546386719, "test_board": 0.15600000321865082, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 0.9979798197746277}}
+{"seed": 7601, "kind": "board", "size": 3, "arm": "taught-open-plain", "test_cell": 0.9213095307350159, "test_board": 0.3100000023841858, "patch_acc_after": {"edge": 0.48899999260902405, "direction": 0.25342464447021484, "disc": 0.4950000047683716, "tone": 0.5020201802253723}}
+{"seed": 7601, "kind": "board", "size": 3, "arm": "taught-frozen", "test_cell": 0.8805000185966492, "test_board": 0.03999999910593033, "patch_acc_after": null}
+{"seed": 7601, "kind": "board", "size": 10, "arm": "scratch", "test_cell": 0.9399285912513733, "test_board": 0.4950000047683716, "patch_acc_after": null}

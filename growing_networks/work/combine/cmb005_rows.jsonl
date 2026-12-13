@@ -1,0 +1,1 @@
+{"family": "random", "seed": 900, "together_hidden": 13, "x1": {"kept": 32, "hidden": 13, "compute": 169448608.0, "memory": 1013, "fails": 0, "per_answer": 96.1875}, "x1.5": {"kept": 32, "hidden": 18, "compute": 115441024.0, "memory": 1308, "fails": 0, "per_answer": 121.9375}}
