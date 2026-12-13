@@ -21,8 +21,11 @@ round.
 
 **Teach N skills to one network with less work than teaching them to N
 separate networks, and keep every task right.** The project owner named this
-a huge milestone on 2026-12-13, and expects it to be reachable. It is not
-reached yet: one shared network holds all 16 tasks of the task ladder and
+a huge milestone on 2026-12-13, and expects it to be reachable. **It was
+reached for the first time later that day, on four tasks** (the bracket
+tasks B1 to B4): 0.71 to 0.85 times the compute of four separate networks,
+depending on how each side is tuned (finding K1 in [[Findings]]). On the
+whole task ladder it is not reached yet: one shared network holds all 16 tasks of the task ladder and
 needs fewer neurons than 16 separate networks (99 against about 300), but it
 still does 2.4 to 2.7 times the compute, because every question pays for
 every neuron. The plan for closing the gap is in section 4 of

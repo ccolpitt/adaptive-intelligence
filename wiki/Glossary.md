@@ -195,8 +195,10 @@ hidden neuron with such a path to that output neuron. Exact definition:
 
 **The one-network milestone.** Showing that teaching N skills to one network
 takes less work than teaching the same N skills to N separate networks, with
-every task still answered correctly. Not reached yet: the best figure so far
-is 2.4 to 2.7 times the compute of separate networks.
+every task still answered correctly. First reached on 2026-12-13 for the
+four bracket tasks (0.71 to 0.85 times the compute of separate networks,
+finding K1). Not yet reached on the whole task ladder, where the best figure
+is 1.6 times.
 
 **Fires, firing rate.** A neuron fires on a question when its output is not
 zero. Its firing rate is the share of questions on which it fires. A neuron

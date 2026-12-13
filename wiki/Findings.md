@@ -949,3 +949,113 @@ coordinator's rerun with a seed the agent did not use, on 300 pictures, gave
 98.6% of boards on the trained view and 95.8% with the board anywhere. The
 champion scores are one run each. The curriculum result is six runs per arm
 and agrees with round four.
+
+## K. Round six (in progress, 2026-12-13)
+
+### K1. Positive, and a first. The one-network milestone is reached on the four bracket tasks: one network learned them for less compute than four separate networks.
+
+**What was done.** The agent `milestone` taught the bracket tasks B1, B2, B3
+and B4 to one network, one after another, with weights left open. Each step
+trains the new task plus the two earlier tasks doing worst (mixed lessons);
+every task is tested every 10 steps. It compared the total compute with four
+separate networks, one per task. Compute counts every multiplication and
+addition: training, lessons on earlier tasks, tests, and failed attempts.
+Both sides use the same learner (two hidden layers of tanh neurons,
+cross-entropy, Adam), and each side's size was chosen the same way, as the
+size with the lowest compute.
+
+**Evidence.**
+
+| Comparison | Compute of one network over four separate networks |
+|---|---|
+| Agent, ten runs | 0.71 (range 0.59 to 0.90) |
+| Agent, ten other runs | 0.74 (0.66 to 0.95) |
+| Coordinator, ten runs on seeds the agent did not use | 0.73 (0.47 to 0.90) |
+| Coordinator, each side at its own best learning rate (see below) | 0.85; below 1 on 7 of 10 runs |
+| The same, with lessons only on tasks that have slipped | 0.78; below 1 on 8 of 10 runs |
+
+All four tasks were right on every question in every run. The one network
+has 44 hidden neurons and stores 2,168 weights against 8,739 for the four
+separate networks (0.25 times).
+
+**The coordinator's audit.** The agent used one learning rate, 0.03, for
+both sides. The coordinator tried others. The separate networks are cheaper
+at 0.1 (2.61 thousand million operations against 3.48 at 0.03); the one
+network is cheapest at 0.05 (2.23). With each side at its best, the ratio is
+0.85, not 0.71, and three runs in ten came in above 1. So the milestone
+holds, by a smaller margin than first reported. The sizes were chosen at a
+learning rate of 0.03 and were not re-chosen.
+
+**What makes it work, from the controls.**
+
+- **The order.** B4 first costs 1.42 times the separate networks. All four
+  taught together from the start costs 2.32 times. Easy to hard is what
+  pays.
+- **It is reuse, not a warm start.** After B1 to B3 with their real answers,
+  B4 took 263 steps. After B1 to B3 with shuffled answers it took 1,013,
+  slower than from nothing (500).
+- **Not size.** Four fresh networks of the shared size cost the same as the
+  separate networks.
+- **Enough room.** At 24 hidden neurons the one network cost 4.3 times the
+  separate bill.
+- **Lessons on earlier tasks are 42% of the bill.** Giving them only when a
+  test shows a task has slipped brought the ratio from 0.71 to 0.58 at the
+  agent's learning rate.
+
+**What it means.** For the first time, learning one thing after another on
+one network cost less than learning each alone, with nothing forgotten.
+Round five's answer was "no" because its learner froze old neurons and grew
+new ones, which saved neurons and not steps. Leaving weights open lets an
+earlier task shorten the training of a later one.
+
+**Limits.** Four tasks that are nested inside one another. One learner.
+Every neuron still fires on every question. Not yet tried on the whole
+16-task ladder, or on tasks that do not share structure.
+
+**How sure.** Fairly sure the ratio is below 1 for these four tasks: 30 of
+30 runs at the agent's learning rate, and a median below 1 with each side at
+its best. Not sure of its size.
+
+### K2. Positive. Shown as symbols, the number tasks reuse the neurons built from numbers, and the symbols' vectors take on the order of the numbers, but only where the task needs order.
+
+**What was done.** The agent `streams` ran the first test of the road to
+language. Tasks on the digits 0 to 7 (add, less, equal, one more) were shown
+not as numbers but as symbols: one input neuron per symbol at each position.
+Each digit symbol was also given a short learned vector of three numbers,
+shared across positions, which is what a language model calls an embedding.
+
+**Evidence.**
+
+| Question | Result |
+|---|---|
+| Do the digit vectors line up in order of value? (rank correlation between distance in value and distance between vectors) | "less" 0.97; "add" 0.81; "one more" 0.12; "equal" -0.05 |
+| The same on the coordinator's seeds | "less" 0.98; "add" 0.79; "one more" 0.06; "equal" 0.08 |
+| New hidden neurons needed for the four tasks as symbols, after learning them as numbers | 0, against 5.5 from nothing |
+| Training steps for the same | 755, against 1,085 from nothing and 1,290 after a warm start on shuffled answers |
+| Does the number 3 set the same hidden neurons going as the symbol 3? | Yes: similarity 0.64, against -0.09 with other digits. But a network taught both at once from nothing matches as well, so this comes from sharing one answer layer |
+| Sums never trained on, numbers as input | 0.91 right |
+| Sums never trained on, symbols as input | 0.08 to 0.15, which is chance |
+| Sums never trained on, symbols fitted onto a network already taught numbers | 0.47 (coordinator's seeds: 0.54), against 0.07 for the shuffled control |
+| A real stream, one symbol at a time, with delayed connections | learned on 10 of 10 runs, at 2.4 to 3 times the compute of fixed positions |
+
+![The learned vectors of the digit symbols](images/digit_vectors.png)
+
+**What it means.**
+
+- **A symbol's vector takes its meaning from the task.** Where the task
+  needs order (less, add), the vectors for 0 to 7 line up in order. Where
+  it needs only sameness (equal), they do not. Nobody designed that space.
+  This supports the design hypothesis in [[From skills to language]]: keep
+  one learned space and do not build a second one by hand.
+- **Symbols alone do not generalise; symbols grounded in numbers do.**
+  Trained from symbols only, the network cannot answer a sum it has not
+  seen. Fitted onto a network that already knows numbers, it answers about
+  half. Meaning learned through one channel carried into another.
+- **A stream costs more than fixed positions**, as expected, and needed
+  memory, so delayed connections were justified there.
+
+**How sure.** High for the ordering of the vectors (two agents' seed sets
+and the coordinator's). Good for the reuse of neurons. Medium for the
+held-back sums: the figure moved between 0.47 and 0.62 across seed sets, and
+it does not beat the simple rule "a + b is the same as b + a" (0.59 to
+0.64). Every network here is tiny.

@@ -42,6 +42,27 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
+## Round six findings so far (updated 03:20 UTC 13 Dec)
+
+Two of the seven agents have reported. Five are still working.
+
+1. **The one-network milestone is reached on the four bracket tasks**
+   (agent `milestone`). One network taught B1, B2, B3, B4 in turn, with
+   weights left open, used 0.71 times the compute of four separate
+   networks, with every task right on every question (coordinator's rerun
+   on other seeds: 0.73). The coordinator then gave each side its own best
+   learning rate: the ratio is 0.85, below 1 on 7 of 10 runs, and 0.78 with
+   lessons only on tasks that have slipped. So it holds, by a smaller
+   margin. Easy-to-hard order is what pays; it is reuse and not a warm
+   start. Finding K1.
+2. **Symbols take on the meaning of numbers** (agent `streams`). Shown as
+   symbols, the number tasks needed no new hidden neurons after being
+   learned as numbers. The learned vectors of the digit symbols line up in
+   order of value for tasks that need order (0.97 for "less", 0.81 for
+   "add") and not for "equal". Symbols alone cannot answer a sum never
+   seen; symbols fitted onto a network that knows numbers answer about
+   half. Finding K2.
+
 ## Round five findings
 
 All seven agents have reported. The coordinator repeated one headline of each on other seeds.

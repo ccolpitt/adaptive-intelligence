@@ -1,0 +1,35 @@
+{"seed": 9401, "part": "A", "rung": "light or dark", "n": 30, "acc": 0.94, "chance": 0.5165}
+{"seed": 9401, "part": "A", "rung": "light or dark", "n": 100, "acc": 0.9675, "chance": 0.5165}
+{"seed": 9401, "part": "A", "rung": "light or dark", "n": 300, "acc": 0.9865, "chance": 0.5165}
+{"seed": 9401, "part": "A", "rung": "light or dark", "n": 1000, "acc": 0.9915, "chance": 0.5165}
+{"seed": 9401, "part": "A", "rung": "high or low contrast", "n": 30, "acc": 0.6725, "chance": 0.5105}
+{"seed": 9401, "part": "A", "rung": "high or low contrast", "n": 100, "acc": 0.6505, "chance": 0.5105}
+{"seed": 9401, "part": "A", "rung": "high or low contrast", "n": 300, "acc": 0.726, "chance": 0.5105}
+{"seed": 9401, "part": "A", "rung": "high or low contrast", "n": 1000, "acc": 0.817, "chance": 0.5105}
+{"seed": 9401, "part": "A", "rung": "edge direction", "n": 30, "acc": 0.422, "chance": 0.2115}
+{"seed": 9401, "part": "A", "rung": "edge direction", "n": 100, "acc": 0.762, "chance": 0.2115}
+{"seed": 9401, "part": "A", "rung": "edge direction", "n": 300, "acc": 0.999, "chance": 0.2115}
+{"seed": 9401, "part": "A", "rung": "edge direction", "n": 1000, "acc": 1.0, "chance": 0.2115}
+{"seed": 9401, "part": "A", "rung": "shape", "n": 30, "acc": 0.622, "chance": 0.3355}
+{"seed": 9401, "part": "A", "rung": "shape", "n": 100, "acc": 0.9465, "chance": 0.3355}
+{"seed": 9401, "part": "A", "rung": "shape", "n": 300, "acc": 0.978, "chance": 0.3355}
+{"seed": 9401, "part": "A", "rung": "shape", "n": 1000, "acc": 0.99, "chance": 0.3355}
+{"seed": 9401, "part": "A", "rung": "colour", "n": 30, "acc": 0.8045, "chance": 0.2545}
+{"seed": 9401, "part": "A", "rung": "colour", "n": 100, "acc": 0.982, "chance": 0.2545}
+{"seed": 9401, "part": "A", "rung": "colour", "n": 300, "acc": 0.9895, "chance": 0.2545}
+{"seed": 9401, "part": "A", "rung": "colour", "n": 1000, "acc": 0.998, "chance": 0.2545}
+{"seed": 9401, "part": "A", "rung": "shape and colour", "n": 30, "acc": 0.2925, "chance": 0.0905}
+{"seed": 9401, "part": "A", "rung": "shape and colour", "n": 100, "acc": 0.818, "chance": 0.0905}
+{"seed": 9401, "part": "A", "rung": "shape and colour", "n": 300, "acc": 0.9465, "chance": 0.0905}
+{"seed": 9401, "part": "A", "rung": "shape and colour", "n": 1000, "acc": 0.9865, "chance": 0.0905}
+{"seed": 9401, "part": "B", "arm": "scratch", "kind": "counting", "n": 100, "exact": 0.4246666666666667, "within1": 0.8286666666666667, "trace": [[200, 0.3333333333333333], [400, 0.4246666666666667], [600, 0.4246666666666667]]}
+{"seed": 9401, "part": "B", "arm": "scratch", "kind": "counting", "n": 300, "exact": 0.612, "within1": 0.9613333333333334, "trace": [[200, 0.39], [400, 0.6], [600, 0.612]]}
+{"seed": 9401, "part": "B", "arm": "scratch", "kind": "counting", "n": 1000, "exact": 0.738, "within1": 0.9946666666666667, "trace": [[200, 0.4713333333333333], [400, 0.628], [600, 0.738]]}
+{"seed": 9401, "part": "B", "arm": "real rungs", "kind": "rungs taught", "rung_steps": [50, 300, 300, 300, 300, 300], "rung_acc": [0.9805, 0.7175, 0.483, 0.9635, 0.9915, 0.9835]}
+{"seed": 9401, "part": "B", "arm": "real rungs", "kind": "counting", "n": 100, "exact": 0.4746666666666667, "within1": 0.8833333333333333, "trace": [[200, 0.444], [400, 0.464], [600, 0.4746666666666667]]}
+{"seed": 9401, "part": "B", "arm": "real rungs", "kind": "counting", "n": 300, "exact": 0.6106666666666667, "within1": 0.97, "trace": [[200, 0.558], [400, 0.6086666666666667], [600, 0.6106666666666667]]}
+{"seed": 9401, "part": "B", "arm": "real rungs", "kind": "counting", "n": 1000, "exact": 0.7426666666666667, "within1": 0.9906666666666667, "trace": [[200, 0.5873333333333334], [400, 0.6913333333333334], [600, 0.7426666666666667]]}
+{"seed": 9401, "part": "B", "arm": "shuffled rungs", "kind": "rungs taught", "rung_steps": [50, 300, 300, 300, 300, 300], "rung_acc": [0.4835, 0.5105, 0.194, 0.3375, 0.225, 0.0705]}
+{"seed": 9401, "part": "B", "arm": "shuffled rungs", "kind": "counting", "n": 100, "exact": 0.4553333333333333, "within1": 0.8926666666666667, "trace": [[200, 0.408], [400, 0.44466666666666665], [600, 0.4553333333333333]]}
+{"seed": 9401, "part": "B", "arm": "shuffled rungs", "kind": "counting", "n": 300, "exact": 0.578, "within1": 0.9626666666666667, "trace": [[200, 0.4826666666666667], [400, 0.5713333333333334], [600, 0.578]]}
+{"seed": 9401, "part": "B", "arm": "shuffled rungs", "kind": "counting", "n": 1000, "exact": 0.686, "within1": 0.9866666666666667, "trace": [[200, 0.5586666666666666], [400, 0.6606666666666666], [600, 0.686]]}
