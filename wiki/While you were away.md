@@ -40,7 +40,7 @@ place.
 
 ---
 
-## 13 December 2026, 22:10 UTC: three core ideas named, and a proposed next round (not started)
+## 13 December 2026, 22:05 UTC: three core ideas named, and a proposed next round (not started)
 
 **You named three findings as core ideas to keep working on.**
 
