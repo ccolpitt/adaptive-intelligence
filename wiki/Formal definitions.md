@@ -66,6 +66,58 @@ is learned when every answered step of every stream is right.
 
 The network's answer to $x$ is $\hat{y}(x) = \mathrm{dec}(a_{V_{out}}(x))$.
 
+### When one task builds on another (added 13 December 2026)
+
+Write a task as a function from its questions to answers: $A(q)$ is the
+right answer of task $A$ to question $q$.
+
+**Builds on.** Task $B$ **builds on** task $A$ when there is a way of
+picking, from every question $q$ of $B$, a question $s(q)$ of $A$, and a
+function $g$, such that
+
+$$B(q) = g\big(A(s(q)),\ r(q)\big)$$
+
+where $r(q)$ is the part of $q$ that $A$ does not use, and $g$ is simpler
+than $B$ (it could be learned by a smaller network than $B$ needs from
+nothing). In words: to answer $B$ you can first answer $A$ on part of the
+question, and then finish the job with the rest.
+
+*Example.* Bracket task 1 is $A(a, o_1, b) = a\ o_1\ b$. Bracket task 2
+is $B(a, o_1, b, o_2, c) = (a\ o_1\ b)\ o_2\ c$. Take
+$s(q) = (a, o_1, b)$, $r(q) = (o_2, c)$ and $g(x, o_2, c) = x\ o_2\ c$.
+So bracket task 2 builds on bracket task 1.
+
+**Nested.** A list of tasks is **nested** when each task builds on the
+one before it in the list.
+
+**Weaker kinds of relatedness**, in falling order:
+
+| Kind | Meaning | Example |
+|---|---|---|
+| Builds on | As defined above | Bracket task 2 and bracket task 1 |
+| Shares a part | Neither builds on the other, but both can be written using the same intermediate function | "equal" and "less" both need the difference of the two numbers |
+| Shares inputs only | The same inputs, different things done with them | Add and multiply on the same two numbers |
+| Unrelated | Different inputs and different things done | A logic task and a number task |
+
+**A test that can be measured.** The definition above is about how the
+tasks are written. The matching test on a network: teach $A$, then $B$,
+and count the steps $B$ needs. Repeat with $A$ taught on shuffled answers,
+so that the network trained equally long and learned nothing true. $B$
+has been helped by $A$ when it needs clearly fewer steps after the true
+$A$ than after the shuffled one. Findings K1 and N4 use this test.
+
+**Three ratios.** For a set of tasks put on one shared network and
+compared with one separate network per task:
+
+- **learning compute ratio** $= C_{\text{train}}(\text{shared}) / \sum_T C_{\text{train}}(\text{separate}_T)$;
+- **answering compute ratio**, for a task $T$, $= C_{\text{answer}}(\text{shared}, T) / C_{\text{answer}}(\text{separate}_T)$, per question;
+- **memory ratio** $= M(\text{shared}) / \sum_T M(\text{separate}_T)$.
+
+If a network is trained once and then asked $n$ questions, its whole cost
+is the training compute plus $n$ times the answering compute. A learning
+compute ratio above 1 is repaid when the answering compute ratio is below
+1 and $n$ is large enough.
+
 ## 3. What can be measured (the observations)
 
 These are the only quantities a rule may read. All are standard.

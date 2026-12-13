@@ -111,7 +111,11 @@ so the meanings can be checked in one place.
 | Memory | The number of stored numbers needed to keep the network |
 | Work | Compute and memory together, weighted 60 to 40. A part of the network that is not active costs nothing |
 | Separate networks | One small network per task. This is what a shared network is compared with |
-| The ratio | The compute of one shared network divided by the compute of separate networks for the same tasks. Below 1 means the shared network was cheaper |
+| Learning compute ratio (in the findings often just "the ratio") | The compute spent teaching all the tasks to one shared network, divided by the compute spent teaching the same tasks to separate networks, one per task. Below 1 means the shared network was cheaper to teach. It is a ratio of two costs and has nothing to do with a game score |
+| Answering compute ratio | The compute one shared network spends to answer one question after training, divided by the compute the separate network for that task spends on the same question. Below 1 means the shared network is cheaper to use |
+| Memory ratio | The numbers the shared network stores, divided by the numbers all the separate networks store together |
+| Score (Connect Four) | The share of points a game-playing network wins against programs that play perfectly a fixed number of moves ahead. It runs from 0 to 1. It is a measure of playing strength, not a ratio of costs |
+| Builds on | Task B builds on task A when answering a question of B requires working out the answer to a question of A on the way. Bracket task 2, (a op b) op c, builds on bracket task 1, a op b |
 | The one-network milestone | Getting that ratio below 1 with every task still learned |
 | Weights left open | While a new task is learned, any weight may change, including those that old tasks depend on |
 | Lessons | Practice on old tasks while a new task is being learned. Older files say "mixed lessons" |
@@ -121,7 +125,7 @@ so the meanings can be checked in one place.
 | Gate | A switch on a neuron: its output is multiplied by a number set by something else, such as which task is being asked. A hard gate is exactly 0 or 1 (or -1) |
 | Product neuron | A neuron that multiplies two sums of its inputs, where an ordinary neuron only adds |
 | Softmax group | A group of neurons whose outputs are made to add up to one, so that they act as shares of attention |
-| Nested tasks | Tasks where each one contains the one before it |
+| Nested tasks | A list of tasks in which each task builds on the task before it in the list |
 | Task ladder | Sixteen tasks, easiest first: copy, not, and, or, same, different, a three-term expression, equal, less, one more, add, a calculator task, and four bracket tasks |
 | Bracket tasks | Four tasks of working out small sums with brackets, such as (2 - 1) x 2. Bracket task 1 has two numbers; 2 and 3 have three; 4 has four. They are nested |
 

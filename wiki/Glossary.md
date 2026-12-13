@@ -201,6 +201,25 @@ findings K1, L4, M4). Not reached against separate networks grown from
 small with a warm-up, which are cheaper (2.0 to 2.55 times; finding N4),
 nor for tasks that are not nested (finding L6).
 
+**Learning compute ratio.** The compute spent teaching a set of tasks to one
+shared network, divided by the compute spent teaching the same tasks to
+separate networks, one per task. Below 1 means the shared network was
+cheaper to teach. Older pages call this "the ratio" or "the one-network
+ratio". It is not a game score.
+
+**Answering compute ratio.** The compute one shared network spends to
+answer one question after training, divided by the compute the separate
+network for that task spends on the same question. Today it is above 1:
+1.2 to 1.9 for a bracket question and 7 to 9 for a question of a small
+task (finding M4), because every question runs the whole shared network.
+
+**Memory ratio.** The numbers the shared network stores, divided by the
+numbers all the separate networks store together. Today it is 0.25 to 0.4.
+
+**Builds on.** Task B builds on task A when answering a question of B
+requires working out the answer to a question of A on the way. The exact
+definition is in [[Formal definitions]], section 2.
+
 **Hard gate.** A gate whose multiplier can only be exactly 0 or 1 (or -1,
 0, +1). A closed hard gate switches its neuron or input off completely, and
 nothing has to be computed for it. Soft gates, which can take any value in
