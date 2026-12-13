@@ -762,3 +762,58 @@ exists". The untried form is a true product of two inputs.
 **How sure.** Fair. The direction held on every task and on the
 coordinator's seeds. Differences of one size step are within the grid's
 coarseness, and one learning rate was used. B4 was not run.
+
+### J6. Positive, with two negatives inside. Mastery of a skill from instructions reaches 0.99 on tasks never trained, but only when the instruction is written for the network; it cannot yet learn that writing itself, and node vectors used as keys do not help.
+
+**What was done.** The agent `instructions` measured mastery: accuracy on
+whole tasks the network was never trained on, answered from the instruction
+alone. It compared three ways of giving the instruction. *Direct gate*: each
+hidden neuron has learned weights that read the instruction and set its
+gate. *Key gate*: a task vector is computed from the instruction and matched
+against a learned vector at each neuron (the node vector used as a key).
+*Inputs*: the instruction is given as extra input neurons. Ten runs each,
+nine registered experiments (`i002` to `i010`).
+
+**Evidence.** Means over 10 runs. "Whole right" is the share of held-back
+tasks answered correctly on every question.
+
+| Skill (tasks trained / held back) | Direct gate | Key gate | Inputs |
+|---|---|---|---|
+| 4-input logic (114 / 30): accuracy | 0.99 | 0.93 | 0.995 |
+| the same: whole right | 81% | 40% | 95% |
+| the same, coordinator's rerun on five other seeds: accuracy | 0.977 | 0.932 | 0.989 |
+| 4-input logic (50 / 30) | 0.745 | 0.681 | 0.842 |
+| 4-input logic (10 / 30) | 0.48 | 0.48 | 0.51 |
+| Number relations (30 / 10), offset written as six on-or-off neurons | 0.58 | 0.63 | 0.75 |
+| Number relations (30 / 10), offset written as one signed number | 0.72 | 0.72 | 0.94 |
+| Logic and number on one network with one output: logic | 0.90 | 0.80 | 0.92 |
+| the same: number | 0.74 | 0.71 | 0.94 |
+
+- **Mastery can be pushed close to full.** It rises with the share of the
+  skill that is trained: 0.48, 0.57, 0.75, 0.89, 0.99 for 10, 25, 50, 80 and
+  114 of 144 tasks trained. Below a quarter trained it is at chance.
+- **How the instruction is written is a large lever.** Writing the number
+  offset as one signed number lifted mastery from 0.75 to 0.94.
+- **Node vectors used as keys do not beat the direct gate**, and cost 1.4 to
+  1.7 times the stored numbers.
+- **Learning the structure failed again.** A free vector per task, fitted
+  from 8 of a new task's 16 questions, gave 0.71 on the other 8, no better
+  than a fresh small network (0.68). The hand-written instruction gives 0.96
+  with no questions at all.
+- **Two skills share one network and one output** at 0.92 and 0.94, but only
+  with the instruction as inputs. Gates cost about half the compute and lose
+  about 0.2 on the number skill.
+- **Nearly every neuron fires.** In the coordinator's rerun, 97 to 100% of
+  hidden neurons fired for a task. Nothing here makes firing sparse.
+
+**What it means.** A skill can be mastered from instructions, which is the
+first clear case of "mastery approaching 100%" on held-back tasks. The
+weakness is that a person wrote the instruction. This is the third round in
+which the network failed to find that structure for itself, and it is now
+the main open problem on this line. The node-vector hypothesis has a second
+negative result (the first was finding J2).
+
+**How sure.** Fairly sure for 4-input logic and numbers (gaps of 0.05 to
+0.2 against a run-to-run spread of 0.04 to 0.1; the coordinator's rerun
+agrees). Not reliable for ranking the three ways on 3-input logic. Tasks are
+tiny (16 questions).

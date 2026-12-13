@@ -1,0 +1,12 @@
+{"seed": 7701, "size": 1000, "arm": "two-step (board reader on each frame)", "test_acc": 0.991}
+{"seed": 7701, "size": 3, "arm": "stack", "test_acc": 0.824999988079071}
+{"seed": 7701, "size": 3, "arm": "diff", "test_acc": 0.824999988079071}
+{"seed": 7701, "size": 3, "arm": "late", "test_acc": 0.777999997138977}
+{"seed": 7701, "size": 3, "arm": "late-from-board", "test_acc": 0.6949999928474426}
+{"seed": 7701, "size": 10, "arm": "stack", "test_acc": 1.0}
+{"seed": 7701, "size": 10, "arm": "diff", "test_acc": 1.0}
+{"seed": 7701, "size": 10, "arm": "late", "test_acc": 0.9670000076293945}
+{"seed": 7701, "size": 10, "arm": "late-from-board", "test_acc": 0.9660000205039978}
+{"seed": 7701, "size": 30, "arm": "stack", "test_acc": 1.0}
+{"seed": 7701, "size": 30, "arm": "diff", "test_acc": 1.0}
+{"seed": 7701, "size": 30, "arm": "late", "test_acc": 0.9850000143051147}

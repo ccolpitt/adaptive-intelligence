@@ -77,6 +77,14 @@ Six of the seven agents are still working. Three things are finished.
    gave the same sizes for B1 and B2. Left free to choose, the network did
    not pick the operators as gates. Finding J5.
 
+6. **A skill can be mastered from instructions: 0.99 on tasks never
+   trained** (agent `instructions`). With 114 of 144 four-input logic tasks
+   trained, the 30 held-back tasks are answered at 0.99, and 81 to 95% of
+   them are right on every question (coordinator's rerun on other seeds:
+   0.977 to 0.989). Two things failed. The network could not learn the
+   structure of the instruction for itself; a person had to write it. And
+   node vectors used as keys did no better than a plain gate. Finding J6.
+
 **Decisions taken from the project owner's message of 13 Dec.**
 
 - Recurrent and delayed connections are added only for a task that cannot
