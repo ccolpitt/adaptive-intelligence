@@ -117,6 +117,12 @@ credits. Round six started at about 02:00 UTC; its rules are in
 `swarm/ROUND6.md`. The long Connect Four run `head` was paused at 54,000
 games to free three cores; it had been flat since about 32,000 games.
 
+**Round six agents** (started 01:57 UTC 13 Dec, due about 04:30 UTC):
+`milestone` 58059c9b84f3dd44 (core 0), `sparse` 46981d8e6a561820 (1),
+`streams` 6b3d6f4124962536 (2), `chooser` 539d4f4242fcde43 (3), `pointer`
+47b09048e48cb371 (4), `games` a395b37c384a601d (5, 6, 7, 13, 14, 15),
+`perception` 2bd70c7483286a88 (11, 12).
+
 **Decisions taken from the project owner's message of 13 Dec.**
 
 - Recurrent and delayed connections are added only for a task that cannot

@@ -945,5 +945,7 @@ bright or dim) each reached 99% in 50 to 100 steps.
 - **Noise and lighting are the open weakness**, and were never trained on.
 
 **How sure.** Good for the reader on the trained view (three runs). The
+coordinator's rerun with a seed the agent did not use, on 300 pictures, gave
+98.6% of boards on the trained view and 95.8% with the board anywhere. The
 champion scores are one run each. The curriculum result is six runs per arm
 and agrees with round four.
