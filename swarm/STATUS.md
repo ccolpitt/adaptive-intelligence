@@ -81,6 +81,14 @@ restart and have been started again.
    per question is still 1.1 to 1.8 times separate networks, and regions
    did not follow skills. Finding K4.
 
+5. **A neuron that multiplies two sums halves the network** (agent
+   `pointer`). On the pointer task with 8 items it needs 4 hidden neurons
+   against 8 for adding only; on the calculator 4 against 8; on B1 3 against
+   6 (coordinator's reruns on other seeds agree). A network given both kinds
+   keeps only the multiplying ones, on 60 of 60 runs. A hand-built softmax
+   group answered held-back pairings at 1.00. It failed on B2, and a growth
+   rule chose it only a third of the time. Finding K5.
+
 **The machine restarted at 03:27 UTC on 13 December** (it does so every
 Sunday at that time). Four agents were cut off about 90 minutes in:
 `sparse`, `pointer`, `games`, `perception`. Their files survived. They were

@@ -1189,3 +1189,67 @@ the last row on the three-skill set, with all 32 tasks kept.
 **How sure.** High for the firing shares and for watching. Fair for the
 cost ratios, which are on tiny six-input tasks where separate networks are
 at their cheapest. Weak for anything about skills: the gap is 0.02 to 0.07.
+
+### K5. Positive. A neuron that multiplies two sums halves the network on selection, the calculator task and B1, and a network given both kinds keeps only the multiplying ones.
+
+**What was done.** In round five a gate on a whole neuron did not pay
+(finding J5). The agent `pointer` tried the form left untested: a **product
+neuron**, whose output is the product of two weighted sums of its inputs.
+It built the pointer task, the smallest task that is purely selection: the
+input is k items and a pointer naming one, and the answer is the item
+named. It compared four kinds of network by the smallest number of hidden
+neurons at which at least 8 of 10 runs learn every question. Part of the
+work was done before the machine restart and part after; the handoff says
+which.
+
+**Evidence.**
+
+| Pointer task with k items | Adding only | Gate | Product neurons | Softmax group |
+|---|---|---|---|---|
+| k = 2 | 2 | 2 | 1 | 1 |
+| k = 4 | 5 | 4 | 2 | 2 |
+| k = 8 | 8 | 8 | 4 | 3 |
+
+| Task | Adding only | Product neurons | Training work, product against adding |
+|---|---|---|---|
+| Calculator | 8 neurons | 4 | 0.59 times |
+| B1 | 6 | 3 | 0.29 times |
+| B2 | 20 | not learned up to 48 | |
+
+The coordinator's reruns on seeds the agents did not use agree. Pointer
+task with 8 items: 4 product neurons learned on 10 of 10 runs, 4 adding
+neurons on 0 of 10. Calculator: 4 product neurons 10 of 10, 3 product
+neurons 0 of 10, 8 adding neurons 10 of 10, 4 adding neurons 0 of 10, with
+training work 0.37 times. B1: 3 product neurons 10 of 10.
+
+- **The network chooses multiplication.** Starting with 8 adding and 8
+  product neurons and removing every one not needed, no adding neuron was
+  kept, on 60 of 60 runs.
+- **A growth rule does not, yet.** A rule that tries both kinds when
+  learning stalls picked a product neuron only a third of the time, and
+  ended with a larger, costlier network than always adding product neurons
+  (six runs).
+- **Shares that add up to one generalise.** A softmax group, which is an
+  activation function over a group of neurons whose outputs add up to one,
+  answered held-back pairings of pointer and item at 1.00 on 10 of 10 runs.
+  Adding, gate and product networks scored about 0.00, below the floor of
+  0.25. But the softmax circuit was built by hand, with one small circuit
+  reused at every position, so this is not attention arising by itself.
+- **Limits of the product neuron.** It failed on B2, which has three
+  terms; one layer of products can only combine two things. It also learned
+  nothing when the pointer was given as a binary code and not as one input
+  per item.
+
+**What it means.** The right multiplying building block is a product of two
+sums, not a gate on a whole neuron. With it, the calculator needs half the
+neurons and about half the training work. To the project owner's question,
+whether this road supports attention: the parts are now identified. A
+product gives the score, a softmax group gives the shares, and reusing one
+circuit at every position gives generalisation. The first exists, the
+second was built and tested here, and the third (a reusable module) is
+still missing from the formal language. Growth does not yet find these by
+itself.
+
+**How sure.** High for the sizes on the pointer task, the calculator and
+B1 (two agents' seeds and the coordinator's). Weaker for B2 and for the
+growth rule.

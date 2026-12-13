@@ -1,0 +1,24 @@
+{"seed": 9402, "part": "A", "rung": "light or dark", "n": 30, "acc": 0.9405, "chance": 0.508}
+{"seed": 9402, "part": "A", "rung": "light or dark", "n": 100, "acc": 0.973, "chance": 0.508}
+{"seed": 9402, "part": "A", "rung": "light or dark", "n": 300, "acc": 0.99, "chance": 0.508}
+{"seed": 9402, "part": "A", "rung": "light or dark", "n": 1000, "acc": 0.9925, "chance": 0.508}
+{"seed": 9402, "part": "A", "rung": "high or low contrast", "n": 30, "acc": 0.628, "chance": 0.5095}
+{"seed": 9402, "part": "A", "rung": "high or low contrast", "n": 100, "acc": 0.674, "chance": 0.5095}
+{"seed": 9402, "part": "A", "rung": "high or low contrast", "n": 300, "acc": 0.7185, "chance": 0.5095}
+{"seed": 9402, "part": "A", "rung": "high or low contrast", "n": 1000, "acc": 0.8215, "chance": 0.5095}
+{"seed": 9402, "part": "A", "rung": "edge direction", "n": 30, "acc": 0.464, "chance": 0.21}
+{"seed": 9402, "part": "A", "rung": "edge direction", "n": 100, "acc": 0.861, "chance": 0.21}
+{"seed": 9402, "part": "A", "rung": "edge direction", "n": 300, "acc": 0.999, "chance": 0.21}
+{"seed": 9402, "part": "A", "rung": "edge direction", "n": 1000, "acc": 1.0, "chance": 0.21}
+{"seed": 9402, "part": "A", "rung": "shape", "n": 30, "acc": 0.723, "chance": 0.3435}
+{"seed": 9402, "part": "A", "rung": "shape", "n": 100, "acc": 0.9025, "chance": 0.3435}
+{"seed": 9402, "part": "A", "rung": "shape", "n": 300, "acc": 0.977, "chance": 0.3435}
+{"seed": 9402, "part": "A", "rung": "shape", "n": 1000, "acc": 0.9925, "chance": 0.3435}
+{"seed": 9402, "part": "A", "rung": "colour", "n": 30, "acc": 0.7205, "chance": 0.2595}
+{"seed": 9402, "part": "A", "rung": "colour", "n": 100, "acc": 0.966, "chance": 0.2595}
+{"seed": 9402, "part": "A", "rung": "colour", "n": 300, "acc": 0.9885, "chance": 0.2595}
+{"seed": 9402, "part": "A", "rung": "colour", "n": 1000, "acc": 0.9975, "chance": 0.2595}
+{"seed": 9402, "part": "A", "rung": "shape and colour", "n": 30, "acc": 0.2775, "chance": 0.093}
+{"seed": 9402, "part": "A", "rung": "shape and colour", "n": 100, "acc": 0.768, "chance": 0.093}
+{"seed": 9402, "part": "A", "rung": "shape and colour", "n": 300, "acc": 0.957, "chance": 0.093}
+{"seed": 9402, "part": "A", "rung": "shape and colour", "n": 1000, "acc": 0.9825, "chance": 0.093}
