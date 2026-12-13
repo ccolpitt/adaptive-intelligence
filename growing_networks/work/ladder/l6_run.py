@@ -4,6 +4,7 @@ Arms:  climb:<head>:<hid>[:<loss>]   one network, 16 tasks in order, binary numb
                                      deep = a task's later new nodes may read its own earlier new nodes)
        climbn:<head>:<hid>           as climb, but a new node may read only the kept earlier nodes, not the task's own earlier new nodes
        alone:<flat|deep>:ce:<cap>    as alone, with every task allowed <cap> steps (the default caps are 6000 for small tasks, 40000 for big)
+       climbc / climbnc              as climb / climbn, with small tasks allowed 20000 steps (cap 6000 otherwise; a run that never reaches the cap is identical in both)
        shared:<head>:<hid>           the climb on one shared yes/no output and one shared number output (l6shared.py)
 Usage: taskset -c 4 .venv/bin/python growing_networks/work/ladder/l6_run.py <seeds comma list> <arm> [<arm> ...]"""
 import json, sys, time
@@ -23,10 +24,11 @@ def run_job(arm, seed):
     if p[0] == "shared":
         import l6shared
         _, rows = l6shared.climb("binary", seed, head_policy=pol(p[1]), hid_policy=pol(p[2]))
-    elif p[0] in ("climb", "climbn"):
+    elif p[0] in ("climb", "climbn", "climbc", "climbnc"):
         loss = p[3] if len(p) > 3 else "ce"
         _, rows = l6core.climb("binary", seed, loss=loss, head_policy=pol(p[1]), hid_policy=pol(p[2]),
-                                own_src=(p[0] == "climb"))
+                                own_src=(p[0] in ("climb", "climbc")),
+                                max_steps=(20000 if p[0].endswith("c") else None))
     else:
         loss = p[2] if len(p) > 2 else "ce"
         cap = int(p[3]) if len(p) > 3 else None

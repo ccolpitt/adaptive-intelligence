@@ -8,6 +8,9 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 R = json.loads((HERE / "l6_results.json").read_text())
+for _k in list(R):                      # a run redone with the larger step cap replaces the same run under the small cap
+    if _k.startswith("climbc:") or _k.startswith("climbnc:"):
+        R[_k.replace("climbc:", "climb:", 1).replace("climbnc:", "climbn:", 1)] = R[_k]
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 seeds = [int(s) for s in args[0].split(",")]
 arms = args[1:]

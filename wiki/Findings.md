@@ -680,3 +680,38 @@ so the work measure cannot reward a task for using only part of the network.
 
 **How sure.** High for the firing counts. The pruning figures are without
 retraining and measure whether the move changes, not playing strength.
+
+### J4. Mixed. One shared answer neuron, taught one task after another, keeps every task, but it costs far more compute than separate networks.
+
+**What was done.** The agent `combine` put the round-four pieces into one
+learner: one answer neuron shared by every task, a gate from -1 to +1 set by
+the task, weights left open, and mixed lessons (the new task plus the two
+weakest old ones). The size was fixed at what teaching all tasks together
+needs. Tasks were truth tables on five true-or-false inputs, either random
+or "related" (each built from earlier ones by one logic step). Ten runs per
+setting, five registered experiments (`cmb001` to `cmb005`).
+
+**Evidence.**
+
+| Question | Result |
+|---|---|
+| Does it keep every task? | Yes: all tasks on 10 of 10 runs at 16 and 32 tasks, random and related. Coordinator's rerun on five other seeds: all 32 kept on 5 of 5 |
+| Without mixed lessons | 1 task of 32 kept (median). Coordinator's rerun: 1 of 32 on 5 of 5 |
+| With freezing instead of mixed lessons | 20 of 32 kept (random), 23.5 (related) |
+| Memory at 32 tasks, against 32 separate networks | 954 stored numbers against 2,477 (random); 600 against 1,385 (related) |
+| Training compute at 32 tasks, against separate networks | about 40 times (random), 27 times (related) |
+| The same with 1.5 times the minimum size | about 10 times (random), 17 times (related), and all 32 kept on 20 of 20 runs |
+| Compute to answer one question later | 91 operations against 23 (random); 47 against 12 (related) |
+| Growing only after 300 steps of failed lessons | all tasks kept up to 64, with 33 hidden neurons against 51 for growing at the first stall |
+
+**What it means.** Keeping every task on one shared answer neuron is now
+solid. The one-network milestone is not reached, and this setting is far
+from it: the network stores 0.4 times the numbers but spends 10 to 40 times
+the compute. Two reasons. Mixed lessons re-teach old tasks at every step.
+And these tasks are tiny, so a separate network for each is already almost
+free. A penalty on gates did not make firing sparser, and each task used
+most of the neurons (21.3 of 27 on random tasks).
+
+**How sure.** High that tasks are kept. Fair for the compute figures: they
+rest on the agent's own count, on very small tasks, and on hidden neurons
+that read only the inputs.

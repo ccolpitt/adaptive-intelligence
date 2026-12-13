@@ -61,6 +61,14 @@ Six of the seven agents are still working. Three things are finished.
    fire on a position; a network nine times smaller plays as well.
    Finding J3.
 
+4. **One shared answer neuron keeps every task, at a high compute cost**
+   (agent `combine`). With a gate from -1 to +1, open weights and mixed
+   lessons at a fixed size, all 32 tasks taught one after another were kept
+   on 10 of 10 runs (coordinator's rerun on other seeds: 5 of 5). Without
+   mixed lessons 1 task of 32 is kept. Memory is 0.4 times that of 32
+   separate networks. Training compute is 10 to 40 times. So the one-network
+   milestone is not reached here. Finding J4.
+
 **Decisions taken from the project owner's message of 13 Dec.**
 
 - Recurrent and delayed connections are added only for a task that cannot

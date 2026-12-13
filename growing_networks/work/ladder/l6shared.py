@@ -369,7 +369,7 @@ def climb(rep, seed, rungs=RUNGS, head_policy="all", hid_policy="all", pilot=300
         net.start_task(r, X, Y, active)
         net.new_acc()
         big = len(X) > 100
-        ms = 40000 if big else (max_steps or 6000)
+        ms = 40000 if big else (max_steps or 20000)
         rt = 0.004 if big else 0.01
         res = net.fit(r, ms, rt)
         P, Pc, nfrozen = net.finish_cost(r)

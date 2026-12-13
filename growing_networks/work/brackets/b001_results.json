@@ -961,8 +961,49 @@
     "steps_med": null,
     "work_med": null,
     "params": 517
+   },
+   "12": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 624,
+    "steps_med": null,
+    "work_med": null,
+    "params": 624
+   },
+   "16": {
+    "ok": 0,
+    "tried": 3,
+    "conns": 844,
+    "steps_med": null,
+    "work_med": null,
+    "params": 844
+   },
+   "20": {
+    "ok": 3,
+    "tried": 6,
+    "conns": 1072,
+    "steps_med": 5350.0,
+    "work_med": 2898799488.0,
+    "params": 1072
+   },
+   "24": {
+    "ok": 8,
+    "tried": 10,
+    "conns": 1308,
+    "steps_med": 3175.0,
+    "work_med": 2099041776.0,
+    "params": 1308
+   },
+   "32": {
+    "ok": 10,
+    "tried": 10,
+    "conns": 1804,
+    "steps_med": 600.0,
+    "work_med": 547088256.0,
+    "params": 1804
    }
   },
-  "done": false
+  "done": true,
+  "smallest": 24
  }
 }
