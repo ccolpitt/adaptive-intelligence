@@ -35,3 +35,44 @@
 {"seed": 7603, "kind": "board", "size": 10, "arm": "taught-frozen", "test_cell": 0.8003571629524231, "test_board": 0.0010000000474974513, "patch_acc_after": null}
 {"seed": 7603, "kind": "board", "size": 30, "arm": "scratch", "test_cell": 0.9781190752983093, "test_board": 0.8069999814033508, "patch_acc_after": null}
 {"seed": 7603, "kind": "board", "size": 30, "arm": "taught-mixed", "test_cell": 0.9644761681556702, "test_board": 0.5289999842643738, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7603, "kind": "board", "size": 30, "arm": "taught-open-plain", "test_cell": 0.9605714082717896, "test_board": 0.5360000133514404, "patch_acc_after": {"edge": 0.4855000078678131, "direction": 0.2358393371105194, "disc": 0.5084999799728394, "tone": 0.7236971259117126}}
+{"seed": 7603, "kind": "board", "size": 30, "arm": "taught-frozen", "test_cell": 0.803761899471283, "test_board": 0.012000000104308128, "patch_acc_after": null}
+{"seed": 7604, "kind": "pretrain", "steps": {"edge": 50, "direction": 50, "disc": 50, "tone": 50}, "acc": {"edge": 0.9994999766349792, "direction": 1.0, "disc": 1.0, "tone": 1.0}, "secs": 7.660600662231445}
+{"seed": 7604, "kind": "board", "size": 3, "arm": "scratch", "test_cell": 0.8278095126152039, "test_board": 0.07699999958276749, "patch_acc_after": null}
+{"seed": 7604, "kind": "board", "size": 3, "arm": "taught-mixed", "test_cell": 0.8426428437232971, "test_board": 0.006000000052154064, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7604, "kind": "board", "size": 3, "arm": "taught-open-plain", "test_cell": 0.82490473985672, "test_board": 0.13199999928474426, "patch_acc_after": {"edge": 0.49549999833106995, "direction": 0.2563067674636841, "disc": 0.5019999742507935, "tone": 0.5886453986167908}}
+{"seed": 7604, "kind": "board", "size": 3, "arm": "taught-frozen", "test_cell": 0.8108333349227905, "test_board": 0.014999999664723873, "patch_acc_after": null}
+{"seed": 7604, "kind": "board", "size": 10, "arm": "scratch", "test_cell": 0.909928560256958, "test_board": 0.41100001335144043, "patch_acc_after": null}
+{"seed": 7604, "kind": "board", "size": 10, "arm": "taught-mixed", "test_cell": 0.8706666827201843, "test_board": 0.25099998712539673, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7604, "kind": "board", "size": 10, "arm": "taught-open-plain", "test_cell": 0.9169999957084656, "test_board": 0.4699999988079071, "patch_acc_after": {"edge": 0.49549999833106995, "direction": 0.28758829832077026, "disc": 0.5019999742507935, "tone": 0.6185259222984314}}
+{"seed": 7604, "kind": "board", "size": 10, "arm": "taught-frozen", "test_cell": 0.8461904525756836, "test_board": 0.054999999701976776, "patch_acc_after": null}
+{"seed": 7604, "kind": "board", "size": 30, "arm": "scratch", "test_cell": 0.9838095307350159, "test_board": 0.7870000004768372, "patch_acc_after": null}
+{"seed": 7604, "kind": "board", "size": 30, "arm": "taught-mixed", "test_cell": 0.9552618861198425, "test_board": 0.5699999928474426, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7604, "kind": "board", "size": 30, "arm": "taught-open-plain", "test_cell": 0.989809513092041, "test_board": 0.828000009059906, "patch_acc_after": {"edge": 0.4634999930858612, "direction": 0.29667001962661743, "disc": 0.4659999907016754, "tone": 0.5039840340614319}}
+{"seed": 7604, "kind": "board", "size": 30, "arm": "taught-frozen", "test_cell": 0.8750237822532654, "test_board": 0.06800000369548798, "patch_acc_after": null}
+{"seed": 7605, "kind": "pretrain", "steps": {"edge": 50, "direction": 50, "disc": 50, "tone": 50}, "acc": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}, "secs": 7.791793346405029}
+{"seed": 7605, "kind": "board", "size": 3, "arm": "scratch", "test_cell": 0.7890238165855408, "test_board": 0.1289999932050705, "patch_acc_after": null}
+{"seed": 7605, "kind": "board", "size": 3, "arm": "taught-mixed", "test_cell": 0.7934285998344421, "test_board": 0.09700000286102295, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 0.9990059733390808}}
+{"seed": 7605, "kind": "board", "size": 3, "arm": "taught-open-plain", "test_cell": 0.7893571257591248, "test_board": 0.12800000607967377, "patch_acc_after": {"edge": 0.5044999718666077, "direction": 0.2784935534000397, "disc": 0.503000020980835, "tone": 0.5526838898658752}}
+{"seed": 7605, "kind": "board", "size": 3, "arm": "taught-frozen", "test_cell": 0.7913809418678284, "test_board": 0.05299999937415123, "patch_acc_after": null}
+{"seed": 7605, "kind": "board", "size": 10, "arm": "scratch", "test_cell": 0.9576904773712158, "test_board": 0.5529999732971191, "patch_acc_after": null}
+{"seed": 7605, "kind": "board", "size": 10, "arm": "taught-mixed", "test_cell": 0.9626666903495789, "test_board": 0.5630000233650208, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7605, "kind": "board", "size": 10, "arm": "taught-open-plain", "test_cell": 0.9639285802841187, "test_board": 0.6119999885559082, "patch_acc_after": {"edge": 0.5044999718666077, "direction": 0.2804757058620453, "disc": 0.503000020980835, "tone": 0.5666003823280334}}
+{"seed": 7605, "kind": "board", "size": 10, "arm": "taught-frozen", "test_cell": 0.8718809485435486, "test_board": 0.04500000178813934, "patch_acc_after": null}
+{"seed": 7605, "kind": "board", "size": 30, "arm": "scratch", "test_cell": 0.9974762201309204, "test_board": 0.9120000004768372, "patch_acc_after": null}
+{"seed": 7605, "kind": "board", "size": 30, "arm": "taught-mixed", "test_cell": 0.9971666932106018, "test_board": 0.9070000052452087, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7605, "kind": "board", "size": 30, "arm": "taught-open-plain", "test_cell": 0.9984285831451416, "test_board": 0.9430000185966492, "patch_acc_after": {"edge": 0.5044999718666077, "direction": 0.32507434487342834, "disc": 0.503000020980835, "tone": 0.5477136969566345}}
+{"seed": 7605, "kind": "board", "size": 30, "arm": "taught-frozen", "test_cell": 0.9162380695343018, "test_board": 0.07699999958276749, "patch_acc_after": null}
+{"seed": 7606, "kind": "pretrain", "steps": {"edge": 50, "direction": 50, "disc": 50, "tone": 50}, "acc": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}, "secs": 7.718141078948975}
+{"seed": 7606, "kind": "board", "size": 3, "arm": "scratch", "test_cell": 0.8366666436195374, "test_board": 0.2529999911785126, "patch_acc_after": null}
+{"seed": 7606, "kind": "board", "size": 3, "arm": "taught-mixed", "test_cell": 0.8863333463668823, "test_board": 0.2770000100135803, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7606, "kind": "board", "size": 3, "arm": "taught-open-plain", "test_cell": 0.8284761905670166, "test_board": 0.24699999392032623, "patch_acc_after": {"edge": 0.902999997138977, "direction": 0.24643585085868835, "disc": 0.32600000500679016, "tone": 0.510468602180481}}
+{"seed": 7606, "kind": "board", "size": 3, "arm": "taught-frozen", "test_cell": 0.8271190524101257, "test_board": 0.0020000000949949026, "patch_acc_after": null}
+{"seed": 7606, "kind": "board", "size": 10, "arm": "scratch", "test_cell": 0.9424523711204529, "test_board": 0.5519999861717224, "patch_acc_after": null}
+{"seed": 7606, "kind": "board", "size": 10, "arm": "taught-mixed", "test_cell": 0.9007381200790405, "test_board": 0.23199999332427979, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 1.0}}
+{"seed": 7606, "kind": "board", "size": 10, "arm": "taught-open-plain", "test_cell": 0.9475476145744324, "test_board": 0.5870000123977661, "patch_acc_after": {"edge": 0.9884999990463257, "direction": 0.2596741318702698, "disc": 0.5015000104904175, "tone": 0.43469589948654175}}
+{"seed": 7606, "kind": "board", "size": 10, "arm": "taught-frozen", "test_cell": 0.8548809289932251, "test_board": 0.032999999821186066, "patch_acc_after": null}
+{"seed": 7606, "kind": "board", "size": 30, "arm": "scratch", "test_cell": 0.9919999837875366, "test_board": 0.8799999952316284, "patch_acc_after": null}
+{"seed": 7606, "kind": "board", "size": 30, "arm": "taught-mixed", "test_cell": 0.9908333420753479, "test_board": 0.8360000252723694, "patch_acc_after": {"edge": 1.0, "direction": 1.0, "disc": 1.0, "tone": 0.999002993106842}}
+{"seed": 7606, "kind": "board", "size": 30, "arm": "taught-open-plain", "test_cell": 0.9927856922149658, "test_board": 0.8949999809265137, "patch_acc_after": {"edge": 0.8665000200271606, "direction": 0.22606924176216125, "disc": 0.5015000104904175, "tone": 0.48953139781951904}}
+{"seed": 7606, "kind": "board", "size": 30, "arm": "taught-frozen", "test_cell": 0.8974047899246216, "test_board": 0.05900000035762787, "patch_acc_after": null}

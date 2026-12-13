@@ -69,6 +69,14 @@ Six of the seven agents are still working. Three things are finished.
    separate networks. Training compute is 10 to 40 times. So the one-network
    milestone is not reached here. Finding J4.
 
+5. **A gate set by the operators did not make the bracket tasks cheaper**
+   (agent `brackets`). The smallest network that learns every question is
+   the same size with and without the gate on the calculator task and B1,
+   larger with it on B2 (20 hidden neurons against 16), and one size step
+   smaller on B3 at the same compute. The coordinator's rerun on other seeds
+   gave the same sizes for B1 and B2. Left free to choose, the network did
+   not pick the operators as gates. Finding J5.
+
 **Decisions taken from the project owner's message of 13 Dec.**
 
 - Recurrent and delayed connections are added only for a task that cannot

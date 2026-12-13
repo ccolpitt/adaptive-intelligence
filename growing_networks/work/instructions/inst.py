@@ -100,9 +100,9 @@ class Net:
         self.arm, self.H, self.k, self.hard_gate, self.tau = arm, H, k, hard_gate, tau
         self.C = torch.tensor(np.array(codes), dtype=torch.float32)   # (n_tasks, KI)
         KI = self.C.shape[1]; self.KI = KI
-        din = D_IN + (KI if arm == "input" else 0)
+        din = D_IN + (KI if arm in ("input", "both") else 0)
         self.p = {"W1": r(din, H, sc=1 / 3 ** 0.5), "b1": torch.zeros(H), "W2": r(H, 1, sc=1 / H ** 0.5)}
-        if arm == "direct":
+        if arm in ("direct", "both"):
             self.p["E"] = r(H, KI, sc=0.3); self.p["th"] = torch.zeros(H)
         elif arm in ("key", "keymlp"):
             if arm == "key": self.p["Wz"] = r(KI, k, sc=1 / KI ** 0.5)
@@ -126,13 +126,13 @@ class Net:
 
     def gates(self, tid):
         a = self.arm
-        if a == "direct": t = torch.tanh(self.C[tid] @ self.p["E"].T + self.p["th"])
+        if a in ("direct", "both"): t = torch.tanh(self.C[tid] @ self.p["E"].T + self.p["th"])
         elif a in ("key", "keymlp", "free", "parts"): t = torch.tanh(self.task_vec(tid) @ self.p["e"].T + self.p["th"])
         else: return None
         return ((t.abs() > 0.5).float() * torch.sign(t)).detach() + t - t.detach() if getattr(self, "hard_gate", True) else t
 
     def forward(self, X, tid, hard=False):
-        if self.arm == "input": X = torch.cat([X, self.C[tid]], 1)
+        if self.arm in ("input", "both"): X = torch.cat([X, self.C[tid]], 1)
         h = torch.tanh(X @ self.p["W1"] + self.p["b1"])
         gm = self.gates(tid)
         if gm is not None:
@@ -141,7 +141,7 @@ class Net:
         return (h @ self.p["W2"])[:, 0], gm
 
     def fwd_count(self, X, tid, gm):
-        nnz = (X != 0).sum(1).float() + (self.KI if self.arm == "input" else 0)
+        nnz = (X != 0).sum(1).float() + (self.KI if self.arm in ("input", "both") else 0)
         on = torch.ones(len(tid), self.H) if gm is None else (gm.abs() > 0.5).float()
         per_q = (on * (nnz[:, None] + 1.0)).sum(1)
         if gm is not None: per_q = per_q + on.sum(1)
@@ -149,7 +149,7 @@ class Net:
 
     def gate_cost(self, tid):
         n = len(torch.unique(tid))
-        if self.arm == "direct": return float(self.H * self.KI * n)
+        if self.arm in ("direct", "both"): return float(self.H * self.KI * n)
         if self.arm == "key": return float((self.KI * self.k + self.H * self.k) * n)
         if self.arm == "keymlp": return float((self.KI * 16 + 16 * self.k + self.H * self.k) * n)
         if self.arm in ("free", "parts"): return float(self.H * self.k * n)

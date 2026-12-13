@@ -715,3 +715,50 @@ most of the neurons (21.3 of 27 on random tasks).
 **How sure.** High that tasks are kept. Fair for the compute figures: they
 rest on the agent's own count, on very small tasks, and on hidden neurons
 that read only the inputs.
+
+### J5. Negative. A gate set by the operators did not make the calculator and bracket tasks cheaper.
+
+**What was done.** The agent `brackets` asked whether a multiplying
+connection helps on tasks that look as if they need one: the calculator task
+("a, an operator, b") and the bracket tasks B1 to B3. In the gated network,
+the operator inputs set a number from -1 to +1 that multiplies a hidden
+neuron. For each task it found the smallest number of hidden neurons at
+which at least 8 of 10 runs learn every question (`b001`). The network had
+two hidden layers of tanh neurons, cross-entropy and Adam.
+
+**Evidence.** Smallest size that works, with the connections used to answer
+one question in brackets.
+
+| Task (questions) | Adding only | With the gate |
+|---|---|---|
+| Calculator (48) | 10 neurons (288) | 10 (338) |
+| B1, two terms (27) | 6 (214) | 6 (244) |
+| B2, three terms (243) | 16 (684) | 20 (1,032) |
+| B3, either bracketing (486) | 24 (1,068) | 20 (1,072) |
+
+The coordinator reran B1 and B2 on ten other seeds and got the same sizes:
+B1 works at 6 for both, B2 at 16 for adding only (9 of 10) and at 20 with
+the gate (6 of 10 at 16, 10 of 10 at 20).
+
+- **The network does not choose the operators as gates.** When any input may
+  gate any neuron, the share of gate weight on the operator inputs stayed at
+  chance (0.17 and 0.21 against 0.20).
+- **Reuse of the inner task is real but partly a warm start.** After B1 and
+  B2, B3 took a median of 362 steps against 1,300 alone. A control that
+  first taught B1 with shuffled answers also sped B3 up, to 788 steps, so
+  about half of the gain is general.
+- **Held-back operator pairs were not answered** above the floor of always
+  giving the commonest answer (0.44 against a floor of 0.43; 0.24 with the
+  gate).
+- **Side finding.** With this network and cross-entropy, B3 needs 24 hidden
+  neurons, not the 128 of earlier rounds.
+
+**What it means.** A gate on a whole neuron is not the multiplying circuit
+these tasks want. It helped shared outputs (finding D5) because there the
+task must flip a neuron's sign; here it only adds connections. This is a
+first negative for "attention will arise once a multiplying connection
+exists". The untried form is a true product of two inputs.
+
+**How sure.** Fair. The direction held on every task and on the
+coordinator's seeds. Differences of one size step are within the grid's
+coarseness, and one learning rate was used. B4 was not run.
