@@ -28,7 +28,9 @@ round is in [`swarm/STATUS.md`](swarm/STATUS.md).
   same kind of neuron, with every task still right and about a third of
   the stored weights. Four rounds earlier the same comparison stood at 5.7
   times. Against separate networks given a better kind of neuron it is
-  about even.
+  about even, and against separate networks grown from small it still
+  costs about twice as much. What holds in every comparison is that later
+  tasks need far fewer training steps on the shared network.
 - **This holds only where each task builds on the one before.** For tasks
   that share less, one network still costs 2 to 50 times more, and the cost
   rises as tasks are added. That is the main open problem.

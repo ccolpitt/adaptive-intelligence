@@ -195,11 +195,11 @@ hidden neuron with such a path to that output neuron. Exact definition:
 
 **The one-network milestone.** Showing that teaching N skills to one network
 takes less work than teaching the same N skills to N separate networks, with
-every task still answered correctly. First reached on 2026-12-13: about 0.8
-times on the four bracket tasks (finding K1), and about 0.65 times on all 16
-tasks of the task ladder against separate networks of the same kind of
-neuron (findings L4 and M4). Against separate networks that may use product
-neurons it is about even.
+every task still answered correctly. Reached on 2026-12-13 against separate
+networks of fixed, tuned size, on nested tasks (about 0.65 to 0.85 times;
+findings K1, L4, M4). Not reached against separate networks grown from
+small with a warm-up, which are cheaper (2.0 to 2.55 times; finding N4),
+nor for tasks that are not nested (finding L6).
 
 **Hard gate.** A gate whose multiplier can only be exactly 0 or 1 (or -1,
 0, +1). A closed hard gate switches its neuron or input off completely, and

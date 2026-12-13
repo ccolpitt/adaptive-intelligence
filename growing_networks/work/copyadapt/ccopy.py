@@ -40,7 +40,11 @@ class Cpy:
         s.order = sorted(s.sel)
         s.work = extra_work; s.steps = 0; s.tests = 0
         with torch.no_grad(): s.outs = run_blocks(st, s.x, closure(st, s.reads)) if s.reads else {}
-        s.c_old = sum(bconn(st, j) for j in closure(st, s.reads)); s.work += s.c_old * s.q          # the one forward pass over the old neurons
+        if hp.get("prune_charge"):                       # charge only blocks whose outputs are really used (columns masked off count nothing)
+            need = set().union(*[active_closure(st, j) for j in (s.order if view else s.reads)]) if (s.order if view else s.reads) else set()
+            s.c_old = sum(bconn(st, j) for j in need)
+        else: s.c_old = sum(bconn(st, j) for j in closure(st, s.reads))
+        s.work += s.c_old * s.q          # the one forward pass over the old neurons
         s.rows = s.sel; s.Wc, s.bc, s.actj, s.W0, s.b0 = {}, {}, {}, {}, {}
         for j in s.order:
             B = st.blocks[j]; nin = B.W.shape[1]
@@ -240,7 +244,7 @@ def pick_related(st, t, outs, q, names=None):
     return best[0], work
 
 
-def sel_related(st, t, outs, q, frac=0.05, nq=64, names=None):
+def sel_related(st, t, outs, q, frac=0.05, nq=64, names=None, prune=False):
     """The neurons the most related old task relies on: switch each off (output to 0) and see how far the task's answer moves.
     Keep a neuron if the mean change of the task's logits is at least `frac` of their typical size."""
     nm, work = pick_related(st, t, outs, q, names); info = st.tasks[nm]; j_ans = info["ans"]; cl = active_closure(st, j_ans); clf = closure(st, [j_ans])
@@ -258,7 +262,8 @@ def sel_related(st, t, outs, q, frac=0.05, nq=64, names=None):
                 if delta >= frac * scale: keep.append(i)
             if keep: sel[j] = torch.tensor(keep)
     # charge: one downstream forward pass per switched-off neuron over nq questions (upper bound: the whole closure)
-    work += sum(st.blocks[j].n for j in cl) * sum(bconn(st, j) for j in clf) * nq
+    if prune: work += sum(st.blocks[j].n * sum(bconn(st, k) for k in cl if k >= j) for j in cl) * nq
+    else: work += sum(st.blocks[j].n for j in cl) * sum(bconn(st, j) for j in clf) * nq
     return sel, work, nm
 
 
@@ -294,11 +299,12 @@ def learn_copy(tasks, variant, seed, hp=None, eps=0.05, frac=0.05, warm=True):
                     cand = list(st.tasks)[-hp["probe_k"]:] if hp.get("probe_k") else None
                     pb = sorted(set().union(*[closure(st, [st.tasks[nm]["ans"]]) for nm in cand])) if cand else list(range(len(st.blocks)))
                     with torch.no_grad(): outs = run_blocks(st, t["x"], pb)
-                    extra = sum(bconn(st, j) for j in pb) * len(t["x"])            # the probe runs the candidate old networks once
+                    pbc = sorted(set().union(*[active_closure(st, st.tasks[nm]["ans"]) for nm in (cand or list(st.tasks))])) if hp.get("prune_charge") else pb
+                    extra = sum(bconn(st, j) for j in pbc) * len(t["x"])            # the probe runs the candidate old networks once
                     if variant == "frozenrel":
                         rel, w = pick_related(st, t, outs, len(t["x"])); extra += w; sel = {}; rd = active_closure(st, st.tasks[rel]["ans"]); rec["related"] = rel
                     else:
-                        sel, w, rel = sel_related(st, t, outs, len(t["x"]), frac=frac, nq=hp.get("abl_q", 64), names=(list(st.tasks)[-hp["probe_k"]:] if hp.get("probe_k") else None)); extra += w; rec["related"] = rel
+                        sel, w, rel = sel_related(st, t, outs, len(t["x"]), frac=frac, nq=hp.get("abl_q", 64), prune=bool(hp.get("prune_charge")), names=(list(st.tasks)[-hp["probe_k"]:] if hp.get("probe_k") else None)); extra += w; rec["related"] = rel
                         if variant == "related": rd = active_closure(st, st.tasks[rel]["ans"])
                         if variant == "relsub": rd = closure(st, list(sel)) if sel else []
             else: raise KeyError(variant)

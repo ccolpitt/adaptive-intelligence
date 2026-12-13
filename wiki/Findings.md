@@ -2240,3 +2240,80 @@ pairings, so the right part there is still unknown.
 wrong choice on shape and colour (25 runs on three sets of random starts,
 and the coordinator's 8). Moderate that the checking slice helps. Five
 tasks are five examples, not five families.
+
+### N4. Mixed, and a second correction to the milestone. A changeable copy of old neurons keeps the saving in training steps and protects old tasks, but costs far too much. And against the cheapest separate networks we now know how to train, the shared network is not cheaper at all.
+
+**What we wanted to know, and why.** On the nested bracket tasks (B1 to
+B4, where each task contains the one before), leaving weights open lets an
+earlier task shorten the training of a later one. But open weights damage
+old tasks, which then need practice ("lessons"). The idea: give the new
+task its own copy of the old neurons, which it may change, and keep the
+originals locked. The new task starts from what was learned, and old tasks
+cannot be damaged. The price is memory, since neurons are duplicated.
+
+**What was done.** The agent `copyadapt` compared five ways of teaching
+B1 to B4 on one network, from ten random starts each, against separate
+networks that were given every trick the shared learner had: each
+separate network is grown from small, with a short warm-up on a few
+questions. That is a stronger, cheaper set of separate networks than the
+fixed-size ones used in rounds six to eight.
+
+**Evidence.** Steps are training steps needed for the third bracket task,
+B3. The last two columns are against the separate networks.
+
+| Way of adding each new task | Steps to learn B3 | Compute | Memory |
+|---|---|---|---|
+| Separate networks, grown, with warm-up | 475 | 1 | 1 |
+| Weights left open, with lessons on old tasks (the milestone recipe) | 80 | 2.0 times | 1.3 times |
+| Read old neurons, locked | 235 | | |
+| A changeable copy of all old neurons | 160 | 10.0 times | 7.4 times |
+| A changeable copy of only the neurons the nearest old task relies on | 410 to 470 | 1.46 to 2.2 times | 1.36 to 1.6 times |
+
+The coordinator's rerun from five other random starts: B3 in 70 steps with
+open weights, 160 with a full copy and 525 for a separate network; open
+weights at 2.55 times the compute of separate networks, the full copy at
+11.6 times. All tasks right on every run.
+
+- **The copy does what was hoped, in steps.** B3 is learned in a third of
+  the steps of a separate network, old tasks stay exactly right, and no
+  lessons are needed. With the earlier tasks taught on shuffled answers
+  the gain vanishes (485 steps), so it is real reuse.
+- **It costs far too much.** Every step runs a network many times larger.
+  Copying less removes the cost and the gain together.
+- **On unrelated tasks** a copy does nothing or slight harm, and choosing
+  what to copy grows with the number of tasks (2.5, 4.8 and 14.7 times at
+  4, 8 and 16 tasks).
+
+**The correction to the milestone.** Findings K1, L4 and M4 reported one
+network at 0.65 to 0.85 times the compute of separate networks. Those
+separate networks had a fixed size, tuned per task. This round's separate
+networks are grown from small with a warm-up, which makes them about half
+the cost, and against them the same open-weights recipe costs 2.0 to 2.55
+times as much on B1 to B4. Measured the old way on the same random starts
+it is still 0.81. So the state of the milestone is:
+
+| Separate networks used for comparison | One shared network costs |
+|---|---|
+| Fixed size, tuned per task, ordinary neurons | 0.62 to 0.85 times (reached) |
+| The same, allowed product neurons | about 1 (even) |
+| Grown from small with a warm-up | 2.0 to 2.55 times on B1 to B4 (not reached) |
+
+What survives every version is the saving in training steps: on one
+network the later bracket tasks need a fifth to a third of the steps. What
+does not survive is the cost per step, because the shared network is
+larger and also pays for lessons and tests. Each time we have learned to
+train a single task more cheaply, the separate networks benefited and the
+shared network did not.
+
+**What it means.** The honest position is that sharing reliably saves
+steps on nested tasks and does not yet save compute against the best
+separate networks. The obvious next step is to give the shared network
+the same tricks: grow it from small as tasks arrive, with a warm-up,
+instead of fixing a large size at the start.
+
+**How sure.** High for the ordering of the five ways and for the 2.0 to
+2.55 figure in this way of counting (fifteen runs on two sets of random
+starts and the coordinator's five). The two ways of counting compute
+(round eight's and this round's) charge slightly different things, so the
+three rows of the table above are not exactly comparable, but the
+direction is not in doubt.

@@ -48,13 +48,18 @@ is running.
 
 ### The short version
 
-1. **The one-network milestone was reached, with a limit.** One network
-   taught 16 tasks one after another now costs about two thirds of the
-   compute of 16 separate networks, with every task still learned. Four
-   rounds earlier it cost 5.7 times as much. The limit: this works because
-   the expensive tasks are nested. And if the separate networks are given a
-   better kind of neuron (product neurons), they catch up and it is about
-   even.
+1. **The one-network milestone was reached against one kind of separate
+   network, and not against a better kind.** One network taught 16 tasks
+   one after another costs about two thirds of the compute of 16 separate
+   networks of fixed size, with every task still learned. Four rounds
+   earlier it cost 5.7 times as much. But the separate networks have kept
+   getting cheaper as we learned to train them better. Given a better kind
+   of neuron (product neurons) they are about even with the shared
+   network. Grown from small with a short warm-up they are about half the
+   cost, and the shared network then costs 2 to 2.5 times as much (round
+   nine, finding N4). What holds in every comparison: on the shared
+   network, later tasks that build on earlier ones need a fifth to a third
+   of the training steps. It also only works for nested tasks.
 2. **For tasks that are not nested, sharing does not pay yet.** With
    weights left open, 16 unrelated tasks on one network cost about 50
    times separate networks. Giving each new task its own fresh neurons and
@@ -177,6 +182,24 @@ fastest by cheating (using colour as a hint for shape) and answered 53%
 against 91% for plain neurons. *Meaning: a rule can choose building
 blocks, but "learns fastest" is the wrong test whenever the fastest way is
 a shortcut.* (Finding N3.)
+
+**`copyadapt`: a private copy of old neurons for each new task.** Leaving
+weights open lets an earlier task speed up a later one, but damages old
+tasks. The idea: give the new task its own copy of the old neurons, which
+it may change, and lock the originals. Result: it does what was hoped in
+training steps (the third bracket task was learned in 160 steps against
+475 for a separate network, with old tasks untouched), but each step runs
+a much larger network, so it cost 10 times the arithmetic and 7.4 times
+the storage. Copying less removed the cost and the gain together.
+*Meaning: not a way forward as it stands.* More important is what this
+agent's comparison showed about the milestone. Its separate networks were
+grown from small with a short warm-up, which makes them about half the
+cost of the fixed-size ones used in rounds six to eight. Against those,
+the open-weights recipe behind the milestone costs 2.0 times as much
+(the coordinator's repeat: 2.55). *Meaning: the saving in training steps
+is real; the saving in arithmetic depends on comparing with separate
+networks that were not trained as cheaply as they could be. The next step
+is to grow the shared network from small too.* (Finding N4.)
 
 **One thing that may have gone wrong.** At about 20:08 UTC the agent
 `gatedreuse` ran a command that stops every program named `python`, to

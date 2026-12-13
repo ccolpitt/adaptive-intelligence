@@ -28,22 +28,24 @@ owner.
 
 **Teach N skills to one network with less work than teaching them to N
 separate networks, and keep every task right.** The project owner named this
-a huge milestone on 2026-12-13, and expected it to be reachable. It was
-reached that day, twice.
+a huge milestone on 2026-12-13.
 
-| Tasks | One network over separate networks | Finding |
+Where it stands depends on how good the separate networks are, and they
+have kept getting better.
+
+| Separate networks used for comparison | One shared network costs | Finding |
 |---|---|---|
-| The four bracket tasks | 0.71 to 0.85, depending on how each side is tuned | K1 |
-| All 16 tasks of the task ladder, against separate networks of the same kind of neuron | about 0.65, below 1 on 50 of 50 runs | L4, M4 |
-| The same, against separate networks that may use product neurons | about 1: even | M4 |
+| Fixed size, tuned per task, ordinary neurons | 0.62 to 0.85 times: reached, on nested tasks | K1, L4, M4 |
+| The same, allowed product neurons | about 1: even | M4 |
+| Grown from small with a warm-up (the cheapest known) | 2.0 to 2.55 times on the bracket tasks: not reached | N4 |
+| Any of these, for tasks that are not nested | 2 to 50 times with weights left open; about even with fresh, protected neurons | L6, M6 |
 
-On this ladder the ratio was 5.7 in round three, 2.2 in round five and 1.03
-in round six. What moved it: weights left open, tasks taught easy to hard,
-a network with room to spare, no retraining of what is known, and answer
-neurons shared between related tasks. The margin is still small, the saving
-comes from tasks that are nested inside one another, and every neuron
-still fires on every question. Each round reports this ratio. See
-[[Findings]].
+What holds in every version: on one network, later nested tasks need a
+fifth to a third of the training steps. What does not yet hold: each step
+costs more, because the shared network is larger and pays for practice on
+old tasks. On this ladder the ratio against fixed-size separate networks
+fell from 5.7 in round three to about 0.65 in round eight. Each round
+reports this ratio. See [[Findings]].
 
 ## Then, by interest
 

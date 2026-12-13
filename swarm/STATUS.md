@@ -42,10 +42,10 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round nine findings so far (updated 21:05 UTC 13 Dec)
+## Round nine findings so far (updated 21:25 UTC 13 Dec)
 
 Round nine started at 19:52 UTC with six agents (identifiers further down
-this page). Four have reported.
+this page). Five have reported.
 
 1. **Draft documents** (agent `writeup`): a findings report for sharing
    (`docs/findings-report-draft.md`) and a draft of the next vision
@@ -72,6 +72,19 @@ this page). Four have reported.
    product neurons, which fit fastest by taking a shortcut, and answered
    0.53 of unseen pairs against 0.91 for plain neurons (coordinator's
    rerun: 0.56 against 0.80). Finding N3.
+
+5. **A changeable copy of old neurons, and a second correction to the
+   milestone** (agent `copyadapt`). Giving each new bracket task its own
+   copy of the old neurons, free to change, with the originals locked,
+   learned B3 in 160 steps against 475 for a separate network, with old
+   tasks untouched and no practice needed. But it cost 10 times the
+   compute and 7.4 times the memory. More important: this agent's separate
+   networks were grown from small with a warm-up, which makes them about
+   half the cost of the fixed-size ones used before. Against them the
+   open-weights recipe behind the milestone costs 2.0 times as much on B1
+   to B4 (coordinator's rerun: 2.55). The saving in steps holds; the
+   saving in compute does not, against the cheapest separate networks.
+   Finding N4.
 
 ## Round eight findings
 

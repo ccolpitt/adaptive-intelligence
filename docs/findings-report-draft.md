@@ -1,4 +1,6 @@
-# What we have found so far: a draft report
+# 20261213 What we have found so far: a draft report
+
+*Note added by the coordinator after this draft was written: finding N4 (round nine) changes result 1. Against separate networks that are grown from small with a warm-up, which are about half the cost of the fixed-size ones used below, the shared network costs 2.0 to 2.55 times as much on the bracket tasks. The saving in training steps still holds. Result 1 needs rewriting with that in it.*
 
 *Draft for the project owner to edit. Written on 13 December 2026 from
 `wiki/Findings.md`. Every claim carries a finding number such as K1 or
