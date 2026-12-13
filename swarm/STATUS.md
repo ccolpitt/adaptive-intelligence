@@ -42,7 +42,7 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round ten (started 21:40 UTC 13 Dec, due about 00:10 UTC 14 Dec)
+## Round ten (started 21:22 UTC 13 Dec, due about 23:55 UTC)
 
 Started on the project owner's instructions after reading the results;
 rules in `swarm/ROUND10.md`. Three experiment agents: `growshared`

@@ -40,7 +40,7 @@ place.
 
 ---
 
-## 13 December 2026, 21:40 UTC: round ten started, on your instructions
+## 13 December 2026, 21:22 UTC: round ten started, on your instructions
 
 You read the results and asked for four things. All four are under way.
 
