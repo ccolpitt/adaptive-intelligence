@@ -40,7 +40,7 @@ place.
 
 ---
 
-## 13 December 2026, 23:20 UTC: transfer between games, settled (finding O3)
+## 13 December 2026, 23:13 UTC: transfer between games, settled (finding O3)
 
 You called this a key milestone and asked whether we had hit it, and what
 its limits are. The agent named `transfer` tested pairs of small games,

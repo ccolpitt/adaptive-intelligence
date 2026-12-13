@@ -78,7 +78,7 @@ page. Two of the three experiments have reported.
    When the winning rule changes (three in a row to four) nothing carries
    over. Coordinator's repeat agreed.
 
-**Round ten is closed** (23:20 UTC 13 Dec). About 242 credits. The next
+**Round ten is closed** (23:13 UTC 13 Dec). About 242 credits. The next
 round is planned in `wiki/While you were away.md` and starts when the
 credits spent in the last 24 hours leave room under 1,500, at about
 01:50 UTC on 14 December. It is the last before a recap with the owner.
