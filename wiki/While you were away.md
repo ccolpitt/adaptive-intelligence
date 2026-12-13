@@ -40,6 +40,67 @@ place.
 
 ---
 
+## 13 December 2026, 23:40 UTC: the two writing agents have finished
+
+Round eleven has ten agents. Two of them only write. Both are done. The
+other eight are still running experiments.
+
+**The agent `clarity`: eleven wiki pages rewritten.** You asked for
+documents that cannot be misread. This agent rewrote eleven pages in the
+`wiki` folder: Home, Glossary, Tasks and skills, The ladder climb, How a
+network is taught here, Connect Four, From skills to language, Node vectors
+and steering, Channels and shared outputs, Representations, and Theory
+notes. Each page now has a date in its title, one line saying what the page
+is for, and every term explained where it is used. "Node" is now "neuron".
+"Mastered" is now "learned" for a task. "Ladder" is always "task ladder"
+(the 16 tasks) or "solver ladder" (the Connect Four yardstick). The Home
+page and the Glossary now state the one-network milestone exactly as the
+findings page does.
+
+The coordinator read the new Home page in full, checked the numbers in the
+new tables against the findings page, and fixed one sentence on Home that
+still gave an old range. The agent's list of statements it could not
+confirm is in `swarm/agents/clarity/note.md`. The main ones are two old
+figures about the stall test (a test of whether learning has stopped
+making progress) that are not in the findings page, and statements on the
+Connect Four page dated 12 December that may be out of date.
+
+**The agent `sources`: our results set beside published work.** You asked
+whether neurons that multiply are in the literature. This agent opened 138
+papers and wrote `docs/related-work-draft.md`, a draft of about 8,000
+words on eleven topics. The coordinator opened four of its references,
+including the two newest, and all four say what the draft says they say.
+Twenty-one more papers could not be opened and are listed as not checked.
+
+| Our result | What the agent found in published work | What it means for us |
+|---|---|---|
+| Neurons that multiply (findings K5, L2) | Published since 1989 under the names product units, sigma-pi units and quadratic neurons | Not ours. What is ours is how much smaller our networks got, and a growth rule that picks them |
+| A learner that picks its own next task (finding K3) | A 2017 paper, "Teacher-Student Curriculum Learning", describes nearly the same thing | Not new. Cite it |
+| Going back only to a task that slipped (finding E1) | Known as practice triggered by measured forgetting | Known in another form. What we add is charging for the tests |
+| Grow a network, then remove what is not needed (findings C2, O2) | Published as grow-and-prune | The method is known. Possibly new: we checked the result against a proven smallest network, 360 of 360 runs, on very small tasks only |
+| The quick test of whether to share neurons (finding O1) | Close to a 2020 measure called LEEP | Possibly new: using it as the switch between "join the others" and "start fresh" inside a growing network |
+| Counting the compute of one shared network against separate networks grown from small | Not found in what the agent read. Published work compares accuracy and memory | Possibly new |
+| Game transfer vanishing when the winning rule changes (finding O3) | Transfer between board sizes is known. This point was not found | Possibly new |
+| Small networks with weight decay answer more unseen questions (finding M2) | Known, under the name grokking | A small confirmation. See the caution below |
+
+A caution about finding M2, which the agent raised and the findings page
+already showed in its table. The grown network answered 35% to 46% of
+unseen sums. A person who knows only that "a + b equals b + a" would get
+38% to 46%. So that result does not show the network found the rule of
+addition. The coordinator added that sentence to finding M2.
+
+All three of the findings you called golden (K3, E1, C2) are known in the
+literature in some form. That does not make them wrong. It means we should
+cite the earlier work, use the field's names when we share, and claim only
+the parts above marked "possibly new". The agent's list of fourteen claims
+to reword, most important first, is in `swarm/agents/sources/note.md`.
+
+**Waiting for you.** Whether to adopt the field's names (for example
+"continual learning", "rehearsal", "forgetting") in documents we share
+outside. The coordinator changed no names.
+
+---
+
 ## 13 December 2026, 23:20 UTC: the next round has started
 
 This is the round you approved before sleeping, and the last before our

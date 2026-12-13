@@ -1,58 +1,137 @@
-# Glossary
+# 20261213 Glossary
 
-Every term used in the reports, in plain words. If a report uses a word that
-is not here, that is a fault in the report. See also [[Home]].
+*Every technical term used in the project's reports, in plain words. Use it
+to look up a word. The reports themselves explain each term where they use
+it, so you should not need to open this page to read them. A report that
+uses a word that is neither explained where it is used nor here has a fault.
+Brought up to date on 13 December 2026, after round ten.*
+
+The page is grouped by subject. Back to [[Home]].
 
 ## The network
 
 **Network.** A set of artificial neurons wired together. Numbers go in at one
 side, pass through the neurons, and numbers come out at the other side.
 
-**Node (neuron).** One artificial neuron. It adds up the signals arriving on
-its incoming connections, adds its own bias, and squashes the total into a
-fixed range. In the reports "node" almost always means a **hidden node**.
+**Neuron.** One artificial unit of a network. It adds up the signals
+arriving on its incoming connections, adds its own bias, and passes the
+total through its activation function. Older reports and file names say
+"node" for neuron.
 
-**Input node.** A node that only holds a number we put in. A task with three
-true-or-false inputs has three input nodes.
+**Input neuron.** A neuron that only holds a number we put in. A task with
+three true-or-false inputs has three input neurons.
 
-**Output node.** A node whose value we read as the answer. Each task has its
-own output node (see "How the network knows which task" in
-[[How a network is taught here]]).
+**Output neuron.** A neuron whose value we read as the answer. In most
+experiments each task has its own output neuron (see "How the network knows
+which task is asked" in [[How a network is taught here]]).
 
-**Hidden node.** A node between the inputs and the outputs. Hidden nodes are
-where the network builds the intermediate ideas it needs. "The network has 19
-nodes" means 19 hidden nodes. The count of hidden nodes is our measure of how
-large a network is.
+**Hidden neuron.** A neuron between the inputs and the outputs. Hidden
+neurons are where the network builds the intermediate ideas it needs. "The
+network has 19 neurons" in an older report means 19 hidden neurons. **The
+number of hidden neurons is how we measure the size of a network.**
 
-**Connection.** A wire from one node to a later one. It carries the first
-node's value, multiplied by the connection's strength.
+**Connection.** A wire from one neuron to a later one. It carries the first
+neuron's value, multiplied by the connection's weight.
 
-**Strength (weight).** The number on a connection. It can be positive or
-negative. Learning mostly means changing strengths.
+**Weight (older reports: "strength").** The number on a connection. It can
+be positive or negative. Learning mostly means changing weights.
 
-**Bias.** A number each node adds to its total before squashing: its built-in
-lean toward being on or off.
+**Bias.** A number each neuron adds to its total before the activation
+function: its built-in lean toward being on or off.
 
-**Activation function.** The curve a node applies to its total. Three are in
-use: **tanh**, which gives a value between -1 and +1; **sigmoid**, which
-gives a value between 0 and 1; and **ReLU**, which gives zero for a negative
-total and the total itself otherwise. Every hidden node in the growing
-networks uses tanh so far. The Connect Four network uses ReLU. (Earlier
-reports called this the "squashing function", and the code's settings are
-still named `hidden_squash` and `output_squash`; `hidden_activation` and
+**Weighted sum.** What a neuron computes before its activation function:
+each input multiplied by the weight of the connection it arrived on, all
+added up.
+
+**Activation function.** The curve a neuron applies to its total. Three are
+in use. **Tanh** gives a value between -1 and +1. **Sigmoid** gives a value
+between 0 and 1. **ReLU** gives zero when the total is negative and the
+total itself otherwise. Every hidden neuron in the small growing networks
+uses tanh. The Connect Four network uses ReLU. (Earlier reports called this
+the "squashing function", and the code's settings are still named
+`hidden_squash` and `output_squash`; `hidden_activation` and
 `output_activation` now work too.)
 
-**Plasticity.** How easily one connection can be changed, from 0 (frozen) to 1
-(free). A change to a strength is multiplied by its plasticity.
+**Plasticity.** How easily one connection can be changed, from 0 (frozen) to
+1 (free). A change to a weight is multiplied by its plasticity.
 
 **The ten basic operations.** The only ways a network may be changed here:
-add or remove a node, add or remove a connection, strengthen or weaken a
+add or remove a neuron, add or remove a connection, strengthen or weaken a
 connection, raise or lower a bias, raise or lower plasticity.
+
+**Product neuron.** A neuron whose output is the product of two weighted
+sums of its inputs, where an ordinary neuron only adds. It halved the
+networks needed for the calculator and bracket tasks ([[Findings]]: findings
+K5 and L2).
+
+**Softmax group.** A group of neurons whose outputs are made to add up to
+one, so that they act as shares: how much weight to give each of several
+items. It is the part that answered selection questions never shown
+([[Findings]]: finding K5), and it is the core of attention in a language
+model.
+
+**Fires, firing rate.** A neuron fires on a question when its output is not
+zero. Its firing rate is the share of questions on which it fires. A neuron
+that does not fire costs no compute. Tanh neurons always fire; ReLU neurons
+and gated neurons can be silent.
+
+**Feeds.** Neuron A feeds neuron B when a signal can travel from A to B
+along connections, either straight across one connection or through other
+neurons on the way. "Everything that feeds an output" is every input and
+hidden neuron with such a path to that output neuron. Exact definition:
+[[Formal definitions]], section 8.
+
+**Saturated, flat output.** A neuron whose total is so large that its
+output sits at the edge of its range (+1 or -1). Its value then barely
+changes when its inputs change. A "flat output" is an output neuron stuck
+like this.
+
+**Channel.** A named group of input or output neurons that carries one kind
+of information, such as symbols or a picture. See
+[[Channels and shared outputs]].
+
+**Reader (front end).** A small network that turns a raw signal, such as a
+picture of a board, into the symbols another network works on.
+
+**Stream.** A task whose question is a sequence of inputs shown one step
+after another. Needed for tasks where the network must carry something
+from one step to the next.
+
+## Gates and instructions
+
+**Gate.** A connection that multiplies a neuron's output instead of adding
+to its weighted sum. It is how a signal, such as the one that says which task
+is being asked, can switch a hidden neuron on, off or upside down. Earlier
+pages called this "steering". Worked example:
+[[Node vectors and steering]].
+
+**Hard gate.** A gate whose multiplier can only be exactly 0 or 1 (or -1, 0,
++1). A closed hard gate switches its neuron or input off completely, and
+nothing has to be computed for it. Soft gates, which can take any value in
+between, did not close properly ([[Findings]]: finding M5).
+
+**Signed gate.** A gate whose multiplier runs from -1 to +1, so it can
+reverse a neuron's effect as well as turn it down. Shared outputs needed
+this ([[Findings]]: finding D5).
+
+**Instruction.** The part of the input that tells the network which task is
+meant. A **structured instruction** is built from parts that several tasks
+share, for example "which basic function" and "which inputs are flipped".
+
+**The rule of no outside hands.** The project owner's rule of 13 December
+2026, in full in [[Formal definitions]], section 0. When a network answers,
+it does everything itself: the question and any instruction come in through
+its ordinary inputs, and nothing outside it may look up the task and then
+switch neurons off or pick weights. When it learns, every change (adding or
+removing a neuron, locking weights, choosing what to practise) is made by a
+written rule that runs by itself and has its compute counted. The whole
+system must run as ordinary code in PyTorch or a similar framework.
 
 ## Tasks
 
-There are three levels, and the reports use them strictly from 2026-12-12 on.
-(Reports written before that said "skill" for what is here called a task.)
+There are three levels, and the reports use them strictly from 12 December
+2026 on. (Reports written before that said "skill" for what is here called a
+task.)
 
 | Level | What it is | Example |
 |---|---|---|
@@ -88,14 +167,18 @@ false, true, false, false, false, true. It has no short description in
 words. Random tasks are used when we need many tasks (for example 32)
 without hand-picking them.
 
-**A task is learned** when every one of its questions is answered correctly.
-Because every task lists every question, this is checked exactly.
+**Learned.** A task is learned when the network answers every one of its
+questions correctly. Because every task lists every question, this is
+checked exactly. Never say a task was "mastered".
 
-**Mastery of a skill** is how well the network does across the tasks of the
-family, including tasks it was not trained on. It is a share that approaches
-100% and is the thing we ultimately care about. Most experiments so far
-measured only whether individual tasks were learned, not mastery of a skill
-in this sense.
+**Mastery of a skill.** Belongs to a skill, not to a task: the share of
+questions the network answers correctly on tasks of the skill that were held
+back from training. It is a share that approaches 100% and is the thing we
+ultimately care about. Most experiments so far measured only whether
+individual tasks were learned, not mastery of a skill in this sense.
+
+**Held back.** Kept out of training (or out of a search or a rule while it
+was being found) and used only afterwards, to test honestly.
 
 **"Tasks learned 0.95".** An average over many runs: across all runs, 95% of
 the tasks were fully learned at the end. It does not mean a task was 95%
@@ -104,11 +187,37 @@ right. (Older reports wrote this as "tasks mastered".)
 **Kept.** A task is kept if it is still fully learned after later tasks were
 taught.
 
+**Builds on.** Task B builds on task A when answering a question of B
+requires working out the answer to a question of A on the way. The exact
+definition is in [[Formal definitions]], section 2.
+
+**Nested tasks.** A list of tasks in which each task contains the one before
+it. The four bracket tasks are nested: working out `(a op b) op c` contains
+working out `a op b`. The one-network milestone was first reached only on
+nested tasks.
+
+**Bracket tasks.** Four tasks of working out small sums with brackets, such
+as (2 - 1) x 2. Bracket task 1 has two numbers; bracket tasks 2 and 3 have
+three; bracket task 4 has four. Older reports call them B1 to B4. Finding
+numbers in [[Findings]] also start with letters, so this wiki now writes
+"bracket task 3".
+
+**Task ladder.** The ordered list of 16 tasks, easiest first, on which one
+small network is taught one task after another: copy, not, and, or, same,
+different, three-term expression, equal, less, one more, add, the calculator
+task, and the four bracket tasks. Each task is a **rung**. What each task asks
+is in [[Tasks and skills]]; what happened when one network climbed it is in
+[[The ladder climb]]. Never write "ladder" alone for it, because the
+Connect Four yardstick is also called a ladder (the solver ladder, below).
+
 ## Running an experiment
 
+**Run.** One training of a network from one random start.
+
 **Seed.** The number that fixes the random choices in a run, such as the
-starting strengths. "20 of 20 seeds" means the experiment was repeated 20
-times with different random starts and worked every time.
+starting weights. "20 of 20 seeds" means the experiment was repeated 20
+times with different random starts and worked every time. This wiki prefers
+"20 of 20 runs, from different random starts".
 
 **Step.** Showing the network every question of the current task once and
 then adjusting it.
@@ -116,20 +225,28 @@ then adjusting it.
 **Example.** One question shown to the network during training. An early
 measure of cost, replaced by work.
 
-**Work.** The cost we want to keep small. It has two parts. **Compute** is
-the number of multiplications and additions the computer actually performs,
-in training and in testing. A part of the network that does not fire costs
-nothing. **Memory** is the number of stored numbers needed to keep the
-network. They are combined 60% compute and 40% memory, each measured against
-a reference run. The exact formula is in [[Formal definitions]].
+**Compute.** The number of multiplications and additions the computer
+actually performs, in training and in tests. A part of the network that does
+not fire costs nothing.
 
-**Work in older reports ("connection uses").** Before 2026-12-12, work meant
-questions asked times connections in the network. It charged for every
+**Memory.** The number of stored numbers needed to keep the network. This is
+the only meaning of "memory" in this wiki. For numbers a learning rule keeps
+between steps, say "rule state". For a network's ability to carry
+something from one step to the next, say "state carried between steps".
+
+**Work.** Compute and memory together, weighted 60% compute and 40% memory,
+each measured against a reference run. The exact formula is in
+[[Formal definitions]]. Lower is better.
+
+**Work in older reports ("connection uses").** Before 12 December 2026, work
+meant questions asked times connections in the network. It charged for every
 connection whether or not it did anything, and it left memory out. Results
-from rounds one to three use that older measure.
+from rounds one to three use that older measure. About half of the 5.7
+figure for the task ladder came from this way of counting ([[Findings]]:
+finding B7).
 
-**Experiment.** A test that was written down before it ran: the question, the
-prediction, the arms, the seeds, the budget, the exact command.
+**Experiment.** A test that was written down before it ran: the question,
+the prediction, the arms, the runs, the budget, the exact command.
 
 **Arm.** One of the things being compared in an experiment. The plain one is
 the **control**.
@@ -140,11 +257,61 @@ the **control**.
 guess was wrong, not that the experiment failed. The measured result is what
 matters.
 
-**Rechecked.** The coordinator ran the experiment's code again and got the
-same numbers. Anything not marked this way is the agent's own report.
+**Rechecked.** The coordinator ran the experiment's code again, on random
+starts the agent had not used, and got the same numbers. Anything not marked
+this way is the agent's own report.
 
-**Held back.** Tasks kept away from a search or a rule while it was being
-found, and used afterwards to test it honestly.
+**Agent.** One AI session given one written question to investigate for
+about two and a half hours. **Coordinator.** The AI session that assigns the
+agents' questions, repeats one main result of each, and writes this wiki.
+**Round.** One batch of agents. **Message board, idea log, handoff.** The
+shared files agents use to pass findings, untested ideas and their closing
+notes.
+
+**Conviction, working hypothesis.** A conviction is something the project
+owner holds to be true and will not give up because an experiment went
+against it; such a result is read as "not yet". The two convictions are in
+[[Home]] and [[Findings]]. A working hypothesis is something we test and
+will drop if the evidence goes against it.
+
+## The three ratios
+
+Whenever several tasks are put on one shared network, three ratios are
+reported. Each divides a figure for the shared network by the same figure for
+separate networks, one small network per task, that were given every trick
+the shared learner had. For all three, **below 1 is good** and above 1 is
+bad. None of them is a share of questions answered right, and none is a game
+score.
+
+**Learning compute ratio (older reports: "the ratio" or "the one-network
+ratio").** The compute spent teaching a set of tasks to one shared network,
+divided by the compute spent teaching the same tasks to separate networks.
+It includes tests and practice. Below 1 means the shared network was
+cheaper to teach.
+
+**Answering compute ratio.** The compute one shared network spends to answer
+one question after training, divided by the compute the separate network for
+that task spends on the same question. Today it is above 1, which is bad:
+1.2 to 1.9 for a bracket question and 7 to 9 for a question of a small task
+([[Findings]]: finding M4), because every question runs the whole shared
+network.
+
+**Memory ratio.** The numbers the shared network stores, divided by the
+numbers all the separate networks store together. Today it is 0.25 to 0.4,
+which is good.
+
+**The one-network milestone.** Teaching several tasks to one network with a
+learning compute ratio below 1 and every task still learned. Reached on 13
+December 2026 against separate networks of fixed, tuned size, on nested tasks
+(0.62 to 0.85; [[Findings]]: findings K1, L4 and M4). About even once the
+separate networks may use product neurons (0.95 to 1.01; finding M4). Not
+reached against separate networks grown from small with a warm-up, which are
+cheaper: the shared network costs 2.0 to 2.64 times as much, even when it is
+grown the same way (findings N4 and O1). Level (0.89 to 0.98) on the four
+bracket tasks when the shared network joins a group of neurons only where a
+quick test says it will help (finding O1). Not reached for tasks that are not
+nested (findings L6 and M6). The project owner holds as conviction 1 that it
+can be reached, so a result against it is read as "not yet".
 
 ## How the network learns
 
@@ -154,19 +321,30 @@ which is the default from round four because its correction does not fade
 when an output is confidently wrong.
 
 **Accuracy (older reports: "score").** The share of a task's questions
-answered correctly.
+answered correctly. A higher share is better.
 
 **Gradient descent, backpropagation.** The standard way to train a network.
-For every connection, work out which way its strength should move to reduce
-the error, and move it a little. "Backpropagation" is the bookkeeping that
+For every connection, work out which way its weight should move to reduce
+the loss, and move it a little. "Backpropagation" is the bookkeeping that
 passes the error backwards from the outputs to the earlier connections. In
 this project it does almost all of the learning.
 
 **Gradient (older reports: "pull").** Which way, and how hard, a task wants
 one connection's weight to move.
 
-**Ablation effect (older reports: "dependence").** How far a task's accuracy
-falls when one node is switched off.
+**Step size (learning rate).** How far weights move each step.
+
+**Per-connection step size.** A rule that gives each connection its own step
+size from its recent history. The well-known version is called Adam. It was
+needed for the bracket tasks.
+
+**Weight decay.** A small pull of every weight toward zero at each training
+step. Together with growing a network from one neuron, it led to networks
+that answer more unseen questions ([[Findings]]: finding M2).
+
+**Ablation effect (older reports: "dependence").** How far a task's
+accuracy falls when one neuron is switched off, as a measurement made by the
+experimenter.
 
 **Attribution.** A cheap estimate of the same thing, read off during
 training at no extra cost.
@@ -175,192 +353,104 @@ training at no extra cost.
 keeps for itself between steps, such as a running average of past gradients.
 It is bookkeeping. It is not memory of experience.
 
-**Node vector.** A short list of numbers kept at each node that says what
-the node is for: which tasks lean on it. See [[Node vectors and steering]].
+**Node vector (neuron vector).** A short list of numbers kept at each
+neuron that says what the neuron is for: which tasks lean on it. See
+[[Node vectors and steering]].
 
-**Weighted sum.** What a neuron computes before its activation function:
-each input multiplied by the weight of the connection it arrived on, all
-added up.
+**Stall.** Learning has stopped making progress: the loss is no longer
+falling and the task is not learned.
 
-**Gate.** A connection that multiplies a neuron's output instead of adding
-to its weighted sum. It is how the signal that says which task is being
-asked can switch a hidden neuron on, off or upside down. Earlier pages
-called this "steering". Worked example: [[Node vectors and steering]].
+**The fading pull.** With squared error, the pull on a saturated output
+neuron is multiplied by nearly zero. So when an output is confidently
+*wrong*, almost nothing pulls it back. This caused "wall one", below.
 
-**Feeds.** Neuron A feeds neuron B when a signal can travel from A to B
-along connections, either straight across one connection or through other
-neurons on the way. "Everything that feeds an output" is every input and
-hidden neuron with such a path to that output neuron. Exact definition:
-[[Formal definitions]], section 8.
+**Wall one.** Our name for a failure: the growth rule got stuck with exactly
+one question wrong and a flat output, on about half of a random set of small
+tasks. It was fixed in round three by training on cross-entropy
+([[Findings]]: finding C1).
 
-**The one-network milestone.** Showing that teaching N skills to one network
-takes less work than teaching the same N skills to N separate networks, with
-every task still answered correctly. Reached on 2026-12-13 against separate
-networks of fixed, tuned size, on nested tasks (about 0.65 to 0.85 times;
-findings K1, L4, M4). Not reached against separate networks grown from
-small with a warm-up, which are cheaper (2.0 to 2.55 times; finding N4),
-nor for tasks that are not nested (finding L6).
+**Wall two.** Our name for the finding that the bracket tasks could not be
+learned by plain training. They need a per-connection step size and a large
+network ([[Findings]]: finding C6).
 
-**Learning compute ratio.** The compute spent teaching a set of tasks to one
-shared network, divided by the compute spent teaching the same tasks to
-separate networks, one per task. Below 1 means the shared network was
-cheaper to teach. Older pages call this "the ratio" or "the one-network
-ratio". It is not a game score.
+## Growing, protecting and practising
 
-**Answering compute ratio.** The compute one shared network spends to
-answer one question after training, divided by the compute the separate
-network for that task spends on the same question. Today it is above 1:
-1.2 to 1.9 for a bracket question and 7 to 9 for a question of a small
-task (finding M4), because every question runs the whole shared network.
+**Growing.** Adding a hidden neuron when learning has stopped improving. A
+**growth rule** is the rule that decides when. The first one was "grow when
+stuck". **Grown from small** means a network that starts with very few
+hidden neurons and adds them only when learning stalls.
 
-**Memory ratio.** The numbers the shared network stores, divided by the
-numbers all the separate networks store together. Today it is 0.25 to 0.4.
+**Warm-up.** A short stretch of training on a few of a task's questions
+(10 steps on 32 questions in finding O1), done before the main training.
 
-**Builds on.** Task B builds on task A when answering a question of B
-requires working out the answer to a question of A on the way. The exact
-definition is in [[Formal definitions]], section 2.
+**Lined-up neuron (older reports: "aligned node").** A new neuron whose
+starting weights are chosen so that its output already matches the error
+that remains, instead of being random.
 
-**Hard gate.** A gate whose multiplier can only be exactly 0 or 1 (or -1,
-0, +1). A closed hard gate switches its neuron or input off completely, and
-nothing has to be computed for it. Soft gates, which can take any value in
-between, did not close properly (finding M5).
+**Removing what is idle (pruning).** After a task is learned, deleting
+neurons and connections no task needs, checking that every task is still
+learned.
 
-**Product neuron.** A neuron whose output is the product of two weighted
-sums of its inputs, where an ordinary neuron only adds. It halved the
-networks needed for the calculator and bracket tasks (findings K5, L2).
+**Depends on.** A task depends on a neuron if the task breaks when that
+neuron is switched off. Found by **silencing** (switch each neuron off in
+turn, as a measurement) or in one pass by the size of the task's gradient.
 
-**Softmax group.** A group of neurons whose outputs are made to add up to
-one, so that they act as shares: how much weight to give each of several
-items. It is the part that answered selection questions never shown
-(finding K5), and it is the core of attention in a language model.
+**Freezing.** Setting plasticity to zero on the connections coming *into* a
+hidden neuron, so that later learning cannot change what that neuron
+computes. Other tasks can still *read* a frozen neuron. Always say what is
+frozen.
 
-**Weight decay.** A small pull of every weight toward zero at each training
-step. Together with growing a network from one neuron, it led to networks
-that answer more unseen questions (finding M2).
+**Reading.** A new task reads a neuron when its output neuron has a
+connection from that neuron. Reading is how tasks reuse each other's work.
 
-**Nested tasks.** Tasks in which each one contains the one before it. The
-bracket tasks B1 to B4 are nested: working out `(a op b) op c` contains
-working out `a op b`. The one-network milestone has so far been reached
-only on nested tasks.
+**Freeze-and-read.** When a new task arrives, freeze the neurons old tasks
+depend on, and let the new task read every existing neuron.
 
-**Fires, firing rate.** A neuron fires on a question when its output is not
-zero. Its firing rate is the share of questions on which it fires. A neuron
-that does not fire costs no compute. Tanh neurons always fire; ReLU neurons
-and gated neurons can be silent.
+**Weights left open.** While a new task is learned, any weight may change,
+including the weights that old tasks depend on.
 
-**Task ladder.** The ordered list of 16 tasks, easiest first, on which one
-small network is taught one task after another: copy, not, and, or, same,
-different, three-term expression, equal, less, one more, add, calc, and four
-bracket tasks (B1 to B4). Each task is a **rung**. What each task asks is in
-[[Tasks and skills]]; what happened when one network climbed it is in
-[[The ladder climb]]. Unless a page says "solver ladder", "the ladder" means
-this one.
+**Kept apart.** Each task gets hidden neurons of its own and never touches
+another task's. Safe, and nothing is shared.
 
-**Signed gate.** A gate whose multiplier runs from -1 to +1, so it can
-reverse a node's effect as well as turn it down. Shared outputs needed this.
+**Shared neuron.** A hidden neuron that two or more tasks depend on.
 
-**Instruction.** The part of the input that tells the network which task is
-meant. A **structured instruction** is built from parts that several tasks
-share (for example "which basic function" and "which inputs are flipped").
-
-**Mixed lessons.** A way of teaching tasks one after another with nothing
-frozen: each step trains the new task together with the few old tasks
-currently doing worst.
-
-**Fixed size.** An experiment in which the network may not add neurons.
-This is the honest setting for the question "limited neurons, unlimited
-tasks".
-
-**Reader (front end).** A small network that turns a raw signal, such as a
-picture of a board, into the symbols another network works on.
-
-**Stream.** A task whose question is a sequence of inputs shown one step
-after another. Needed for memory.
-
-**Channel.** A named group of input or output nodes that carries one kind of
-information, such as symbols or a picture. See
-[[Channels and shared outputs]].
-
-**Step size (rate).** How far strengths move each step.
-
-**Per-connection step size.** A step rule that gives each connection its own
-step size from its recent history. The well-known version is called Adam. It
-was needed for the bracket tasks.
-
-**Saturated, flat output.** A node whose total is so large that its squashed
-value sits at the edge of its range (+1 or -1). Its value then barely changes
-when its inputs change. A "flat output" is an output node stuck like this.
-
-**The fading pull.** With the usual error, the pull on a saturated output is
-multiplied by nearly zero. So when an output is confidently *wrong*, almost
-nothing pulls it back. See "wall one".
-
-**Stall.** Learning has stopped making progress: the error is no longer
-falling and the task is not mastered.
-
-## Growing and protecting
-
-**Growth rule.** A rule that adds a hidden node when learning stalls. The
-first one was "grow when stuck".
-
-**Lined-up node (aligned node).** A new node whose starting strengths are
-chosen so that its output already matches the error that remains, instead of
-being random.
-
-**Remove what is idle (prune).** After mastery, delete nodes and connections
-no task needs, checking that every task is still mastered.
-
-**Depends on.** A task depends on a node if the task breaks when that node
-is switched off. Found by **silencing** (switch each node off in turn) or in
-one pass by the size of the task's pull.
-
-**Freeze.** Set plasticity to zero on the connections coming *into* a hidden
-node, so later learning cannot change what that node computes. Other tasks
-can still *read* a frozen node.
-
-**Read.** A new task reads a node when its output node has a connection from
-that node. Reading is how tasks reuse each other's work.
-
-**Freeze-and-read.** When a new task arrives, freeze the nodes old tasks
-depend on, and let the new task read every existing node.
-
-**One task per node (kept apart).** Each task gets hidden nodes of its own
-and never touches another's. Safe, and nothing is shared.
-
-**Shared node.** A hidden node that two or more tasks depend on.
+**Separate networks.** One small network per task. This is what a shared
+network is compared with.
 
 **Together.** All tasks taught at the same time from the start.
 
 **In sequence (one after another).** Tasks taught one at a time. This is the
 case we care about, because in life tasks arrive over time.
 
-**Rethink.** When a new task stalls, re-teach all tasks so far together for
-a short while, allowing old nodes to change, before adding a node.
+**Rethink.** When a new task stalls, re-teach all tasks so far together for a
+short while, allowing old neurons to change, before adding a neuron.
 
-**Forgetting, slipping.** A task that was mastered and no longer is, after
+**Lessons (older reports: "mixed lessons").** Practice on old tasks while a
+new task is being learned. In the recipe used for the milestone, each step
+trains the new task together with the few old tasks currently doing worst,
+with nothing frozen.
+
+**Forgetting, slipping.** A task that was learned and no longer is, after
 something else was taught.
 
 **Carry-over.** A new task is cheaper to learn because of tasks already
 learned. The whole project is about this.
 
-## Schedules
+**Fixed size.** An experiment in which the network may not add neurons. This
+is the honest setting for the question "limited neurons, unlimited tasks".
+
+**Reuse check.** The nearly free test in [[Findings]] finding O1. Before a
+new task is trained, the network answers 32 of its questions once inside each
+existing group of neurons, with no training. If the loss is already low, the
+task joins that group; otherwise it gets a small network of its own.
 
 **Schedule.** The rule that decides which task to practise next.
 
 **Look (feeler test).** Asking a task's questions without training, to see
-whether it has slipped. It costs work.
+whether it has slipped. It costs compute.
 
 **Slipped-task schedule.** Practise the newest task; every few steps look at
 the old ones; go back only to one that has slipped.
-
-## The walls
-
-**Wall one.** Our name for a failure: the growth rule got stuck with exactly
-one question wrong and a flat output, on about half of a random set of small
-tasks. It fell in round three.
-
-**Wall two.** The bracket tasks could not be mastered by plain training. They
-need a per-connection step size and a large network.
 
 ## Rules, strategies, search
 
@@ -374,10 +464,10 @@ program runs. See [[The formal language]].
 language.
 
 **Global rule.** A rule that looks at the whole network or the whole task
-(for example "the task's error has stalled").
+(for example "the task's loss has stalled").
 
-**Local rule.** One small rule that looks only at one node or connection and
-its neighbours, applied at every place in the network.
+**Local rule.** One small rule that looks only at one neuron or connection
+and its neighbours, applied at every place in the network.
 
 **Search (brute-force search).** Try tens of thousands of strategies drawn at
 random and keep the best.
@@ -385,7 +475,7 @@ random and keep the best.
 ## Ways of showing values (representations)
 
 **Representation.** How a task's values become numbers on input and output
-nodes. Full list with results: [[Representations]].
+neurons. Full list with results: [[Representations]].
 
 ## Connect Four
 
@@ -405,12 +495,14 @@ moves to try and the value output judges each position reached.
 for a set number of moves. One ply is one move by one player.
 
 **Solver ladder.** The Connect Four yardstick: games against solvers that
-look 1, 2, 3, 4, 5 and 6 moves ahead. The score runs from 0 to 1, and 1.0 is
-not reachable. It has nothing to do with the task ladder.
+look 1, 2, 3, 4, 5 and 6 moves ahead. The score is the share of points won.
+It runs from 0 to 1, higher is better, and 1.0 is not reachable. It is a
+measure of playing strength. It has nothing to do with the task ladder and is
+not a ratio of costs.
 
-**Standard openings, fresh openings.** The solver ladder starts games from 14 fixed
-openings. The champion was selected on those, so it looks better on them than
-it is. The 120 fresh openings were never used for selection.
+**Standard openings, fresh openings.** The solver ladder starts games from
+14 fixed openings. The champion was selected on those, so it looks better on
+them than it is. The 120 fresh openings were never used for selection.
 
 **Cycle.** One round of training: 200 games of self-play, a training pass,
 and scoring.
@@ -419,11 +511,3 @@ and scoring.
 
 **PPO, A2C.** Two standard reinforcement-learning methods that learn moves
 directly from game results, with no search.
-
-## The swarm
-
-**Agent.** One AI session given one area of work for about two and a half
-hours. **Coordinator:** the session that assigns work, checks results, and
-writes this wiki. **Round:** one batch of agents. **Message board, idea log,
-handoff:** the shared files agents use to pass findings, untested ideas and
-their closing notes.

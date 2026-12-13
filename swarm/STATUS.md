@@ -89,6 +89,18 @@ dc100ed47d3978ee (5, 6), `nohands` bdb004b22e579e7d (7), `taskbank`
 3e3493e88cbb16a0 (8), `clarity` 6560683f33552f71 (none), `sources`
 dbeee87ecd9ecbd0 (none).
 
+Round eleven, reported so far (23:40 UTC 13 Dec):
+
+- `clarity` (31.8 credits): eleven wiki pages rewritten, dated 20261213,
+  terms explained in place. Coordinator read Home, checked table numbers
+  against `wiki/Findings.md`, fixed one stale range. Open items in
+  `swarm/agents/clarity/note.md`.
+- `sources` (26.4 credits): `docs/related-work-draft.md`, 138 papers
+  opened, 21 not checked. Coordinator opened four references; all match.
+  Findings K3, E1, C2, K5, M5 are known in the literature in some form;
+  five results are "possibly new, at small scale". Fourteen claims to
+  reword in `swarm/agents/sources/note.md`.
+
 ## Round nine findings
 
 Round nine started at 19:52 UTC with six agents (identifiers further down
