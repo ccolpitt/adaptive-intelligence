@@ -2127,3 +2127,116 @@ earned their cost, and a rule scored on work does not pick them.
 for the gain with a few examples (two sets of random starts and the
 coordinator's). Low for anything about reuse. Everything is tiny: symbols
 are lists of four numbers and windows hold four to six symbols.
+
+### N2. Negative. Letting a new task read old neurons through switches that cost something to leave on does not make the reuse-or-not choice. No single cost works for both nested and unrelated tasks.
+
+**What we wanted to know, and why.** A new task can be added to a network
+that already holds old tasks in two useful ways. It can read what old
+neurons compute, which is very cheap when the new task builds on old ones
+(0.18 times a separate network on a chain of nested tasks). Or it can
+ignore them and use fresh neurons, which costs about the same as a
+separate network whatever the task. The missing piece is choosing between
+them without being told what kind of task it is. In round eight a hard
+gate (a switch that is exactly on or off) with a small cost for each gate
+left on learned by itself which inputs to ignore (finding M5). The guess
+was that the same trick would make this choice.
+
+**What was done.** The agent `gatedreuse` gave each new task 16 fresh
+neurons and let it read the frozen neurons of old tasks, each through one
+hard gate. Every gate left on adds a cost to the loss. Gates are decided
+in a short warm-up, and a closed gate is then never computed. Ratios are
+compute against separately tuned networks, medians over ten runs (a run is
+one training from one random start).
+
+**Evidence.**
+
+| Cost for each gate left on | Chain of nested tasks | Eight different operations on the same numbers |
+|---|---|---|
+| Small (0.002) | 0.69 | 1.95 |
+| Large (0.03) | 2.14 | 1.00 |
+| For comparison, the best fixed way for that family | 0.18 (always read old answers) | 0.67 (always fresh neurons) |
+
+The coordinator's rerun from five other random starts gave the same
+picture: different operations 1.7 to 2.0 at the small cost and 0.95 to
+1.03 at the large one.
+
+- **No setting was below 1 on every family.** With a small cost the gates
+  stay open on unrelated tasks and waste compute. With a large cost they
+  close on the chain, where they were needed.
+- **The gates do lean the right way, but not enough.** At the small cost a
+  larger share of old answer neurons stayed open on the chain (0.36) than
+  on unrelated tasks (0.21).
+- **Putting a cost on the fresh neurons as well** took the chain to 0.35
+  on all ten runs, with nobody saying which tasks are nested (the
+  coordinator's rerun: 0.29 and 0.36). But it made unrelated tasks cost
+  7.5 times, because deciding costs as much as learning a cheap task.
+- **Reading old hidden neurons, not just old answers, did not help the
+  bracket tasks**: 1.93 against 0.80.
+
+**What it means.** The choice between reusing and starting fresh is still
+unsolved, and this was the most promising idea for it. The difficulty is
+now clearer: the test of whether old neurons are useful costs about as
+much as simply learning a small task from nothing, so on cheap unrelated
+tasks any honest test is a loss. A choice that pays will have to be
+nearly free, for example made from something already known about the task
+before any training, such as its instruction or which inputs it uses.
+
+**How sure.** High for the direction in each cell and that none of the
+three costs works everywhere. Lower that no design could: variants were
+tried on three tuning seeds only.
+
+### N3. Mixed. One growth rule, offered four kinds of part and told nothing about the task, picked the right part on the selection task and the calculator. It picked the wrong one where a shortcut was available.
+
+**What we wanted to know, and why.** Different tasks have turned out to
+need different building blocks: ordinary adding neurons for sums, product
+neurons (which multiply two sums) for the calculator, a softmax group (a
+group of neurons whose outputs are shares adding up to one) for selection,
+a hard gate for ignoring inputs. Until now a person found these one task
+at a time. The question was whether one rule could.
+
+**What was done.** The agent `parts` wrote one rule. When learning stalls,
+it tries each kind of part for 150 steps, keeps the one whose loss fell
+most per unit of work, and stops at the first network that gets every
+training question right. It ran on five tasks, each with a third of its
+questions held back for testing only. Ten runs each. The softmax group was
+told which inputs are the items to choose among, which is a designed
+help.
+
+**Evidence.** "Unseen" is the share of held-back questions answered right.
+
+| Task | Part the rule chose | Unseen, the rule's network | Unseen, adding neurons only | Unseen, always the commonest answer |
+|---|---|---|---|---|
+| Pointer (pick the item pointed at) | softmax group, 10 of 10 runs | 0.98 | 0.00 | 0.25 |
+| Calculator | product neurons, 10 of 10 | 0.21 | about the same | 0.24 |
+| Sums | product and gated neurons | 0.54 | 0.50 | |
+| Comparisons | product and gated neurons | 0.90 | 0.94 | |
+| Shape and colour, some pairs never shown | product neurons, 10 of 10 | 0.53 | 0.91 (a hard gate: 0.93) | |
+
+The coordinator's rerun from eight other random starts: pointer, softmax
+group on 8 of 8 with 1.00 unseen; calculator, product neurons with 0.23
+unseen; shape and colour, product neurons on 8 of 8 with 0.56 unseen
+against 0.80 for adding neurons only.
+
+- **Why it failed on shape and colour.** The product neuron fits the
+  training questions fastest, and it does so by using the shortcut (colour
+  as a hint for shape). A rule scored only on how fast training loss falls
+  cannot see that.
+- **Checking on questions set aside helps a little.** Scoring trials
+  partly on a small slice of training questions not trained on raised
+  shape and colour from 0.43 to 0.64, against 0.77 for a hard gate at the
+  same training size. One question set aside out of 21 was enough.
+- **Two layers.** Allowed to place parts in a second layer, the rule
+  learned the three-term bracket task on 13 of 15 runs against 7 of 15,
+  and nearly all the second-layer parts it chose were product neurons.
+
+**What it means.** A rule can choose building blocks, which moves this
+from "a person tries parts" toward "the network grows what it needs". But
+"fits fastest" is the wrong test wherever the fastest fit is a shortcut.
+The rule needs to be judged on questions it has not trained on, and even
+then it only partly recovers. On the calculator no part answers unseen
+pairings, so the right part there is still unknown.
+
+**How sure.** High for the pointer and calculator choices and for the
+wrong choice on shape and colour (25 runs on three sets of random starts,
+and the coordinator's 8). Moderate that the checking slice helps. Five
+tasks are five examples, not five families.

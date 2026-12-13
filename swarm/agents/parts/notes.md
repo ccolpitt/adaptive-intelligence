@@ -5,3 +5,7 @@
 - Pilot findings: work score alone picks products on sums and shape-colour (poor held-back); slice score picks gate/adding there. Taking a quarter out of training costs sums a lot (0.49 -> 0.15 for adding only on 6 seeds): the slice has a price in training questions.
 - B2 is learned by 4 one-layer products under my criterion (argmax of softmax); B3 is the real two-layer test.
 - Main run in the background (chain.sh): results/rows_main.jsonl, rows_layers_main.jsonl.
+- 20:50 done. Registered parts001-006, all reported. Handoff written, proposal and findings posted, ideas i270-i275.
+- Repeat on seeds 9200-9209 (rows_check, rows_layers_check). Control parts006: trained-on slice gives identical choices.
+- Surprise: parts004 pointer without slice -> product 8/10 (0.11); with pairing slice -> group 10/10 (0.89).
+- Nothing running. Remove results/rows_mycheck.jsonl if a check command leaves one.

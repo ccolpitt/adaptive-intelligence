@@ -62,6 +62,8 @@ def run_arm(arm, famname, n, tasks, seed, hp, state):
     if arm.startswith("copy_") or arm == "frozen":
         v = arm[5:] if arm.startswith("copy_") else "frozen"
         h = dict(hp.get("all", {}), **hp.get(arm, {}))
+        if v.endswith("_cc"): v = v[:-3]; h["probe_k"] = 4; h["abl_q"] = 16                  # cheaper choosing: probe only the 4 latest tasks, switch neurons off on 16 questions
+        if v.endswith("_hf"): v = v[:-3]; h["lr_fresh_copy"] = 0.1; h["lr_copy"] = h.get("lr_copy", 0.01)      # fresh neurons and head at the step size separate networks use
         if v.endswith("_fc"): v = v[:-3]; h["fresh_old"] = False          # fresh neurons read only the task's own inputs, not old neurons
         kw = {k: h.pop(k) for k in ("eps", "frac") if k in h}
         return compact(learn_copy(tasks, v, seed, h, **kw))

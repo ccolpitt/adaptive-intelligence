@@ -55,7 +55,7 @@ class Gated(Frozen):
     def _add(s, k):
         if k <= 0: return
         Frozen._add(s, k)
-        g0 = float(s.hp["gstart"])
+        g0 = float(s.hp.get("ngstart", s.hp["gstart"]))
         s.gn = torch.cat([getattr(s, "gn", torch.zeros(0)).detach(), torch.full((k,), g0)])
         s.nlocked = torch.cat([getattr(s, "nlocked", torch.zeros(0, dtype=torch.bool)), torch.zeros(k, dtype=torch.bool)])
 
@@ -64,7 +64,7 @@ class Gated(Frozen):
             s.gs = torch.full((s.nr,), float(s.hp["gstart"])) if s.init is None else s.init.detach().clone()
         if not hasattr(s, "gn"): s.gn = torch.zeros(0); s.nlocked = torch.zeros(0, dtype=torch.bool)
         for p in ("Wn", "bn", "Wh", "bh", "gs", "gn"): setattr(s, p, getattr(s, p).detach().clone().requires_grad_(True))
-        s.opt = torch.optim.Adam([dict(params=[s.Wn, s.bn, s.Wh, s.bh], lr=s.hp["lr"]), dict(params=[s.gs, s.gn], lr=s.hp["glr"])])
+        s.opt = torch.optim.Adam([dict(params=[s.Wn, s.bn, s.Wh, s.bh], lr=s.hp["lr"]), dict(params=[s.gs], lr=s.hp["glr"]), dict(params=[s.gn], lr=s.hp.get("nlr", s.hp["glr"]))])
 
     def ngate(s):
         p = torch.sigmoid(s.gn); h = (s.gn > 0).float(); g = h + (p - p.detach())
@@ -203,8 +203,10 @@ def learn_gated(tasks, seed, hp=None):
             ok = att.run(fb)
             if not ok:                                   # the screen closed something that was needed: charge the attempt, then reopen all gates
                 w0 += att.work; w1 += att.work_nc; stage_fb = 1
-                att = Gated(st, t, reuse, hp["n0"], sd + 500, hp)
-                att.Wn, att.bn, att.Wh, att.bh, att.gs = [p.detach().clone() for p in (a.Wn, a.bn, a.Wh, a.bh, a.gs)]; att.gs.fill_(hp["gstart"]); att._opt()
+                hpF = dict(hp, lamn=None)                  # give up the price on fresh neurons for the second attempt
+                att = Gated(st, t, reuse, hp["n0"], sd + 500, hpF)
+                att.Wn, att.bn, att.Wh, att.bh, att.gs = [p.detach().clone() for p in (a.Wn, a.bn, a.Wh, a.bh, a.gs)]; att.gs.fill_(hp["gstart"])
+                att.gn = a.gn.detach().clone(); att.nlocked = torch.zeros(a.n, dtype=torch.bool); att.n = a.n; att._opt()
                 ok = att.run(hp["max_steps"])
         else: ok = att.run(hp["max_steps"])
         w0 += att.work; w1 += att.work_nc; total += w0; total_nc += w1

@@ -249,12 +249,14 @@ def train(net, opt, fit, n, work, check=10):
     return used, False
 
 
-def run(t, seed, menu, score="work", layers=1, frac=0.25, wait=WAIT, trial=TRIAL, maxsteps=MAXSTEPS, slice_idx=None):
+def run(t, seed, menu, score="work", layers=1, frac=0.25, wait=WAIT, trial=TRIAL, maxsteps=MAXSTEPS, slice_idx=None, slice_in_fit=False):
     """One growth run. menu: list of kinds. score: 'work' or 'slice'. Returns a result dict."""
     if t.slots is None: menu = [m for m in menu if m != "group"]
     fit, sl = split_slice(t, frac, seed)
     if slice_idx is not None:
         keep = ~torch.isin(t.tr, slice_idx); fit, sl = t.tr[keep], t.tr[~keep]
+    if slice_in_fit:   # control: the 'slice' is a random quarter of the training questions that are ALSO trained on
+        fit = t.tr
     net = Net(t, seed)
     opt = torch.optim.Adam(net.parameters(), lr=LR)
     work = [0.0]; steps = 0; last = 0; losses = []; ntr = 0; chosen = []; fitted = False

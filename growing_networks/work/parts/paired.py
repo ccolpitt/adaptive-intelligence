@@ -3,11 +3,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 tag = sys.argv[1] if len(sys.argv) > 1 else "main"
 rows = [json.loads(l) for l in open(os.path.join(HERE, "results", f"rows_{tag}.jsonl"))]
 R = {(r["task"], r["seed"], r["arm"]): r for r in rows}
+SEEDS = sorted({r["seed"] for r in rows})
 hf = lambda r: r["held"] if r["fit"] else 0.0
 def cmp(a, b, tasks=("sumdiff", "compare", "calc", "pointer", "shapecolour")):
     out = []
     for t in tasks:
-        d = [hf(R[(t, s, a)]) - hf(R[(t, s, b)]) for s in range(9100, 9110) if (t, s, a) in R and (t, s, b) in R]
+        d = [hf(R[(t, s, a)]) - hf(R[(t, s, b)]) for s in SEEDS if (t, s, a) in R and (t, s, b) in R]
         if not d: continue
         w = sum(x > 0.02 for x in d); l = sum(x < -0.02 for x in d)
         out.append(f"{t}: mean {st.fmean(d):+.2f}, better {w}, tied {len(d)-w-l}, worse {l}")
@@ -21,7 +22,7 @@ for arm in ("full_work", "full_work_q", "full_slice", "full_slice_10", "full_sli
     s = []
     for t in RIGHT:
         n = 0
-        for sd in range(9100, 9110):
+        for sd in SEEDS:
             p = R[(t, sd, arm)]["parts"]
             ok = (RIGHT[t] in p) or (t in ("sumdiff", "compare") and "g" in p)
             n += ok

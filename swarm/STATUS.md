@@ -42,10 +42,10 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round nine findings so far (updated 20:45 UTC 13 Dec)
+## Round nine findings so far (updated 21:05 UTC 13 Dec)
 
 Round nine started at 19:52 UTC with six agents (identifiers further down
-this page). Two have reported.
+this page). Four have reported.
 
 1. **Draft documents** (agent `writeup`): a findings report for sharing
    (`docs/findings-report-draft.md`) and a draft of the next vision
@@ -57,6 +57,21 @@ this page). Two have reported.
    the rest against 0.14 without (coordinator's rerun: 0.41 against 0.13).
    Attention cost 3.0 times the compute on these short sentences, and a
    growth rule did not choose it. Finding N1.
+
+3. **Switches with a cost do not make the reuse-or-not choice** (agent
+   `gatedreuse`). A new task read old neurons through hard gates (switches
+   that are exactly on or off), with a cost for each gate left on. A small
+   cost gave 0.69 times separate networks on nested tasks and 1.95 on
+   unrelated ones; a large cost gave 2.14 and 1.00. No cost was below 1 on
+   both (coordinator's rerun agrees). Testing whether old neurons help
+   costs about as much as learning a small task from nothing. Finding N2.
+4. **One growth rule choosing among four kinds of part** (agent `parts`).
+   Told nothing about the task, it chose the softmax group for the
+   selection task (0.98 of unseen questions right) and product neurons for
+   the calculator, as people had by hand. On shape and colour it chose
+   product neurons, which fit fastest by taking a shortcut, and answered
+   0.53 of unseen pairs against 0.91 for plain neurons (coordinator's
+   rerun: 0.56 against 0.80). Finding N3.
 
 ## Round eight findings
 

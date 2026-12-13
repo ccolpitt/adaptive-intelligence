@@ -150,6 +150,42 @@ built from this project's parts and it learns longer sentences faster,
 but it does not answer them unseen, and it has not yet earned its cost on
 a language this small.* (Finding N1.)
 
+**`gatedreuse`: can costly switches decide what to reuse?** A new task can
+either read what old neurons compute (cheap if it builds on old tasks) or
+ignore them and use fresh neurons (about the cost of a separate network).
+We need the network to choose. The idea: let the new task read each old
+neuron through a switch that is exactly on or off, and charge a small cost
+for every switch left on, so it keeps only the useful ones. Result: it did
+not work. With a small charge, nested tasks cost 0.69 times separate
+networks but unrelated tasks cost 1.95 times, because switches stayed on
+and wasted arithmetic. With a large charge, unrelated tasks cost 1.00 but
+nested tasks cost 2.14, because the switches closed. No charge was good
+for both. *Meaning: the choice is still unsolved. Testing whether old
+neurons are useful costs about as much as learning a small task from
+nothing, so the choice has to be made almost for free, from something
+known about the task before training.* (Finding N2.)
+
+**`parts`: can one rule pick the right kind of neuron for each task?**
+Tasks have needed different building blocks, found by a person each time.
+The agent wrote one rule that, whenever learning stalls, tries each kind
+for a short while and keeps the one that learns fastest for its cost.
+Result: for the task "pick the item being pointed at" it chose the right
+block on 10 of 10 repeats and then answered 98% of questions it had never
+seen. For the calculator it chose the block people had chosen. For "name
+the shape and colour of a pair never shown" it chose a block that learns
+fastest by cheating (using colour as a hint for shape) and answered 53%
+against 91% for plain neurons. *Meaning: a rule can choose building
+blocks, but "learns fastest" is the wrong test whenever the fastest way is
+a shortcut.* (Finding N3.)
+
+**One thing that may have gone wrong.** At about 20:08 UTC the agent
+`gatedreuse` ran a command that stops every program named `python`, to
+stop its own run. That could have stopped other agents' runs. The
+coordinator checked: the other agents' logs kept being written after that
+time, and the two that have since finished report complete results, so no
+damage is visible. The two agents still running will be checked when they
+report. Future briefs will forbid stopping programs by name.
+
 ---
 
 ### Round eight (17:55 to 19:50 UTC, 13 December)

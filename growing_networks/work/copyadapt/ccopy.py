@@ -30,11 +30,12 @@ def eff_of(st, x, outs, Wc, bc, actj, rows, order):
 
 
 class Cpy:
-    def __init__(s, st, t, sel, n0, seed, hp, extra_work=0, reads=None):
+    def __init__(s, st, t, sel, n0, seed, hp, extra_work=0, reads=None, view=False):
         s.st, s.t, s.hp = st, t, hp
         s.g = torch.Generator().manual_seed(seed)
         s.x = t["x"]; s.y = t["y"][:, t["ycols"]]; s.q = len(s.x); s.nout = s.y.shape[1]
-        s.cols = active(t); s.reads = list(range(len(st.blocks))) if reads is None else sorted(reads); s.nr = sum(st.blocks[j].n for j in s.reads)
+        s.cols = active(t); s.view = view
+        s.reads = list(range(len(st.blocks))) if reads is None else sorted(reads); s.nr = sum(st.blocks[j].n for j in s.reads)
         s.sel = {j: torch.as_tensor(r, dtype=torch.long) for j, r in sel.items() if len(r) and j in s.reads}
         s.order = sorted(s.sel)
         s.work = extra_work; s.steps = 0; s.tests = 0
@@ -48,6 +49,7 @@ class Cpy:
             s.Wc[j] = s.W0[j].clone(); s.bc[j] = s.b0[j].clone()
         s.cconn = sum(len(s.rows[j]) * (int(s.actj[j].sum()) + 1) for j in s.order)
         r = lambda *sh, sc: torch.randn(*sh, generator=s.g) * sc
+        if s.view: s.nr = sum(len(s.rows[j]) for j in s.order)           # the head and fresh neurons read only the copied neurons
         s.fro = hp.get("fresh_old", True); s.nrf = s.nr if s.fro else 0
         s.nin = len(s.cols) + s.nrf
         s.n = 0; s.Wn = torch.zeros(0, s.nin); s.bn = torch.zeros(0)
@@ -70,7 +72,8 @@ class Cpy:
     def out(s, x=None, outs=None):
         x = s.x if x is None else x; outs = s.outs if outs is None else outs
         eff = eff_of(s.st, x, outs, s.Wc, s.bc, s.actj, s.rows, s.order)
-        F = torch.cat([eff[j] for j in s.reads], 1) if s.reads else torch.zeros(len(x), 0)
+        if s.view: F = torch.cat([eff[j][:, s.rows[j]] for j in s.order], 1) if s.order else torch.zeros(len(x), 0)
+        else: F = torch.cat([eff[j] for j in s.reads], 1) if s.reads else torch.zeros(len(x), 0)
         H = torch.cat([F, torch.tanh((torch.cat([x[:, s.cols], F], 1) if s.fro else x[:, s.cols]) @ s.Wn.T + s.bn)], 1) if s.n else F
         return H @ s.Wh.T + s.bh
 
@@ -78,7 +81,10 @@ class Cpy:
         """Start the new head as the old task `name`'s head: same weights over the same (effective) neurons, so at the start the
         new task answers what the old task answered (the copies start equal to the originals). Everything else starts near 0."""
         st = s.st; info = st.tasks[name]; H = st.blocks[info["ans"]]; off = {}; o = 0
-        for j in s.reads: off[j] = o; o += st.blocks[j].n
+        if s.view:
+            for j in s.order: off[j] = o; o += len(s.rows[j])
+        else:
+            for j in s.reads: off[j] = o; o += st.blocks[j].n
         Wh = torch.zeros(s.nout, s.nr + s.n); Wh[:, s.nr:] = torch.randn(s.nout, s.n, generator=s.g) * 0.01; bh = torch.zeros(s.nout)
         Wo = H.W * (H.act if H.act is not None else 1); oldy = [int(v) for v in info["ycols"]]
         for i, g in enumerate([int(v) for v in s.t["ycols"]]):
@@ -86,7 +92,9 @@ class Cpy:
             p = oldy.index(g); bh[i] = H.b[p]; c = 0
             for r in H.reads:
                 n = st.blocks[r].n
-                if r in off: Wh[i, off[r]:off[r] + n] = Wo[p, c:c + n]
+                if r in off:
+                    if s.view: Wh[i, off[r]:off[r] + len(s.rows[r])] = Wo[p, c:c + n][s.rows[r]]
+                    else: Wh[i, off[r]:off[r] + n] = Wo[p, c:c + n]
                 c += n
         s.Wh, s.bh = Wh, bh; s._opt()
 
@@ -165,6 +173,14 @@ class Cpy:
             W, a, reads = expand(s.Wc[j].detach(), s.actj[j], len(B.cols), B.reads)
             st.blocks.append(Blk(W, s.bc[j].detach().clone(), B.cols, reads, s.t["name"], B.kind, a.bool(), B.gen + 1)); cid[j] = len(st.blocks) - 1
         own = None
+        if s.view:
+            cids = [cid[j] for j in s.order]
+            if s.n:
+                st.blocks.append(Blk(s.Wn.detach(), s.bn.detach().clone(), s.cols, cids if s.fro else [], s.t["name"], 'h', None, 1)); own = len(st.blocks) - 1
+            W = s.Wh.detach() if own is not None else s.Wh.detach()[:, :s.nr]
+            st.blocks.append(Blk(W, s.bh.detach().clone(), torch.zeros(0, dtype=torch.long), cids + ([own] if own is not None else []), s.t["name"], "a", None, 1))
+            st.tasks[s.t["name"]] = dict(ans=len(st.blocks) - 1, ycols=s.t["ycols"])
+            return len(s.sel)
         if s.n:
             W, a, reads = expand(s.Wn.detach(), torch.ones(s.Wn.shape[1]), len(s.cols), s.reads if s.fro else [])
             st.blocks.append(Blk(W, s.bn.detach().clone(), s.cols, reads, s.t["name"], 'h', a.bool(), 1)); own = len(st.blocks) - 1
@@ -211,11 +227,12 @@ def sel_lastnet(st):
 def sel_lastlayer(st): return {j: torch.arange(B.n) for j, B in enumerate(st.blocks) if B.kind == "a"}
 
 
-def pick_related(st, t, outs, q):
+def pick_related(st, t, outs, q, names=None):
     """Most related old task: ridge regression of the new task's +-1 answers on the old task's neuron outputs (original
     outputs, already computed); lowest squared error wins. Returns (name, work)."""
     y = t["y"][:, t["ycols"]]; best = None; work = 0
     for nm, info in st.tasks.items():
+        if names is not None and nm not in names: continue
         cl = active_closure(st, info["ans"]); F = torch.cat([outs[j] for j in cl] + [torch.ones(q, 1)], 1); f = F.shape[1]
         A = F.T @ F + 1e-1 * torch.eye(f); w = torch.linalg.solve(A, F.T @ y); err = float(((F @ w - y) ** 2).mean())
         work += q * f * f + f ** 3 + q * f * y.shape[1]
@@ -223,10 +240,10 @@ def pick_related(st, t, outs, q):
     return best[0], work
 
 
-def sel_related(st, t, outs, q, frac=0.05, nq=64):
+def sel_related(st, t, outs, q, frac=0.05, nq=64, names=None):
     """The neurons the most related old task relies on: switch each off (output to 0) and see how far the task's answer moves.
     Keep a neuron if the mean change of the task's logits is at least `frac` of their typical size."""
-    nm, work = pick_related(st, t, outs, q); info = st.tasks[nm]; j_ans = info["ans"]; cl = active_closure(st, j_ans); clf = closure(st, [j_ans])
+    nm, work = pick_related(st, t, outs, q, names); info = st.tasks[nm]; j_ans = info["ans"]; cl = active_closure(st, j_ans); clf = closure(st, [j_ans])
     x = t["x"][:nq]; o0 = {j: outs[j][:nq] for j in clf}; pres = {}
     with torch.no_grad():
         run_blocks(st, x, clf, outs=None, pres=pres); base = pres[j_ans]; scale = float(base.abs().mean()) + 1e-9
@@ -270,20 +287,23 @@ def learn_copy(tasks, variant, seed, hp=None, eps=0.05, frac=0.05, warm=True):
             elif variant == "lastnet": sel = sel_lastnet(st)
             elif variant == "lastlayer": sel = sel_lastlayer(st)
             elif variant == "frozen": sel = {}
-            elif variant in ("related", "relatedwide", "frozenrel", "lastnetr"):
+            elif variant in ("related", "relatedwide", "frozenrel", "lastnetr", "relsub"):
                 if variant == "lastnetr":
                     last = list(st.tasks)[-1]; rd = active_closure(st, st.tasks[last]["ans"]); sel = sel_lastnet(st); rec["related"] = last
                 else:
-                    with torch.no_grad(): outs = run_blocks(st, t["x"], list(range(len(st.blocks))))
-                    extra = sum(bconn(st, j) for j in range(len(st.blocks))) * len(t["x"])            # the probe runs every old network once
+                    cand = list(st.tasks)[-hp["probe_k"]:] if hp.get("probe_k") else None
+                    pb = sorted(set().union(*[closure(st, [st.tasks[nm]["ans"]]) for nm in cand])) if cand else list(range(len(st.blocks)))
+                    with torch.no_grad(): outs = run_blocks(st, t["x"], pb)
+                    extra = sum(bconn(st, j) for j in pb) * len(t["x"])            # the probe runs the candidate old networks once
                     if variant == "frozenrel":
                         rel, w = pick_related(st, t, outs, len(t["x"])); extra += w; sel = {}; rd = active_closure(st, st.tasks[rel]["ans"]); rec["related"] = rel
                     else:
-                        sel, w, rel = sel_related(st, t, outs, len(t["x"]), frac=frac); extra += w; rec["related"] = rel
+                        sel, w, rel = sel_related(st, t, outs, len(t["x"]), frac=frac, nq=hp.get("abl_q", 64), names=(list(st.tasks)[-hp["probe_k"]:] if hp.get("probe_k") else None)); extra += w; rec["related"] = rel
                         if variant == "related": rd = active_closure(st, st.tasks[rel]["ans"])
+                        if variant == "relsub": rd = closure(st, list(sel)) if sel else []
             else: raise KeyError(variant)
             hc = dict(hp, fresh_old=hp.get("fresh_old", True), lr=hp.get("lr_copy", 0.03), lr_fresh=hp.get("lr_fresh_copy", hp.get("lr_copy", 0.03)), n0=hp.get("n0_copy", hp["n0"]), window=hp.get("window_copy", hp["window"]))
-            att = Cpy(st, t, sel, hc["n0"], sd, hc, extra_work=extra, reads=rd)
+            att = Cpy(st, t, sel, hc["n0"], sd, hc, extra_work=extra, reads=rd, view=(variant == "relsub"))
             if warm:
                 if "related" in rec and rd is not None: src = rec["related"]            # the probe already chose it
                 else:
@@ -297,7 +317,7 @@ def learn_copy(tasks, variant, seed, hp=None, eps=0.05, frac=0.05, warm=True):
             if ok and variant == "allmerge":
                 dd = att.distances(); rec["dist"] = [round(v, 3) for v in dd.values()]; rec["n_copy_blocks"] = len(dd)
                 rec["merged"] = att.merge_back(eps); rec["n_copy_rows_after"] = sum(len(r) for r in att.sel.values())
-            rec["n_new"] = att.n; rec["n_copied"] = att.commit(); rec["mode"] = "copy_" + variant; w = att.work
+            rec["choose_work"] = extra; rec["n_new"] = att.n; rec["n_copied"] = att.commit(); rec["mode"] = "copy_" + variant; w = att.work
             if ok:                                                                                       # check: stored task reproduces the attempt exactly
                 with torch.no_grad(): ok2 = float(((answer_task(st, t) > 0) == (t["y"][:, t["ycols"]] > 0)).all(1).float().mean()) == 1.0
                 rec["stored_ok"] = ok2

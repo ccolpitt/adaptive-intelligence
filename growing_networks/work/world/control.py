@@ -178,3 +178,20 @@ def plan_learner(task_list, starts_of_task, dtrue_of_task, seed, schedule=SCHEDU
         done = all(solved[t] is not None for t in task_list) and all(opt[t] is not None for t in need_optimal if t in opt)
         if done: break
     return solved, opt, log
+
+
+def table_model_learner(task_list, starts_of_task, dtrue_of_task, seed, schedule=SCHEDULE):
+    """Control for b: the same watching, but the model is only a memory of the transitions actually seen (no predictor).
+    A (state, push) never seen is treated as a move that goes nowhere. Same planning and test as b."""
+    stream = watch_stream(seed, max(schedule))
+    solved = {t: None for t in task_list}; opt = {t: None for t in task_list}
+    for W in schedule:
+        nxm = np.tile(np.arange(len(STATES))[:, None], (1, 3))
+        for (p, v, a) in set(stream[:W]):
+            nxm[SIDX[(p, v)], a + 1] = SIDX[step(p, v, a)]
+        for t in task_list:
+            pol = policy_from(nxm, TASKS[t])
+            sol, op_, _ = evaluate(pol, starts_of_task[t], TASKS[t], dtrue_of_task[t])
+            if solved[t] is None and sol == 1.0: solved[t] = W
+            if opt[t] is None and op_ == 1.0: opt[t] = W
+    return solved, opt

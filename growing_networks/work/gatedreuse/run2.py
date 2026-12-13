@@ -16,6 +16,8 @@ VAR = {
     "af": dict(reads="ans", gstart=0.5, glr=0.3),
     "as": dict(reads="ans", gstart=2.0, glr=0.15),              # slow gates: open gates need ~13 steps of one-sided push to close
     "gs": dict(reads="all", gstart=2.0, glr=0.15),
+    "ap": dict(reads="ans", gstart=3.0, glr=0.05),              # very slow gates: ~60 steps of one-sided push to close
+    "gp": dict(reads="all", gstart=3.0, glr=0.05),
 }
 
 
