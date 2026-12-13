@@ -42,6 +42,17 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
+## Round ten (started 21:40 UTC 13 Dec, due about 00:10 UTC 14 Dec)
+
+Started on the project owner's instructions after reading the results;
+rules in `swarm/ROUND10.md`. Three experiment agents: `growshared`
+e538170b7e8fb3ff (core 0), `growprune` 7d6d91a56e5d593e (core 1),
+`transfer` c39b8821c1e66898 (cores 5, 6, 7, 13, 14, 15). Six writers
+rewriting `wiki/Findings.md` to the specification in
+`swarm/agents/findings-rewrite/SPEC.md`: `fw1` 128a774905864022, `fw2`
+e7c62153ee6bbb3f, `fw3` bdd19c700efc1f3f, `fw4` f24d96e5254e4a1d, `fw5`
+731393a8e9cd13a2, `fw6` 96d7c51e266cbfd3.
+
 ## Round nine findings
 
 Round nine started at 19:52 UTC with six agents (identifiers further down

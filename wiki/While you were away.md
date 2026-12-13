@@ -40,6 +40,24 @@ place.
 
 ---
 
+## 13 December 2026, 21:40 UTC: round ten started, on your instructions
+
+You read the results and asked for four things. All four are under way.
+
+| What you asked for | What is being done |
+|---|---|
+| Keep pressing until one shared network is the cheaper way | An agent named `growshared` is giving the shared network the tricks that made separate networks cheap: start small, grow as tasks arrive, warm up on a few questions |
+| Know for certain whether learning one game helps with the next, and where that stops | An agent named `transfer` is testing pairs of small games, six repeats each, with exact scores, counting the cost of the first game |
+| Explore "grow a network when learning stalls, then remove what is idle": how new neurons are started, what is removed and by what test | An agent named `growprune` is writing down the exact policy and testing each choice in it |
+| Rewrite the findings page so each finding gives the situation, the hypothesis, the experiment, the result and the meaning, with every term explained and a date and time | Six writers are rewriting `wiki/Findings.md`. The specification they follow is `swarm/agents/findings-rewrite/SPEC.md` |
+
+The findings rewrite also separates what the project holds to be true
+whatever one experiment says (your conviction that skills sharing
+neurons will be learned faster and with fewer neurons) from working
+hypotheses that we drop when the evidence goes against them.
+
+---
+
 ## 12 to 13 December 2026: rounds five to nine
 
 The owner went to sleep at 00:32 UTC on 13 December. Round five was running.
