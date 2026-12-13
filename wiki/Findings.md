@@ -76,7 +76,7 @@ is the central hypothesis the project began with.
 | 1, faster, counted in training steps | Shown for tasks that build on each other. On one shared network a later bracket task needs a fifth to a third of the steps it needs alone ([finding K1](#k1), [finding N4](#n4)) | Not shown for tasks that have little in common ([finding L6](#l6)) |
 | 1, faster, counted in compute (the arithmetic actually done) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)) | Not yet against the cheapest separate networks we know how to train, which start small and grow: one shared network costs 2.0 to 2.64 times as much, even when it is grown the same way ([finding N4](#n4), [finding O1](#o1)). Sharing only where a quick test says it will help came level with them, 0.89 to 0.98, on the bracket tasks ([finding O1](#o1)). Not yet for unrelated tasks ([finding L6](#l6), [finding M6](#m6)) |
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)) |
-| 2, between games | A head start that fades, and no saving once the first game is counted ([finding B3](#b3), [finding B8](#b8), [finding J8](#j8)) | Too few runs and no exact scores so far. A proper test is running in round ten |
+| 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 
 ### Working hypotheses
 
@@ -166,6 +166,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [B3](#b3) | A network that had learned tic-tac-toe reached a good level on a related falling-piece game in half the training games. | 12 December 2026, about 11:53 UTC | Supports the hypothesis |
 | [B8](#b8) | Learning a small game first gave Connect Four an early head start that faded, and counting the cost of the small game removed it. | 12 December 2026, about 23:03 UTC | Mixed |
 | [J8](#j8) | One network can hold a small game while learning Connect Four, but holding it slowed Connect Four, and the head start is not a saving. | 13 December 2026, about 01:30 UTC | Mixed |
+| [O3](#o3) | A network that has learned one small game plays a second game well before playing it at all, and learns it in about a tenth of the games, when the two games share the rule for winning; when the winning rule changes, nothing carries over. | 13 December 2026, about 23:10 UTC | Supports conviction 2, within a stated limit |
 | **[Part 3. How the network learns: loss, growing, removing, kinds of neuron](#part-3)** | | | |
 | [C2](#c2) | A network that adds a hidden neuron when learning stalls learns tasks that plain training cannot, and deleting the neurons and connections it did not need afterwards gave the smallest known network on 180 of 180 runs. | 12 December 2026, about 01:00 UTC | Supports the hypothesis |
 | [C6](#c6) | Plain training never learned the expressions with brackets, but a per-connection step size learned all 486 questions of the hardest one with 128 hidden neurons on 5 of 5 runs. | 12 December 2026, about 04:04 UTC | Mixed |
@@ -1137,6 +1138,46 @@ The head start was also there at 0.10 (median 400 games against 800). By 2,400 C
 **Records.** `exp-062-interleave-three-seeds` (the registered name), `exp-063-mixed-lessons-games`, `exp-064-head-start-saving`, `exp-065-three-games-one-network`; code `.worktrees/games/experiments/games_run.py` and `games_three.py`; tables `swarm/agents/games/analyze5.py`. The coordinator ran all 338 tests of the code and they passed.
 
 ---
+
+<a id="o3"></a>
+### Finding O3. A network that has learned one small game plays a second game well before playing it at all, and learns it in about a tenth of the games, when the two games share the rule for winning; when the winning rule changes, nothing carries over.
+
+| | |
+|---|---|
+| **When** | 13 December 2026, about 23:10 UTC; round ten |
+| **Outcome** | Supports conviction 2, within a stated limit |
+| **How sure** | Fair to solid: six runs per arm from different random starts, exact scores, ranges that do not overlap, a control that rules out a mere head start, and the coordinator's repeat from two other random starts agreed. One network design and one learning setting were used. |
+
+**Where the research stood.** Conviction 2 says that a network which has learned related tasks learns the next one with less work. Between games the evidence was thin and pointed both ways: a first result with three runs that did not count the cost of the first game ([finding B3](#b3)), then a head start that faded ([finding B8](#b8)), then no saving once the first game was counted ([finding J8](#j8)). Two rounds of Connect Four experiments had also shown that two runs of the same design differ by more than most effects we were looking for ([finding K7](#k7), [finding L7](#l7)). The project owner called transfer between games a key milestone and asked us to find out whether we had it, and what its limits are.
+
+**Hypothesis.** We expected that a network which has learned one game reaches a set level on a related second game in fewer games than a network starting from nothing, by more than the difference between two runs of the same kind. This rested on [finding B3](#b3) and [finding B8](#b8). We did not know whether the gain would last or survive counting the first game.
+
+**Experiment.** The games were small enough to repeat many times and to solve exactly: tic-tac-toe (three in a row, pieces placed anywhere on a 3 by 3 board); three in a row with pieces that fall to the bottom of their column, on boards 3 wide by 4 high, 4 by 4 and 5 wide by 4 high; and four in a row with falling pieces on a 4 by 4 board. The network was one whose weights do not depend on the size of the board. The **exact score** of a network on a game is the share of all positions in which the move it chooses keeps the best result that perfect play allows; 1.0 is perfect, and higher is better. A network was taught a first game until its exact score reached 0.95, then moved to a second game with its weights left open (free to change). We counted the games it had to play on the second game to reach set scores. Every arm had six runs from different random starts. Three kinds of pair were tried: the same rules on a different size of board; a different way of placing pieces; and a different number in a row needed to win. The control taught the "first game" for the same length with the winner decided at random, so that the network trained equally long and learned nothing true.
+
+**Result.**
+
+| Second game, and what came before it | Exact score on the second game before playing it (higher is better) | Games played on the second game to reach an exact score of 0.95 (fewer is better), median and range of six runs |
+|---|---|---|
+| Three in a row on a 4 by 4 board, from nothing | about 0.80 | 5,920 (4,480 to 9,600) |
+| The same, after three in a row on a 3 by 4 board (a change of board size) | 0.92 to 0.97 | 320 (320 to 320) |
+| The same, after tic-tac-toe (a change in how pieces are placed) | 0.92 to 0.97 | 640 (320 to 960) |
+| The same, after a "first game" with the winner decided at random (the control) | about 0.80 | 6,560 (3,200 to 12,160) |
+| Four in a row on a 4 by 4 board, from nothing, to reach 0.90 | about 0.78 | 6,880 (5,120 to 10,560) |
+| The same, after three in a row on the same board (a change in the winning rule), to reach 0.90 | 0.81 | 6,240 (3,200 to 7,040): no gain |
+
+The coordinator repeated the first lines from two other random starts. The carried network scored 0.955 and 0.951 on the bigger board before playing a game there, and 0.833 and 0.825 on four in a row. A network from nothing had reached only 0.873 and 0.850 after 2,000 games.
+
+![Exact score against games played on the second game, one line per run](images/transfer_curves.png)
+
+- **It is transfer and not a head start.** After a first game with random winners there was no gain at all.
+- **The gain does not last for ever.** All the lines join above 0.97 by about 10,000 games, and after 20,000 games the carried networks stand at 0.987 against 0.980 from nothing. Having learned the first game makes the second quicker to learn; it does not make the network end up better.
+- **Counting the first game.** If only the second game is wanted, there is no saving: learning tic-tac-toe first and then the 4 by 4 game took 11,840 games in total against 5,920 from nothing. If both games are wanted, one network needed 0.42 to 0.74 times as many games as two separate networks, which is good. But the first game's score then fell to 0.81 to 0.89 unless it was practised now and then.
+- **What carries.** The early layers of the network, which look for patterns of pieces, hold most of the gain: carrying them over reached 0.95 in 960 games, and carrying only the last layers took 3,680. Locking the carried layers, so they could not change, hurt.
+- **A third game.** After three earlier games, four in a row reached 0.90 in 2,560 games against 6,880 from nothing, but there was no gain at 0.95.
+
+**So what.** We do have transfer between games, and its limit is clear. When the second game shares the first game's rule for winning, the network already plays it well and learns it in about a tenth of the games. When the rule for winning changes, here from three in a row to four in a row, nothing carries over, even on the same board. This agrees with what was found on exact tasks: a new task that can be answered from what the network already has is learned quickly ([finding B1](#b1)), and one that needs something new gets no help ([finding B2](#b2)). It also explains why moving from a small game to Connect Four gave only a fading head start ([finding B8](#b8)): Connect Four needs four in a row, and the small game taught three. The next question is how to make the idea of "a line of my pieces" carry over when its length changes. One caution: the network used here reads any size of board in the same way by design, and that may be why a change of board size was nearly free.
+
+**Records.** `exp-120` to `exp-125` (registry in the games working copy); code in `growing_networks/work/transfer/`; tables in `swarm/agents/transfer/out/analysis.txt`; handoff `swarm/agents/transfer/handoff.md`; all 338 tests of the game code pass.
 
 <a id="part-3"></a>
 ## Part 3. How the network learns: loss, growing, removing, kinds of neuron

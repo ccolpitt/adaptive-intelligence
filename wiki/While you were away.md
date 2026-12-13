@@ -40,6 +40,50 @@ place.
 
 ---
 
+## 13 December 2026, 23:20 UTC: transfer between games, settled (finding O3)
+
+You called this a key milestone and asked whether we had hit it, and what
+its limits are. The agent named `transfer` tested pairs of small games,
+six repeats each, with exact scores. The exact score is the share of all
+positions where the network's move keeps the best result that perfect
+play allows; 1.0 is perfect.
+
+**The answer: yes, when the two games share the rule for winning. No,
+when the rule for winning changes.**
+
+| Second game, and what came before | Exact score before playing it at all | Games needed on it to reach an exact score of 0.95 (fewer is better) |
+|---|---|---|
+| Three in a row on a 4 by 4 board, from nothing | about 0.80 | 5,920 |
+| The same, after learning the same game on a smaller board | 0.92 to 0.97 (good) | 320 (very good) |
+| The same, after learning tic-tac-toe | 0.92 to 0.97 (good) | 640 (very good) |
+| The same, after a "first game" with random winners (the control) | about 0.80 | 6,560 (no gain, as it should be) |
+| Four in a row, after three in a row on the same board | 0.81 | no gain |
+
+The coordinator repeated it from two other random starts and got the
+same: 0.95 before playing on the bigger board, 0.83 on four in a row.
+
+- **It is real transfer.** The control shows it is not just a warmed-up
+  network.
+- **It is a gain in speed, not in final strength.** After about 10,000
+  games every network is equally good.
+- **If only the second game is wanted, there is no saving** once the
+  games spent on the first are counted. If both games are wanted, one
+  network needs 0.42 to 0.74 times as many games as two separate ones.
+- **What carries over is in the early layers**, the ones that look for
+  patterns of pieces.
+- **This explains the Connect Four result.** A small game teaches three
+  in a row; Connect Four needs four. That is a change of winning rule,
+  which is exactly what does not carry.
+
+*Meaning: your second conviction holds between games, with a clear
+limit. The next question is how to make "a line of my pieces" carry over
+when its length changes.*
+
+**Round ten is finished.** Three experiments and the rewrite of the
+findings page. It cost about 242 credits.
+
+---
+
 ## 13 December 2026, 23:00 UTC: two of the three experiments you asked for have reported
 
 **"Keep pressing on one network being cheaper" (agent `growshared`,

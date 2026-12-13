@@ -70,6 +70,19 @@ page. Two of the three experiments have reported.
    remaining error; removals must be tested after retraining. Not yet
    shown on tasks that need several neurons.
 
+3. **Transfer between games, settled** (agent `transfer`, finding O3). A
+   network that has learned one small game scores 0.92 to 0.97 on a
+   second game before playing it, and reaches an exact score of 0.95 in
+   320 to 640 games against 5,920 from nothing, when the two games share
+   the rule for winning. A control with random winners gave no gain.
+   When the winning rule changes (three in a row to four) nothing carries
+   over. Coordinator's repeat agreed.
+
+**Round ten is closed** (23:20 UTC 13 Dec). About 242 credits. The next
+round is planned in `wiki/While you were away.md` and starts when the
+credits spent in the last 24 hours leave room under 1,500, at about
+01:50 UTC on 14 December. It is the last before a recap with the owner.
+
 ## Round nine findings
 
 Round nine started at 19:52 UTC with six agents (identifiers further down
