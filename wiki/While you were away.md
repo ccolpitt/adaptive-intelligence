@@ -51,6 +51,16 @@ You read the results and asked for four things. All four are under way.
 | Explore "grow a network when learning stalls, then remove what is idle": how new neurons are started, what is removed and by what test | An agent named `growprune` is writing down the exact policy and testing each choice in it |
 | Rewrite the findings page so each finding gives the situation, the hypothesis, the experiment, the result and the meaning, with every term explained and a date and time | Six writers are rewriting `wiki/Findings.md`. The specification they follow is `swarm/agents/findings-rewrite/SPEC.md` |
 
+**Update, 21:45 UTC: the findings page is rewritten.** `wiki/Findings.md`
+is now the new page: 82 findings in eleven parts, each with the date and
+time, where the research stood, the hypothesis, the experiment, the
+result, what it means, and the records. It opens with the purpose of the
+document, the two convictions and where each stands today, the working
+hypotheses, and an index with a link to every finding. The page as it was
+before is kept at `wiki/archive/Findings-20261213-before-rewrite.md`. The
+writers found several places where the old page disagreed with the
+experiment records; the new text follows the records and says so.
+
 The findings rewrite also separates what the project holds to be true
 whatever one experiment says (your conviction that skills sharing
 neurons will be learned faster and with fewer neurons) from working

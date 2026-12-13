@@ -1,0 +1,13 @@
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": "half"}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": "half", "init_out": 0.3}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": "half", "first_lessons": false}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": "half", "old_tests": "when_new_right"}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": "half", "check": 10, "stall": 0.95}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": "half", "n_old": 1}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": "half", "warm": 0}
+{"layer": "flat", "lr": 0.05, "n0": 16, "grow": "half"}
+{"layer": "flat", "lr": 0.1, "n0": 32, "grow": "half"}
+{"layer": "flat", "lr": 0.1, "n0": 48, "grow": "half"}
+{"layer": "deep", "lr": 0.1, "n0": 16, "grow": "half"}
+{"layer": "deep", "lr": 0.05, "n0": 16, "grow": "half"}
