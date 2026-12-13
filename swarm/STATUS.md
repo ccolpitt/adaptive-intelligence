@@ -78,10 +78,16 @@ page. Two of the three experiments have reported.
    When the winning rule changes (three in a row to four) nothing carries
    over. Coordinator's repeat agreed.
 
-**Round ten is closed** (23:13 UTC 13 Dec). About 242 credits. The next
-round is planned in `wiki/While you were away.md` and starts when the
-credits spent in the last 24 hours leave room under 1,500, at about
-01:50 UTC on 14 December. It is the last before a recap with the owner.
+**Round ten is closed** (23:13 UTC 13 Dec). About 242 credits.
+
+**Round eleven** started at 23:20 UTC 13 Dec, due about 01:50 UTC 14 Dec.
+It is the last before a recap with the owner; rules in
+`swarm/ROUND11.md`. `selfpaced` 643df11886a5e6b8 (core 0), `growrules`
+562707f3f5f1aaf7 (1), `kinds` 3a99ee15609cb5fb (2), `experts`
+71f89d563906c86e (3), `joinsmall` 615afb2b37766e3d (4), `linelength`
+dc100ed47d3978ee (5, 6), `nohands` bdb004b22e579e7d (7), `taskbank`
+3e3493e88cbb16a0 (8), `clarity` 6560683f33552f71 (none), `sources`
+dbeee87ecd9ecbd0 (none).
 
 ## Round nine findings
 

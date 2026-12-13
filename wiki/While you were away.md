@@ -40,7 +40,7 @@ place.
 
 ---
 
-## 13 December 2026, 23:45 UTC: the next round is written and about to start
+## 13 December 2026, 23:20 UTC: the next round has started
 
 This is the round you approved before sleeping, and the last before our
 recap. Its rules are in `swarm/ROUND11.md`, and every brief carries your
@@ -60,8 +60,8 @@ that were waiting on round ten now have their questions.
 | `clarity` | Bring the other wiki pages to the standard of the rewritten findings page |
 | `sources` | Set our main results beside published work, with references that were actually opened |
 
-It should finish at about 02:20 UTC on 14 December. After it, nothing
-is started until we have talked.
+It started at 23:20 UTC on 13 December and should finish at about 01:50
+UTC on 14 December. After it, nothing is started until we have talked.
 
 ---
 
