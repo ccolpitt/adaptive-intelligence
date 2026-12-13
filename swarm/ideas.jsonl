@@ -345,3 +345,31 @@
 {"agent": "ladder", "cost": "medium", "event": "added", "id": "i184", "source": "ladder round five, l007 and l009", "stream": "growing networks", "text": "Since every bracket task depends on nearly every earlier neuron (B4 on 30 of 30, B3 on 26, B2 on 17, nested), try building a shared bracket trunk once: train B4 first (the hardest) with all neurons and then B2 and B3 as cuts of it with only their own gate row; expect fewer total new neurons than the ladder order and a lower compute ratio.", "theme": "", "time": "2026-12-13T01:20:47Z"}
 {"agent": "ladder", "cost": "medium", "event": "added", "id": "i185", "source": "ladder round five, l007 and l009", "stream": "growing networks", "text": "Charge the climb only for neurons a task actually depends on after training (cut reads one at a time, keeping the task exactly right), then re-measure compute with this smaller network and a cached copy of frozen outputs; round four's tidy-up saved 6 percent of connections, so expect the compute ratio to fall from 1.5 to about 1.3, not below 1.", "theme": "", "time": "2026-12-13T01:20:47Z"}
 {"agent": "coordinator", "cost": "medium", "event": "added", "id": "i186", "source": "round five, ladder and brackets", "stream": "growing-networks", "text": "The one-network milestone on B1 to B4 only, where 99% of the ladder's compute is: weights left open, Adam, mixed lessons, fixed size, against four separate networks trained the same way. The brackets agent saw B3 take 362 steps after B1 and B2 against 1,300 alone; the frozen climb saw no saving in steps. Include the shuffled-answer control for warm start", "theme": "", "time": "2026-12-13T01:37:36Z"}
+{"event": "ranked", "id": "i164", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i165", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i166", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i167", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i168", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i169", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i170", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i171", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i186", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i172", "priority": "medium", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i173", "priority": "medium", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i177", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i178", "priority": "medium", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i179", "priority": "medium", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i182", "priority": "high", "time": "2026-12-13T01:53:52Z"}
+{"event": "ranked", "id": "i174", "priority": "high", "time": "2026-12-13T01:53:53Z"}
+{"event": "ranked", "id": "i183", "priority": "high", "time": "2026-12-13T01:53:53Z"}
+{"agent": "milestone", "event": "claimed", "id": "i186", "time": "2026-12-13T01:53:59Z"}
+{"agent": "sparse", "event": "claimed", "id": "i164", "time": "2026-12-13T01:53:59Z"}
+{"agent": "sparse", "event": "claimed", "id": "i165", "time": "2026-12-13T01:53:59Z"}
+{"agent": "sparse", "event": "claimed", "id": "i174", "time": "2026-12-13T01:53:59Z"}
+{"agent": "streams", "event": "claimed", "id": "i166", "time": "2026-12-13T01:53:59Z"}
+{"agent": "chooser", "event": "claimed", "id": "i168", "time": "2026-12-13T01:53:59Z"}
+{"agent": "pointer", "event": "claimed", "id": "i167", "time": "2026-12-13T01:53:59Z"}
+{"agent": "pointer", "event": "claimed", "id": "i177", "time": "2026-12-13T01:53:59Z"}
+{"agent": "games", "event": "claimed", "id": "i170", "time": "2026-12-13T01:53:59Z"}
+{"agent": "games", "event": "claimed", "id": "i171", "time": "2026-12-13T01:53:59Z"}
+{"agent": "perception", "event": "claimed", "id": "i169", "time": "2026-12-13T01:53:59Z"}

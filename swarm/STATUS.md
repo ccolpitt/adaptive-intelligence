@@ -42,9 +42,9 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round five findings so far (updated 00:45 UTC 13 Dec)
+## Round five findings
 
-Six of the seven agents are still working. Three things are finished.
+All seven agents have reported. The coordinator repeated one headline of each on other seeds.
 
 1. **The shared network is now version 0.3** (agent `core`). It has an
    activation function per neuron, delayed connections, the gate,
@@ -102,6 +102,20 @@ Six of the seven agents are still working. Three things are finished.
    three runs. Counting the small-game games played first, the head start is
    not a saving: 5,200 to 6,000 games to reach 0.20 against 1,600 to 2,200.
    All 338 tests pass. Finding J8.
+
+9. **A reader that first finds the board reads it anywhere, and a seeing
+   skill was joined to a symbol skill with no new labels** (agent
+   `perception`). 98.7% of boards read correctly from 100 pictures. A digit
+   reader in front of a part that knows "equal" and "less" on symbols got
+   98.4% of pictured pairs right with no labelled pairs. A curriculum of
+   four easy patch tasks again did not make board reading cheaper (35 to 46%
+   of boards against 52% from nothing). Noise and lighting break the
+   reader. Finding J9.
+
+**Round five is closed** (01:50 UTC 13 Dec). Seven agents, about 262
+credits. Round six started at about 02:00 UTC; its rules are in
+`swarm/ROUND6.md`. The long Connect Four run `head` was paused at 54,000
+games to free three cores; it had been flat since about 32,000 games.
 
 **Decisions taken from the project owner's message of 13 Dec.**
 

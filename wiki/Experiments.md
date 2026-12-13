@@ -4,7 +4,7 @@
 
 Every experiment was written down before it ran, with a prediction that a program checks. **Supported** means the prediction held. **Refuted** means it did not, which very often means the agent's guess was wrong and the measured result is still useful. What each experiment showed is summarised in [[Findings]].
 
-**122 experiments:** 64 refuted, 49 supported, 9 no result.
+**127 experiments:** 71 refuted, 54 supported, 2 no result.
 
 Connect Four experiments (`exp-…`) that are recorded in the older registry are listed by `python -m harness story`.
 
@@ -12,7 +12,7 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 
 | Experiment | Verdict | Question | Representation | Runs |
 |---|---|---|---|---|
-| `b001-multiplying-connection-size` | no result | If each hidden neuron's output is multiplied by a signed gate (-1 to +1) computed from the operator inputs (and bracket-shape input), how many fewer hidden neurons and how much less compute do the calculator and bracket tasks B1, B2, B3, B4 need? | one-hot per value (a,op,b,...,shape), answer node per value… | 10 |
+| `b001-multiplying-connection-size` | refuted | If each hidden neuron's output is multiplied by a signed gate (-1 to +1) computed from the operator inputs (and bracket-shape input), how many fewer hidden neurons and how much less compute do the calculator and bracket tasks B1, B2, B3, B4 need? | one-hot per value (a,op,b,...,shape), answer node per value… | 10 |
 
 ## Agent `bridge`
 
@@ -31,7 +31,8 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `cmb001-shared-answer-fixed-size` | refuted | With one shared answer neuron, a signed gate, open weights and mixed lessons, at a fixed size, does one network keep every task taught one after another, and does it cost less than separate networks? | signed (+1/-1) inputs, cross-entropy, 5-input truth tables … | 10 |
 | `cmb002-sparse-gates-protect` | refuted | After each task, if its gate row switches off every node it does not need, do old tasks survive without mixed lessons, and does a task then touch few neurons? | signed inputs, 5-input truth tables, shared answer with sig… | 10 |
 | `cmb003-grow-only-when-lessons-fail` | refuted | If a node is added only after mixed lessons have failed on a new task, how often is that needed up to 64 tasks, how large does the network get, and does re-teaching all tasks then remove nodes? | signed inputs, 5-input truth tables, shared answer with sig… | 10 |
-| `cmb004-direct-columns-and-threshold` | no result | Is the shared-answer learner's extra size caused by the 0.5 'truly off' threshold and by the missing direct path from the question to the answer, and with both fixed does one shared network cost less than separate networks? | signed inputs, 5-input truth tables, shared answer with sig… | 10 |
+| `cmb004-direct-columns-and-threshold` | refuted | Is the shared-answer learner's extra size caused by the 0.5 'truly off' threshold and by the missing direct path from the question to the answer, and with both fixed does one shared network cost less than separate networks? | signed inputs, 5-input truth tables, shared answer with sig… | 10 |
+| `cmb005-spare-room` | supported | With threshold 0.1 and direct columns, does 1.5 times the minimum size make every one of 10 runs keep all 32 tasks, and is it then cheaper in compute than the minimum size? | signed inputs, 5-input truth tables, shared answer with sig… | 10 |
 
 ## Agent `coordinator`
 
@@ -84,8 +85,11 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `i003-bigger-skills` | refuted | How does mastery (zero-shot accuracy on never-trained combinations) change as the number of trained combinations grows, on two skills larger than 32 logic combinations? | questions: 4 logic nodes +-1 or 6 number thermometer nodes;… | 10 |
 | `i004-learn-the-structure` | refuted | Can the network learn the structure of the task space without being handed an instruction: does a task vector fitted from 8 of a held-back task's 16 questions predict its other 8 better than a fresh network, or than copying the nearest trained task? | four logic bits +-1; no instruction; one shared output; cro… | 10 |
 | `i005-two-skills` | refuted | With logic and number relations on one network and one shared yes/no output, are both skills mastered zero-shot, and do task vectors and neurons fall into two groups? | 10 question nodes (4 logic bits, 6 number thermometer nodes… | 10 |
-| `i006-new-base` | no result | After a network masters four base functions of four-input logic, how many tasks of a fifth, never-seen base function must be taught before its remaining combinations work from the instruction alone? | four logic bits +-1; instruction 11 nodes +-1; one shared o… | 10 |
-| `i007-instruction-coding-numbers` | no result | Does the way the offset is written in the instruction (ordered thermometer, one-hot, single number) change zero-shot mastery of the number skill? | two numbers 0..3 as 3-node thermometers; instruction coding… | 10 |
+| `i006-new-base` | refuted | After a network masters four base functions of four-input logic, how many tasks of a fifth, never-seen base function must be taught before its remaining combinations work from the instruction alone? | four logic bits +-1; instruction 11 nodes +-1; one shared o… | 10 |
+| `i007-instruction-coding-numbers` | refuted | Does the way the offset is written in the instruction (ordered thermometer, one-hot, single number) change zero-shot mastery of the number skill? | two numbers 0..3 as 3-node thermometers; instruction coding… | 10 |
+| `i008-number-scalar-scale` | refuted | With the offset written as one signed number, how does mastery of the number skill grow with the number of trained tasks, in each arm? | offset coded as one number t/3; relation one-hot; flip +-1 | 10 |
+| `i009-two-skills-scalar` | supported | With the single-number offset coding, are both skills mastered on held-back combinations on one network and one shared output? | 10 question nodes; 13 instruction nodes (offset as one numb… | 10 |
+| `i010-gate-and-inputs` | refuted | Can the instruction be given both as inputs and as a gate, keeping the accuracy of inputs and part of the saving of gates? | as i003 and i007 | 10 |
 
 ## Agent `ladder`
 
@@ -96,9 +100,10 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `l003-how-many-sources` | refuted | Does the number of earlier hidden nodes a new hidden node may read (4, 12, 40, all) change how many nodes the bracket tasks B2 to B4 need in the climb? | binary | 5 |
 | `l004-cache-frozen-nodes` | refuted | How much of the climb's work is frozen earlier nodes being recomputed on the same questions at every training step? | binary | 10 |
 | `l005-read-all-earlier-nodes` | supported | On seven fresh seeds (203-209), does letting each new hidden node read EVERY earlier hidden node (plus the inputs) cut the new nodes added by the bracket tasks B2+B3+B4 to well under the inputs-only rule's, as the three runs of l003 suggest? | binary | 7 |
-| `l006-ce-climb` | no result | What changes when the round-four climb (new hidden neurons read all earlier hidden neurons) is trained with cross-entropy instead of squared error? | binary (3 nodes per number, +1/-1 digits) | 10 |
-| `l007-pilot-keep-best` | no result | Can the 16-task ladder be climbed for less compute than 16 separate networks when each new task keeps, after a 300-step pilot, only the earlier neurons with the largest attribution? | binary (3 nodes per number, +1/-1 digits) | 10 |
-| `l008-shared-outputs-ladder` | no result | Can the 16-task ladder be kept on ONE shared yes/no output node and ONE shared number output (14 nodes), each task named by a signed gate, and what does that do to hidden neurons and compute? | binary (3 nodes per number, +1/-1 digits) | 10 |
+| `l006-ce-climb` | supported | What changes when the round-four climb (new hidden neurons read all earlier hidden neurons) is trained with cross-entropy instead of squared error? | binary (3 nodes per number, +1/-1 digits) | 10 |
+| `l007-pilot-keep-best` | refuted | Can the 16-task ladder be climbed for less compute than 16 separate networks when each new task keeps, after a 300-step pilot, only the earlier neurons with the largest attribution? | binary (3 nodes per number, +1/-1 digits) | 10 |
+| `l008-shared-outputs-ladder` | supported | Can the 16-task ladder be kept on ONE shared yes/no output node and ONE shared number output (14 nodes), each task named by a signed gate, and what does that do to hidden neurons and compute? | binary (3 nodes per number, +1/-1 digits) | 10 |
+| `l009-bracket-common-core` | supported | Of the hidden neurons the fourth bracket task (B4) depends on, how many does the third (B3) also depend on? | binary (3 nodes per number, +1/-1 digits) | 5 |
 
 ## Agent `language`
 

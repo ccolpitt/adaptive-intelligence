@@ -904,3 +904,46 @@ solver for the small game, which Connect Four does not have.
 **How sure.** Fair. Three runs per arm, 4,000 games at most, a smaller
 search than the champion's. All 338 tests pass when the coordinator runs
 them.
+
+### J9. Mixed. A reader that first finds the board reads it anywhere; a seeing skill was joined to a symbol skill with no new labels; a curriculum of easy patch tasks again did not help.
+
+**What was done.** The agent `perception` fixed round four's weakness, a
+board reader that broke when the board moved by half a cell. The new reader
+has a first step, a *locator*, that finds the corner of the grid and the
+size of a cell from the whole picture; the board is then cut out and read.
+It also ran a seeing curriculum, a movement task and a digit task.
+
+**Evidence.**
+
+| Test | Result |
+|---|---|
+| Whole boards read correctly, 500 unseen positions, 100 training pictures | 98.7% (three runs) |
+| The same with the board anywhere in the picture, 1,000 pictures | 96.5% |
+| The unchanged champion playing through the reader | 0.685, against 0.705 from symbols (one run) |
+| The champion with the board anywhere | 0.49: a 5% misread rate compounds over about 15 reads a game |
+| Where it breaks | smaller cells (42% of boards at 5 pixels), noise (14%), brightness changes (45 to 64%), low contrast (70%) |
+| A second, closer look at the board | lifts 5-pixel cells from 42% to 96%; does not help noise or lighting |
+| Digits drawn by code, 1,000 pictures | 98.5% named correctly |
+| A digit reader placed in front of a part that knows "equal" and "less" on symbols, with no labelled pairs | 98.4% of pictured pairs right |
+| The same task learned from labelled pairs alone | 69 to 80%, about what always answering "no" scores |
+| Which column was just played, from two pictures | 100% after 10 training pairs |
+
+The seeing curriculum, with whole boards right after 10 board pictures (six
+runs per arm): from nothing 52.1%; taught four patch tasks first, weights
+open, mixed lessons 35.2%; the same without mixed lessons 45.7%; taught and
+frozen 4.4%. The four patch tasks (edge, edge direction, disc or hole,
+bright or dim) each reached 99% in 50 to 100 steps.
+
+**What it means.**
+
+- **Joining works.** A seeing skill placed in front of a symbol skill gave
+  the pair's answer with no labels for the pair. That is the cleanest case
+  so far of an earlier skill making a new one nearly free, and it came from
+  a shared channel, not from shared hidden neurons.
+- **The easy curriculum does not carry.** This is the second negative. The
+  patch tasks may simply be too easy to hold anything the board needs.
+- **Noise and lighting are the open weakness**, and were never trained on.
+
+**How sure.** Good for the reader on the trained view (three runs). The
+champion scores are one run each. The curriculum result is six runs per arm
+and agrees with round four.
