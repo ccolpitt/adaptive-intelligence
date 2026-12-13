@@ -24,7 +24,7 @@ follow one.
   can be read as a story.
 - **Every finding has a number** such as A2 or K1. The letter says roughly
   when it was found: A to I in the first four rounds of experiments (12
-  December 2026), then J, K, L, M and N for rounds five to nine (12 and 13
+  December 2026), then J, K, L, M, N and O for rounds five to ten (12 and 13
   December). The numbers are permanent, and other documents cite them.
   Links such as [finding K1](#k1) jump to the finding.
 - **Every finding has the same blocks**: a small table saying when it was
@@ -74,7 +74,7 @@ is the central hypothesis the project began with.
 |---|---|---|
 | 1, fewer neurons | Shown. One network holds 16 tasks with about a third of the stored numbers of 16 separate networks ([finding L4](#l4)); four tasks fit in three hidden neurons ([finding A2](#a2)) | Nothing on this half |
 | 1, faster, counted in training steps | Shown for tasks that build on each other. On one shared network a later bracket task needs a fifth to a third of the steps it needs alone ([finding K1](#k1), [finding N4](#n4)) | Not shown for tasks that have little in common ([finding L6](#l6)) |
-| 1, faster, counted in compute (the arithmetic actually done) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)) | Not yet against the cheapest separate networks we know how to train, which start small and grow: the shared network costs 2.0 to 2.55 times as much ([finding N4](#n4)). Not yet for unrelated tasks ([finding L6](#l6), [finding M6](#m6)). The shared network has not yet been given the tricks that made the separate ones cheap |
+| 1, faster, counted in compute (the arithmetic actually done) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)) | Not yet against the cheapest separate networks we know how to train, which start small and grow: one shared network costs 2.0 to 2.64 times as much, even when it is grown the same way ([finding N4](#n4), [finding O1](#o1)). Sharing only where a quick test says it will help came level with them, 0.89 to 0.98, on the bracket tasks ([finding O1](#o1)). Not yet for unrelated tasks ([finding L6](#l6), [finding M6](#m6)) |
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)) |
 | 2, between games | A head start that fades, and no saving once the first game is counted ([finding B3](#b3), [finding B8](#b8), [finding J8](#j8)) | Too few runs and no exact scores so far. A proper test is running in round ten |
 
@@ -91,7 +91,7 @@ goes against it. The main ones so far, and where each stands:
 | A network can work out the structure of an instruction for itself | Against, three times; it needed a person to write the instruction ([finding D4](#d4), [finding D7](#d7), [finding J6](#j6)) |
 | Making only a small part of the network active for each task will save work | Against so far: activity fell to 4% but each task kept its own neurons ([finding K4](#k4), [finding L5](#l5)) |
 | The smallest network that fits also answers the most unseen questions | Supported where a rule is within reach of the kind of neuron used ([finding M2](#m2)) |
-| The network can choose for itself what to reuse | Against so far, in three attempts ([finding M6](#m6), [finding N2](#n2), [finding N4](#n4)) |
+| The network can choose for itself what to reuse | Three attempts that chose by trying things out cost more than they saved ([finding M6](#m6), [finding N2](#n2), [finding N4](#n4)). A fourth, which looks once at how well the new task is already answered, chose sensibly at almost no cost ([finding O1](#o1)) |
 
 ## Words used in this document
 
@@ -159,6 +159,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [M7](#m7) | With weights left open, the cost of keeping old tasks right grew faster than the number of tasks because old tasks slipped again and again; the best recipe cut the bill four times and it still rises. | 13 December 2026, about 19:40 UTC | Not yet |
 | [N2](#n2) | Letting a new task read old neurons through switches that cost something to leave on did not make the choice between reusing old neurons and using fresh ones, because no single cost worked for both nested and unrelated tasks. | 13 December 2026, about 20:51 UTC | Against the hypothesis that a cost on switches makes the choice |
 | [N4](#n4) | A changeable copy of old neurons keeps the saving in training steps and protects old tasks but costs far too much, and against separate networks grown from small with a warm-up the shared network is not cheaper, a second correction to the milestone. | 13 December 2026, about 21:04 UTC | Mixed: a second correction to [finding K1] |
+| [O1](#o1) | A shared network that starts small and grows still costs about two and a half times as much to teach as the best separate networks, but a nearly free test of whether to reuse brought sharing level with them on the bracket tasks. | 13 December 2026, about 22:55 UTC | Not yet |
 | **[Part 2. Transfer: learning one task helps with a related one](#part-2)** | | | |
 | [B1](#b1) | A new task that can be answered by a neuron the network already has is learned about twenty times faster and needs no new neuron. | 12 December 2026, about 00:57 UTC | Supports the hypothesis |
 | [B2](#b2) | A new task that needs something the network does not have gets no help from earlier tasks, because with one layer of hidden neurons a new neuron cannot be built on top of an old one. | 12 December 2026, about 04:21 UTC | Not yet |
@@ -182,6 +183,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [L2](#l2) | Two layers of product neurons learn the large bracket tasks with half the neurons, and a growth rule now chooses product neurons by itself. | 13 December 2026, about 17:20 UTC | Supports the hypothesis |
 | [M2](#m2) | Growing a network from one neuron with weight decay, and stopping at the first size that fits, made it answer far more questions it had not seen where a rule is within reach, and where no rule is within reach no amount of squeezing helped. | 13 December 2026, about 19:20 UTC | Mixed |
 | [N3](#n3) | One growth rule, offered four kinds of part and told nothing about the task, picked the right part on the selection task and the calculator, and picked the wrong one on a task where a shortcut was available. | 13 December 2026, about 20:50 UTC | Mixed |
+| [O2](#o2) | The policy "add a neuron when learning stalls, then remove what is not needed" reached the smallest possible network on 360 of 360 new runs on small tasks, and we now know which of its choices matter. | 13 December 2026, about 22:55 UTC | Supports the hypothesis on small tasks |
 | **[Part 4. Telling the network which task is being asked](#part-4)** | | | |
 | [D2](#d2) | Writing true and false as +1 and -1 let a network learn faster and with fewer neurons than writing them as 1 and 0. | 12 December 2026, about 00:58 UTC | Supports the hypothesis |
 | [D4](#d4) | A description of each task learned by the network placed similar tasks close together but did not let the network find the description of a new task, and one shared answer neuron with a task signal lost to one answer neuron per task. | 12 December 2026, about 03:40 UTC | Against the hypothesis |
@@ -935,6 +937,47 @@ What survives every version is the saving in training steps: on one network the 
 
 **Records.** `cp001-brackets-four-arms`, `cp002-reuse-or-warm-start`, `cp003-ladder-copy`, `cp004-copy-less`, `cp005-unrelated-copy`, `cp006-copy-only-what-is-read`, `cp007-same-step-size-for-fresh-neurons`, `cp008-cheaper-choosing`, `cp009-charge-only-what-is-used`; scripts under `growing_networks/work/copyadapt/` (`ccopy.py`, `crun.py`, `verify.py`, `final_tables.py`); handoff `swarm/agents/copyadapt/handoff.md`.
 
+<a id="o1"></a>
+### Finding O1. A shared network that starts small and grows still costs about two and a half times as much to teach as the best separate networks, but a nearly free test of whether to reuse brought sharing level with them on the bracket tasks.
+
+| | |
+|---|---|
+| **When** | 13 December 2026, about 22:55 UTC; round ten |
+| **Outcome** | Not yet (conviction 1), with one step forward on choosing what to reuse |
+| **How sure** | Fair, because each figure is a median over 10 runs on three separate sets of random starts and the coordinator repeated the main comparison on a fourth, but everything was done by one agent's code on tiny tasks. |
+
+**Where the research stood.** [Finding N4](#n4) had just shown that the one-network milestone depends on what the shared network is compared with. The shared network had a fixed, large size, so each of its training steps was costly, while the separate networks had been made cheap by starting small, growing only when needed, and beginning with a short warm-up. The project owner asked us to keep pressing, and the obvious next step was to give the shared network the same treatment. We were also stuck on a second problem: three attempts to let a network choose whether to reuse old neurons had all cost more than they saved ([finding M6](#m6), [finding N2](#n2), [finding N4](#n4)).
+
+**Hypothesis.** We expected that a shared network which starts small and grows as tasks arrive would cost less to teach than separate networks grown the same way. The expectation rested on [finding N4](#n4), which showed that on a shared network a later bracket task needs far fewer training steps, and blamed the cost on the shared network's size.
+
+**Experiment.** The tasks were the four bracket tasks, which are small sums with brackets such as (2 - 1) x 2, and which are nested: each one contains the one before. They were also run inside the task ladder, the list of 16 tasks ordered from easy to hard. Every learner used one layer of hidden neurons (a hidden neuron sits between the inputs and the answer), started each task with a warm-up of 10 training steps on 32 questions, and added neurons when the loss had fallen by less than 10% over 20 steps. Three learners were compared, each on 10 runs from random starts that were not used to choose settings:
+
+1. **Separate networks**: every task in a network of its own. This is what a shared network has to beat.
+2. **One grown shared network**: all tasks in one network that starts with 16 hidden neurons. Its weights are left open, which means any weight may change while a new task is learned, and an old task gets practice only when a test shows it has been damaged.
+3. **Groups with a reuse check**: before a new task is trained, the network answers 32 of its questions once inside each existing group of neurons, with no training. If the task's loss there is already below 0.35 (a network that knows nothing scores 0.69), the task joins that group and shares its neurons. Otherwise it starts a small network of its own.
+
+The measure is the **learning compute ratio**: the multiplications and additions spent teaching all the tasks to the shared learner, divided by the same count for the separate networks. Below 1 means the shared learner was cheaper to teach, which is the good direction.
+
+**Result.**
+
+| Learner | Learning compute ratio on the four bracket tasks (below 1 is good) | The same on the 16-task ladder | Training steps for bracket task 3 (fewer is good) |
+|---|---|---|---|
+| Separate networks | 1, by definition | 1 | 180 |
+| One grown shared network | 2.64 (bad: more than twice the cost) | 4.40 (bad) | 170 |
+| Groups with a reuse check | 0.98 (level; below 1 on 7 of 10 runs) | 1.10 (slightly worse) | 105 (good) |
+
+The coordinator repeated the bracket-task comparison on ten other random starts and got 2.45 for the one grown shared network and 0.89 for the groups, below 1 on 7 of 10 runs. Every task was learned in every run.
+
+- **The separate networks got cheaper again.** Adding 24 neurons at a stall instead of 8 cut the cost of the separate networks to 0.57 of the figure in [finding N4](#n4). The shared network gained less from the same change.
+- **Where the one grown network's cost goes**: 49% is training the new task, 35% is practice on old tasks, 11% is the extra size of the network, and 5% is tests and warm-up.
+- **Bracket task 4 gains nothing from the earlier three in this learner**, and it is 70% of the one grown network's cost.
+- **The reuse check chose sensibly without being told anything.** Bracket task 3 started almost learned inside the group that held bracket task 2 (a loss of 0.01 to 0.04, which is very low), so it joined. Bracket task 4 started worse than a fresh network (0.7 to 0.9), so it was given its own.
+- **Against the older yardstick** of separate networks with a fixed, tuned size, the one grown network costs 0.94 as much, which agrees with the earlier findings.
+
+**So what.** Growing the shared network was not enough: it still costs about two and a half times as much to teach as the best separate networks, so conviction 1 is "not yet" on compute. Two things were learned. First, a large part of the remaining cost is practice on old tasks and one task that did not benefit from sharing, not size. Second, the choice of whether to reuse can be made almost for free. One pass over 32 questions, with no training, told apart a task that builds on what is there from one that does not, and sharing only where it helps brought the cost level with separate networks. Level is not cheaper, and the reason is known: a task that joins a group runs the whole group's network from its first step, while a separate network starts small. The next step is to let a joining task start on only the part of the group it needs.
+
+**Records.** `gs001` to `gs009`; code and result rows in `growing_networks/work/growshared/`; handoff `swarm/agents/growshared/handoff.md`; the check that repeats the result is `growing_networks/work/growshared/verify.py`. The agent wrote its predictions after tuning had shown the direction, so the recorded verdicts ("supported") are weak evidence and the numbers are what count.
+
 <a id="part-2"></a>
 ## Part 2. Transfer: learning one task helps with a related one
 
@@ -1626,6 +1669,46 @@ The coordinator's rerun from eight other random starts: pointer, softmax group o
 **So what.** A rule can choose building blocks, which moves this from "a person tries parts" toward "the network grows what it needs". But "fits fastest" is the wrong test wherever the fastest fit is a shortcut. The rule needs to be judged on questions it has not trained on, and even then it only partly recovers. On the calculator no part answers unseen pairings, so the right part there is still unknown.
 
 **Records.** `parts001-one-rule-five-tasks` to `parts006-slice-control` (`growing_networks/work/parts/`, with `parts.py`, `run_main.py`, `run_layers.py`). Handoff: `swarm/agents/parts/handoff.md`.
+
+<a id="o2"></a>
+### Finding O2. The policy "add a neuron when learning stalls, then remove what is not needed" reached the smallest possible network on 360 of 360 new runs on small tasks, and we now know which of its choices matter; it has not yet been shown on tasks that need several neurons.
+
+| | |
+|---|---|
+| **When** | 13 December 2026, about 22:55 UTC; round ten |
+| **Outcome** | Supports the hypothesis on small tasks; untested on larger ones |
+| **How sure** | Solid for tasks that need at most one hidden neuron (360 runs from random starts not used before, and the coordinator ran the agent's check on others). Thin for tasks that need several hidden neurons, where none of the choices was really tested. |
+
+**Where the research stood.** [Finding C2](#c2), from the first hours of the project, said that a network which adds a hidden neuron when learning stops improving, and afterwards removes what it did not need, ends at the smallest network that can do the task. The project owner called it a great finding and asked: how are new neurons started, what are the criteria for removing, and what exactly was our policy? The record of C2 did not say, and it had never been tested beyond true-or-false tasks of two and three inputs.
+
+**Hypothesis.** We expected the result of [finding C2](#c2) to hold on new random starts, and we expected that some of the policy's choices matter and others do not. Which ones was the question.
+
+**Experiment.** The agent first wrote down the policy exactly, from the code. It found that C2 had not been one policy: the experiment that grew and then removed had started each new neuron from small random weights, and the experiment that showed "exactly one neuron" had started it a different way and never removed anything. It then repeated the original result on 360 runs from random starts not used before (nine true-or-false tasks, 20 runs each, two versions of the policy), and varied one choice at a time, 12 runs per setting: how a new neuron is started, how long to wait before adding one, and how removals are tested. Last, it tried larger tasks. A task counts as learned when the network answers every one of its questions correctly. The "smallest network" for each small task is known from an exact search.
+
+**Result.**
+
+| Choice in the policy | What was found | Does it matter? |
+|---|---|---|
+| How a new neuron is started | A neuron first trained for 80 steps to move together with the error that remains needed 1 neuron and about 105 steps on the task "are the two inputs the same?". Random starting weights needed 155 to 793 steps. Very small random weights learned the task on only 1 of 12 runs, which is bad | Yes, a lot |
+| How many candidate neurons are tried | One candidate did almost as well as 24 | No. The benefit comes from the 80 steps of lining the neuron up, not from choosing among candidates |
+| How long to wait before adding a neuron | Waits from 25 to 1,000 steps all gave the same single neuron | No, for network size |
+| Adding several neurons at once | Always left neurons that were not needed | Yes: add one at a time |
+| Testing each removal | Each removal must be followed by up to 300 steps of training and kept only if every question is then right. Without that, an unneeded neuron stayed on 3 to 5 of 12 runs | Yes |
+| The order in which neurons are tried for removal | No difference | No, but every task here needed at most one neuron, so this is weak |
+| Removing single connections | Can be done with no retraining. A cheaper policy built this way reached the smallest network on 108 of 108 runs at 11% of the compute | A saving |
+
+On the repeat, the policy learned every task and ended at the proven smallest network, in both hidden neurons and connections, on 360 of 360 runs, which is as good as it can be. The coordinator ran the agent's check on other random starts and it passed.
+
+On larger tasks:
+
+- **Four-input true-or-false tasks**: five of six were learned and ended at or below the smallest fixed-size network. The sixth, "is the number of true inputs odd?", was learned by nothing that was tried, growing or not. The cause was not found.
+- **The calculator task and bracket task 1** were not learned by any policy within 4,000 steps in this agent's set-up, so that test says nothing either way.
+- **Sums**: a third of the sums were held back from training. A network grown from one neuron answered 35% of them, and waiting 1,000 steps instead of 200 before adding a neuron raised that to 59%. This is the share of unseen sums answered right; higher is better, and 59% is the best figure so far for sums.
+- **Three tasks taught one after another**: when each removal was tested on every task taught so far, all three tasks were kept on 12 of 12 runs and the network ended with 17 connections instead of 30. When a removal was tested only on the newest task, all three were kept on 0 of 12 runs, which is as bad as it can be. The removal tests cost about 7 times the compute of training.
+
+**So what.** The method is reliable where it has been tried, and its important parts are now known: start a new neuron lined up with the remaining error, add one at a time, and keep a removal only if the network gets every question right again after a little training. A longer wait before adding does not change the size of the network but does raise the share of unseen questions answered, which agrees with [finding M2](#m2). Two gaps remain. The method has not been shown on a task that needs several hidden neurons, and removing costs several times as much compute as training. Both need closing before this becomes the standard way to size a network.
+
+**Records.** `gp01` to `gp11`; the exact policy is the first section of `swarm/agents/growprune/handoff.md`; code in `growing_networks/work/growprune/`; the check that repeats the result is `growing_networks/work/growprune/wrongcheck.sh`.
 
 <a id="part-4"></a>
 ## Part 4. Telling the network which task is being asked

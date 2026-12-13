@@ -53,6 +53,23 @@ rewriting `wiki/Findings.md` to the specification in
 e7c62153ee6bbb3f, `fw3` bdd19c700efc1f3f, `fw4` f24d96e5254e4a1d, `fw5`
 731393a8e9cd13a2, `fw6` 96d7c51e266cbfd3.
 
+**Round ten findings so far (updated 23:05 UTC 13 Dec).** All six
+writers finished and `wiki/Findings.md` was replaced by the rewritten
+page. Two of the three experiments have reported.
+
+1. **Growing the shared network is not enough, but a quick test of
+   whether to share brought it level** (agent `growshared`, finding O1).
+   Learning compute ratio (cost of teaching the shared learner divided by
+   the cost of teaching separate networks; below 1 is good) on the four
+   bracket tasks: 2.64 for one grown shared network; 0.98 for groups that
+   a new task joins only if it already answers well there (coordinator's
+   repeat: 2.45 and 0.89).
+2. **The grow-then-remove policy, taken apart** (agent `growprune`,
+   finding O2). It reached the smallest possible network on 360 of 360
+   new runs on small tasks. A new neuron should be lined up with the
+   remaining error; removals must be tested after retraining. Not yet
+   shown on tasks that need several neurons.
+
 ## Round nine findings
 
 Round nine started at 19:52 UTC with six agents (identifiers further down

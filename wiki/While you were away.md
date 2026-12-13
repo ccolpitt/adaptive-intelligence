@@ -40,6 +40,49 @@ place.
 
 ---
 
+## 13 December 2026, 23:05 UTC: two of the three experiments you asked for have reported
+
+**"Keep pressing on one network being cheaper" (agent `growshared`,
+finding O1).** We gave the shared network the treatment that had made
+separate networks cheap: start small, add neurons only when a task
+stalls, begin each task with a short warm-up. The measure is the
+learning compute ratio: the arithmetic spent teaching the shared network
+divided by the arithmetic spent teaching separate networks, one per task.
+Below 1 is good.
+
+| Learner | Learning compute ratio on the four bracket tasks |
+|---|---|
+| One shared network that grows | 2.64. Bad: more than twice the cost of separate networks |
+| Sharing only where a quick test says it will help | 0.98. Level with separate networks (the coordinator's repeat: 0.89) |
+
+So growing the shared network was not enough. But one new thing worked:
+a nearly free test of whether to share. Before training a new task, the
+network answers 32 of its questions once inside each existing group of
+neurons. If it already does well there, the task joins that group. If
+not, it gets its own small network. That test put the third bracket task
+with the second, where it was learned in 105 steps instead of 180, and
+kept the fourth apart, with nobody telling it which tasks are related.
+This is the first time the choice of what to reuse has been made cheaply.
+*Meaning: not yet cheaper, but level, and the choice problem has its
+first good answer.*
+
+**"Explore growing and removing" (agent `growprune`, finding O2).** The
+agent wrote down the exact policy from the code and tested each choice in
+it. On 360 new repeats on small tasks the policy ended at the smallest
+possible network every time, which is as good as it can be. What matters:
+a new neuron should first be trained briefly to line up with the error
+that remains; neurons should be added one at a time; and a removal
+should be kept only if the network gets every question right again after
+a little training. What does not matter: how many candidate neurons are
+tried, and the order of removal. Two gaps: it has not been shown on a
+task that needs several neurons, and removing costs several times the
+arithmetic of training. *Meaning: reliable where tried; not yet proven
+at size.*
+
+The third experiment, on transfer between games, is still running.
+
+---
+
 ## 13 December 2026, 22:15 UTC: the plan you set before sleeping
 
 **After the next round of agents we stop and talk.** You asked for a

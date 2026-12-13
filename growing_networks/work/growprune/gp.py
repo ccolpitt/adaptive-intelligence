@@ -74,9 +74,11 @@ def grow(task, rng, P, max_steps=5000, net=None):
         if mastered(net, task):
             return net, step - 1
         y = REP.targets(task)
-        e, g = grad_norm(net, x, y)
+        loss = P.get("loss", "squared")
+        e, gw, gb = net.error_and_slopes(x, y, loss=loss)
+        g = float(np.sqrt((gw ** 2).sum() + (gb ** 2).sum()))
         errs.append(e); gns.append(g)
-        net.gradient_step(x, y, 0.5)
+        net.gradient_step(x, y, 0.5, loss=loss)
         if mastered(net, task):
             return net, step
         w = P["window"]

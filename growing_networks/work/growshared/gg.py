@@ -83,8 +83,9 @@ def learn_task(net, old, t, hp, bill, first):
     lessons = list(old[-hp["n_old"]:]) if (hp["first_lessons"] and old) else []
     hist = []; ok = False; s = 0
     for s in range(1, hp["max_steps"] + 1):
-        net.o.zero_grad(); lossv(net, [(t, xn, yn)] + [(m, m["x"], m["y"]) for m in lessons]).backward(); net.o.step()
-        bill["train_new"] += 3 * Ch(net, nk) * qn; bill["train_old"] += sum(3 * Ch(net, len(m["idx"])) * len(m["x"]) for m in lessons)
+        les = lessons if (s % hp.get("lesson_every", 1) == 0 or s <= 1) else []
+        net.o.zero_grad(); lossv(net, [(t, xn, yn)] + [(m, m["x"], m["y"]) for m in les]).backward(); net.o.step()
+        bill["train_new"] += 3 * Ch(net, nk) * qn; bill["train_old"] += sum(3 * Ch(net, len(m["idx"])) * len(m["x"]) for m in les)
         if s % hp["test_every"] == 0:
             a_new = rightv(net, t); bill["test_new"] += Ch(net, nk) * qn
             if old:
@@ -95,7 +96,7 @@ def learn_task(net, old, t, hp, bill, first):
             with torch.no_grad(): L = bce(net.forward(xn)[:, t["idx"]], yn[:, t["idx"]]).item()
             hist.append(L); w = max(1, hp["check"] // hp["test_every"])
             if a_new < 1.0 and len(hist) > w and L > hp["stall"] * hist[-1 - w]:
-                k = max(hp["grow_min"], net.N // 2) if hp["grow"] == "half" else hp["grow"]
+                k = max(hp["grow_min"], net.N // 2) if hp["grow"] == "half" else (hp["grow_join"] if (old and hp.get("grow_join")) else hp["grow"])
                 net.add(k); net.opt(hp["lr"]); hist = []
     return ok, s, net.N - n_before
 

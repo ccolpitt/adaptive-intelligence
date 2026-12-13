@@ -25,7 +25,7 @@ def hp_for2(arm, fam):
     st = json.load(open(SETTINGS2))[fam]; base = arm
     for k in ("_g1", "_g4", "_half"):
         if arm.endswith(k): base = arm[:-len(k)]
-    c = st[base]; return dict(BASE, thr=THR[{"sep_g": "sep", "all1": "all1", "grp": "grp"}[base]], lr=c["lr"], grow=c["grow"], n0=c["n0"], lr_old=c["lr_old"])
+    c = st[base]; return dict(BASE, thr=THR[{"sep_g": "sep", "all1": "all1", "grp": "grp"}[base]], lr=c["lr"], grow=c["grow"], n0=c["n0"], lr_old=c["lr_old"], lesson_every=c.get("lesson_every", 1))
 
 
 def hp_for(arm):

@@ -66,7 +66,7 @@ def bill_split(rows):
 def gate_estimate(seeds):
     """Train all1 on the bracket tasks, then switch neurons off one at a time per task (weakest answer weights first), keeping a neuron off if the task is
     still right on every question. Gated cost per question = connections of the kept neurons; compared with the task's own separate network (sep_g)."""
-    import run, gg, final
+    sys.path.insert(0, H); import final, run, gg
     import torch
     tasks = run.get_tasks("nested", 4); out = dict(need_frac={t["name"]: [] for t in tasks}, gated_over_sep={t["name"]: [] for t in tasks}, need_n={t["name"]: [] for t in tasks}, N=[])
     for sd in seeds:
@@ -126,3 +126,8 @@ if __name__ == "__main__":
         res = {"arms": {"all1": {"need_frac_b3": g["need_frac"]["B3"], "need_frac_b4": g["need_frac"]["B4"], "gated_b4_cost_over_sep": g["gated_over_sep"]["B4"]}}}
         json.dump(g, open(f"{H}/gate_estimate.json", "w"))
         e = protocol.report("gs007-neurons-a-task-needs", res, notes=notes + " Estimate only: neurons switched off without retraining.", agent="growshared"); print(e["verdict"], e["judge"])
+    if which in ("gs008", "gs009"):
+        fam = "nested" if which == "gs008" else "ladder"; r2 = load(fam, f"{H}/rows_final2_{fam}.json"); arms = ["fresh_w", "sep_g", "all1", "grp"]
+        res = {"arms": {a: measures(r2, a) for a in arms}}; table(r2, arms)
+        n2 = notes.replace("700-709", "800-809") + " Round-two settings (settings_r2.json): each arm tuned separately on tuning seeds 600-607."
+        e = protocol.report("gs008-each-side-tuned-bracket" if which == "gs008" else "gs009-each-side-tuned-ladder", res, notes=n2, agent="growshared"); print(e["verdict"], e["judge"])

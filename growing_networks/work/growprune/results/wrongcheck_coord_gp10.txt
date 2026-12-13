@@ -1,0 +1,28 @@
+and done 22:58:55
+or done 22:58:57
+same done 22:59:04
+different done 22:59:12
+and_then_or done 22:59:14
+or_then_and done 22:59:17
+same_ab done 22:59:24
+same_bc done 22:59:32
+parity3 done 22:59:42
+and         original_policy                                      learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 1 med compute 28966
+and         cheap_policy                                         learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 1 med compute 166
+or          original_policy                                      learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 1 med compute 28966
+or          cheap_policy                                         learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 1 med compute 166
+same        original_policy                                      learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 256550
+same        cheap_policy                                         learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 55 med compute 31050
+different   original_policy                                      learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 256550
+different   cheap_policy                                         learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 55 med compute 31050
+and_then_or original_policy                                      learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 2 med compute 128484
+and_then_or cheap_policy                                         learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 2 med compute 684
+or_then_and original_policy                                      learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 2 med compute 128484
+or_then_and cheap_policy                                         learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 2 med compute 684
+same_ab     original_policy                                      learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 518560
+same_ab     cheap_policy                                         learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 55 med compute 80960
+same_bc     original_policy                                      learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 518560
+same_bc     cheap_policy                                         learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 55 med compute 80960
+parity3     original_policy                                      learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 899136
+parity3     cheap_policy                                         learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 55 med compute 81136
+verdict: supported minutes 0.8

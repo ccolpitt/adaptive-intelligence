@@ -1,0 +1,28 @@
+and done 22:44:09
+or done 22:44:12
+same done 22:44:28
+different done 22:44:43
+and_then_or done 22:44:49
+or_then_and done 22:44:54
+same_ab done 22:45:10
+same_bc done 22:45:25
+parity3 done 22:45:44
+and         aligned_start_then_remove                            learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 1 med compute 28966
+and         random_start_then_remove                             learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 1 med compute 28966
+or          aligned_start_then_remove                            learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 1 med compute 28966
+or          random_start_then_remove                             learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 1 med compute 28966
+same        aligned_start_then_remove                            learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 256479
+same        random_start_then_remove                             learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 487 med compute 390653
+different   aligned_start_then_remove                            learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 256479
+different   random_start_then_remove                             learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 487 med compute 390653
+and_then_or aligned_start_then_remove                            learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 2 med compute 128484
+and_then_or random_start_then_remove                             learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 2 med compute 128484
+or_then_and aligned_start_then_remove                            learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 2 med compute 128484
+or_then_and random_start_then_remove                             learned 10/10 hidden [10] excessConn mean 0.00 atSmallest 10 med steps 2 med compute 128484
+same_ab     aligned_start_then_remove                            learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 518372
+same_ab     random_start_then_remove                             learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 492 med compute 844326
+same_bc     aligned_start_then_remove                            learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 105 med compute 518372
+same_bc     random_start_then_remove                             learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 447 med compute 789311
+parity3     aligned_start_then_remove                            learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 106 med compute 899136
+parity3     random_start_then_remove                             learned 10/10 hidden [0, 10] excessConn mean 0.00 atSmallest 10 med steps 360 med compute 1070101
+verdict: supported minutes 1.6

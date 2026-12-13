@@ -13,3 +13,8 @@
 - gg.py v2 (private heads for non-bracket tasks; keys). Verified v2 reproduces nested rows exactly (seeds 700-702 checked, see repro later). gg_v1.py/gs_v1.py kept.
 - Ladder first run used nested settings: sep_g 1.35x fresh_w, grp 1.12, all1 4.3. Not reported. Now tuning ladder settings (sweep_k.log) per arm, then rerun ladder (rows_final_ladder.json to be overwritten; old copy rows_ladder_nested_settings.json)
 - small ladder tasks have private heads so the check cannot test them; they never share in grp (<1% of bill).
+## 22:55 final state
+- gs001-gs009 registered and reported (all supported; see handoff). Round-two settings per arm in settings_r2.json; per-family.
+- Headline: all1 1.42 (bracket), 3.3 (ladder) of fresh_w; vs sep_g 2.64 / 4.40. grp 0.52 vs sep_g 0.57 (tie, 0.98), ladder grp 1.10 x sep_g.
+- verify.py tested on 900-909: all HELD (all1/sep_g 2.42; grp/sep_g 0.98; sep_g/fresh_w 0.56).
+- killed processes I started: sweep (pids in *.pid files), none else. Nothing left running.

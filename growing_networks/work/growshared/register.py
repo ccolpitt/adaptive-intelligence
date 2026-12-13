@@ -76,4 +76,30 @@ if which == "7":
                             {"measure": "need_frac_b4", "arm": "all1", "is": ">", "value": 0.7},
                             {"measure": "gated_b4_cost_over_sep", "arm": "all1", "is": ">", "value": 1.2}]},
         arms={"all1": ARMS_ALL["all1"]}, command=CMD + "(gate estimate: neurons switched off one at a time, kept off if the task stays right on every question)", script="growing_networks/work/growshared/reports.py"))
+C2 = dict(C, seeds=list(range(800, 810)), notes=C["notes"] + " ROUND TWO: after gs001 to gs007 the tuning showed the separate networks improve a lot when neurons are added in larger steps (24 at a time, 0.52 of fresh_w on the tuning seeds, against 0.80 at 8 at a time). So each arm (sep_g, grp, all1) now has its OWN settings (learning rate, neurons added per stall, how often and how strongly old tasks are practised) chosen per family on tuning seeds 600-607 from one shared grid (settings_r2.json, choose2.py), and the test seeds are new (800-809).")
+if which == "8":
+    protocol.register(dict(C2, id="gs008-each-side-tuned-bracket",
+        question="On the four bracket tasks, when separate networks and shared networks EACH get their own tuned growth step and learning rate, does a shared network (one network for all four, or groups chosen by a reuse check) cost less than the separate networks?",
+        hypothesis="No for one network (it costs at least 1.8 times the tuned separate networks), and roughly even for groups (between 0.8 and 1.15 times): sharing saves steps on B3, but a bigger network per step and practice on old tasks take the saving back. Separate networks are now at least 30 percent cheaper than finding N4's figure.",
+        prediction={"all": [{"measure": "ratio_fresh", "arm": "all1", "is": ">", "than_arm": "sep_g", "times": 1.8},
+                            {"measure": "ratio_fresh", "arm": "grp", "is": ">", "than_arm": "sep_g", "times": 0.8},
+                            {"measure": "ratio_fresh", "arm": "grp", "is": "<", "than_arm": "sep_g", "times": 1.15},
+                            {"measure": "ratio_fresh", "arm": "sep_g", "is": "<", "value": 0.7},
+                            {"measure": "b3_steps", "arm": "grp", "is": "<", "than_arm": "sep_g", "times": 0.8},
+                            {"measure": "all_right", "arm": "all1", "is": ">=", "value": 1.0, "stat": "min"},
+                            {"measure": "all_right", "arm": "grp", "is": ">=", "value": 1.0, "stat": "min"},
+                            {"measure": "all_right", "arm": "sep_g", "is": ">=", "value": 1.0, "stat": "min"}]},
+        arms={k: ARMS_ALL[k] for k in ("fresh_w", "sep_g", "all1", "grp")}, command=CMD.replace("nested 700,701,...,709 rows_final_nested.json fresh_w,fixed,sep_g,all1,grp,...", "nested 800,...,809 rows_final2_nested.json fresh_w,sep_g,all1,grp") + "(round-two settings: final.py ... 2)", script="growing_networks/work/growshared/final.py"))
+if which == "9":
+    protocol.register(dict(C2, id="gs009-each-side-tuned-ladder",
+        question="On the whole 16-task ladder, when separate networks and shared networks each get their own tuned settings, does a shared network cost less than the separate networks, with every task right?",
+        hypothesis="No: groups are within 0.9 to 1.3 times the tuned separate networks and one network for all 16 tasks costs at least twice as much, because the ladder's bill is B2, B3 and B4 and the small tasks (private answer nodes) cannot be checked for reuse.",
+        prediction={"all": [{"measure": "ratio_fresh", "arm": "grp", "is": ">", "than_arm": "sep_g", "times": 0.9},
+                            {"measure": "ratio_fresh", "arm": "grp", "is": "<", "than_arm": "sep_g", "times": 1.3},
+                            {"measure": "ratio_fresh", "arm": "all1", "is": ">", "than_arm": "sep_g", "times": 2.0},
+                            {"measure": "all_right", "arm": "all1", "is": ">=", "value": 1.0, "stat": "min"},
+                            {"measure": "all_right", "arm": "grp", "is": ">=", "value": 1.0, "stat": "min"},
+                            {"measure": "all_right", "arm": "sep_g", "is": ">=", "value": 1.0, "stat": "min"}]},
+        tasks=["copy", "not", "and", "or", "same", "different", "expr3", "equal", "less", "one_more", "add", "calc", "B1", "B2", "B3", "B4"],
+        arms={k: ARMS_ALL[k] for k in ("fresh_w", "sep_g", "all1", "grp")}, command=CMD.replace("nested 700,701,...,709 rows_final_nested.json fresh_w,fixed,sep_g,all1,grp,...", "ladder 800,...,809 rows_final2_ladder.json fresh_w,sep_g,all1,grp") + "(round-two settings: final.py ... 2)", script="growing_networks/work/growshared/final.py"))
 print("registered", which)

@@ -1,0 +1,54 @@
+{
+ "nested": {
+  "sep_g": {
+   "ratio_tuning": 0.52,
+   "lr": 0.1,
+   "grow": 24,
+   "n0": 16,
+   "lr_old": 0.5,
+   "lesson_every": 1
+  },
+  "grp": {
+   "ratio_tuning": 0.48,
+   "lr": 0.1,
+   "grow": 24,
+   "n0": 16,
+   "lr_old": 1.0,
+   "lesson_every": 4
+  },
+  "all1": {
+   "ratio_tuning": 1.4,
+   "lr": 0.07,
+   "grow": "half",
+   "n0": 16,
+   "lr_old": 0.5,
+   "lesson_every": 1
+  }
+ },
+ "ladder": {
+  "sep_g": {
+   "ratio_tuning": 0.6,
+   "lr": 0.07,
+   "grow": 32,
+   "n0": 16,
+   "lr_old": 0.5,
+   "lesson_every": 1
+  },
+  "grp": {
+   "ratio_tuning": 0.62,
+   "lr": 0.07,
+   "grow": 32,
+   "n0": 16,
+   "lr_old": 1.0,
+   "lesson_every": 4
+  },
+  "all1": {
+   "ratio_tuning": 2.88,
+   "lr": 0.07,
+   "grow": "half",
+   "n0": 16,
+   "lr_old": 0.5,
+   "lesson_every": 1
+  }
+ }
+}

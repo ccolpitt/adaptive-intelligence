@@ -15,7 +15,7 @@ from swarm import protocol
 
 HERE = Path(__file__).resolve().parent
 EID = "gp06"
-SEEDS = list(range(8700, 8706))
+SEEDS = list(range(8700, 8712))
 TASKS = ["sumdiff", "compare", "calc"]
 CAP = {"sumdiff": 8000, "compare": 4000, "calc": 4000}
 WD = 0.01
@@ -98,7 +98,7 @@ def run_cell(task, seed, spec, cache):
     if key not in cache:
         sq.grown_net = make_grown(spec["start"])
         t0 = time.time()
-        net, r = sq.run_grow(t, "add", seed, wd=WD, window=spec["window"], cap=CAP[task], maxh=40)
+        net, r = sq.run_grow(t, "add", seed, wd=WD, window=spec["window"], cap=CAP[task] if spec['window'] <= 200 else 24000, maxh=40)
         cache[key] = (net, r, time.time() - t0)
     net0, r0, secs = cache[key]
     r = dict(r0)
@@ -154,7 +154,7 @@ def main():
             question="On sums and differences, comparisons and the calculator (with a third of the questions held back), how do the way a new neuron is started, the wait before adding, and removing neurons or connections afterwards change the number of neurons, the work per question and the share of held-back questions answered?",
             hypothesis="Finding M2: growing from one neuron with weight decay 0.01 and stopping at the first fit answers about 0.35 to 0.46 of held-back sums and 0.9 of held-back comparisons. A longer wait (1000 steps) raises held-back sums. Removing connections lowers work per question without lowering held-back answers by more than 0.05. How the new neuron is started changes little here because the network is trained by Adam, not plain gradient steps.",
             prediction=PRED, arms={k: json.dumps(v) for k, v in ARMS.items()}, tasks=TASKS, representation="work/squeeze/sq.py layouts (one hot / learned symbol vectors)", seeds=seeds,
-            budget={"caps": CAP, "weight_decay": WD, "retrain_steps_per_removal_trial": 100},
+            budget={"caps": CAP, "cap_when_wait_1000": 24000, "weight_decay": WD, "retrain_steps_per_removal_trial": 100},
             command="cd growing_networks/work/growprune && python sq6.py", script="growing_networks/work/growprune/sq6.py",
             components=protocol.component_versions(["task ladder", "experiment protocol", "verdict calculator"]),
             follows=["sq006", "sq008", "sq009"]))
