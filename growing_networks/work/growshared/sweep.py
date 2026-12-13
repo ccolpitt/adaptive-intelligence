@@ -2,7 +2,8 @@
 import sys, json, itertools
 sys.dont_write_bytecode = True
 import run
-SEEDS = [600, 601, 602, 603]
+import os
+SEEDS = [int(s) for s in os.environ.get("TUNE","600,601,602,603").split(",")]
 
 
 def go(name, cfgs):

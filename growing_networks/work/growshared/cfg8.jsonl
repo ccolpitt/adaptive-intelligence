@@ -1,0 +1,16 @@
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 4}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": "half"}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 8, "grow": 8}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 12, "grow": 8}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 24, "grow": 8}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.07, "n0": 16, "grow": 8}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.15, "n0": 16, "grow": 8}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8, "warm": 0}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8, "warm": 30}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8, "test_every": 5}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8, "check": 10, "stall": 0.95}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8, "init_in": 1.0}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8, "init_in": 0.25}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8, "check": 40}
+{"_arm": "gg", "layer": "flat", "thr": 0.0, "lr": 0.1, "n0": 16, "grow": 8, "stall": 0.8}

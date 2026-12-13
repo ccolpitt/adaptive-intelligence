@@ -1,0 +1,11 @@
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "lr_old": 0.5}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "lr_old": 0.3}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "lr_old": 0.1}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "grow_start": 8}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "grow_start": 16}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "warm": 30}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "check": 10, "stall": 0.95}
+{"layer": "flat", "lr": 0.15, "n0": 16, "grow": 8, "n_old": 1}
+{"layer": "flat", "lr": 0.07, "n0": 16, "grow": 8, "n_old": 1}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "init_in": 1.0}
+{"layer": "flat", "lr": 0.1, "n0": 16, "grow": 8, "n_old": 1, "init_in": 0.25}

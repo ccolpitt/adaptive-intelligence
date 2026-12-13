@@ -10,7 +10,8 @@ def get_tasks(fam, n):
     return fam2(fam, n)
 
 
-def main(tag, seeds, hp, fam="nested", n=4, arms=("fresh_w", "g"), outdir=None):
+def main(tag, seeds, hp, fam="nested", n=4, arms=None, outdir=None):
+    arms = arms or ("fresh_w", hp.pop("_arm", "g") if "_arm" in hp else "g")
     out = (outdir or os.path.dirname(os.path.abspath(__file__))) + f"/rows_{tag}.json"
     rows = json.load(open(out)) if os.path.exists(out) else {}
     tasks = get_tasks(fam, n); state = {"shared_cfg": json.load(open(UC / "sh_a_brackets_4_easy_hard.json"))}
@@ -20,19 +21,23 @@ def main(tag, seeds, hp, fam="nested", n=4, arms=("fresh_w", "g"), outdir=None):
             if arm in cur: continue
             t0 = time.time()
             if arm == "g": r = teach(tasks, sd, hp); cur[arm] = dict(all_ok=r["all_ok"], compute=r["compute"], memory=r["memory"], N=r["N"], bill=r["bill"], stages=r["stages"])
+            elif arm == "gg":
+                import gg; r = gg.teach_groups(tasks, sd, hp); cur[arm] = dict(all_ok=r["all_ok"], compute=r["compute"], memory=r["memory"], N=r["N"], bill=r["bill"], stages=r["stages"], groups=r["groups"])
             else: cur[arm] = run_arm(arm, fam, n, tasks, sd, {}, state)
             cur[arm]["seconds"] = time.time() - t0; rows[str(sd)] = cur; json.dump(rows, open(out, "w"))
     return rows
 
 
-def summarize(rows, arm="g", base="fresh_w"):
+def summarize(rows, arm=None, base="fresh_w"):
+    arm = arm or ("gg" if any("gg" in r for r in rows.values()) else "g")
     import numpy as np
     sel = [r for r in rows.values() if arm in r and base in r]
     ratios = [r[arm]["compute"] / r[base]["compute"] for r in sel]
     steps = {}
     for r in sel:
         for s in r[arm]["stages"]: steps.setdefault(s["task"], []).append(s["steps"])
-    return dict(n=len(sel), right=sum(r[arm]["all_ok"] for r in sel), ratio_med=float(np.median(ratios)), ratio_min=float(min(ratios)), ratio_max=float(max(ratios)),
+    gr = [json.dumps(r[arm].get("groups")) for r in sel]
+    return dict(n=len(sel), groups=gr[:3], right=sum(r[arm]["all_ok"] for r in sel), ratio_med=float(np.median(ratios)), ratio_min=float(min(ratios)), ratio_max=float(max(ratios)),
                 steps={k: float(np.median(v)) for k, v in steps.items()}, N=float(np.median([r[arm].get("N", 0) for r in sel])))
 
 

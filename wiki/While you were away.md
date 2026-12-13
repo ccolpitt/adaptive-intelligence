@@ -40,6 +40,36 @@ place.
 
 ---
 
+## 13 December 2026, 21:55 UTC: your direction after reading the report
+
+- **No new agents until you say so.** You need time to take in what has
+  happened. The three experiment agents that were already running
+  (`growshared`, `growprune`, `transfer`) will finish by about 23:55 UTC.
+  Their results will be written up here and in the findings page, and
+  nothing new will be started.
+- **Lean in on rules that find what a large network does not.** You read
+  the result that a network squeezed to a few neurons answers sums it has
+  never seen, where a network with room only memorises, as one of the best
+  results so far: a constrained network is forced to learn the meaning.
+  This is now filed as a main direction (idea i281).
+- **An emergent mixture of experts, judged by the cost of answering.**
+  You pointed out that the brain does not use its smell neurons when
+  typing, and that cheap answering forever may matter more than slightly
+  dearer teaching. Filed as idea i280, with a new measure, the answering
+  compute ratio.
+- **Say whether a number is good or bad, and what kind of number it is.**
+  A line in the report said "answered at 0.03". That is an accuracy: 3 in
+  100 right, which is as bad as guessing. From now on every number says
+  what it is (an accuracy, a ratio of costs, a count) and whether it is
+  good or bad.
+- **Three ratios now have names**: the learning compute ratio (cost of
+  teaching one shared network against separate networks), the answering
+  compute ratio (cost of answering one question), and the memory ratio.
+  "Builds on" and "nested" now have exact definitions in
+  `wiki/Formal definitions.md`.
+
+---
+
 ## 13 December 2026, 21:22 UTC: round ten started, on your instructions
 
 You read the results and asked for four things. All four are under way.

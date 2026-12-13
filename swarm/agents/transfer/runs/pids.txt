@@ -1,0 +1,7 @@
+ 389775 /bin/bash ./run_all.sh
+ 389778 /local/home/cmcol/projects/adaptive-intelligence/.venv/bin/python run_jobs.py 1 0 6
+ 389779 /local/home/cmcol/projects/adaptive-intelligence/.venv/bin/python run_jobs.py 1 1 6
+ 389780 /local/home/cmcol/projects/adaptive-intelligence/.venv/bin/python run_jobs.py 1 2 6
+ 389781 /local/home/cmcol/projects/adaptive-intelligence/.venv/bin/python run_jobs.py 1 3 6
+ 389782 /local/home/cmcol/projects/adaptive-intelligence/.venv/bin/python run_jobs.py 1 4 6
+ 389783 /local/home/cmcol/projects/adaptive-intelligence/.venv/bin/python run_jobs.py 1 5 6
