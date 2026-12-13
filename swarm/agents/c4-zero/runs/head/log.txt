@@ -310,3 +310,6 @@ SANITY: results need explaining.
 [c4zero-head] cycle 263  games   200 (total  52800)  score 0.571  vs champion 0.28  rejected  vs random 100%  (3.3 min)
 [c4zero-head] cycle 264  games   200 (total  53000)  score 0.616  vs champion 0.24  rejected  vs random 100%  (3.3 min)
 [c4zero-head] cycle 265  games   200 (total  53200)  score 0.673  vs champion 0.28  rejected  vs random 100%  (3.3 min)
+[c4zero-head] cycle 266  games   200 (total  53400)  score 0.640  vs champion 0.41  rejected  vs random 100%  (3.3 min)
+[c4zero-head] cycle 267  games   200 (total  53600)  score 0.679  vs champion 0.33  rejected  vs random 100%  (3.3 min)
+[c4zero-head] cycle 268  games   200 (total  53800)  score 0.658  vs champion 0.36  rejected  vs random 100%  (3.2 min)

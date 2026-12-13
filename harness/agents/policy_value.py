@@ -116,9 +116,15 @@ class PolicyValueNet(nn.Module):
                 if module.bias is not None:
                     nn.init.zeros_(module.bias)
 
-    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    def forward(self, x: torch.Tensor, cells: bool = False) -> Tuple[torch.Tensor, torch.Tensor]:
         if self.head_kind == "fcn":
             t = self.trunk(x)
+            if cells:   # a piece may go in any empty cell (tic-tac-toe): one preference per cell
+                mc = self.move_cells(t).flatten(1)
+                v = self.value_cells(t)
+                pooled = torch.cat([v.mean(dim=(2, 3)), v.amax(dim=(2, 3))], dim=1)
+                value = torch.tanh(self.value_out(F.relu(self.value_fc(pooled)))).squeeze(-1)
+                return mc, value
             # Column preference: a soft maximum over the cells of each column
             # (the cell a piece would land in carries the signal).
             logits = torch.logsumexp(self.move_cells(t).squeeze(1), dim=1)

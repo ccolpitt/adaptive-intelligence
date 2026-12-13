@@ -95,6 +95,14 @@ Six of the seven agents are still working. Three things are finished.
    Cross-entropy alone cut the climb from 99 hidden neurons to 30.
    Finding J7.
 
+8. **One network holds a small game while learning Connect Four, but that
+   slowed Connect Four** (agent `games`). Mixed lessons kept the small game
+   at 0.97 (it fell to 0.80 to 0.83 without them). Connect Four then scored
+   0.256 at 4,000 games against 0.423 from random weights, behind on all
+   three runs. Counting the small-game games played first, the head start is
+   not a saving: 5,200 to 6,000 games to reach 0.20 against 1,600 to 2,200.
+   All 338 tests pass. Finding J8.
+
 **Decisions taken from the project owner's message of 13 Dec.**
 
 - Recurrent and delayed connections are added only for a task that cannot

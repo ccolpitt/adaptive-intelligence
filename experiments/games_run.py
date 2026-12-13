@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT / "growing_networks" / "work" / "bridge"))
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
+import torch.nn as nn  # noqa: E402
 
 from harness.agents.policy_value import PolicyValueConfig, PolicyValueTrainer  # noqa: E402
 
@@ -96,6 +97,63 @@ def ladder_score(trainer, workers: int) -> dict:
     return {"ladder": float(r.score), "per_rung": r.detail["per_rung"]}
 
 
+def with_fine(trainer, d: dict) -> dict:
+    """add the round-five finer yardstick (400 games each vs the depth-1 and depth-2 solvers)"""
+    from harness.tasks.connect4_fine_yardstick import fine_score
+    d["fine"] = fine_score(trainer.q_function())
+    return d
+
+
+def repair_steps(trainer, n_steps: int, rng) -> dict:
+    """Mixed lessons for games. Each step is ONE optimiser step on a joint loss: a normal
+    Connect Four batch from the replay buffer, plus a batch of the small-game positions the
+    network currently gets wrong, with the exact solver's answer as target (move target:
+    equal weight on every move that keeps the perfect-play result; value target: the
+    perfect-play result for the player to move)."""
+    import random
+    import torch.nn.functional as F
+    from games import Game, Yardstick
+    if "small" not in _YARD:
+        _YARD["small"] = Yardstick(Game("d44k3", 4, 4, 3, True))
+    y = _YARD["small"]
+    net = trainer.net
+    p = y.player
+    me = (y.boards == p[:, None]).astype(np.float32)
+    them = ((y.boards != 0) & (y.boards != p[:, None])).astype(np.float32)
+    X = torch.from_numpy(np.stack([me, them], 1).reshape(-1, 2, 4, 4))
+    good = torch.from_numpy(y.good.astype(np.float32))
+    tgt = good / good.sum(1, keepdim=True)
+    best = torch.from_numpy(y.best.astype(np.float32))
+    legal = torch.from_numpy(y.legal)
+    net.eval()
+    with torch.inference_mode():
+        lg, _ = net(X)
+    lg = lg.numpy().copy()
+    lg[~y.legal] = -1e9
+    wrong = np.nonzero(~y.good[np.arange(y.N), lg.argmax(1)])[0]
+    if len(wrong) == 0:
+        return {"wrong": 0}
+    net.train()
+    for _ in range(n_steps):
+        idx = torch.from_numpy(rng.choice(wrong, size=64, replace=len(wrong) < 64))
+        lgs, vs = net(X[idx])
+        lgs = lgs.masked_fill(~legal[idx], -1e9)
+        loss = -(tgt[idx] * F.log_softmax(lgs, 1)).sum(1).mean() + F.mse_loss(vs, best[idx])
+        if len(trainer.buffer) >= trainer.cfg.batch_size:
+            batch = random.sample(trainer.buffer, trainer.cfg.batch_size)
+            obs = torch.from_numpy(np.stack([b[0] for b in batch])).float()
+            tp = torch.from_numpy(np.stack([b[1] for b in batch])).float()
+            tv = torch.tensor([b[2] for b in batch], dtype=torch.float32)
+            lc, vc = net(obs)
+            loss = loss - (tp * F.log_softmax(lc, 1)).sum(1).mean() + F.mse_loss(vc, tv)
+        trainer.optimizer.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+        trainer.optimizer.step()
+    trainer._look_cache.clear()
+    return {"wrong": int(len(wrong))}
+
+
 def play_cycle(trainer, n_games: int, workers: int) -> None:
     trainer._look_cache.clear()
     if workers > 1:
@@ -126,6 +184,8 @@ def main() -> None:
     ap.add_argument("--small-cycle", type=int, default=100)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--score-every", type=int, default=1, help="score every k cycles")
+    ap.add_argument("--extend", action="store_true", help="reopen a finished c4-only run to a larger target")
+    ap.add_argument("--no-cap", action="store_true", help="ignore the CAP file")
     ap.add_argument("--stop-when", default="", help="small:exact>=0.95 : end that plan step early")
     a = ap.parse_args()
     torch.set_num_threads(1)
@@ -144,6 +204,11 @@ def main() -> None:
     if steps[0][0].startswith("mix_"):
         _, n_c4, n_small = steps[0][0].split("_")
         mix = (int(n_c4), int(n_small))
+    ml = None   # mixed lessons: ml_<c4 games per cycle>_<trigger %>_<target %>_<steps per block>_<max blocks>
+    if steps[0][0].startswith("ml_"):
+        _, n_c4, trig, targ, nst, nchk = steps[0][0].split("_")
+        ml = dict(n_c4=int(n_c4), trig=int(trig) / 100, targ=int(targ) / 100, nst=int(nst), nchk=int(nchk))
+    rng = np.random.default_rng(a.seed)
     trainers = {}
     for g in ("c4", "small"):
         trainers[g] = make_trainer(g, a.seed, a.head, a.budget)
@@ -163,6 +228,9 @@ def main() -> None:
         for g in ("c4", "small"):
             trainers[g].load_checkpoint(st[g])
         progress = st["progress"]
+        if a.extend and progress["step"] >= len(steps):   # reopen a finished single-step run
+            progress["step"] = 0
+            progress["games_in_step"] = progress["total_games"]["c4"]
         print(f"resumed at {progress}", flush=True)
     elif a.init:
         trainers["c4"].net.load_state_dict(torch.load(a.init, weights_only=True))
@@ -188,20 +256,37 @@ def main() -> None:
         t = trainers[game]
         if game == "small":
             return exact_score(t.net)
-        return ladder_score(t, a.workers)
+        return with_fine(t, ladder_score(t, a.workers))
 
     if not resumed:
         record("start", {"small": exact_score(trainers["small"].net),
-                         "c4": ladder_score(trainers["c4"], a.workers)})
+                         "c4": with_fine(trainers["c4"], ladder_score(trainers["c4"], a.workers))})
 
     cyc = 0
     while progress["step"] < len(steps):
         game, target = steps[progress["step"]]
         capfile = a.out / "CAP"   # optional cap on Connect Four games, read every cycle
-        if capfile.exists() and (game == "c4" or game.startswith("mix_")):
+        if capfile.exists() and not a.no_cap and (game == "c4" or game.startswith(("mix_", "ml_"))):
             target = min(target, int(capfile.read_text().strip()))
         t0 = time.time()
-        if mix:
+        if ml:
+            # a Connect Four cycle, then test the small game exactly; only if it slipped below
+            # the trigger, spend blocks of joint steps, testing again after each block
+            play_cycle(trainers["c4"], ml["n_c4"], a.workers)
+            progress["total_games"]["c4"] += ml["n_c4"]
+            progress["games_in_step"] += ml["n_c4"]
+            ex_before = exact_score(trainers["small"].net)["exact"]
+            blocks = 0
+            ex = ex_before
+            while (ex < ml["trig"]) if blocks == 0 else (ex < ml["targ"] and blocks < ml["nchk"]):
+                repair_steps(trainers["c4"], ml["nst"], rng)
+                blocks += 1
+                progress["repair_steps"] = progress.get("repair_steps", 0) + ml["nst"]
+                ex = exact_score(trainers["small"].net)["exact"]
+            ml_info = {"exact_before_repair": round(ex_before, 4), "repair_blocks": blocks,
+                       "repair_steps_total": progress.get("repair_steps", 0)}
+            scored_games = ["c4"]
+        elif mix:
             n_c4, n_small = mix
             play_cycle(trainers["small"], n_small, a.workers)
             progress["total_games"]["small"] += n_small
@@ -228,6 +313,8 @@ def main() -> None:
         elif game == "small":
             out["small"] = do_score("small")
         row = {"cycle_seconds": round(time.time() - t0, 1)}
+        if ml:
+            row.update(ml_info)
         row.update({f"{g}": v for g, v in out.items()})
         record(game, row)
         done = progress["games_in_step"] >= target

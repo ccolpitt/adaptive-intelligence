@@ -861,3 +861,46 @@ next test is the milestone on B1 to B4 only, with weights left open.
 
 **How sure.** Firm that no rule here gets below 1. The order of the rules
 between 1.4 and 2.0 is not reliable.
+
+### J8. Mixed. One network can hold a small game while learning Connect Four, but holding it slowed Connect Four, and the head start is not a saving.
+
+**What was done.** The agent `games` asked whether one network of fixed size
+can learn Connect Four and keep an earlier, smaller game above 0.90. The
+small game is three in a row on a 4 by 4 board with falling pieces. Its
+score is exact: the share of all 23,930 reachable positions where the move
+keeps the perfect-play result. Mixed lessons here means: every 200 Connect
+Four games, test the small game, and if it is below 0.93, train on the
+positions it got wrong alongside a normal Connect Four batch. Three runs per
+arm, with a search of 50 positions per move.
+
+**Evidence.** "Score" for Connect Four is the solver ladder with no search.
+
+| Arm | Small game at the end | Connect Four score at 3,200 games | at 4,000 games |
+|---|---|---|---|
+| From random weights, Connect Four only | not taught | 0.384 | 0.423 |
+| Small game first, then a fixed share of small-game games (50 per 200) | 0.80 to 0.83 | on pace at 1,600 games (0.26 to 0.32 against 0.19 to 0.28) | not run |
+| Small game first, then mixed lessons | 0.972 to 0.977 | 0.286 | 0.256 |
+
+- **Mixed lessons hold the small game**: at or above 0.93 on every test but
+  one. The coordinator's rerun of three cycles with a different seed held it
+  at 0.957 to 0.958.
+- **They slowed Connect Four**: behind on all three runs at 4,000 games.
+  The cause was not separated. The coordinator's short rerun cannot check
+  this, because it stops at 600 games.
+- **The head start is not a saving.** Counting the 3,000 small-game games
+  played first, a score of 0.20 was reached after 5,200 to 6,000 games,
+  against 1,600 to 2,200 from random weights.
+- **Three games on one network** (tic-tac-toe, the small game, Connect
+  Four; one run): 0.8996, 0.955 and a Connect Four score of 0.092 after 800
+  games. Tic-tac-toe is the easiest to overwrite.
+- **A finer yardstick** now exists for early training: the win rate against
+  the solvers that look one and two moves ahead, 400 games each.
+
+**What it means.** The same pattern as on the task ladder (finding J7):
+earlier learning can be kept, but so far it does not make the next thing
+cheaper once its own cost is counted. The repair also leans on a perfect
+solver for the small game, which Connect Four does not have.
+
+**How sure.** Fair. Three runs per arm, 4,000 games at most, a smaller
+search than the champion's. All 338 tests pass when the coordinator runs
+them.
