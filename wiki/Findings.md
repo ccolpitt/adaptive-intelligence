@@ -2317,3 +2317,76 @@ starts and the coordinator's five). The two ways of counting compute
 (round eight's and this round's) charge slightly different things, so the
 three rows of the table above are not exactly comparable, but the
 direction is not in doubt.
+
+### N5. Positive. A small network learns to predict a tiny physical world, and a learner that plans inside that prediction needs about twenty times fewer attempts in the real world than one that learns by trial and error. New tasks in the same world then need almost no attempts at all.
+
+**What we wanted to know, and why.** The project owner wants the system to
+build a model of how the world works, so that learning a new skill is
+"more about choosing actions with known consequences" than about trying
+things at random. Nothing had been done on this. This is the first step.
+
+**What was done.** The agent `world` built the smallest world with real
+motion: a ball on a line of 16 positions, with a whole-number speed from
+-3 to +3, that bounces off the ends. At each moment the ball can be pushed
+left, pushed right or left alone. Everything is whole numbers, so every
+answer is exact. It then did two things.
+
+1. **Prediction.** A network was taught to say where the ball will be and
+   how fast it will be going at the next moment, in three stages of
+   difficulty: steady movement; with bounces; with pushes. The network was
+   grown from one neuron. A third of the situations were held back from
+   training.
+2. **Control.** The task is to bring the ball to position 11 and stop it
+   there, from any start. Three learners: (a) trial and error with a table
+   of what worked, and no model; (b) a learner that first watches the
+   world under random pushes, learns the predictor from that, and then
+   plans by trying pushes inside the predictor; (c) a planner given the
+   true rules, as the best possible.
+
+Ten runs each, where a run is one training from one random start.
+
+**Evidence.**
+
+| Measure | Trial and error with a table | Plans inside its learned predictor |
+|---|---|---|
+| Moves made in the real world before the task is solved from every start | 2,660 | 150 |
+| The same, coordinator's rerun from four other random starts | 3,120 | 100 |
+| Moves in the real world to learn a new task afterwards (a new target; arriving at a given speed; avoiding a position) | 2,000 to 2,400 each | 0, 0 and 12.5 (coordinator's rerun: 37.5 across the three) |
+| Arithmetic done (multiplications and additions) | 26,000 | 490,000,000 |
+
+- **The predictor is small and exact on what it was taught**: 3, 7 and
+  10.5 hidden neurons for the three stages, every taught situation right
+  on 10 of 10 runs.
+- **Situations never shown**: about 70% right when the answer is given as
+  one number for position and one for speed, and 8% when it is given as
+  one output per possible value. This is the same lesson as counting
+  (finding L3). Bounces never shown are almost never predicted (0 to 3%).
+- **Earlier stages help later ones**: taught steady movement, then
+  bounces, then pushes, the last stage needed 0.72 times the steps, and
+  the network ended with 11 hidden neurons against 20.5 for three separate
+  ones. A control with shuffled answers was slower than starting from
+  nothing.
+- **Looking several moves ahead** by feeding predictions back in is exact
+  over taught situations, and falls to 48% exact at 8 moves ahead when a
+  third of situations were never taught.
+- **A plain record does nearly as well for the first task.** Simply
+  remembering every move that was watched, with no network, solved the
+  first task in 175 watched moves against 150. The network earned its
+  place on the stricter test, finding the shortest plans: 10 of 10 runs
+  against 1 of 10.
+
+**What it means.** The owner's idea holds in the smallest world we could
+build: a learner with a model of the world needs far fewer attempts, and a
+new task in the same world needs almost none, because the world has not
+changed, only the goal. Two honest limits. Most of the saving comes from
+having any model to plan in, not from the network. And the saving is in
+attempts, not in arithmetic: planning inside a network cost about
+nineteen thousand times more computation than the table. Which of the two
+matters depends on whether attempts in the real world are expensive. For
+a robot they are; for a game on a computer they are not.
+
+**How sure.** High for the gap in attempts and the opposite gap in
+computation. Moderate for the stages helping each other. Low for accuracy
+on situations never shown, which rests on few questions. The trial-and-
+error learner was a table, not a network; a network learning from reward
+was not tried.

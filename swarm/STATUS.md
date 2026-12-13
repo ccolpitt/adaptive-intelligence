@@ -42,10 +42,11 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round nine findings so far (updated 21:25 UTC 13 Dec)
+## Round nine findings
 
 Round nine started at 19:52 UTC with six agents (identifiers further down
-this page). Five have reported.
+this page). All six have reported, and the coordinator repeated one main
+result of each from random starts the agent had not used.
 
 1. **Draft documents** (agent `writeup`): a findings report for sharing
    (`docs/findings-report-draft.md`) and a draft of the next vision
@@ -85,6 +86,18 @@ this page). Five have reported.
    to B4 (coordinator's rerun: 2.55). The saving in steps holds; the
    saving in compute does not, against the cheapest separate networks.
    Finding N4.
+
+6. **A first model of a world** (agent `world`). A network of about 10
+   hidden neurons learned to predict a ball on a line that bounces and can
+   be pushed. A learner that plans inside that prediction solved "bring
+   the ball to a position and stop it" after 150 moves in the real world,
+   against 2,660 for trial and error (coordinator's rerun: 100 against
+   3,120). New goals in the same world needed almost no further moves. It
+   used about nineteen thousand times more arithmetic. Finding N5.
+
+**Round nine is closed** (21:25 UTC 13 Dec). Six agents, about 248
+credits. No round ten has been started: the last 24 hours stand at about
+1,390 credits against the cap of 1,500, and the owner is back.
 
 ## Round eight findings
 

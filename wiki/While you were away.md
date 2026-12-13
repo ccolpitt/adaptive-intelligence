@@ -67,13 +67,17 @@ is running.
    can now avoid losing, but not yet win, on unrelated tasks.
 3. **The open problem is the choice.** Reuse old neurons where a new task
    builds on old ones; use fresh, protected neurons where it does not.
-   Nothing we have tried makes that choice well yet. Round nine is on this.
+   Nothing we have tried makes that choice well yet, including three
+   attempts in round nine.
 4. **Small networks find rules; networks with room memorise.**
 5. **New senses plug into the number tasks.** Counting lines in a picture,
    or beeps in a sound, immediately gives "which has more" without any new
    examples.
 6. **A first step toward language**: one network predicts the next symbol
    of small arithmetic sentences.
+7. **A first model of a world**: a network that predicts a bouncing ball
+   lets a learner solve a control task with about twenty times fewer
+   attempts, and new goals with almost none.
 
 ### Things that happened that you should know
 
@@ -114,8 +118,9 @@ is running.
 
 ### Decisions waiting for you
 
-- Whether to start a round ten. The last 24 hours are near the 1,500
-  credit limit.
+- Whether to start a round ten, and on what. The last 24 hours stand at
+  about 1,390 credits against the limit of 1,500. The coordinator's
+  suggestion is at the end of the round-nine entry below.
 - Whether the draft report and draft vision are going in the right
   direction.
 - Still open from before: what "mastering" Connect Four should mean, and
@@ -123,7 +128,7 @@ is running.
 
 ---
 
-### Round nine (running since 19:52 UTC, 13 December)
+### Round nine (19:52 to 21:25 UTC, 13 December; finished)
 
 **The aim.** Let the network itself choose what to reuse from earlier
 tasks.
@@ -137,7 +142,21 @@ tasks.
 | `world` | Can a small network learn to predict what a ball will do next, and then use that prediction to steer the ball with far fewer attempts? | The owner asked for a model of the world that makes new skills need less trial and error |
 | `writeup` (finished) | Draft a findings report and a new vision document | The owner wants a document to share |
 
-**Results so far in round nine.**
+**What the coordinator would do next, for you to accept or change.**
+
+1. *Give the shared network the tricks the separate networks got.* Start
+   it small and grow it as tasks arrive, with a warm-up. This is the
+   direct answer to the second correction of the milestone.
+2. *Make the reuse-or-not choice from the task's description, before any
+   training.* Three attempts to make it by trying things out all cost
+   more than they saved.
+3. *Judge growth rules on questions they have not trained on*, since
+   "learns fastest" picked a shortcut.
+4. *Take the world model one step up*: a second dimension, a constant
+   pull, and a network (not a table) as the trial-and-error learner.
+5. *Leave attention and copying for now*: neither earned its cost.
+
+**Results of round nine.**
 
 **`attend`: attention over the recent symbols.** In round eight a network
 that read arithmetic sentences one symbol at a time, trained on two-number
@@ -201,13 +220,30 @@ is real; the saving in arithmetic depends on comparing with separate
 networks that were not trained as cheaply as they could be. The next step
 is to grow the shared network from small too.* (Finding N4.)
 
+**`world`: a first model of how a world works.** You asked for a system
+that learns how the world behaves, so that a new skill needs less trial
+and error. The agent built the smallest world with real motion: a ball on
+a line of 16 positions that moves, bounces off the ends, and can be pushed
+left or right. A small network (about 10 hidden neurons) was taught to
+predict where the ball will be next. Then the task: bring the ball to one
+position and stop it there, from any start. A learner using trial and
+error needed 2,660 moves in the real world. A learner that first watched
+the ball, learned to predict it, and then planned by trying pushes in its
+head needed 150 (the coordinator's repeat: 100 against 3,120). When the
+goal was then changed, the planner needed almost no new moves; the
+trial-and-error learner needed over 2,000 again. Two limits: simply
+remembering what it watched, with no network, did nearly as well on the
+first task; and planning used about nineteen thousand times more
+arithmetic. *Meaning: your idea holds in the smallest world we could
+build. A model of the world saves attempts, not arithmetic.* (Finding N5.)
+
 **One thing that may have gone wrong.** At about 20:08 UTC the agent
 `gatedreuse` ran a command that stops every program named `python`, to
 stop its own run. That could have stopped other agents' runs. The
 coordinator checked: the other agents' logs kept being written after that
 time, and the two that have since finished report complete results, so no
-damage is visible. The two agents still running will be checked when they
-report. Future briefs will forbid stopping programs by name.
+damage is visible. The last two agents also finished with complete
+results. Future briefs will forbid stopping programs by name.
 
 ---
 
