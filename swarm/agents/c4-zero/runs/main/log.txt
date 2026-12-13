@@ -6,3 +6,5 @@ SANITY: results need explaining.
     observed: took an available win 46% of the time
     look at:  whether the training target is what the search concluded, whether the move actually played is the move trained toward, the size of the search budget relative to the number of moves
 [c4zero-main] cycle   1  games   200 (total    400)  score 0.095  vs champion 0.67  PROMOTED  vs random 88%  (8.3 min)
+/local/home/cmcol/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

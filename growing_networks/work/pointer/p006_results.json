@@ -1,0 +1,584 @@
+{
+ "k4|baselines": {
+  "floor": 0.25,
+  "nearest": 0.19753087008440937,
+  "n_train": 216,
+  "n_held": 108
+ },
+ "k4|attn_softmax|d3|400": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|401": {
+  "steps": 25,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|402": {
+  "steps": 25,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|403": {
+  "steps": 25,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|404": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|405": {
+  "steps": 25,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|406": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|407": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|408": {
+  "steps": 25,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_softmax|d3|409": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|400": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|401": {
+  "steps": 175,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|402": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|403": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|404": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|405": {
+  "steps": 25,
+  "learned": 1,
+  "held_acc": 0.9259259104728699,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|406": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|407": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|408": {
+  "steps": 325,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|attn_sigmoid|d3|409": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|400": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|401": {
+  "steps": 125,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|402": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|403": {
+  "steps": 125,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|404": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|405": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|406": {
+  "steps": 125,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|407": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|408": {
+  "steps": 125,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|small|409": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|400": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|401": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|402": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|403": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|404": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|405": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|406": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|407": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|408": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|add|double|409": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|400": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|401": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|402": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|403": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|404": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|405": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|406": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|407": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|408": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|small|409": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|400": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|401": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|402": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|403": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|404": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|405": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|406": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|407": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|408": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|gate|double|409": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|400": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.009259259328246117,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|401": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|402": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 0.009259259328246117,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|403": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|404": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|405": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|406": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|407": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|408": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|small|409": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|400": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|401": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|402": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|403": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|404": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|405": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|406": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|407": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|408": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k4|prod|double|409": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 0.0,
+  "train_acc": 1.0
+ },
+ "k8|baselines": {
+  "floor": 0.25,
+  "nearest": 0.2578113147751294,
+  "n_train": 34992,
+  "n_held": 17496
+ },
+ "k8|attn_softmax|d3|400": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|401": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|402": {
+  "steps": 75,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|403": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|404": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|405": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|406": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|407": {
+  "steps": 50,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|408": {
+  "steps": 25,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_softmax|d3|409": {
+  "steps": 100,
+  "learned": 1,
+  "held_acc": 1.0,
+  "train_acc": 1.0
+ },
+ "k8|attn_sigmoid|d3|400": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
+ },
+ "k8|attn_sigmoid|d3|401": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.5298354029655457,
+  "train_acc": 0.5396090745925903
+ },
+ "k8|attn_sigmoid|d3|402": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
+ },
+ "k8|attn_sigmoid|d3|403": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
+ },
+ "k8|attn_sigmoid|d3|404": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
+ }
+}

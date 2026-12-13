@@ -42,9 +42,10 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round six findings so far (updated 03:20 UTC 13 Dec)
+## Round six findings so far (updated 14:30 UTC 13 Dec)
 
-Two of the seven agents have reported. Five are still working.
+Three of the seven agents have reported. Four were cut off by a machine
+restart and have been started again.
 
 1. **The one-network milestone is reached on the four bracket tasks**
    (agent `milestone`). One network taught B1, B2, B3, B4 in turn, with
@@ -62,6 +63,22 @@ Two of the seven agents have reported. Five are still working.
    "add") and not for "equal". Symbols alone cannot answer a sum never
    seen; symbols fitted onto a network that knows numbers answer about
    half. Finding K2.
+
+3. **A learner that picks its own next task learns the task ladder with
+   less work than the fixed order** (agent `chooser`): 3.06 against 4.21
+   thousand million operations (coordinator's rerun: 3.01 against 4.04).
+   Most of the saving comes from not training tasks already learned. The
+   coordinator then measured the milestone on the whole ladder with this
+   learner: one network of 72 hidden neurons costs 1.03 times 16 separate
+   networks, so about even, and not yet below 1. Finding K3.
+
+**The machine restarted at 03:27 UTC on 13 December** (it does so every
+Sunday at that time). Four agents were cut off about 90 minutes in:
+`sparse`, `pointer`, `games`, `perception`. Their files survived. They were
+started again at 14:27 UTC with the note `swarm/RESTART-13DEC.md` and 100
+minutes each: `sparse` 2679448ea12493fe (core 1), `pointer`
+4230e6f567b37055 (4), `games` 27dc7638d187ac9f (5, 6, 7, 13, 14, 15),
+`perception` 7c263b82a4afd1ff (2, 3).
 
 ## Round five findings
 

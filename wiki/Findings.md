@@ -1059,3 +1059,73 @@ and the coordinator's). Good for the reuse of neurons. Medium for the
 held-back sums: the figure moved between 0.47 and 0.62 across seed sets, and
 it does not beat the simple rule "a + b is the same as b + a" (0.59 to
 0.64). Every network here is tiny.
+
+### K3. Positive, with a plain cause. A learner that picks its own next task learns the task ladder with less work than a fixed order, mostly because it stops training tasks it has already learned.
+
+**What was done.** The agent `chooser` put all 16 tasks of the task ladder
+on one network of 40 hidden neurons with weights left open, and let a rule
+choose which task to train at each step. The rule the project owner asked
+for is **learning progress**: train the task whose loss has been falling
+fastest. Work counts multiplications and additions in training and in
+tests, including a check of all 16 tasks every 25 steps. Ten runs each.
+
+**Evidence.**
+
+| Way of choosing the next task | Work, thousand millions of operations (median) |
+|---|---|
+| Learning progress | 3.06 |
+| A random task among those not yet learned | 3.10 |
+| The task with the largest loss | 3.17 |
+| All tasks at every step | 3.55 |
+| A random task at every step | 4.15 |
+| The fixed order, easy to hard | 4.21 |
+| Hard to easy | 5.41 |
+
+Every way learned all 16 tasks on every run. The coordinator's rerun on
+five other seeds gave learning progress 3.01, random among those not yet
+learned 3.60, and the fixed order 4.04.
+
+- **Most of the saving is from skipping tasks already learned.** Learning
+  progress was 1% below "random among those not yet learned" on the agent's
+  first ten seeds and 9% below on ten more. The agent does not count that
+  as a result.
+- **The learner does not rediscover the hand-written order.** Agreement
+  between the order in which tasks were learned and the hand-written order
+  was 0.78 for learning progress and 0.79 for a random task each step
+  (1 means identical). Small tasks come first whatever is chosen.
+- **The stall signal points at the right tasks.** With only 12 hidden
+  neurons, the first task to stall was the calculator task or a bracket
+  task on 10 of 10 runs. Adding a neuron on each stall, starting from 4,
+  learned all 16 tasks and ended at 22 hidden neurons, at about four times
+  the work of starting with 40.
+
+**The coordinator's check of the milestone on the whole ladder.** With the
+same learner, the coordinator trained each of the 16 tasks alone on its own
+network, at the size that made it cheapest, and compared (ten seeds the
+agent did not use; `growing_networks/work/coordinator/ladder_ratio.py`).
+
+| One network of | Work against 16 separate networks (median) | Runs below 1 |
+|---|---|---|
+| 24 hidden neurons | 7.80 times | 0 of 10 |
+| 40 hidden neurons, the agent's size | 1.48 times | 0 of 10 |
+| 56 hidden neurons | 1.14 times | 2 of 10 |
+| 72 hidden neurons | 1.03 times | 4 of 10 |
+| 96 hidden neurons | 1.03 times | 4 of 10 |
+
+So on the whole ladder, with a larger network and a learner that chooses
+its own task, **one network now costs about the same as 16 separate
+networks**. That is down from 2.2 times in round five and 5.7 times in
+round three. It is not yet below 1. One caution: the cheapest separate
+networks for B2 to B4 were the largest size tried (56), so they might be
+cheaper still at a larger size.
+
+**What it means.** A task chooser is worth having, and the simplest version
+(do not train what is already learned) gets most of the benefit. The idea
+that curiosity would find the right order by itself is not supported at
+this scale: the order barely matters as long as learned tasks are skipped.
+The size of the shared network matters a great deal, and bigger was
+cheaper.
+
+**How sure.** Firm that choosing beats the fixed order (direction held on
+30 of 30 runs across three sets of seeds). Fair for the whole-ladder ratio:
+ten runs, one learner, sizes from a coarse list.
