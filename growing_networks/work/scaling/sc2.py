@@ -65,10 +65,10 @@ def teach2(tasks, N, seed, lr=0.03, max_steps=4000, test_every=10, n_old=2, lazy
             ok = True
         else:
             lessons = list(old[-n_old:]) if init_lessons else []
-            if pool_q: allx = torch.cat([m["x"] for m in old]); ally = torch.cat([m["y"] for m in old])
+            if pool_q and old: allx = torch.cat([m["x"] for m in old]); ally = torch.cat([m["y"] for m in old])
             for s in range(1, max_steps + 1):
                 parts_x = [xn]; parts_y = [yn]
-                if pool_q:
+                if pool_q and old:
                     idx = torch.tensor(rng.choice(len(allx), min(pool_q, len(allx)), replace=False)); parts_x.append(allx[idx]); parts_y.append(ally[idx]); lessons = []
                 for m in lessons:
                     qm = len(m["x"])
@@ -120,7 +120,7 @@ def teach2(tasks, N, seed, lr=0.03, max_steps=4000, test_every=10, n_old=2, lazy
                             if not bad: ok = True; break
                         else: ok = True; break
                     pool_ = sorted(old, key=lambda m: acc[m["name"]])[:n_old]
-                    lessons = [] if pool_q else [m for m in pool_ if (acc[m["name"]] < 1.0 or not lazy)]
+                    lessons = [] if (pool_q and old) else [m for m in pool_ if (acc[m["name"]] < 1.0 or not lazy)]
         # importance estimates for this task (needed for anchor / lr_k)
         if (anchor or lr_k) and ok:
             fi = fisher(net, xn, yn); extra += 3 * C * qn

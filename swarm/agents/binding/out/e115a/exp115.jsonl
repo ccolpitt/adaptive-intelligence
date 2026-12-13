@@ -1,0 +1,2 @@
+{"seed": 11501, "arm": "X", "steps": 2000, "train_s": 77.09182381629944, "exact_C": 0.9853333333333333, "within1_C": 1.0, "commonest_C": 0.40066666666666667, "exact_U": 0.9806666666666667, "within1_U": 1.0, "commonest_U": 0.394}
+{"seed": 11501, "arm": "J", "steps": 2000, "train_s": 77.41876745223999, "exact_C": 1.0, "within1_C": 1.0, "commonest_C": 0.40066666666666667, "exact_U": 1.0, "within1_U": 1.0, "commonest_U": 0.394}

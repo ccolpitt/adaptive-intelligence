@@ -258,7 +258,9 @@ def learn(tasks, rule, seed, hp=None):
     """rule: 'fresh' (always fresh, frozen) | 'a' (always read everything old, frozen) | 'b' (short trial of fresh vs reuse,
     judged by loss fall per work) | 'c' (start reusing with old weights open + lessons; switch to fresh when old tasks slip)
     | 'open' (always reuse, open, lessons, never switch)."""
-    hp = dict(HP, **(hp or {})); st = State(); byn = {t["name"]: t for t in tasks}; stages = []; total = total_nc = 0; all_ok = True
+    hp = dict(HP, **(hp or {}))
+    if rule == "b0": rule = "bcap"; hp["options"] = ("ans0",)      # b0: trial between fresh neurons and a cheap read of old answer neurons
+    st = State(); byn = {t["name"]: t for t in tasks}; stages = []; total = total_nc = 0; all_ok = True
     for i, t in enumerate(tasks):
         sd = seed * 1000 + i; rec = dict(task=t["name"], old_neurons=sum(B.n for B in st.blocks)); w0 = w1 = 0; ok = False
         if rule in ("b", "bcap", "fresh_w"): mode = "trial"                       # fresh_w: the same short warm-up trial, but no option to reuse
@@ -270,7 +272,7 @@ def learn(tasks, rule, seed, hp=None):
             qs = hp["qtrial"]; tsub = dict(t, x=t["x"][:qs], y=t["y"][:qs], acols=active(t)) if len(t["x"]) > qs else t   # a short trial on a handful of questions
             ats = {"fresh": Frozen(st, tsub, False, hp["n0"], sd, hp)}
             if rule in ("b", "bcap") and i > 0:
-                for k in hp["options"]: ats[k] = Frozen(st, tsub, k, hp["n0"], sd, hp)
+                for k in hp["options"]: ats[k] = Frozen(st, tsub, k.rstrip("0"), 0 if k.endswith("0") else hp["n0"], sd, hp)
             fall = {}
             for k, a in ats.items():
                 L0 = a.loss(); a.train(hp["trial"]); L1 = a.loss(); fall[k] = np.log(L0 / max(L1, 1e-9)) / max(a.work, 1)
@@ -278,7 +280,7 @@ def learn(tasks, rule, seed, hp=None):
             if rule == "bcap" and mode != "fresh" and fall[mode] < hp["margin"] * fall["fresh"]: mode = "fresh"      # reuse only when clearly better
             rec["trial"] = {k: float(v) for k, v in fall.items()}
             w0 += sum(a.work for a in ats.values()); w1 += sum(a.work_nc for a in ats.values())
-            att = Frozen(st, t, mode if mode != "fresh" else False, hp["n0"], sd, hp); w = ats[mode]               # carry the winner's trained numbers over
+            att = Frozen(st, t, mode.rstrip("0") if mode != "fresh" else False, 0 if mode.endswith("0") else hp["n0"], sd, hp); w = ats[mode]               # carry the winner's trained numbers over
             att.Wn, att.bn, att.Wh, att.bh = w.Wn.detach().clone(), w.bn.detach().clone(), w.Wh.detach().clone(), w.bh.detach().clone()
             att._opt()
             if rule == "bcap" and mode != "fresh":                                  # a reuse attempt gets a short budget, then fresh neurons

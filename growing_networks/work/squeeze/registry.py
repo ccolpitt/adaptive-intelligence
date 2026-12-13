@@ -11,7 +11,7 @@ SEEDS = list(range(8200, 8210))
 SCRIPT = "growing_networks/work/squeeze/exp.py"
 ID = {"sq001": "sq001-size-vs-held-back", "sq002": "sq002-ways-of-squeezing", "sq003": "sq003-kinds-of-neuron-squeezed",
       "sq004": "sq004-train-longer", "sq005": "sq005-headline-on-new-seeds",
-      "sq008": "sq008-grow-with-decay-new-seeds", "sq006": "sq006-grow-with-decay-then-prune", "sq007": "sq007-train-much-longer-small-decay"}
+      "sq009": "sq009-how-patient-to-grow", "sq008": "sq008-grow-with-decay-new-seeds", "sq006": "sq006-grow-with-decay-then-prune", "sq007": "sq007-train-much-longer-small-decay"}
 NOTES = {
     "sq001": "heldfit = share of held-back questions right at the first step at which every training question is right; -1 when the run never got there (cap: 8000 steps sums, 3000 compare, 4000 others). Median over 10 seeds. fit = 1 if it got there.",
     "sq002": "heldfit as in sq001; work = nonzero connections used per question, None when not fit. Large sizes: sums 20, compare 20, calc 16, pointer 16. wd_L = weight decay 0.1; act_L = cost 0.03 x mean sum of |hidden activity|; prune_L = remove smallest connections in fifths/tenths/twentieths while a 100-step retrain keeps every training question right; grow = start at 1 neuron, add one when the loss falls under 1% in 200 steps; small_wd = sums 6, compare 2, calc 4, pointer 4 neurons with decay 0.01.",
@@ -123,6 +123,18 @@ SPEC["sq008"] = dict(
         P("heldfit:calc", "grow_wd0.01", "<", than="base_commonest", times=1.2, stat="mean")]},
     arms={"grow_wd<W>": "grown from one neuron, decay W, stop at first fit", "grow_wd0.01_patient": "wait 500 steps before adding", "grow_wd0.01_prune": "then prune", "plain_L": "large network, plain", "base_commonest": "baseline"},
     tasks=["sumdiff", "compare", "calc"], budget={"lr": 0.03, "caps": "8000 steps sums, 4000 others", "max_neurons": 40})
+
+
+NOTES["sq009"] = "grow_w<W> = grown from one neuron with decay 0.01, add a neuron only when the loss has fallen under 1% over W steps; cap 24000 steps; at most 40 neurons. heldfit -1 when never fit. Seeds 8300 to 8309."
+SPEC["sq009"] = dict(
+    question="How long should a growing network wait before adding a neuron, when it is grown from one neuron with weight decay and stopped at the first fit?",
+    hypothesis="Waiting longer lets the decay act on each size before it is enlarged, so the network that first fits is smaller or has found more of the rule: held-back sums rise with the waiting time (sq008 saw 0.58 and 0.61 at 500 steps against 0.46 and 0.35 at 200, with fits on 5 and 10 of 10), and at 2000 steps the cap of 24000 steps starts to cost fits.",
+    prediction={"all": [
+        P("heldfit:sumdiff", "grow_w500", ">", than="grow_w200", times=1.1, stat="mean"),
+        P("heldfit:sumdiff", "grow_w1000", ">", than="grow_w200", times=1.1, stat="mean"),
+        P("heldfit:sumdiff", "grow_w100", "<", than="grow_w500", times=1.0, stat="mean"),
+        P("fit:sumdiff", "grow_w2000", "<", 0.95, stat="mean")]},
+    arms={"grow_w<W>": "wait W steps of under 1 percent fall before adding"}, tasks=["sumdiff"], budget={"lr": 0.03, "cap": 24000, "decay": 0.01})
 
 
 def register(exp, seeds=None):

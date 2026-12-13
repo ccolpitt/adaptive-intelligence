@@ -1753,3 +1753,61 @@ produce rules: the network still memorises when it has room.
 **How sure.** High for the costs and for which memories fail. Low for the
 hidden memory's held-back advantage. The code is private (the shared
 network's stream code was too slow at these sizes). Everything is tiny.
+
+### M2. Partly positive. Growing a network from one neuron, with weight decay, and stopping at the first size that fits makes it answer far more questions it has not seen, where a rule is within its reach. Where no rule is within reach, no amount of squeezing helps.
+
+**What was done.** The agent `squeeze` tested, on purpose, a hint from
+round seven: that the network doing the least work may also be the one
+that answers unseen questions. It took four kinds of task, held back a
+third of the questions of each, and measured the share of held-back
+questions answered right at the moment every training question is right.
+Weight decay is a small pull of every weight toward zero at each step.
+Ten runs each; nine registered experiments.
+
+**Evidence.**
+
+| Task | Large network (20 hidden neurons) | Grown from one neuron with weight decay, stopped at the first fit | A simple rule a person might use |
+|---|---|---|---|
+| Sums and differences, digits 0 to 7 | 0.03 to 0.05 | 0.35 to 0.46, with 2 to 3 hidden neurons | "a + b equals b + a": 0.38 to 0.46. Knowing arithmetic: 1.00 |
+| The same, coordinator's ten other seeds | 0.02 | 0.28; 0.44 with stronger decay; 0.52 when waiting longer before adding a neuron | |
+| Comparisons (less, equal, greater) | 0.75 to 0.79 | 0.90 to 0.94, with 1 hidden neuron | |
+| The same, coordinator's seeds | 0.77 | 0.92 | |
+| Calculator, operator-and-number pairings held back | 0.14 to 0.28 at every size | no better | always the commonest answer: 0.24 |
+| Pointer task, plain network | 0.00 to 0.04 at every size | no better | |
+| Pointer task, softmax group | 0.97 to 1.00 at every size | | |
+
+- **It is the way of growing, not the size alone.** A network fixed at 3
+  or 4 hidden neurons from the start mostly failed to fit at all, and one
+  fixed at 6 answered 0.08. Starting small and adding a neuron only when
+  learning stalls is what found the small solution.
+- **Squeezing a network that is already large does nothing.** Weight decay
+  or a cost on activity on 20 neurons changed nothing: the network is right
+  on its training questions within tens of steps, before any pressure can
+  act.
+- **Waiting longer before adding a neuron helps**: 0.56 on sums with a wait
+  of 1,000 steps instead of 200, at about twice the training steps.
+- **Removing connections after training** cut work 3 to 12 times with
+  held-back accuracy unchanged.
+- **Training on long after the fit** raised held-back sums only slowly,
+  from 0.04 to 0.14 over 40,000 steps, at about 700 times the work. There
+  was no sudden late jump.
+
+**What it means.** Minimising work is more than thrift. Where a task has a
+rule a small network can hold, growing from nothing under a pull toward
+small weights finds a network that answers ten times more unseen
+questions than one given room. That is an argument for building networks
+up, as this project does, over shrinking them down. But it only goes as
+far as the building blocks reach: on the calculator and the pointer task
+no size or pressure helped, and what answered unseen pointer questions
+was a different part, the softmax group (finding K5). So two things are
+needed for rules: the right parts, and the least of them.
+
+**For the growth rules.** Grow with weight decay on. Wait before adding.
+Stop at the first size that fits. Shrink afterwards only to save work.
+
+**How sure.** High for sums (forty runs on four sets of seeds, the same
+direction every time, though the size of the gain ranges from 0.28 to
+0.52). Medium to high for comparisons. Medium for the calculator, whose
+held-back set has only 16 questions. A run that never fitted was scored as
+-1 in three of the agent's experiments, which distorts their medians; the
+figures above use only runs that fitted.

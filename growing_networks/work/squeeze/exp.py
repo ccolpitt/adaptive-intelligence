@@ -104,7 +104,11 @@ def cells_sq008():
     return out
 
 
-EXPS = {"sq008": cells_sq008, "sq006": cells_sq006, "sq007": cells_sq007, "sq005": cells_sq005, "sq001": cells_sq001, "sq002": cells_sq002, "sq003": cells_sq003, "sq004": cells_sq004}
+def cells_sq009():
+    return [dict(task="sumdiff", kind="add", h=1, method="grow", wd=0.01, window=w, cap=24000, arm=f"grow_w{w}") for w in (100, 200, 500, 1000, 2000)]
+
+
+EXPS = {"sq009": cells_sq009, "sq008": cells_sq008, "sq006": cells_sq006, "sq007": cells_sq007, "sq005": cells_sq005, "sq001": cells_sq001, "sq002": cells_sq002, "sq003": cells_sq003, "sq004": cells_sq004}
 AFTER = [0, 1000, 3000, 10000]
 AFTER7 = [0, 3000, 10000, 40000]
 
@@ -124,7 +128,7 @@ def run_cell(c, seed):
     elif m == "prune":
         net, r = run_prune(t, c["h"], c["kind"], seed, cap=cap)
     elif m == "grow":
-        net, r = run_grow(t, c["kind"], seed, wd=c.get("wd", 0.0), window=c.get("window", 200), cap=8000 if c["task"] == "sumdiff" else 4000, maxh=40 if c["kind"] != "softmax" else 8)
+        net, r = run_grow(t, c["kind"], seed, wd=c.get("wd", 0.0), window=c.get("window", 200), cap=c.get("cap", 8000 if c["task"] == "sumdiff" else 4000), maxh=40 if c["kind"] != "softmax" else 8)
     elif m == "growprune":
         net, r = run_grow(t, c["kind"], seed, wd=c.get("wd", 0.0), cap=8000 if c["task"] == "sumdiff" else 4000, maxh=40)
         if r["fit"]:
@@ -188,7 +192,7 @@ if __name__ == "__main__":
     ap.add_argument("exp"); ap.add_argument("--dry", action="store_true"); ap.add_argument("--tag", default="x")
     ap.add_argument("--seeds", type=int, nargs="*", default=None)
     a = ap.parse_args()
-    if a.seeds is None: a.seeds = list(range(8300, 8310)) if a.exp in ("sq005", "sq008") else list(range(8200, 8208)) if a.exp == "sq007" else SEEDS
+    if a.seeds is None: a.seeds = list(range(8300, 8310)) if a.exp in ("sq005", "sq008", "sq009") else list(range(8200, 8208)) if a.exp == "sq007" else SEEDS
     import registry
     if not a.dry:
         registry.register(a.exp)

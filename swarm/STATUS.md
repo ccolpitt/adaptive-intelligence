@@ -42,7 +42,7 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round eight findings so far (updated 19:05 UTC 13 Dec)
+## Round eight findings so far (updated 19:30 UTC 13 Dec)
 
 Round eight started at 17:55 UTC with seven agents: `decide`
 1fe3ca34286d0977 (core 0), `scaling` da1a7d8304a9a239 (1), `deepladder`
@@ -57,6 +57,15 @@ Round eight started at 17:55 UTC with seven agents: `decide`
    no memory both failed. A growth rule added delayed connections where
    needed. Held-back sums are still not answered unless the network is
    squeezed. Finding M1.
+
+2. **Growing from one neuron with weight decay, and stopping at the first
+   fit, makes a network answer far more unseen questions** (agent
+   `squeeze`). Held-back sums: 0.35 to 0.46 with 2 to 3 hidden neurons,
+   against 0.03 to 0.05 for a 20-neuron network (coordinator's rerun: 0.28
+   against 0.02). Comparisons: 0.92 against 0.77. It is the growing that
+   does it; squeezing a large network does nothing. On the calculator and
+   the pointer task nothing helped: no rule was within reach of the parts.
+   Finding M2.
 
 ## Round seven findings
 
