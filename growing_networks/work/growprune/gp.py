@@ -138,7 +138,7 @@ def prune(net, task, Q):
     spent = 0
     R = Q["retrain"]
 
-    def trial(cand_fn):
+    def trial(cand_fn, R=R):
         nonlocal spent
         cand = cand_fn()
         m0, a0 = cand.compute()
@@ -169,7 +169,7 @@ def prune(net, task, Q):
             for (s, d, w, p) in conn_candidates(net, task, Q["conn_order"]):
                 def mk(s=s, d=d):
                     c = net.copy(); c.track_work = True; c.remove_connection(s, d); return c
-                cand, ok = trial(mk)
+                cand, ok = trial(mk, Q.get('conn_retrain', R))
                 if ok:
                     net, took = cand, True
                     break

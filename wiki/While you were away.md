@@ -57,6 +57,11 @@ place.
   typing, and that cheap answering forever may matter more than slightly
   dearer teaching. Filed as idea i280, with a new measure, the answering
   compute ratio.
+- **Be open to more kinds of neuron.** You asked whether product neurons
+  exist in the literature. They do, under names such as sigma-pi units
+  and pi-sigma networks, and multiplying is also what gates and attention
+  do. You then said to widen the set of neuron kinds we try. Filed as
+  idea i282, with a first list of candidates.
 - **Say whether a number is good or bad, and what kind of number it is.**
   A line in the report said "answered at 0.03". That is an accuracy: 3 in
   100 right, which is as bad as guessing. From now on every number says
