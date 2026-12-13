@@ -40,6 +40,29 @@ place.
 
 ---
 
+## 13 December 2026, 22:15 UTC: a rule you set, "no acts of god", and where we break it
+
+You wrote that the system must work by itself in an ordinary framework
+such as PyTorch: once the network and its rules exist, nothing from
+outside may reach in. A neuron may switch another neuron off; we may not.
+
+This is now the first section of `wiki/Formal definitions.md`, as a rule
+every experiment must meet. Checked against what has been done:
+
+| Experiment | Meets the rule? | Why |
+|---|---|---|
+| The switches that let a shape reader ignore colour (finding M5) | Yes | The switches are ordinary learned numbers in the network, trained in PyTorch with a small cost |
+| The switches computed from a written instruction (part of finding L5) | Yes | The instruction comes in as an input and the network's own connections work out the switches |
+| The switches per task that turned off 96% of a network (the main result of finding L5) | No | Each task had its own table of on-or-off settings, looked up by the task's number, and a program outside the network decided which to close |
+| One answer shared by 32 tasks, and the 8%-active network (findings J4, K4) | Partly | The task's number came in as an input and learned weights set the switches, which is allowed; but a bare task number is a label, not a description the network could have worked out |
+| The compute "saved" by switched-off neurons (findings K4, L5) | Not shown | We counted the saving on paper. The code still did the arithmetic |
+| Locking old weights, adding neurons, removing neurons, lessons (many findings) | Mostly | They are rules that run by themselves, but several were written as private code and not in the project's rule language, and the program is always told when a new task begins |
+
+An audit of every finding against this rule is added to the proposed next
+round as agent 8.
+
+---
+
 ## 13 December 2026, 22:05 UTC: three core ideas named, and a proposed next round (not started)
 
 **You named three findings as core ideas to keep working on.**
@@ -64,6 +87,7 @@ depends on what they report.
 | 5 | (depends on `growshared`) | If growing the shared network brings the cost of teaching below separate networks: extend it to all 16 tasks and to unrelated tasks. If not: find what is still in the way | Keep pressing on one network being cheaper |
 | 6 | (depends on `transfer`) | If learning one game helps the next: take it up to Connect Four. If not: find out why, starting with which layers carry anything over | Transfer between games |
 | 7 | `sources` | Check our main results against published work, with references: neurons that multiply, small networks finding rules, growing networks, choosing tasks by learning progress, keeping old tasks while learning new ones, mixtures of experts | Needed before the report is shared |
+| 8 | `nohands` | Check every finding against the rule of no outside hands. Rebuild the main results as one ordinary PyTorch program in which switches are connections from neurons, the task arrives only as an input, every change in training is a rule that runs by itself, and the compute saved by silent neurons is measured, not only counted | Your rule of 13 December: no acts of god |
 
 Expected cost: about 230 credits, the same as earlier rounds.
 

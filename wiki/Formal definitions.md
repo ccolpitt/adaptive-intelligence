@@ -11,6 +11,42 @@ it), **new** (decided on 2026-12-12, being built in round four), or
 
 ---
 
+## 0. The rule of no outside hands (the project owner, 13 December 2026)
+
+The owner's words: "We have no acts of god. The whole system needs to work
+in PyTorch, or a framework like that. Once we have an artifact with rules
+and inference rules, there should be no additional interventions. We can
+have a neuron that inhibits another neuron, but we can't reach into the
+network and turn parts of it off when we give the network tasks."
+
+This is a rule every experiment must meet. It has three parts.
+
+1. **When the network answers, it does everything itself.** The only
+   things that come from outside are the question and, if the task needs
+   one, an instruction, and both arrive through the network's ordinary
+   inputs. Nothing outside the network may look up which task is being
+   asked and then switch neurons, choose weights, or pick an output. If a
+   neuron is switched off for a task, it is because another neuron in the
+   network switched it off.
+2. **When the network learns, every change is made by a rule that is part
+   of the system.** Adding a neuron, removing one, locking weights,
+   closing a switch, choosing what to practise: each must be a rule that
+   is written down, runs by itself, and has its compute counted. A person
+   or an outside program deciding these things case by case is not
+   allowed.
+3. **It runs in an ordinary framework.** The network and its rules must
+   run as normal code in PyTorch or the like. A saving that we only
+   counted on paper (for example "a switched-off neuron costs nothing")
+   must also be shown as a real saving when the code runs.
+
+**What a gate must be, under this rule.** A gate is a connection from one
+neuron to another that multiplies the second neuron's output. The first
+neuron can be an input neuron carrying the instruction, or any hidden
+neuron. A gate that is exactly 0 or 1 is a neuron fully silencing another
+neuron, or leaving it alone. That is allowed. A table of on-or-off
+settings per task, held outside the network and looked up by the task's
+number, is not.
+
 ## 1. The network (in use, except where marked)
 
 A network is a directed graph $G = (V, E)$.
