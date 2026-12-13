@@ -7,3 +7,6 @@
 - r002 running (16:18 start): seed0 prune128 9.1 open (pq ratio 1.34), pen128 15.6 open; seed1 prune128 9.6 (1.41).
 - r004 done, REFUTED on part 1 (inst_64 kept median 15/18). inst_128: 18/18 on 4 of 5 seeds, ~8.8 open, gate cost 8 mult/question amortised; held-back acc 0.62-0.67 vs nearest-instruction copy 0.71-0.75; held-back exact 0/6 every seed.
 - r005 (sequence) started ~16:33; r003 (ratio, test seeds 100-109) to start after r002 with prune 128 (or 256 if better).
+- r002 done (refuted 1 of 6 parts: prune64 not <0.6x pen64). prune256: 8.5 open, pq 1.25x r001 sep. r005 done (refuted): gated alone 0/16 old kept; gated+freeze 16/16, no lessons.
+- r003 running since ~16:45 (prune 256, seeds 100-109, ~6 min/seed); seeds 100,101: pq ratio 1.10, 1.24; train with search 0.57, 0.61; final 6.8, 6.3.
+- handoff.md drafted with R003_* placeholders to fill.

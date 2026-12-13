@@ -11,7 +11,7 @@ if os.path.exists(OUT):
         r = json.loads(l); done[(r["arm"], r.get("task"), r["seed"])] = r
 def save(r):
     done[(r["arm"], r.get("task"), r["seed"])] = r; open(OUT, "a").write(json.dumps(r) + "\n")
-for arm, pf, sepf, var in [("prod50", 0.5, "sweep_sep_pf0.5.jsonl", "prod50"), ("prod100", 1.0, "sweep_sep_pf1.0.jsonl", "prod100")]:
+for arm, pf, sepf, var in [("prod50", 0.5, "sweep_sep_pf0.5.jsonl", "prod50")]:
     cfgs = {t: v[1] for t, v in pick.best_sep(sepf).items()}
     bs = pick.best_shared(var)
     for s in SEEDS:

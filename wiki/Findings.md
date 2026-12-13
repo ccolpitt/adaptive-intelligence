@@ -1389,3 +1389,111 @@ registered experiments, ten or more runs each.
 **How sure.** High for the cost and for "add" before "subtract" in the
 squeezed network. Low that it carries to other sizes or pairs. The step of
 reading one symbol at a time was not done. All networks are tiny.
+
+### L2. Positive. Two layers of product neurons learn the large bracket tasks with half the neurons, and a growth rule now chooses product neurons by itself.
+
+**What was done.** A product neuron outputs the product of two weighted
+sums of its inputs. In round six one layer of them halved the calculator
+and B1 but could not learn B2. The agent `products` stacked two layers,
+repaired the growth rule that had chosen badly, and tested whether a
+softmax group can be found by a rule and not built by hand.
+
+**Evidence.** Smallest number of hidden neurons at which at least 8 of 10
+runs learn every question, two hidden layers on both sides.
+
+| Task | Adding only | Product neurons | Training work, product against adding |
+|---|---|---|---|
+| B2 | 16 | 8 | about 4 times lower |
+| B3 | 24 | 10 | 1.6 times higher |
+| B4 | 16 | 6 | about 6 times lower |
+
+The coordinator's rerun on ten seeds the agent did not use: 8 product
+neurons learned B2 on 10 of 10 runs and 8 adding neurons on 0 of 10; 3
+product neurons learned B1 on 10 of 10 and 3 adding neurons on 0 of 10.
+
+- **Why one layer failed.** One layer of products can combine two things;
+  B2 has three terms. A task that is one high-order term (parity of 3 or 4
+  inputs) is learned by 2 neurons in two product layers and by no single
+  layer up to 24. The second layer is the one that matters.
+- **The growth rule now chooses products.** The old rule scored a trial
+  neuron by the fall in loss per connection added, which cancelled the
+  product neuron's faster learning against its higher cost. Scoring by the
+  fall in loss per unit of work chose products on 70 to 100% of additions
+  and ended with half the neurons of always adding.
+- **A softmax group was chosen by a rule**, on 10 of 10 runs, when the
+  rule's score included held-back pairings, and then scored 1.00 on test
+  pairings. With training loss alone it was never chosen. The reuse of one
+  circuit at every position was offered ready-made, not found; without it
+  the group scored 0.16.
+- **Products do not help on held-back pairings** of operator and number on
+  the calculator and B1. They were at or below the commonest-answer
+  baseline (0.06 to 0.09 against 0.19).
+- **Definitions.** The product neuron can be written as the existing gate
+  with identity functions, so it needs no new building block. The softmax
+  group is an activation function over a group. Reuse needs tied weights.
+  The agent's proposal is on the board.
+
+**What it means.** Multiplication pays on the tasks that carry most of the
+ladder's cost, B2 to B4, which are 99% of it. It makes networks smaller and
+mostly cheaper to train. It does not by itself make them answer
+combinations they have not seen: that came only from shares that add up to
+one together with reuse at every position, and a rule will choose that
+only if it is scored on held-back questions.
+
+**How sure.** High for the sizes on B1, B2 and B4. Less for B3 (product
+learned on 9 of 10 runs, and its training cost more). The adding sizes for
+B2 to B4 are upper bounds, since sizes below 12 were skipped.
+
+### L3. Positive. A count never shown can be given once the answer is a single number, and a shape-and-colour pair never shown can be named once the shape reader cannot see colour.
+
+**What was done.** The agent `perception` tested two kinds of answering
+something never shown. For counting, it replaced the answer of seven
+yes-or-no outputs with one number. For objects, it made pictures of one
+object with one of four shapes and four colours, held back some pairs (for
+example a red triangle is never shown), and asked for both. Four runs each.
+
+**Evidence.**
+
+| Counting lines, with a count held back from training | Seven outputs | One number |
+|---|---|---|
+| Count 6 held back: exact | 2.2% | 75.7% |
+| Count 4 held back | 3.5% | 86.3% |
+| Counts 6 and 7 held back | 0.0% | 63.8% |
+
+| Shape and colour, on pairs never shown together | Both right |
+|---|---|
+| One output per pair | 0.0% |
+| A shape output and a colour output on one body | 8.1% (colour 98.9%, shape 9.0%) |
+| The same, with the shape output given the picture with colour removed | 87.3% with 4 pairs held back; 88.1% with 8 |
+| Coordinator's rerun of the last two rows on another seed | 2.5% and 88.9%; 0.3% and 84.9% |
+
+| "What colour is the triangle?", two objects in the picture | 2,000 pictures | 6,000 pictures |
+|---|---|---|
+| Plain network | 68.0% | 95.3% |
+| Product neurons | 78.5% | 98.1% |
+| Softmax group | 97.8% | 99.9% |
+
+- **Counting from 300 pictures** rose from 66.6% to 81.4% by also showing
+  each picture flipped and turned. A body first taught "is there a line in
+  this patch" did not help (68.9%, against 61.8% for its shuffled control).
+- **The ordered answer cost shared meaning.** The share of numbers whose
+  hidden activity matches across channels fell from 47.9% to 36.3%.
+- **The fix has a cost**: accuracy on trained pairs fell from 99.8% to 91%.
+- With two objects that are both never-shown pairs, every network answered
+  below chance: it gives the colour that shape usually had.
+
+**What it means.**
+
+- **The form of the answer decides what can be answered.** One output per
+  count has no way to say an unseen count. One number does.
+- **A network takes any shortcut the data offers.** The shape output used
+  colour as a hint, because each colour came with only some shapes.
+  Recognising an object as a combination of known parts worked only when
+  each part's reader was kept from seeing the other part. That is a
+  designed separation, not one the network found.
+- **Selection again wants a softmax group**: it needed a third of the
+  pictures, as on the pointer task (finding K5).
+
+**How sure.** High for the counting result and for the shape-and-colour
+failure and fix, on these synthetic pictures. Moderate for the two-object
+ordering.

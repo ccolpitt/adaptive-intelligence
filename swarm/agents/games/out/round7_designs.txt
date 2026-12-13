@@ -1,0 +1,44 @@
+draw 12: levels [0.219, 0.097, 0.132, 0.077] n=4 median 0.115 range 0.077-0.219
+draw 4: levels [0.25, 0.148, 0.162, 0.198] n=4 median 0.180 range 0.148-0.250
+draw 42: levels [0.109, 0.128, 0.109, 0.113] n=4 median 0.111 range 0.109-0.128
+  d1            draw 12 : median 0.274 range 0.182-0.337 n=4
+  d1            draw 4  : median 0.307 range 0.262-0.355 n=4
+  d1            draw 42 : median 0.274 range 0.254-0.295 n=4
+  d2            draw 12 : median 0.083 range 0.060-0.135 n=4
+  d2            draw 4  : median 0.179 range 0.132-0.225 n=4
+  d2            draw 42 : median 0.060 range 0.047-0.101 n=4
+  vs_random     draw 12 : median 0.973 range 0.954-0.981 n=4
+  vs_random     draw 4  : median 0.967 range 0.938-0.978 n=4
+  vs_random     draw 42 : median 0.992 range 0.985-0.995 n=4
+  unique_states draw 12 : median 46228.500 range 44353.000-48366.000 n=4
+  unique_states draw 4  : median 49611.500 range 47883.000-58267.000 n=4
+  unique_states draw 42 : median 34562.500 range 32064.000-37865.000 n=4
+  kept_all            draw 12 : median 0.746 range 0.710-0.796 n=4
+  kept_all            draw 4  : median 0.706 range 0.706-0.738 n=3
+  kept_all            draw 42 : median 0.805 range 0.774-0.824 n=4
+  kept_decisive       draw 12 : median 0.757 range 0.720-0.810 n=4
+  kept_decisive       draw 4  : median 0.714 range 0.714-0.745 n=3
+  kept_decisive       draw 42 : median 0.821 range 0.791-0.836 n=4
+  kept_hard           draw 4  : median 0.481 range 0.460-0.502 n=2
+  kept_hard           draw 42 : median 0.623 range 0.586-0.686 n=3
+  value_sign_decisive draw 12 : median 0.659 range 0.644-0.665 n=4
+  value_sign_decisive draw 4  : median 0.663 range 0.658-0.667 n=3
+  value_sign_decisive draw 42 : median 0.624 range 0.617-0.679 n=4
+  value_mse           draw 12 : median 1.000 range 0.999-1.140 n=4
+  value_mse           draw 4  : median 0.984 range 0.976-1.016 n=3
+  value_mse           draw 42 : median 1.092 range 0.927-1.129 n=4
+separation: (median of design - median of draw-12) / mean of the two ranges; exact one-sided p that design > draw-12
+  ladder_level        draw 4  vs 12: separation +0.54, p(draw 4 > 12) = 0.100, p(draw 4 < 12) = 0.943 (n 4 vs 4)
+  ladder_level        draw 42 vs 12: separation -0.04, p(draw 42 > 12) = 0.557, p(draw 42 < 12) = 0.557 (n 4 vs 4)
+  d1                  draw 4  vs 12: separation +0.27, p(draw 4 > 12) = 0.243, p(draw 4 < 12) = 0.829 (n 4 vs 4)
+  d1                  draw 42 vs 12: separation +0.01, p(draw 42 > 12) = 0.557, p(draw 42 < 12) = 0.557 (n 4 vs 4)
+  d2                  draw 4  vs 12: separation +1.14, p(draw 4 > 12) = 0.029, p(draw 4 < 12) = 0.986 (n 4 vs 4)
+  d2                  draw 42 vs 12: separation -0.35, p(draw 42 > 12) = 0.900, p(draw 42 < 12) = 0.171 (n 4 vs 4)
+  vs_random           draw 4  vs 12: separation -0.20, p(draw 4 > 12) = 0.829, p(draw 4 < 12) = 0.243 (n 4 vs 4)
+  vs_random           draw 42 vs 12: separation +1.00, p(draw 42 > 12) = 0.014, p(draw 42 < 12) = 1.000 (n 4 vs 4)
+  kept_all            draw 4  vs 12: separation -0.68, p(draw 4 > 12) = 0.943, p(draw 4 < 12) = 0.086 (n 3 vs 4)
+  kept_all            draw 42 vs 12: separation +0.87, p(draw 42 > 12) = 0.057, p(draw 42 < 12) = 0.971 (n 4 vs 4)
+  kept_decisive       draw 4  vs 12: separation -0.71, p(draw 4 > 12) = 0.971, p(draw 4 < 12) = 0.057 (n 3 vs 4)
+  kept_decisive       draw 42 vs 12: separation +0.95, p(draw 42 > 12) = 0.043, p(draw 42 < 12) = 0.986 (n 4 vs 4)
+  value_sign_decisive draw 4  vs 12: separation +0.21, p(draw 4 > 12) = 0.229, p(draw 4 < 12) = 0.829 (n 3 vs 4)
+  value_sign_decisive draw 42 vs 12: separation -0.85, p(draw 42 > 12) = 0.900, p(draw 42 < 12) = 0.171 (n 4 vs 4)

@@ -11,7 +11,7 @@ for fam, tag in [("d_mixed", "mixed"), ("d_grouped", "grouped")]:
     sm = summarize(rows); print("RESULT", fam, tag, {k: round(v, 3) for k, v in sm.items()}, flush=True)
     per = {}
     for s in seeds:
-        r = rows[str(s)]; alone_c = {nm: c for nm, c, _ in r["sep"]["per"}
+        r = rows[str(s)]; alone_c = {nm: c for nm, c, _ in r["sep"]["per"]}
         per[s] = [(st["task"], st["compute"] / alone_c[st["task"]], st["steps"], st["ok"]) for st in r["sh"]["stages"]]
     res[tag] = dict(summary=sm, order=order, per=per)
 jsave(CACHE / "ur003_summary.json", res)

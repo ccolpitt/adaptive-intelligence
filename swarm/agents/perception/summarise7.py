@@ -91,3 +91,18 @@ def t100():
 
 for f in (t096, t097, t098, t099, t100):
     f()
+
+
+def t101():
+    R = rows("exp101.jsonl")
+    if not R: return
+    print("\n## exp-101 colour-blind shape output (both right % [min-max]; shape; colour)\n")
+    print("| held-back set | test | arm | runs | both | shape | colour |")
+    print("|---|---|---|---|---|---|---|")
+    G = defaultdict(list)
+    for r in R: G[(r["set"], r["test"], r["arm"])].append(r)
+    for (s, t, a), L in sorted(G.items()):
+        print(f"| {s} | {t} | {a} | {len(L)} | {ms([r['both'] for r in L])} | {ms([r['shape'] for r in L])} | {ms([r['colour'] for r in L])} |")
+
+
+t101()

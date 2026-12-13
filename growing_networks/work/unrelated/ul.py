@@ -127,6 +127,11 @@ def skills_all():
     for nm in ["B1", "B2", "B3"]:
         x, c = place(bt[nm]["x"].numpy(), 24, Db); raw[nm] = dict(name=nm, x=x, cols=c, ans=bt[nm]["ans"], skill="B")
     # logic answers 0/1 and bracket answers share node values with the numbers: answers are by value, as in B1..B4.
+    # task-selector columns (one per task), so that two tasks on the same input block (R_add and R_max) can be told apart
+    ids = ["R_add", "R_less_eq", "R_max", "R_absdiff", "L_parity6", "L_xor_and_or", "L_dnf", "L_majority", "B1", "B2", "B3"]
+    for nm, t in raw.items():
+        sel = np.zeros((len(t["x"]), len(ids)), dtype=np.float32); sel[:, ids.index(nm)] = 1
+        t["x"] = np.concatenate([t["x"], sel], 1)
     fin = finalize(list(raw.values()))
     return {t["name"]: t for t in fin}
 

@@ -1,3 +1,14 @@
 {"seed": 9901, "arm": "S scratch", "n": 300, "exact": 0.6693333333333333, "within1": 0.972, "commonest": 0.13666666666666666, "train_s": 77.22311234474182}
 {"seed": 9901, "arm": "F flips", "n": 300, "exact": 0.7933333333333333, "within1": 0.996, "commonest": 0.13666666666666666, "train_s": 73.97680616378784}
 {"seed": 9901, "arm": "T shifts", "n": 300, "exact": 0.7093333333333334, "within1": 0.9753333333333334, "commonest": 0.13666666666666666, "train_s": 84.98068761825562}
+{"seed": 9901, "arm": "FT flips and shifts", "n": 300, "exact": 0.81, "within1": 0.996, "commonest": 0.13666666666666666, "train_s": 86.32428240776062}
+{"seed": 9901, "arm": "P patch body", "n": 300, "exact": 0.6846666666666666, "within1": 0.9713333333333334, "commonest": 0.13666666666666666, "train_s": 94.45015168190002, "pretrain_patch_acc": 0.9825000166893005}
+{"seed": 9901, "arm": "Ps patch body, shuffled answers", "n": 300, "exact": 0.5653333333333334, "within1": 0.952, "commonest": 0.13666666666666666, "train_s": 94.17699670791626, "pretrain_patch_acc": 0.6205000281333923}
+{"seed": 9901, "arm": "PFT patch body, flips, shifts", "n": 300, "exact": 0.852, "within1": 0.9973333333333333, "commonest": 0.13666666666666666, "train_s": 85.40412783622742, "pretrain_patch_acc": 0.9825000166893005}
+{"seed": 9903, "arm": "S scratch", "n": 300, "exact": 0.6393333333333333, "within1": 0.9673333333333334, "commonest": 0.15133333333333332, "train_s": 72.61702537536621}
+{"seed": 9903, "arm": "F flips", "n": 300, "exact": 0.8266666666666667, "within1": 0.9966666666666667, "commonest": 0.15133333333333332, "train_s": 72.74688649177551}
+{"seed": 9903, "arm": "T shifts", "n": 300, "exact": 0.682, "within1": 0.9733333333333334, "commonest": 0.15133333333333332, "train_s": 97.27453207969666}
+{"seed": 9903, "arm": "FT flips and shifts", "n": 300, "exact": 0.832, "within1": 0.9966666666666667, "commonest": 0.15133333333333332, "train_s": 87.82185959815979}
+{"seed": 9903, "arm": "P patch body", "n": 300, "exact": 0.6366666666666667, "within1": 0.9753333333333334, "commonest": 0.15133333333333332, "train_s": 96.39538717269897, "pretrain_patch_acc": 0.9865000247955322}
+{"seed": 9903, "arm": "Ps patch body, shuffled answers", "n": 300, "exact": 0.6206666666666667, "within1": 0.964, "commonest": 0.15133333333333332, "train_s": 95.14209961891174, "pretrain_patch_acc": 0.574999988079071}
+{"seed": 9903, "arm": "PFT patch body, flips, shifts", "n": 300, "exact": 0.8286666666666667, "within1": 0.9973333333333333, "commonest": 0.15133333333333332, "train_s": 88.38609218597412, "pretrain_patch_acc": 0.9865000247955322}

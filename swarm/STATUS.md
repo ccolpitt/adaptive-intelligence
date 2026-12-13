@@ -58,6 +58,20 @@ b7980165dc60c404 (2), `products` 46ef3e1d18945521 (3), `language`
    up: "subtract" after "add" answers 0.38 of held-back sentences against
    0.08 from nothing (coordinator's rerun: 0.34 against 0.06). Finding L1.
 
+2. **Two layers of product neurons learn the large bracket tasks with half
+   the neurons** (agent `products`): 8, 10 and 6 hidden neurons on B2, B3
+   and B4 against 16, 24 and 16 for adding only (coordinator's rerun: 8
+   product neurons learn B2 on 10 of 10 runs, 8 adding neurons on 0 of 10).
+   A growth rule scored on loss fall per unit of work now chooses product
+   neurons by itself. A softmax group is chosen by a rule only when the
+   rule is scored on held-back questions. Finding L2.
+3. **A count never shown can be given, and a shape-and-colour pair never
+   shown can be named** (agent `perception`). With the answer as one
+   number, a held-back count of 6 is exact 75.7% of the time, against 2.2%
+   with one output per count. A never-shown pair is named 87% of the time
+   once the shape reader is given the picture with colour removed, against
+   8% before (coordinator's rerun: 89% against 2.5%). Finding L3.
+
 ## Round six findings (closed 15:45 UTC 13 Dec)
 
 Three of the seven agents have reported. Four were cut off by a machine

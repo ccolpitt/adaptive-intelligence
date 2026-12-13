@@ -104,7 +104,7 @@ def ckpt():
         for i, n in enumerate(names):
             if n in res or not (run_dir(n) / "state.ckpt").exists():
                 continue
-            if (rows(n) or [{"games": 0}])[-1]["games"] < 3000:
+            if (rows(n) or [{"games": 0}])[-1]["games"] != 3000:
                 continue
             res[n] = solved_measures(load_net(n, i + 1, SAMPLING[d]), pos)
             print(n, res[n], flush=True)
@@ -184,9 +184,36 @@ def designs():
                 lines.append(f"  {key:13s} draw {d:3s}: median {st.median(vv):.3f} range {min(vv):.3f}-{max(vv):.3f} n={len(vv)}")
     for key in ("kept_all", "kept_decisive", "kept_hard", "value_sign_decisive", "value_mse"):
         for d, ns in DESIGNS.items():
-            v = [cm[n][key] for n in ns if n in cm]
+            v = [cm[n][key] for n in ns if n in cm and key in cm[n]]
             if v:
                 lines.append(f"  {key:19s} draw {d:3s}: median {st.median(v):.3f} range {min(v):.3f}-{max(v):.3f} n={len(v)}")
+
+    # separation of designs: (median difference) / (mean of the two within-design ranges), and exact one-sided rank test
+    import itertools
+    def mw_p(a, b):
+        """P(U >= observed) when a is claimed larger than b, exact, no ties handling beyond half counts."""
+        u = sum((x > y) + 0.5 * (x == y) for x in a for y in b)
+        allv = a + b
+        cnt = tot = 0
+        for idx in itertools.combinations(range(len(allv)), len(a)):
+            aa = [allv[i] for i in idx]; bb = [allv[i] for i in range(len(allv)) if i not in idx]
+            uu = sum((x > y) + 0.5 * (x == y) for x in aa for y in bb)
+            tot += 1; cnt += uu >= u
+        return cnt / tot
+    lines.append("separation: (median of design - median of draw-12) / mean of the two ranges; exact one-sided p that design > draw-12")
+    def vals(d, key):
+        ns = DESIGNS[d]
+        if key in ("ladder_level",):
+            return [x for x in lv[d] if x is not None]
+        if key in ("d1", "d2", "vs_random"):
+            return [at(n, 3000, key, 3) for n in ns if at(n, 3000, key, 3) is not None]
+        return [cm[n][key] for n in ns if n in cm and key in cm[n]]
+    for key in ("ladder_level", "d1", "d2", "vs_random", "kept_all", "kept_decisive", "value_sign_decisive"):
+        for d in ("4", "42"):
+            a, b = vals(d, key), vals("12", key)
+            if len(a) >= 3 and len(b) >= 3:
+                snr = (st.median(a) - st.median(b)) / ((max(a) - min(a) + max(b) - min(b)) / 2)
+                lines.append(f"  {key:19s} draw {d:2s} vs 12: separation {snr:+.2f}, p(draw {d} > 12) = {mw_p(a, b):.3f}, p(draw {d} < 12) = {mw_p(b, a):.3f} (n {len(a)} vs {len(b)})")
     txt = "\n".join(lines)
     print(txt)
     (OUT / "round7_designs.txt").write_text(txt + "\n")

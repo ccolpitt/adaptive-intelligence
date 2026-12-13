@@ -8,3 +8,5 @@ Round seven start: Sun Dec 13 15:38:00 UTC 2026 (stop by 18:05 UTC)
 Round 7 plan/log (start 15:37 UTC 13 Dec; stop by 18:05):
 - code: perception/objects.py (shape x colour pictures); experiments exp_096 (ordered answer), 097 (shape x colour), 098 (two objects), 099 (fewer pictures), 100 (shared meaning, ordered code). Outputs in out7/{a,b}NNN/*.jsonl, logs out7/*.log.
 - Queue: run096.sh -> run097.sh -> runrest.sh (098, 099, 100) on cores 11 (a) and 12 (b). If restarted: each script skips finished rows only for 096; others rerun by seed.
+- 17:00 added exp-101 (colour-blind shape output) queued via run101.sh after runrest.sh
+17:35 round 7 done: exp-096..101 verdicts recorded, handoff-round7.md written, nothing running.
