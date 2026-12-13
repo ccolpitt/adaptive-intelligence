@@ -40,6 +40,31 @@ place.
 
 ---
 
+## 13 December 2026, 23:45 UTC: the next round is written and about to start
+
+This is the round you approved before sleeping, and the last before our
+recap. Its rules are in `swarm/ROUND11.md`, and every brief carries your
+rule that nothing may reach into the network from outside. Two agents
+that were waiting on round ten now have their questions.
+
+| Agent | What it is asked |
+|---|---|
+| `selfpaced` | Can one learner run all of its own practice: choose the next task, leave alone what it has learned, return only to what has slipped, and add neurons when stuck? |
+| `growrules` | Does "grow from small, then remove" find a small network that has learned the rule on tasks that need several neurons, and how far past half of unseen questions can it get? |
+| `kinds` | What is the smallest set of kinds of neuron that covers our tasks, and are there small bundles of neurons worth reusing? |
+| `experts` | Can parts of one network come to serve different tasks by themselves, so that answering a question costs less than on a separate network? |
+| `joinsmall` | Round ten got sharing level with separate networks. If a task that joins a group starts on only the part it needs, does sharing become clearly cheaper? |
+| `linelength` | Round ten showed that three in a row does not carry over to four in a row. Can it be made to? |
+| `nohands` | Which findings break your rule, and do the main results survive being rebuilt as one ordinary PyTorch program? |
+| `taskbank` | A bank of skills and tasks about twice the present size, with a map of which task builds on which |
+| `clarity` | Bring the other wiki pages to the standard of the rewritten findings page |
+| `sources` | Set our main results beside published work, with references that were actually opened |
+
+It should finish at about 02:20 UTC on 14 December. After it, nothing
+is started until we have talked.
+
+---
+
 ## 13 December 2026, 23:13 UTC: transfer between games, settled (finding O3)
 
 You called this a key milestone and asked whether we had hit it, and what
