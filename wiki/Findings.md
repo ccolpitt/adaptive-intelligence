@@ -2070,3 +2070,60 @@ builds on old ones, protection where it does not.
 **How sure.** High for the direction and rough sizes on this family (the
 order of the three recipes held on all 15 seeds tried). Sizes were tuned
 for the first recipe only. One family of tasks.
+
+## N. Round nine (in progress, 2026-12-13)
+
+### N1. Mixed. Attention over the recent symbols does not let the network answer longer sums it was never shown. Given a few examples of longer sums, it picks them up about three times better than a network without attention.
+
+**What we wanted to know, and why.** The project owner asked whether this
+road can lead to the attention used in language models. In round eight a
+network read small arithmetic sentences one symbol at a time, keeping the
+last few symbols in view (a "window"). Trained on two-number sums such as
+`3 + 4 = 7`, it answered no three-number sums such as `3 + 4 + 2 = 9`. The
+guess was that attention would fix this. Attention here means: for each
+earlier symbol in the window the network computes a score, turns the
+scores into shares that add up to one (a softmax group), and takes in the
+earlier symbols in those shares. The same small scoring circuit is used
+for every position.
+
+**What was done.** The agent `attend` built that attention step by hand
+(so it was designed, not found), checked its gradient, and compared it
+with the plain window network on the same sentences. Ten runs each, where
+a run is one training from one random start.
+
+**Evidence.**
+
+| Test | Plain window | With attention |
+|---|---|---|
+| Three-number sums answered right when none were ever shown, after training on two-number sums | 0.09 | 0.07 (always giving the commonest answer scores 0.094) |
+| Three-number sums answered right when one in eight was shown, after first learning two-number sums | 0.14 | 0.37 |
+| The same, coordinator's rerun from four other random starts | 0.13 | 0.41 |
+| The same with attention but a separate scoring circuit for each position (coordinator's rerun) | | 0.19 |
+| Two-number sums held back from training | 0.03 to 0.12 | 0.19 |
+| Compute to learn the five kinds of sentence, against round seven's network with every symbol at a fixed input | 1.07 times | 3.0 times |
+
+- **Where the attention goes.** When predicting the answer to a sum, each
+  attention head puts about two thirds of its share on one position, and
+  the two number positions together get about 0.69 of a head's share. So
+  it does look at the numbers.
+- **A growth rule did not choose attention.** Offered an ordinary neuron or
+  an attention head when learning stalled, the rule picked a head 61% of
+  the time, the same as a coin did, and ordinary neurons alone were
+  cheaper.
+- **Reusing one scoring circuit at every position.** The agent could not
+  show it mattered. The coordinator's rerun suggests it does for longer
+  sums: 0.41 with one shared circuit against 0.19 with separate ones.
+
+**What it means.** Attention as built here is a better learner of longer
+sentences, not a way to answer them unseen. Nothing in training on
+two-number sums tells the network what a third number means, so it has to
+be shown some, and then attention needs far fewer. It costs three times
+the compute on sentences this short, where a window is enough. To the
+owner's question: the building blocks of attention can be written in this
+project's terms and they work, but on this toy language they have not yet
+earned their cost, and a rule scored on work does not pick them.
+
+**How sure.** High that no longer sums are answered unseen. Medium to high
+for the gain with a few examples (two sets of random starts and the
+coordinator's). Low for anything about reuse. Everything is tiny: symbols
+are lists of four numbers and windows hold four to six symbols.

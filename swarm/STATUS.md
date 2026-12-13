@@ -42,6 +42,22 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
+## Round nine findings so far (updated 20:45 UTC 13 Dec)
+
+Round nine started at 19:52 UTC with six agents (identifiers further down
+this page). Two have reported.
+
+1. **Draft documents** (agent `writeup`): a findings report for sharing
+   (`docs/findings-report-draft.md`) and a draft of the next vision
+   (`docs/vision-draft-rev4.md`). Drafts for the owner to edit.
+2. **Attention over the recent symbols** (agent `attend`). Trained on
+   two-number sums, the network answered no three-number sums it was never
+   shown, with or without attention (0.07; guessing scores 0.09). Shown one
+   three-number sum in eight, the network with attention answered 0.37 of
+   the rest against 0.14 without (coordinator's rerun: 0.41 against 0.13).
+   Attention cost 3.0 times the compute on these short sentences, and a
+   growth rule did not choose it. Finding N1.
+
 ## Round eight findings
 
 Round eight started at 17:55 UTC with seven agents: `decide`

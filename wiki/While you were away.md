@@ -132,6 +132,24 @@ tasks.
 | `world` | Can a small network learn to predict what a ball will do next, and then use that prediction to steer the ball with far fewer attempts? | The owner asked for a model of the world that makes new skills need less trial and error |
 | `writeup` (finished) | Draft a findings report and a new vision document | The owner wants a document to share |
 
+**Results so far in round nine.**
+
+**`attend`: attention over the recent symbols.** In round eight a network
+that read arithmetic sentences one symbol at a time, trained on two-number
+sums such as `3 + 4 = 7`, could answer no three-number sums such as
+`3 + 4 + 2 = 9`. We guessed that attention would fix that. Attention means
+the network gives each earlier symbol a score, turns the scores into
+shares that add up to one, and takes in the earlier symbols in those
+shares. Result: it did not fix it. With no three-number sums shown, the
+network answered 7% of them, which is what guessing gives. But when one
+three-number sum in eight was shown, the network with attention answered
+37% of the rest, against 14% for the network without (the coordinator's
+repeat from other random starts: 41% against 13%). Attention cost three
+times the arithmetic on these short sentences. *Meaning: attention can be
+built from this project's parts and it learns longer sentences faster,
+but it does not answer them unseen, and it has not yet earned its cost on
+a language this small.* (Finding N1.)
+
 ---
 
 ### Round eight (17:55 to 19:50 UTC, 13 December)
