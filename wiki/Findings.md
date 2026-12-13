@@ -1624,3 +1624,78 @@ Fairly high that compute per question stays above separate networks here
 (12 runs, none below 1). The 0.60 training figure depends on how wide a
 size search the separate side is charged for. The best shared size, 256,
 was the largest tried.
+
+### L6. Negative, and the main open problem. One network is cheaper than separate networks only when each task contains the one before it. For every other kind of relatedness it costs more, and the cost rises as tasks are added.
+
+**What was done.** The agent `unrelated` built families of tasks that share
+different amounts, and measured the milestone ratio for each with the
+round-six learner (weights left open, lessons on the two weakest earlier
+tasks, both sides tuned). Ten seeds not used for tuning; every task right
+on every run.
+
+**Evidence.** Compute of one network taught the tasks in turn, over the
+compute of one network per task.
+
+| Family | What the tasks share | 2 tasks | 4 tasks | 8 tasks | 16 tasks |
+|---|---|---|---|---|---|
+| Nested bracket tasks | Each contains the one before | 0.64 | 0.83 | | |
+| Different operations on the same two numbers | Inputs and answer neurons | 2.3 | 4.7 | 13 | 49 |
+| Random tables on the same two numbers | Inputs only | | 8.7 | 26 | |
+| Four different skills | Nothing by design | | 8.8 | 25 | |
+| The same sum on different inputs | The operation | | about 25 (4.7 when the separate networks are given the same wide input) | | |
+
+The coordinator's rerun on ten other seeds: nested 0.79, below 1 on 10 of
+10; different operations 4.60, below 1 on 0 of 10.
+
+- **Order matters for nested tasks**: hardest first costs 1.28 and 1.63.
+- **A second task of a skill is not cheaper than the first** once other
+  skills have come in between; it was dearer (5.6, 71 and 187 times its
+  cost alone for the first, second and third).
+- **No cheap test predicted the cost.** How far a new task's loss falls in
+  its first 20 steps did not predict the ratio (rank correlation -0.2).
+- **What the neurons show.** In the nested family each task relies on 6.5%
+  of the hidden neurons, and tasks overlap far more than chance (0.36
+  against 0.02). With different operations each task relies on 86% of the
+  neurons: everything is entangled with everything.
+
+**What it means.** The milestone results (findings K1 and L4) are real but
+narrow. They rest on nesting. Where tasks merely share inputs, or an
+operation, or nothing, the one network pays for keeping old tasks right,
+and that bill grows faster than the number of tasks. Set beside finding L5
+(a gated network costs 1.2 times separate networks whatever the tasks, and
+freezing the neurons old tasks use keeps them with no lessons), the next
+step is plain: a learner that **reuses neurons where a new task builds on
+old ones and takes fresh, protected neurons where it does not**. Neither
+pure sharing nor pure separation is right.
+
+**How sure.** High for the direction (10 of 10 runs per family, and the
+coordinator's). The size of the large ratios depends on this learner and
+was tuned on four seeds. Gated learners and product neurons were not tried.
+
+### L7. Negative, about method again. With four runs per design, drawing the move at random for only 4 moves looks a little better at 3,000 games, but not beyond chance, and the edge is gone at 6,000.
+
+**Evidence.** Level on the solver ladder at 3,000 games, four runs each.
+
+| Random draw of the move for the first | Four runs | Median |
+|---|---|---|
+| 4 moves | 0.250, 0.148, 0.162, 0.198 | 0.180 |
+| 12 moves (the default) | 0.219, 0.097, 0.132, 0.077 | 0.115 |
+| 42 moves (the whole game) | 0.109, 0.128, 0.109, 0.113 | 0.111 |
+
+The chance of a gap this large between 4 and 12 moves arising by luck is
+about 1 in 10. At 6,000 games the four default runs scored 0.274 to 0.387
+and the two 4-move runs 0.301 and 0.412. No yardstick was found that is
+both steadier than the solver ladder and trustworthy: a new one built from
+500 solved positions ranked the designs the other way round. All 338 tests
+pass.
+
+**What it means.** Drawing at random for the whole game, the project
+owner's suggestion, is not better and may be worse. Drawing for fewer moves
+may help early and does not last. A design that looked 0.12 ahead on one
+run was 0.065 ahead on four. These sweeps cost a third of the machine for a
+round and have now twice returned "cannot tell", so Connect Four sweeps are
+paused until there is a specific question that four or more runs per
+design can answer.
+
+**How sure.** Fairly sure single runs mislead and that the whole-game draw
+is not better. Not sure the 4-move draw helps.

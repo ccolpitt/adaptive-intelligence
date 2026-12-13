@@ -42,13 +42,14 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round seven findings so far (updated 16:55 UTC 13 Dec)
+## Round seven findings
 
 Round seven started at 15:50 UTC with seven agents: `ladder16`
 aa1734f37de05bde (core 0), `unrelated` 75cfa0d201246f12 (1), `router`
 b7980165dc60c404 (2), `products` 46ef3e1d18945521 (3), `language`
 8435d56fb8c13e9e (4), `games` e4e0788973e0efab (5, 6, 7, 13, 14, 15),
-`perception` 5471306c0586dfcf (11, 12). One has reported.
+`perception` 5471306c0586dfcf (11, 12). All seven have reported, and the
+coordinator repeated one headline of each on other seeds.
 
 1. **A small language of arithmetic is learned by memorising, and costs 5
    to 10 times separate networks** (agent `language`). Five kinds of
@@ -88,6 +89,22 @@ b7980165dc60c404 (2), `products` 46ef3e1d18945521 (3), `language`
    1.09 and 1.17 times). Regions now follow skills (3.9% overlap within a
    skill against 0.6% across). Sparse is not the same as shared.
    Finding L5.
+
+6. **One network pays only when each task contains the one before it**
+   (agent `unrelated`). Nested bracket tasks: 0.83 times four separate
+   networks (coordinator's rerun: 0.79). Different operations on the same
+   two numbers: 2.3 times at 2 tasks, 4.7 at 4, 13 at 8 and 49 at 16. Four
+   different skills: 8.8 times. The cost of keeping old tasks right grows
+   faster than the number of tasks. This is the main open problem.
+   Finding L6.
+7. **Connect Four: still cannot tell designs apart** (agent `games`). With
+   four runs each, a random draw for 4 moves scored a median 0.180 against
+   0.115 for 12 moves and 0.111 for the whole game, a gap that luck gives
+   one time in ten, and it is gone at 6,000 games. Connect Four sweeps are
+   paused. Finding L7.
+
+**Round seven is closed** (17:55 UTC 13 Dec). Seven agents, about 224
+credits.
 
 ## Round six findings (closed 15:45 UTC 13 Dec)
 

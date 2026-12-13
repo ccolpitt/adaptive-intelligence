@@ -1,38 +1,56 @@
 # adaptive-intelligence
 
-An experimental framework for an automated policy-improvement loop: train, evaluate
-against fixed benchmarks, select, archive, repeat — then upgrade the loop's components
-(curriculum, plasticity, architecture) one at a time.
+Research toward a learner that does not need a large language model, learns
+each new skill faster than the last, and does so with little compute and
+memory.
 
-Central hypothesis: **a single network that masters multiple related tasks becomes
-increasingly sample-efficient at learning the next one.**
+**The central hypothesis:** one network that has learned several related
+tasks should learn the next one with less work than a network starting from
+nothing.
 
-## Orientation
+## Two streams of work
+
+| Stream | What it studies | Where to read |
+|---|---|---|
+| Growing networks | Very small networks on exact tasks: rules for adding neurons, sharing them between tasks and keeping old tasks right | [`wiki/Home.md`](wiki/Home.md), [`wiki/Findings.md`](wiki/Findings.md) |
+| Learn faster each time | Connect Four and smaller board games, used to test whether earlier learning carries over | [`wiki/Connect Four.md`](wiki/Connect%20Four.md) |
+
+Experiments are run in rounds by a group of software agents, each with a
+written brief, and checked by a coordinator that repeats one headline of
+every result on runs the agent did not use. The current state of every
+round is in [`swarm/STATUS.md`](swarm/STATUS.md).
+
+## Where it stands (13 December 2026)
+
+- **One network can now be cheaper than separate ones.** Teaching the 16
+  tasks of the task ladder to one network, one after another, took about
+  0.85 times the compute of 16 separately tuned networks, with every task
+  still right and about a third of the stored weights. Three rounds earlier
+  the same comparison stood at 5.7 times.
+- **This holds only where each task builds on the one before.** For tasks
+  that share less, one network still costs 2 to 50 times more, and the cost
+  rises as tasks are added. That is the main open problem.
+- **Connect Four.** A network trained only by playing itself scores 0.705
+  on a yardstick of games against perfect-play programs (0.600 on openings
+  it was not selected on), and 0.815 when allowed to examine 200 positions
+  per move. A network nine times smaller plays as well.
+
+Positive and negative results are both kept, in
+[`wiki/Findings.md`](wiki/Findings.md). Terms are defined in
+[`wiki/Glossary.md`](wiki/Glossary.md).
+
+## Other documents
 
 | Doc | What it is |
 |---|---|
-| [`docs/vision.md`](docs/vision.md) | The full framework: five foundational components, critiques, verdicts, research references |
-| [`docs/roadmap.md`](docs/roadmap.md) | Phased implementation plan with definitions of done |
-| [`STATE.md`](STATE.md) | Current position and next task — updated every session |
-| [`docs/using-the-harness.md`](docs/using-the-harness.md) | **Start here to run anything** — play a policy, read a score, check what's training |
-| [`.kiro/steering/core.md`](.kiro/steering/core.md) | Agent steering: principles and session protocol |
-| [`docs/learning-rules.md`](docs/learning-rules.md) | Standing rules the project has adopted, and why |
-| [`docs/defect-retros.md`](docs/defect-retros.md) | Every defect that reached a run, with its cost and root cause |
-| [`docs/design/decisions/`](docs/design/decisions/) | Architecture decision records |
+| [`docs/vision.md`](docs/vision.md) | The aims and the plan |
+| [`wiki/Formal definitions.md`](wiki/Formal%20definitions.md) | The mathematics: network, loss, work, rules |
+| [`docs/formal-language.md`](docs/formal-language.md) | The language in which teaching rules are written |
+| [`docs/components.md`](docs/components.md) | Every working part, with its version |
+| [`docs/using-the-harness.md`](docs/using-the-harness.md) | How to run the game code |
 
-## Status
-
-The loop is closed and has run 29 registered experiments across five lineages of
-policies. The current line (`connect4-L5`) is the first with two heads — one
-proposing moves, one judging positions, trained on what a budgeted search
-concluded. It scores **0.646** on the solver ladder reading the position once,
-with no search.
-
-For scale: a random player scores 0.000 on that ladder, a four-ply exhaustive
-solver 0.488, an eight-ply solver 0.717, and a ten-ply solver 0.830. So a single
-forward pass is at about 78% of a ten-ply search. Run
-`python -m harness reference` for the full board — and read it before trusting
-any score, because `1.0` is not reachable on this benchmark.
+Trained weights are not kept in this repository. The game commands below
+need a trained policy on disk.
 
 ## Setup (any machine)
 
