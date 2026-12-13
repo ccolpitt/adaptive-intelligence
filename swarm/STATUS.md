@@ -106,8 +106,14 @@ Round eight started at 17:55 UTC with seven agents: `decide`
    13 times separate networks (coordinator's rerun: 59 to 13), and it is
    still rising. Finding M7.
 
-**Round eight is closed** (20:10 UTC 13 Dec). Seven agents, about 250
+**Round eight is closed** (19:50 UTC 13 Dec). Seven agents, about 250
 credits.
+
+**Round nine** started at 19:52 UTC 13 Dec with six agents, due about
+22:25 UTC; its rules are in `swarm/ROUND9.md`: `gatedreuse`
+665b12d4fe42199a (core 0), `copyadapt` 3cb9488372576a71 (1), `parts`
+df174169bb0d55ba (2), `attend` 090f37720e1704e9 (3), `world`
+a0384779b94b51f8 (4), `writeup` 7410ca6aa0a20f89 (no core).
 
 ## Round seven findings
 
