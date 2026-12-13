@@ -1699,3 +1699,57 @@ design can answer.
 
 **How sure.** Fairly sure single runs mislead and that the whole-game draw
 is not better. Not sure the 4-move draw helps.
+
+## M. Round eight (in progress, 2026-12-13)
+
+### M1. Positive. One network learns the small language of arithmetic by reading one symbol at a time. A short window of recent symbols costs almost nothing extra; memory kept in hidden neurons costs five to seven times more.
+
+**What was done.** In rounds six and seven every symbol of a sentence sat
+at its own fixed input. The agent `stream` gave the network one symbol at a
+time and asked for the next, as a language model works. That cannot be done
+without remembering earlier symbols, so delayed connections were allowed: a
+delayed connection carries a value from an earlier step. It compared three
+kinds of memory on the 235 sentences of round seven. Ten runs each.
+
+**Evidence.** "Learned" means the last symbol of every training sentence is
+right.
+
+| Kind of memory | Hidden neurons | Learned | Compute against fixed positions |
+|---|---|---|---|
+| Every symbol at a fixed input (round seven) | 24 | 10 of 10 | 1 |
+| The inputs of the last 4 symbols, no hidden memory | 24 | 10 of 10 | 1.14 |
+| Every hidden neuron reads all hidden neurons' last values | 16 | 10 of 10 | 5.4 |
+| Each hidden neuron reads only its own last value | 64 | 10 of 10 | 6.5 |
+| The inputs of the last 3 symbols | 64 | 0 of 10 | |
+| No memory | 64 | 0 of 10 | |
+
+The coordinator's rerun on five other seeds: the 4-symbol window learned on
+5 of 5 at 1.00 times fixed positions; the two hidden memories at 5.0 and
+7.2 times; no memory and the 3-symbol window on 0 of 5.
+
+- **Predicting every next symbol works.** The window networks reach the
+  best possible loss at positions that cannot be known in advance, and get
+  0.999 to 1.000 of the positions that can be known.
+- **Reading as a stream does not change what is answered unseen.** With
+  room: 0.03 of held-back sums. Squeezed to 4 hidden neurons: 0.28 for the
+  window, 0.49 for hidden memory (weak: six of ten runs learned).
+- **Longer sentences are not answered.** After two-term sums, a stream can
+  be shown `a + b + c = d` with no new inputs, but it answered none, and
+  learned them no faster.
+- **A growth rule adds memory where it is needed.** Starting with no
+  delayed connections, 81% of what it added when learning stalled were
+  delays, and the first addition was a delay on 10 of 10 runs. But it built
+  the costly hidden memory, not the cheap window, and cost about 84 times
+  fixed positions.
+
+**What it means.** Next-symbol prediction is now one of the tasks this
+system can do, on a toy language. Two things for the design. First, the
+cheap form of memory here is to keep recent inputs, which is what a
+language model's context is; memory inside neurons, as in older recurrent
+networks, cost far more for the same result. This bears out the project
+owner's caution about recurrence. Second, remembering does not by itself
+produce rules: the network still memorises when it has room.
+
+**How sure.** High for the costs and for which memories fail. Low for the
+hidden memory's held-back advantage. The code is private (the shared
+network's stream code was too slow at these sizes). Everything is tiny.

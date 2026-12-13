@@ -42,6 +42,22 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
+## Round eight findings so far (updated 19:05 UTC 13 Dec)
+
+Round eight started at 17:55 UTC with seven agents: `decide`
+1fe3ca34286d0977 (core 0), `scaling` da1a7d8304a9a239 (1), `deepladder`
+81d37d14ae490343 (2), `squeeze` 2f5ce6fabadf4f62 (3), `stream`
+174f3f3fe07cb89c (4), `hearing` 348b1e1401d4fc04 (5), `binding`
+9b1497835d0fdadf (6, 7). Its rules are in `swarm/ROUND8.md`.
+
+1. **One network learns the arithmetic language one symbol at a time**
+   (agent `stream`). A window of the last 4 symbols learned every sentence
+   at 1.14 times the compute of fixed positions (coordinator's rerun: 1.00).
+   Memory kept in hidden neurons cost 5.4 to 6.5 times. A window of 3 and
+   no memory both failed. A growth rule added delayed connections where
+   needed. Held-back sums are still not answered unless the network is
+   squeezed. Finding M1.
+
 ## Round seven findings
 
 Round seven started at 15:50 UTC with seven agents: `ladder16`

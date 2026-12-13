@@ -1,0 +1,8 @@
+{"seed": 11301, "arm": "C", "n": 3000, "steps": 1500, "test_A_trained_pairs": 0.998, "test_B_unseen_pairs": 0.071, "train_s": 58.52853202819824}
+{"seed": 11301, "arm": "E", "n": 3000, "steps": 1500, "test_A_trained_pairs": 0.879, "test_B_unseen_pairs": 0.082, "train_s": 105.72628498077393}
+{"seed": 11301, "arm": "R", "n": 3000, "steps": 1500, "test_A_trained_pairs": 0.883, "test_B_unseen_pairs": 0.012, "train_s": 107.09787082672119}
+{"seed": 11301, "arm": "Q", "n": 3000, "steps": 1500, "test_A_trained_pairs": 0.607, "test_B_unseen_pairs": 0.0, "train_s": 99.14607906341553}
+{"seed": 11303, "arm": "C", "n": 3000, "steps": 1500, "test_A_trained_pairs": 0.993, "test_B_unseen_pairs": 0.019, "train_s": 117.4155421257019}
+{"seed": 11303, "arm": "E", "n": 3000, "steps": 1500, "test_A_trained_pairs": 0.972, "test_B_unseen_pairs": 0.752, "train_s": 212.87813210487366}
+{"seed": 11303, "arm": "R", "n": 3000, "steps": 1500, "test_A_trained_pairs": 0.958, "test_B_unseen_pairs": 0.042, "train_s": 216.4650719165802}
+{"seed": 11303, "arm": "Q", "n": 3000, "steps": 1500, "test_A_trained_pairs": 0.583, "test_B_unseen_pairs": 0.0, "train_s": 119.31843090057373}
