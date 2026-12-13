@@ -40,7 +40,76 @@ place.
 
 ---
 
-## 13 December 2026, 23:55 UTC: sharing came out cheaper than the best separate networks for the first time, narrowly (finding P1)
+## 13 December 2026, 23:52 UTC: your three core ideas work as one learner (finding P2)
+
+**What we wanted to know.** You named three ideas as the core of the
+project: a learner that picks its own next task and leaves learned tasks
+alone; going back only to a task that has slipped; adding neurons when
+learning stalls. Each had been shown alone. The agent named `selfpaced`
+was asked to put all three into one learner that is handed tasks and a
+small network and nothing else.
+
+**The learner follows five written rules.** The cost of following them
+is counted.
+
+| Rule | What it does |
+|---|---|
+| Choose | Train the unfinished task whose loss (how wrong its answers are) is falling fastest |
+| Test | Every 25 training steps, test every task believed right |
+| Practise | A task a test finds wrong is trained again. Nothing else is practised |
+| Grow | Add 4 neurons when the unfinished tasks have stopped improving |
+| Give up | Drop a task after 3 additions of neurons that did not help it |
+
+**Result on the task ladder** (16 tasks from easy to hard, one shared
+network of 40 neurons). Work is the count of multiplications and
+additions done, in billions. Less is good. Every learner got every task
+right on all 10 runs.
+
+| Learner | Work (less is good) | Good or bad |
+|---|---|---|
+| Fixed order, every earlier task practised at every step | 4.11 | Worst |
+| Fixed order, practice only on tasks found wrong | 3.76 | |
+| The self-paced learner | 2.91 | Good: about 0.7 times the two above |
+| The round-six chooser (finding K3) | 2.71 | Best |
+
+The coordinator repeated the comparison on five other random starts and
+got 0.68 times the second learner, which agrees.
+
+**Result on unrelated tasks.** These are 16 different operations on the
+same two numbers. They were the worst case for sharing: one network cost
+2 to 49 times separate networks (finding L6). The number here is the
+learning compute ratio: work to teach one shared network divided by work
+to teach separate networks. Below 1 is good.
+
+| Learner on 16 unrelated tasks | Learning compute ratio (below 1 is good) | Good or bad |
+|---|---|---|
+| Practice laid out by hand, round seven | 2 to 49 | Bad |
+| The same network as below, practice laid out by hand | 1.54 to 1.80 | Bad |
+| The self-paced learner, 32 neurons, no growth | 1.03 | Level |
+| The self-paced learner, grown from 8 neurons | 0.58 (the coordinator's repeat: 0.59) | Good |
+
+**What it means.** The three ideas work together with no outside
+schedule, and the growth rule is needed for the saving.
+
+**Cautions.**
+
+1. It is not better than the round-six chooser. It used 7% more work. So
+   the saving comes from leaving learned tasks alone, not from the way
+   the next task is chosen.
+2. On the unrelated tasks the comparison favours the shared learner. Its
+   answer neurons have direct links from the inputs, which the separate
+   networks did not have, and it was tuned more.
+3. Answering is not cheaper. On the task ladder one question costs 3.34
+   times what it costs on separate networks, which is bad. Every question
+   still runs every shared neuron.
+4. A task that cannot be learned is given up on 9 of 10 runs, but it
+   costs 22% of the work first.
+5. Your rule of no outside hands is met while learning. It is not met
+   while answering: the task's number picks which answer neurons respond.
+
+---
+
+## 13 December 2026, 23:48 UTC: sharing came out cheaper than the best separate networks for the first time, narrowly (finding P1)
 
 **What we wanted to know.** You hold that skills sharing neurons should be
 learned faster. Round ten got sharing level with the cheapest separate
@@ -94,7 +163,7 @@ milestone table on the Home page as "Yes, narrowly", with the cautions.
 
 ---
 
-## 13 December 2026, 23:40 UTC: the two writing agents have finished
+## 13 December 2026, 23:36 UTC: the two writing agents have finished
 
 Round eleven has ten agents. Two of them only write. Both are done. The
 other eight are still running experiments.

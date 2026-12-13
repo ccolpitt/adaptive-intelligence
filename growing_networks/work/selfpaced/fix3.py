@@ -1,0 +1,8 @@
+s=open('sp.py').read()
+s=s.replace("        self.work = 0.0\n        self.last_dW = None","        self.work = 0.0; self.bias_work = 0.0     # bias_work: the bias connections that cost_fwd leaves out (for the connection-count ledger)\n        self.last_dW = None")
+s=s.replace("    def forward(self, t, idx=None):","    def charge(self, t, mult=1.0, frac=1.0):\n        self.work += mult * self.cost_fwd(t, frac)\n        self.bias_work += mult * frac * self.nq[t] * (self.H + self.D[t][1].shape[1])\n\n    def forward(self, t, idx=None):",1)
+s=s.replace("            self.work += self.cost_fwd(t)\n            _, _, w, l = self.forward(t)","            self.charge(t)\n            _, _, w, l = self.forward(t)")
+s=s.replace("        self.work += self.cost_fwd(t, k / n)","        self.charge(t, 1.0, k / n)")
+s=s.replace("                self.work += self.cost_fwd(t); continue\n            self.work += 3 * self.cost_fwd(t)","                self.charge(t); continue\n            self.charge(t, 3)")
+s=s.replace("work=net.work,","work=net.work, work_conn=net.work + net.bias_work,")
+open('sp.py','w').write(s)

@@ -74,7 +74,7 @@ is the central hypothesis the project began with.
 |---|---|---|
 | 1, fewer neurons | Shown. One network holds 16 tasks with about a third of the stored numbers of 16 separate networks ([finding L4](#l4)); four tasks fit in three hidden neurons ([finding A2](#a2)) | Nothing on this half |
 | 1, faster, counted in training steps | Shown for tasks that build on each other. On one shared network a later bracket task needs a fifth to a third of the steps it needs alone ([finding K1](#k1), [finding N4](#n4)) | Not shown for tasks that have little in common ([finding L6](#l6)) |
-| 1, faster, counted in compute (the arithmetic actually done) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)) | Not yet against the cheapest separate networks we know how to train, which start small and grow: one shared network costs 2.0 to 2.64 times as much, even when it is grown the same way ([finding N4](#n4), [finding O1](#o1)). Sharing only where a quick test says it will help came level with them, 0.89 to 0.98, on the bracket tasks ([finding O1](#o1)). Skipping the warm-up for a task that joins then made sharing narrowly cheaper, 0.85 to 0.88, below 1 on 30 of 30 runs ([finding P1](#p1)). Not yet for unrelated tasks ([finding L6](#l6), [finding M6](#m6)) |
+| 1, faster, counted in compute (the arithmetic actually done) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)) | Not yet against the cheapest separate networks we know how to train, which start small and grow: one shared network costs 2.0 to 2.64 times as much, even when it is grown the same way ([finding N4](#n4), [finding O1](#o1)). Sharing only where a quick test says it will help came level with them, 0.89 to 0.98, on the bracket tasks ([finding O1](#o1)). Skipping the warm-up for a task that joins then made sharing narrowly cheaper, 0.85 to 0.88, below 1 on 30 of 30 runs ([finding P1](#p1)). Not yet for unrelated tasks ([finding L6](#l6), [finding M6](#m6)). A learner that runs its own practice and grows reached 0.58 on 16 unrelated tasks against fixed-size separate networks, a comparison that still favours it ([finding P2](#p2)) |
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)) |
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 
@@ -200,6 +200,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [E2](#e2) | Testing old tasks costs compute and should be done rarely. | 12 December 2026, about 11:16 UTC | Supports the hypothesis |
 | [E3](#e3) | Ranking strategies on compute alone already favoured reuse of old neurons. | 12 December 2026, about 11:43 UTC | Supports the hypothesis |
 | [K3](#k3) | A learner that chose its own next task learned the 16 tasks of the ladder for less compute than a fixed order, and most of the saving came from skipping tasks already learned. | 13 December 2026, about 03:12 UTC | Mixed |
+| [P2](#p2) | One learner that runs all of its own practice by five written rules learned the 16-task ladder with about 0.7 times the work of learners whose practice is laid out, and 16 unrelated tasks with about 0.6 times the work of separate networks, but it was no better than the round-six chooser and does not make answering cheaper. | 13 December 2026, about 23:50 UTC | Supports the core ideas together; not yet for answering |
 | **[Part 6. Searching for rules](#part-6)** | | | |
 | [F1](#f1) | A blind search over teaching strategies found rules that worked on tasks it never saw and rediscovered the hand-written ideas. | 12 December 2026, about 02:37 UTC | Supports the hypothesis |
 | [F2](#f2) | Search tied the best hand-written rule on tasks learned, and did not beat it. | 12 December 2026, about 04:44 UTC | Against the hypothesis |
@@ -2181,6 +2182,52 @@ The coordinator repeated it on five other random starts: learning progress 3.01,
 **Records.** `ch001-choosers-fixed-size`, `ch002-stall-fixed-small`, `ch003-grow-on-stall`, `ch004-progress-vs-skipping-learned` (code `growing_networks/work/chooser/`, handoff `swarm/agents/chooser/handoff.md`, rule `proposal-rule.md`); whole-ladder check `growing_networks/work/coordinator/ladder_ratio.py` and `ladder_ratio.json`.
 
 ---
+
+<a id="p2"></a>
+### Finding P2. One learner that runs all of its own practice by five written rules learned the 16-task ladder with about 0.7 times the work of learners whose practice is laid out for them, and learned 16 unrelated tasks on one network with about 0.6 times the work of separate networks, but it was no better than the round-six chooser and it does not make answering cheaper.
+
+| | |
+|---|---|
+| **When** | 13 December 2026, about 23:50 UTC (experiments 23:20 to 23:48 UTC); round eleven |
+| **Outcome** | Supports the three core ideas working together; supports conviction 1 for teaching on unrelated tasks, with a caution about the comparison; not yet for answering |
+| **How sure** | Fair to good on the task ladder (10 random starts, every task right in every run, and the coordinator's repeat on five others agreed). Fair on the unrelated tasks, because the shared learner had two advantages the separate networks did not have, described below. |
+
+**Where the research stood.** The project owner named three findings as the core of the project. A learner that picks its own next task and leaves learned tasks alone used less work than a fixed order ([finding K3](#k3)). Going back only to a task that has slipped matched practising everything at a fraction of the work ([finding E1](#e1)). A rule that adds a neuron when learning stalls learned tasks that training alone could not ([finding C2](#c2)). These had been shown one at a time. Nobody had put them in one learner. The worst result so far for sharing was also waiting: 16 different operations on the same two numbers, taught to one network with practice laid out by hand, cost 2 to 49 times separate networks ([finding L6](#l6)).
+
+**Hypothesis.** We expected one learner running all three ideas by itself to use less work than a learner whose order and practice are laid out for it. This rested on [finding K3](#k3), where most of the saving came from not training tasks already learned, and on [finding E1](#e1).
+
+**Experiment.** The agent `selfpaced` built a learner that is handed a set of tasks and a small network, and nothing else. It follows five rules, and the cost of following them is charged.
+
+1. **Choose.** Train the open task whose loss is falling fastest. (Loss is a measure of how wrong the answers are. A task is open if the learner does not believe it is right and has not given it up.)
+2. **Test.** Every 25 training steps, test every task believed right.
+3. **Practise.** A task that a test finds wrong becomes open again. Nothing else is practised.
+4. **Grow.** Add 4 neurons when the summed loss of the open tasks has not fallen by 5% in 30 steps.
+5. **Give up.** Drop a task after 3 additions of neurons that did not cut its loss by a fifth. The agent added this rule, because without it a task that cannot be learned would make the learner grow for ever.
+
+It was compared on the task ladder (16 tasks ordered from easy to hard) with two learners whose practice is laid out, and with the round-six chooser of finding K3. It was also run on the unrelated tasks of finding L6. Work means multiplications and additions actually performed, counted the same way for every learner, with tests and growth included. A slip is a test finding a task wrong that the learner believed right.
+
+**Result.**
+
+| Learner, on the 16-task ladder, one shared network of 40 neurons | Work, in billions of multiplications and additions (less is good) | Slips (fewer is good) |
+|---|---|---|
+| Fixed easy-to-hard order, every earlier task practised at every step | 4.11 | 344 |
+| Fixed order, practice only on tasks a test found wrong | 3.76 | 193 |
+| The round-six chooser | 2.71 (best) | 70 |
+| The self-paced learner | 2.91 (good: 0.71 and 0.77 times the two laid-out learners) | 122 |
+
+Every learner got every task right on all 10 runs. The coordinator's repeat on five other random starts gave 0.68 times the second laid-out learner, which agrees.
+
+- **It is not better than the round-six chooser.** It used 7% more work and slipped more often. The agent did not find out why. So choosing by "loss falling fastest" adds nothing over the chooser; the saving is from leaving learned tasks alone.
+- **Tests are cheap.** They are 1% of the work, so cheaper ways of noticing a slip saved at most 3%.
+- **Unrelated tasks.** On 4, 8 and 16 different operations on the same two numbers, the learning compute ratio was 0.76, 0.64 and 0.58. (The learning compute ratio is the work of teaching the one shared network divided by the work of teaching separate networks, one per task; below 1 is good.) The coordinator's repeat gave 0.59 at 16 tasks. The same network taught by laid-out practice cost 1.54 to 1.80 times separate networks, so the rules made the difference. With 32 neurons from the start and no growth, the self-paced learner was level (1.03), so the growth rule is needed for the saving.
+- **A task that cannot be learned.** A task of coin-flip answers too large to memorise was given up on 9 of 10 runs, but it still cost 22% of the work before the learner gave up. A copy of a task already known cost 0.3%.
+- **The other two ratios.** On the task ladder, against separate networks grown from small, teaching was about level (0.96 on the agent's ten runs, 1.12 to 1.17 on two repeats), answering one question cost 3.34 times as much (bad), and the stored numbers were 2.11 times as many (bad). On the 16 unrelated tasks the three ratios were 0.58 (good), 1.45 (bad) and 0.68 (good).
+
+Cautions. On the unrelated tasks the comparison favours the shared learner in two ways: its answer neurons have direct links from the inputs, which the separate networks did not have, and it was tuned more. The separate networks there are the fixed-size tuned ones of finding L6, not the cheaper grown ones. The rule of no outside hands is met while learning, since every decision is made by the five rules. It is not met while answering: which answer neurons respond is chosen by the task's number, a look-up outside the network. A rewrite in PyTorch from the text of the rules gave the same cost (1.03 times).
+
+**So what.** The three core ideas work as one learner with no outside schedule, and that learner turned the project's worst case for sharing (unrelated tasks, 2 to 49 times) into about 0.6 times, subject to the caution above. What it does not do is make answering cheaper: every question still runs every shared neuron. The next steps are to remove neurons after learning, to replace the look-up by task number with something inside the network, and to repeat the unrelated-task comparison against separate networks that have the same links and are grown from small.
+
+**Records.** `sp001` to `sp008` (`sp001` is recorded as refuted, because the learner missed the agent's own 5% margin against the chooser); code in `growing_networks/work/selfpaced/` (`sp.py` holds the learner, `sp_torch.py` the PyTorch rewrite, `verify.py` a 49-second repeat on new random starts); handoff `swarm/agents/selfpaced/handoff.md`.
 
 <a id="part-6"></a>
 ## Part 6. Searching for rules

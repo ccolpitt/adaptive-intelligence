@@ -89,7 +89,7 @@ dc100ed47d3978ee (5, 6), `nohands` bdb004b22e579e7d (7), `taskbank`
 3e3493e88cbb16a0 (8), `clarity` 6560683f33552f71 (none), `sources`
 dbeee87ecd9ecbd0 (none).
 
-Round eleven, reported so far (23:40 UTC 13 Dec):
+Round eleven, reported so far (times are UTC, 13 Dec; writers at 23:36):
 
 - `clarity` (31.8 credits): eleven wiki pages rewritten, dated 20261213,
   terms explained in place. Coordinator read Home, checked table numbers
@@ -107,6 +107,14 @@ Round eleven, reported so far (23:40 UTC 13 Dec):
   part of a group is dearer (1.01 to 1.29; repeat 1.14). Ladder 0.95.
   Unrelated tasks 1.01 to 1.06 with no joins. Routing by task name is a
   table outside the network. Finding P1.
+- `selfpaced` (33.5 credits; reported 23:50 UTC): one learner with five
+  rules (choose, test, practise slipped, grow, give up). Ladder at 40
+  neurons: 2.91 bn multiply-adds against 4.11 and 3.76 for laid-out
+  practice, 2.71 for the round-six chooser. 16 unrelated operations:
+  learning compute ratio 0.58 (laid-out practice on the same network
+  1.54 to 1.80). Coordinator's repeat on seeds 3300 to 3304: 0.68, 0.59,
+  1.56, grown ladder against grown separate networks 1.12. Answering
+  3.34 times on the ladder. Finding P2.
 
 ## Round nine findings
 
