@@ -42,7 +42,7 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round eight findings so far (updated 19:30 UTC 13 Dec)
+## Round eight findings so far (updated 19:45 UTC 13 Dec)
 
 Round eight started at 17:55 UTC with seven agents: `decide`
 1fe3ca34286d0977 (core 0), `scaling` da1a7d8304a9a239 (1), `deepladder`
@@ -66,6 +66,15 @@ Round eight started at 17:55 UTC with seven agents: `decide`
    does it; squeezing a large network does nothing. On the calculator and
    the pointer task nothing helped: no rule was within reach of the parts.
    Finding M2.
+
+3. **A first ladder of hearing tasks, joined to number** (agent `hearing`).
+   Five first rungs need 50 to 400 clips each. Counting 1 to 7 beeps is
+   99.4% exact from 300 clips, and a count never shown is given 99.9% of
+   the time. "Which clip is faster" works at 97.9% with no labelled pairs,
+   through the "less" task on numbers. For the first time, easier tasks
+   first made a harder one quicker: counting took 200 steps after the
+   rungs against 550 from nothing (coordinator's rerun: 200 against 300 to
+   500), though teaching the rungs cost more than it saved. Finding M3.
 
 ## Round seven findings
 

@@ -5,11 +5,31 @@ sc005 are kept (pooled or per-task lessons, rotating/sampled tests)."""
 from sc2 import *
 
 
+@torch.no_grad()
+def grow_net(net, newN, gseed):
+    """Add hidden neurons to both layers without changing what the network computes: new layer-1 neurons get random incoming weights and are
+    ignored by layer 2 and the answer layer (zero outgoing weights); new layer-2 neurons likewise."""
+    n1n, n2n = split(newN); a1, a2 = n1n - net.n1, n2n - net.n2
+    if a1 <= 0 and a2 <= 0: return
+    a1, a2 = max(a1, 0), max(a2, 0); g = torch.Generator().manual_seed(gseed); D = net.D
+    r = lambda *sh, sc: torch.randn(*sh, generator=g) * sc
+    W1 = torch.cat([net.W1.data, r(a1, D, sc=0.5)]); b1 = torch.cat([net.b1.data, torch.zeros(a1)])
+    W2 = torch.cat([net.W2.data, torch.zeros(net.n2, a1)], 1); W2 = torch.cat([W2, r(a2, D + net.n1 + a1, sc=0.5)]); b2 = torch.cat([net.b2.data, torch.zeros(a2)])
+    Wo = torch.cat([net.Wo.data[:, :net.n1], torch.zeros(net.nout, a1), net.Wo.data[:, net.n1:], torch.zeros(net.nout, a2)], 1)
+    net.W1, net.b1, net.W2, net.b2, net.Wo = [torch.nn.Parameter(v) for v in (W1, b1, W2, b2, Wo)]
+    net.n1 += a1; net.n2 += a2; net.N = net.n1 + net.n2; net.mask = torch.ones(net.N)
+
+
 def teach3(tasks, N, seed, lr=0.03, max_steps=4000, test_every=10, n_old=2, lazy=True, init_lessons=True, test_frac=1.0, test_k=None,
-           pool_q=0, heads=True, alone_probe=False, rng_seed=0, all_lessons=False):
+           pool_q=0, heads=True, alone_probe=False, rng_seed=0, all_lessons=False, grow_from=None):
     D = tasks[0]["x"].shape[1]; nout = tasks[0]["nout"]; net = make_net(D, nout, N, seed); n1, n2 = net.n1, net.n2
-    hid = n1 * (D + 1) + n2 * (D + n1 + 1); Cfull = net.connections()
-    Ct = {t["name"]: (hid + len(t["ycols"]) * (N + 1) if heads else Cfull) for t in tasks}
+    Nfinal = N; grow_log = []
+    if grow_from:
+        net = make_net(D, nout, grow_from, seed); N = grow_from
+    def costs():
+        hid = net.n1 * (D + 1) + net.n2 * (D + net.n1 + 1)
+        return {t["name"]: (hid + len(t["ycols"]) * (net.N + 1) if heads else net.connections()) for t in tasks}
+    Ct = costs(); Cfull = net.connections()
     Mk = {}
     for t in tasks:
         m = torch.zeros(nout, dtype=torch.bool); m[t["ycols"]] = True if heads else False
@@ -23,6 +43,9 @@ def teach3(tasks, N, seed, lr=0.03, max_steps=4000, test_every=10, n_old=2, lazy
 
     for i, t in enumerate(tasks):
         old = tasks[:i]; xn, yn = t["x"], t["y"]; qn = len(xn); rec = dict(task=t["name"])
+        if grow_from:
+            target = int(round((grow_from + (Nfinal - grow_from) * i / max(1, len(tasks) - 1)) / 2.0) * 2)
+            grow_net(net, target, seed * 100 + i); Ct = costs(); grow_log.append(net.N)
         opt = torch.optim.Adam(net.parameters(), lr=lr)
         acc = {m["name"]: 1.0 - wrong(m).float().mean().item() for m in old}
         test = qn * Ct[t["name"]] + sum(len(m["x"]) * Ct[m["name"]] for m in old)

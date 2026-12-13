@@ -12,7 +12,7 @@ def rows(n, arm="base", fam="c_ops", tag=""):
 
 def terms(n, arm="base", **kw):
     rs = rows(n, arm, **kw); out = {}
-    st = lambda r, k: sum(s[k] for s in r["stages"])
+    st = lambda r, k: sum(s.get(k, 0) for s in r["stages"])
     out["new"] = [st(r, "train_new") for r in rs]; out["lessons"] = [st(r, "train_old") for r in rs]; out["tests"] = [st(r, "test") for r in rs]
     out["extra"] = [st(r, "extra") for r in rs]; out["total"] = [r["compute"] for r in rs]; out["sep"] = [r["sep"] for r in rs]
     out["slips"] = [r["slips"] for r in rs]; out["steps"] = [st(r, "steps") for r in rs]

@@ -1811,3 +1811,54 @@ direction every time, though the size of the gain ranges from 0.28 to
 held-back set has only 16 questions. A run that never fitted was scored as
 -1 in three of the agent's experiments, which distorts their medians; the
 figures above use only runs that fitted.
+
+### M3. Positive. A first ladder of hearing tasks is learned from sound made by code. Counting beeps and judging speed join the number tasks with no labelled pairs. For the first time, easier tasks first made a harder task quicker to learn.
+
+**What was done.** The agent `hearing` started the second sense. Clips are
+one second of pure tones made by code, with varied loudness, pitch, timing
+and a little noise. It built five first rungs, then counting beeps, then
+speed, then joined these to the number tasks and to the line pictures of
+round six. Four runs each; eight registered experiments. The counting body
+adds up local sound events over time, which the agent chose; so counting
+is partly built in.
+
+**Evidence.**
+
+| Task | Training clips needed for 99% on unseen clips |
+|---|---|
+| High or low | 50 |
+| Rising or falling | 100 |
+| Sound or silence; loud or soft; one tone or two | 400 each |
+
+| Test | Result |
+|---|---|
+| Exact count of 1 to 7 beeps, from 100 and 300 clips | 90.9%, 99.4% |
+| A count of 6 never shown in training, answer as one number | 99.9% exact (2.0% with one output per count) |
+| "Which clip is faster", a speed reader in front of a part that knows "less" on numbers, no labelled pairs | 97.9% |
+| The same learned from 200 labelled pairs; from 2,000 | 83.9%; 97.3% |
+| A count as a number, as beeps and as lines: does hidden activity for a count in one channel pick out the same count in another? | 36 to 39%, against 30 to 31% for three separate networks; inside the spread between runs |
+| The same tune moved up in pitch, never taught as "the same" | called the same 0.2% of the time |
+| Steps for counting to reach 85%, from 150 clips: after the five rungs; from nothing; after rungs with shuffled answers | 200; 550; 500 |
+| The same, coordinator's four other seeds | 200; 300 to 500; 500 to 700 |
+
+**What it means.**
+
+- **A second sense joins the same number code.** Speed and count from
+  sound fed the "less" task with no labelled pairs, as counting lines did
+  for seeing (finding K6). The pattern now holds in two senses: a new
+  reader that speaks an existing code gets that code's skills for free.
+- **Easier tasks first helped, for the first time.** After the five
+  rungs, counting needed 200 steps against 300 to 550 from nothing, and
+  the shuffled control shows it is not just a warm start. Three rounds of
+  seeing found no such gain. The honest total is still a loss here:
+  teaching the rungs took 800 steps to save about 350. It would pay only
+  if the rungs are used by several later tasks.
+- **A shared meaning across senses is weak.** Above separate networks by
+  six points, which is inside the run-to-run spread. The measure also
+  flatters any ordered code.
+- **Hearing a moved tune as the same tune did not arise.** It had to be
+  taught, or designed in.
+
+**How sure.** High for the rungs and counting. Moderate for the ladder
+result (six runs, a three-seed recheck and the coordinator's four). The
+sounds are pure tones with gaps between classes by design.

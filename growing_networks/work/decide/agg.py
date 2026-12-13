@@ -30,7 +30,7 @@ def main():
     tab = []
     for f in files:
         m = re.match(rf"rows_{tag}_(\w+?)_(\d+)\.json", Path(f).name); fm, n = m.group(1), int(m.group(2)); rows = jload(f)
-        for rule in ["fresh_w", "fresh", "a", "a2", "b", "c", "open", "shared", "s7"]:
+        for rule in ["fresh_w", "fresh", "a", "a2", "b", "bcap", "b0", "c", "open", "shared", "s7"]:
             for base in ["s1", "s7"]:
                 if rule == base or (rule == "s7" and base == "s7"): continue
                 st = stats(rows, rule, base)

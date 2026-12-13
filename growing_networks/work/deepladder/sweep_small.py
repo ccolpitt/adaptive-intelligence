@@ -2,13 +2,13 @@
 import json, os, sys, time
 import dl, sweep_shared as SS
 H = os.path.dirname(os.path.abspath(__file__))
-for v in ("l2_01", "l2_0h", "l2_hh", "l2_11"):
+for v in ("l2_11",):
     cfg = SS.V[v]; OUT = os.path.join(H, f"sweep_shared_{v}.jsonl"); done = {}
     if os.path.exists(OUT):
         for l in open(OUT):
             r = json.loads(l); done[(r["lr"], r["N"], r["seed"])] = r
-    sizes = [12, 16, 20] if v != "l2_11" else [16, 24, 32, 48]
-    for lr in (0.03, 0.1, 0.3):
+    sizes = [12, 16, 20] if v != "l2_11" else [24, 32, 48]
+    for lr in (0.03, 0.1):
         for N in sizes:
             for s in SS.SEEDS:
                 k = (lr, N, s)
