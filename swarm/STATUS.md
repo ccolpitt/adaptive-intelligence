@@ -53,7 +53,7 @@ rewriting `wiki/Findings.md` to the specification in
 e7c62153ee6bbb3f, `fw3` bdd19c700efc1f3f, `fw4` f24d96e5254e4a1d, `fw5`
 731393a8e9cd13a2, `fw6` 96d7c51e266cbfd3.
 
-**Round ten findings so far (updated 23:05 UTC 13 Dec).** All six
+**Round ten findings so far (updated 23:00 UTC 13 Dec).** All six
 writers finished and `wiki/Findings.md` was replaced by the rewritten
 page. Two of the three experiments have reported.
 

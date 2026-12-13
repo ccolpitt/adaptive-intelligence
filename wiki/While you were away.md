@@ -40,7 +40,7 @@ place.
 
 ---
 
-## 13 December 2026, 23:05 UTC: two of the three experiments you asked for have reported
+## 13 December 2026, 23:00 UTC: two of the three experiments you asked for have reported
 
 **"Keep pressing on one network being cheaper" (agent `growshared`,
 finding O1).** We gave the shared network the treatment that had made
