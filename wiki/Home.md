@@ -21,17 +21,21 @@ round.
 
 **Teach N skills to one network with less work than teaching them to N
 separate networks, and keep every task right.** The project owner named this
-a huge milestone on 2026-12-13, and expects it to be reachable. **It was
-reached for the first time later that day, on four tasks** (the bracket
-tasks B1 to B4): 0.71 to 0.85 times the compute of four separate networks,
-depending on how each side is tuned (finding K1 in [[Findings]]). On the
-whole task ladder it is about even (1.03 times, finding K3) and not yet
-below 1. The older figures: one shared network holds all 16 tasks of the task ladder and
-needs fewer neurons than 16 separate networks (99 against about 300), but it
-still does 2.4 to 2.7 times the compute, because every question pays for
-every neuron. The plan for closing the gap is in section 4 of
-[[From skills to language]]: neurons that can be silent, a gate per task,
-and a cost on activity. Each round reports this ratio.
+a huge milestone on 2026-12-13, and expected it to be reachable. It was
+reached that day, twice.
+
+| Tasks | One network over separate networks | Finding |
+|---|---|---|
+| The four bracket tasks | 0.71 to 0.85, depending on how each side is tuned | K1 |
+| All 16 tasks of the task ladder | about 0.85, below 1 on 33 of 40 runs | L4 |
+
+On this ladder the ratio was 5.7 in round three, 2.2 in round five and 1.03
+in round six. What moved it: weights left open, tasks taught easy to hard,
+a network with room to spare, no retraining of what is known, and answer
+neurons shared between related tasks. The margin is still small, the saving
+comes from tasks that are nested inside one another, and every neuron
+still fires on every question. Each round reports this ratio. See
+[[Findings]].
 
 ## Then, by interest
 

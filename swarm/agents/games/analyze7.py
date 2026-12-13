@@ -243,5 +243,25 @@ def designs():
     fig.savefig(OUT / "round7_curves.png", dpi=110)
 
 
+
+def ext():
+    names = ["base_s1", "base_s2", "base_s3", "base_s4", "s4_s1", "s4_s2"]
+    last = {n: rows(n)[-1]["games"] for n in names}
+    common = min(last.values())
+    lines = [f"games reached: {last}; compared at {common} (mean of the last three cycles up to it)"]
+    for key in ("ladder", "d1", "d2"):
+        v = {n: at(n, common, key, 3) for n in names}
+        v3 = {n: at(n, 3000, key, 3) for n in names}
+        b = [v[n] for n in names[:4]]; f4 = [v[n] for n in names[4:]]
+        b3 = [v3[n] for n in names[:4]]
+        lines.append(f"{key}: at {common}: " + ", ".join(f"{n} {x:.3f}" for n, x in v.items())
+                     + f" | baseline median {st.median(b):.3f} range {min(b):.3f}-{max(b):.3f} (width {max(b)-min(b):.3f}; at 3,000 width {max(b3)-min(b3):.3f})"
+                     + f" | draw-4 runs {f4[0]:.3f}, {f4[1]:.3f}")
+    # growth of the baseline range with games
+    for g in (1000, 2000, 3000, 4000, 5000, common):
+        b = [at(n, g, "ladder", 3 if g >= 600 else 1) for n in names[:4]]
+        lines.append(f"baseline ladder range at {g}: {max(b)-min(b):.3f} (values {[round(x,3) for x in b]})")
+    txt = "\n".join(lines); print(txt); (OUT / "round7_extend.txt").write_text(txt + "\n")
+
 if __name__ == "__main__":
-    {"ckpt": ckpt, "yard": yard, "designs": designs}[sys.argv[1]]()
+    {"ckpt": ckpt, "yard": yard, "designs": designs, "ext": ext}[sys.argv[1]]()

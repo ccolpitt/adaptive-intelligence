@@ -1497,3 +1497,75 @@ example a red triangle is never shown), and asked for both. Four runs each.
 **How sure.** High for the counting result and for the shape-and-colour
 failure and fix, on these synthetic pictures. Moderate for the two-object
 ordering.
+
+### L4. Positive, narrowly. The one-network milestone is reached on the whole task ladder: 16 tasks on one network for about 0.85 times the compute of 16 separately tuned networks.
+
+**What was done.** The agent `ladder16` took the round-six result from four
+tasks to all 16 tasks of the task ladder. One network was taught the tasks
+in easy-to-hard order with weights left open. A task already learned is not
+trained again, and an earlier task gets a lesson only when a test shows it
+has slipped. The other side is 16 separate networks, one per task. Compute
+counts every multiplication and addition: training, lessons, tests and
+failed attempts, on the same count for both sides.
+
+**The separate side was made as cheap as it honestly could be.** For each
+task alone the agent tried one and two hidden layers, sizes from 2 to 128
+and learning rates from 0.01 to 0.3, and took the cheapest setting that
+learned the task on 3 tuning runs and 20 further runs. The best sizes and
+rates are inside the ranges tried, not at their edges (the coordinator
+checked). That tuning cut the separate bill to 0.73 of an untuned recipe.
+
+**Evidence.**
+
+| Runs | One network over 16 separate networks, median | Runs below 1 |
+|---|---|---|
+| Agent, ten seeds not used for tuning | 0.79 | 8 of 10 |
+| Agent, ten more seeds | 0.90 | 9 of 10 |
+| Coordinator, twenty seeds the agent did not use | 0.86 (range 0.58 to 1.21) | 16 of 20 |
+| All forty runs | about 0.85 | 33 of 40 |
+
+Every task was right on every question in all forty runs. The one network
+has 64 hidden neurons in one hidden layer and stores 5,086 weights against
+14,372 for the 16 separate networks (0.35 times).
+
+**Which part matters.** Each variant was re-tuned.
+
+| Variant | Ratio |
+|---|---|
+| The result above | 0.79 |
+| The four bracket tasks each with their own answer neurons, not shared ones | 0.94 |
+| Two hidden layers | 1.66 |
+| Tasks in a random order | 2.24 |
+| Half the hidden neurons (32) | 3.83 |
+
+- **Order, room and shared answers are what pay.** Easy to hard; a network
+  with room to spare; and one set of answer neurons shared by the four
+  bracket tasks.
+- **Where the one network pulls ahead:** after B3, and it stays ahead. B2
+  to B4 are 98% of the bill on both sides.
+- **Where its bill goes:** 58% on the new task, 37% on lessons for earlier
+  tasks, 5% on tests.
+- **Product neurons did not help here.** With half the hidden neurons as
+  product neurons the one network cost 1.5 times more, and a network of
+  product neurons alone did not learn the calculator or B2 to B4 in one
+  layer. (Finding L2 shows they need two layers, and here two layers cost
+  more.)
+
+**What it means.** The milestone the project owner named is reached on all
+16 tasks, not only the four nested ones: learning one task after another on
+one network cost less than learning each alone, with nothing forgotten and
+about a third of the memory. The margin is small, about 15%, and one run in
+six still comes out above 1. The history of the ratio on this ladder is 5.7
+(round three), 2.2 (round five), 1.03 (round six) and 0.85 now. What moved
+it was leaving weights open, teaching in order, giving the network room,
+not retraining what is known, and sharing answer neurons.
+
+**Limits.** The saving comes almost wholly from the bracket tasks, which
+are nested inside one another; the twelve small tasks are too cheap to
+matter either way. Every hidden neuron still fires on every question. The
+agent `unrelated` is testing tasks that are not nested.
+
+**How sure.** Fairly sure the ratio is below 1: forty runs on three sets of
+seeds, against a carefully tuned separate side. Not sure it is below 0.9.
+The shared side was tuned on only three seeds, so it may have a little
+more to give.

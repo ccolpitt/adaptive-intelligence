@@ -72,6 +72,14 @@ b7980165dc60c404 (2), `products` 46ef3e1d18945521 (3), `language`
    once the shape reader is given the picture with colour removed, against
    8% before (coordinator's rerun: 89% against 2.5%). Finding L3.
 
+4. **The one-network milestone is reached on the whole task ladder,
+   narrowly** (agent `ladder16`). All 16 tasks on one network of 64 hidden
+   neurons cost a median 0.79 times the compute of 16 separately tuned
+   networks (0.90 on ten more seeds; coordinator's twenty seeds: 0.86,
+   below 1 on 16 of 20). Every task right in every run; 0.35 times the
+   stored weights. Order, room and shared answer neurons are what pay: a
+   random order costs 2.24 times, half the neurons 3.83 times. Finding L4.
+
 ## Round six findings (closed 15:45 UTC 13 Dec)
 
 Three of the seven agents have reported. Four were cut off by a machine
