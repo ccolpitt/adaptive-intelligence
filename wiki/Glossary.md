@@ -201,6 +201,29 @@ tasks of the task ladder against separate networks of the same kind of
 neuron (findings L4 and M4). Against separate networks that may use product
 neurons it is about even.
 
+**Hard gate.** A gate whose multiplier can only be exactly 0 or 1 (or -1,
+0, +1). A closed hard gate switches its neuron or input off completely, and
+nothing has to be computed for it. Soft gates, which can take any value in
+between, did not close properly (finding M5).
+
+**Product neuron.** A neuron whose output is the product of two weighted
+sums of its inputs, where an ordinary neuron only adds. It halved the
+networks needed for the calculator and bracket tasks (findings K5, L2).
+
+**Softmax group.** A group of neurons whose outputs are made to add up to
+one, so that they act as shares: how much weight to give each of several
+items. It is the part that answered selection questions never shown
+(finding K5), and it is the core of attention in a language model.
+
+**Weight decay.** A small pull of every weight toward zero at each training
+step. Together with growing a network from one neuron, it led to networks
+that answer more unseen questions (finding M2).
+
+**Nested tasks.** Tasks in which each one contains the one before it. The
+bracket tasks B1 to B4 are nested: working out `(a op b) op c` contains
+working out `a op b`. The one-network milestone has so far been reached
+only on nested tasks.
+
 **Fires, firing rate.** A neuron fires on a question when its output is not
 zero. Its firing rate is the share of questions on which it fires. A neuron
 that does not fire costs no compute. Tanh neurons always fire; ReLU neurons

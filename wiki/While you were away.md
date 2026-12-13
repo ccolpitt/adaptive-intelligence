@@ -1,0 +1,335 @@
+# While you were away
+
+This page is for the project owner to read first after a break. The newest
+period is at the top. Every entry is written to be understood by itself:
+it says what we wanted to know, why, what was done, what happened, and what
+it means. Decisions the coordinator took, and decisions waiting for the
+owner, are listed separately.
+
+The coordinator adds an entry whenever a round of experiments closes, and
+whenever something happens that the owner should know about (a mistake, a
+machine problem, a change of plan).
+
+## Words used on this page
+
+These are explained again where they first matter, but here they are in one
+place.
+
+| Word | What it means here |
+|---|---|
+| Network, neuron | A network is made of neurons. A **hidden neuron** sits between the inputs and the answer. The number of hidden neurons is how we say how big a network is |
+| Task, question | A **task** is one small exact job, such as "add two numbers from 0 to 3". A **question** is one set of inputs with its right answer, such as "2 and 3 gives 5". Every task has a complete list of questions |
+| Learned | A task is learned when the network gets every one of its questions right |
+| Held back | Kept out of training and used only for testing, to see whether the network can answer something it was never shown |
+| Run, seed | A network starts from random numbers. A **seed** is the number that fixes which random numbers it starts from. A **run** is one training from one seed. "10 of 10 runs" means the experiment was repeated ten times from ten different random starts and worked every time |
+| Agent | One AI session given one written question to investigate for about two and a half hours |
+| Round | A group of six or seven agents working at the same time on different questions |
+| The coordinator's rerun | After an agent reports, the coordinator repeats one of its main results on seeds the agent did not use, to check it |
+| Compute | The number of multiplications and additions the computer actually does, in training and in testing |
+| Memory | The number of numbers that have to be stored to keep the network |
+| Separate networks | The simple alternative to one shared network: give every task its own small network. This is what one shared network has to beat |
+| The ratio | Compute of one shared network, divided by compute of separate networks for the same tasks. Below 1 means the shared network was cheaper. 2 means it cost twice as much |
+| The one-network milestone | Getting that ratio below 1 with every task still learned. The owner named this as a major goal |
+| Weights left open | While a new task is being learned, any part of the network may change, including parts old tasks depend on |
+| Lessons | Practice on old tasks while a new task is being learned, so the old tasks are not lost |
+| Freezing | Locking the parts of the network that old tasks depend on, so learning a new task cannot change them |
+| Nested tasks | Tasks where each one contains the one before it. The four bracket tasks are the example: working out `(a op b) op c` contains working out `a op b` |
+| Gate | A switch on a neuron. Something else in the network multiplies the neuron's output by a number: 1 leaves it alone, 0 switches it off, -1 turns it upside down. A **hard gate** can only be exactly 0 or 1 (or -1) |
+| Product neuron | A neuron that multiplies two sums together instead of only adding things up |
+| Softmax group | A group of neurons made to share out a total of 1 between them, so they act as "how much attention to give each item" |
+
+---
+
+## 12 to 13 December 2026: rounds five to nine
+
+The owner went to sleep at 00:32 UTC on 13 December. Round five was running.
+Since then rounds five, six, seven and eight have finished and round nine
+is running.
+
+### The short version
+
+1. **The one-network milestone was reached, with a limit.** One network
+   taught 16 tasks one after another now costs about two thirds of the
+   compute of 16 separate networks, with every task still learned. Four
+   rounds earlier it cost 5.7 times as much. The limit: this works because
+   the expensive tasks are nested. And if the separate networks are given a
+   better kind of neuron (product neurons), they catch up and it is about
+   even.
+2. **For tasks that are not nested, sharing does not pay yet.** With
+   weights left open, 16 unrelated tasks on one network cost about 50
+   times separate networks. Giving each new task its own fresh neurons and
+   freezing the old ones costs about the same as separate networks. So we
+   can now avoid losing, but not yet win, on unrelated tasks.
+3. **The open problem is the choice.** Reuse old neurons where a new task
+   builds on old ones; use fresh, protected neurons where it does not.
+   Nothing we have tried makes that choice well yet. Round nine is on this.
+4. **Small networks find rules; networks with room memorise.**
+5. **New senses plug into the number tasks.** Counting lines in a picture,
+   or beeps in a sound, immediately gives "which has more" without any new
+   examples.
+6. **A first step toward language**: one network predicts the next symbol
+   of small arithmetic sentences.
+
+### Things that happened that you should know
+
+- **The machine restarted by itself at 03:27 UTC on 13 December.** It does
+  this every Sunday at that time. It stopped four round-six agents half
+  way and stopped the coordinator for eleven hours. Nothing on disk was
+  lost. The four agents were started again at 14:27 UTC and finished.
+- **GitHub now works.** Everything is pushed to the branch `research`
+  after each result.
+- **A correction to something reported to you.** Round seven's headline
+  was "16 tasks on one network for 0.85 times the compute of separate
+  networks". Round eight tuned both sides more carefully. Like for like
+  (the same kind of neuron on both sides) it is better, about 0.65. But
+  against the best separate networks we know how to build, it is about
+  even. The wiki, the README and the report say this.
+- **A mistake by the coordinator, caught before it mattered.** When round
+  nine started, the coordinator wrote six invented agent identifiers into
+  the status page before the real ones had come back. They were replaced
+  with the real ones before anything was pushed.
+- **Connect Four experiments are paused.** Two rounds of comparing
+  training designs could not tell any design from another, because two
+  runs of the same design differ from each other by more than the designs
+  differ. They were using a third of the machine.
+
+### Decisions the coordinator took
+
+- Started rounds six, seven, eight and nine without asking, under the
+  standing permission to keep agents running, staying under 1,500 credits
+  in any 24 hours.
+- Paused the long Connect Four training run named `head` at 54,000 games,
+  to free processor cores. It had stopped improving at about 32,000 games.
+- Stopped using the word "steering" (now "gate"), and made "the ladder"
+  mean only the 16-task ladder.
+- Rewrote the top of the README, because it is now public on GitHub and
+  was out of date.
+- Asked one agent to draft a findings report and a new vision document.
+  They are drafts in `docs/`; nothing of yours was replaced.
+
+### Decisions waiting for you
+
+- Whether to start a round ten. The last 24 hours are near the 1,500
+  credit limit.
+- Whether the draft report and draft vision are going in the right
+  direction.
+- Still open from before: what "mastering" Connect Four should mean, and
+  whether to merge the branch `research` into `main`.
+
+---
+
+### Round nine (running since 19:52 UTC, 13 December)
+
+**The aim.** Let the network itself choose what to reuse from earlier
+tasks.
+
+| Agent | What we want to know | Why |
+|---|---|---|
+| `gatedreuse` | If a new task can read old neurons only through switches (hard gates) that cost something to leave on, does it leave them on only where the old neurons help? | A hard gate with a cost learned by itself which inputs to ignore in round eight. The same trick might make the reuse-or-not choice |
+| `copyadapt` | If a new task gets its own copy of old neurons, which it may change, does it learn as fast as with weights left open, without damaging old tasks? | Open weights give the saving on nested tasks but damage old tasks. A copy might give the saving without the damage, at a cost in memory |
+| `parts` | Can one rule for growing a network pick, for each kind of task, the kind of neuron that task needs? | So far a person found by trial which kind of neuron each task wants |
+| `attend` | If the network can spread its attention over the last few symbols (a softmax group), can it answer longer arithmetic sentences than it was trained on? | Round eight's network could not. This is the building block language models use |
+| `world` | Can a small network learn to predict what a ball will do next, and then use that prediction to steer the ball with far fewer attempts? | The owner asked for a model of the world that makes new skills need less trial and error |
+| `writeup` (finished) | Draft a findings report and a new vision document | The owner wants a document to share |
+
+---
+
+### Round eight (17:55 to 19:50 UTC, 13 December)
+
+**The aim.** Make one network pay for tasks that are not nested.
+
+**`decide`: three ways to add a new task.** We wanted one learner that
+reuses old neurons when that helps and avoids them when it does not. The
+agent built three ways of adding a task and measured the ratio for each.
+(a) *Share everything*: weights left open, with lessons on old tasks. (b)
+*Fresh and protected*: the new task gets new neurons, old neurons are
+frozen and ignored. (c) *Read old answers*: the new task may look at the
+answers old tasks give. Result: each way wins on one kind of task. On 8
+unrelated tasks the ratios were 18 for (a), about 0.7 for (b), and 1.2 to
+3 for (c). On a chain of tasks where each builds on the last, (a) failed,
+(b) cost 1.9 and (c) cost 0.18. A rule that tried each way briefly could
+not tell which kind of task it was looking at. The "about 0.7" should be
+read as "about 1": part of it came from a head start the separate networks
+were not given. *Meaning: the pieces exist; the choice between them does
+not.* (Finding M6.)
+
+**`scaling`: why open weights get so expensive.** We wanted to know why
+the cost of keeping old tasks grows faster than the number of tasks.
+Result: old tasks keep getting broken by new learning and have to be
+re-taught. When the 4th task was being learned, old tasks broke about 8
+times; when the 16th was, about 100 times. The best fix found brought the
+ratio at 16 tasks from 57 down to 13, still rising. *Meaning: weights left
+open is the wrong tool for unrelated tasks.* (Finding M7.)
+
+**`deepladder`: the milestone, checked harder.** We wanted to know whether
+product neurons would push the 16-task ladder clearly below separate
+networks. Result: against separate networks made of ordinary neurons, one
+network costs 0.62 to 0.68 times as much, on every one of 50 runs. But
+product neurons make the separate networks much cheaper and do not help
+the shared one, so against those it is 0.95 to 1.01. *Meaning: sharing
+saves about a third for a given kind of neuron; it has not beaten the best
+separate networks.* (Finding M4.)
+
+**`squeeze`: do small networks find rules?** We wanted to know whether the
+smallest network that fits its training questions also answers the most
+held-back questions. Result: on sums, a network grown from one neuron
+answered 35 to 46% of sums it had never seen, against 3 to 5% for a
+network with 20 neurons. On tasks where no simple rule was within reach of
+ordinary neurons (the calculator), nothing helped. *Meaning: keep networks
+as small as possible, and give them the right kind of neuron.* (Finding
+M2.)
+
+**`stream`: reading one symbol at a time.** We wanted to know whether a
+network can read an arithmetic sentence such as `3 + 4 = 7` one symbol at
+a time and predict the next symbol, the way language models work. Result:
+yes. Remembering the last four symbols it was shown was enough and cost
+almost nothing extra. Keeping memory inside the neurons cost five to seven
+times more. *Meaning: next-symbol prediction is now one of the things the
+system can do, on a toy language.* (Finding M1.)
+
+**`hearing`: a second sense.** We wanted to start hearing as seeing was
+started. The agent made one-second sounds by program and taught: sound or
+silence, loud or soft, high or low, one tone or two, rising or falling,
+then counting beeps. Result: all learned from 50 to 400 examples. A reader
+that judges how fast beeps come, placed in front of the part of the
+network that already knows "less than" for numbers, answered "which sound
+is faster" 97.9% of the time with no examples of pairs of sounds. *Meaning:
+a second sense joins the number tasks the same way seeing did.* (Finding
+M3.)
+
+**`binding`: recognising a combination never seen.** Pictures show one
+object with a shape and a colour. Some pairs, such as a red triangle, are
+never shown in training. We wanted the network to name such a pair
+anyway. A plain network got 0.2% right, because it used colour as a hint
+for shape. Result: with a hard gate on each of its inputs, and a small
+cost for each gate left on, the shape-reading part switched off its colour
+inputs by itself and got 82.8% right. *Meaning: the hard gate is the first
+building block that found a useful structure without being told.*
+(Finding M5.)
+
+---
+
+### Round seven (15:50 to 17:55 UTC, 13 December)
+
+**The aim.** Take the milestone from four tasks to many.
+
+**`ladder16`: all 16 tasks on one network.** Result: about 0.85 times the
+compute of 16 separate networks, below 1 on 33 of 40 runs, every task
+learned. What mattered: teaching the tasks from easy to hard, giving the
+network room, and letting the four bracket tasks share the same answer
+neurons. Corrected in round eight, see above. (Finding L4.)
+
+**`unrelated`: does that hold for tasks that are not nested?** The agent
+built groups of tasks that have different amounts in common. Result: only
+nested tasks came in below 1 (0.83). Different operations on the same two
+numbers cost 2.3 times separate networks with 2 tasks, 4.7 with 4, 13
+with 8 and 49 with 16. *Meaning: this is the main open problem.* (Finding
+L6.)
+
+**`router`: can unused neurons cost nothing?** With a hard gate per task
+on every neuron, a task switched off 96% of a shared network before any
+arithmetic was done, and every task stayed learned. But each task kept
+about as many neurons switched on (9) as it would need in a network of its
+own (7), so nothing was saved: 1.2 times separate networks. *Meaning: using
+little of the network is not the same as sharing it.* (Finding L5.)
+
+**`products`: neurons that multiply.** Two layers of product neurons
+learned the three large bracket tasks with half as many neurons as
+ordinary ones (8, 10 and 6 against 16, 24 and 16). (Finding L2.)
+
+**`language`: a small language of arithmetic.** One network learned five
+kinds of sentence (`a < b`, `a + b`, `a - b`, `next a`, `max a b`). With
+room, it memorised: it answered 4% of sums it had not seen. Squeezed to 4
+hidden neurons it answered 42%. (Finding L1.)
+
+**`perception`: answering what was never shown.** If the count is given as
+one number instead of one output per possible count, a count never shown
+in training is given correctly 75.7% of the time, against 2.2%. (Finding
+L3.)
+
+**`games`: Connect Four designs.** With four runs per design, still no
+design could be told apart. Paused. (Finding L7.)
+
+---
+
+### Round six (01:57 to 03:27 UTC, then 14:27 to 15:45 UTC, 13 December)
+
+**The aim.** Attack the milestone directly.
+
+**`milestone`: four bracket tasks on one network.** Result: 0.71 times the
+compute of four separate networks (0.85 after the coordinator gave each
+side its own best settings). This was the first time the ratio went below
+1. What changed from earlier rounds: weights were left open instead of
+frozen, so learning one bracket task shortened the learning of the next.
+(Finding K1.)
+
+**`chooser`: a learner that picks its own next task.** The owner asked for
+a system that wants to learn and picks problems a little harder than it
+can do. The agent let the learner choose the task whose loss was falling
+fastest. Result: about 0.7 times the work of a fixed easy-to-hard order.
+Most of the saving came simply from not practising tasks already learned.
+(Finding K3.)
+
+**`streams`: numbers shown as symbols.** Digits were given as symbols with
+a learned list of numbers each, as in a language model. Result: for tasks
+that need order ("less than", "add"), the symbols' lists lined up in order
+of value without being told to. (Finding K2.)
+
+**`sparse`: making neurons fall silent.** With a kind of neuron that can
+output exactly zero, a gate per task, and a small cost on activity, only
+about 8% of the shared network was active for any one question, against
+99% before. (Finding K4.)
+
+**`pointer`: a task that is pure selection.** The input is several items
+and a pointer; the answer is the item pointed at. Product neurons needed
+half as many neurons as ordinary ones. A softmax group answered
+combinations never shown, where everything else scored zero. (Finding K5.)
+
+**`perception`: counting from pictures.** A reader that counts lines,
+placed in front of the part that knows "less than", answered "which
+picture has more lines" 93.5% of the time with no examples of pairs.
+(Finding K6.)
+
+**`games`: Connect Four designs.** Could not tell designs apart. (Finding
+K7.)
+
+---
+
+### Round five (23:20 UTC 12 December to 01:50 UTC 13 December)
+
+**The aim.** Put the pieces found in round four into one learner.
+
+**`combine`: one shared answer for many tasks.** The owner asked that all
+tasks share the same outputs instead of each task having its own. The
+tasks here were 32 small yes-or-no puzzles on five true-or-false inputs.
+The network had **one** answer neuron for all 32. It was told which
+puzzle was being asked by a gate on each hidden neuron. The 32 puzzles
+were taught one after another, with lessons on the two old puzzles doing
+worst. Result: after the last puzzle was taught, the network still got
+every question of all 32 puzzles right, on 10 of 10 runs. Without the
+lessons it kept only 1 puzzle of 32. With freezing instead of lessons it
+kept 20 to 23, because it ran out of free neurons. Against 32 separate
+small networks, the shared network stored 0.4 times as many numbers but
+did 10 to 40 times as much arithmetic in training. *Meaning: sharing one
+answer works and nothing is forgotten, but it was far from cheaper.*
+(Finding J4.)
+
+**`brackets`: does a multiplying switch help on arithmetic?** In a
+calculator task ("3 + 2" or "3 x 2") the operator decides what is done
+with the numbers, which looks like a job for a switch. The agent let the
+operator inputs set a gate on hidden neurons and asked whether the
+network could then be smaller. Result: no. The same size or larger.
+*Meaning: a switch on a whole neuron was the wrong form of multiplying.
+Rounds six and seven found the right form, the product neuron.* (Finding
+J5.)
+
+**`core`**: one shared network program that has every feature the agents
+had been building privately. **`ladder`**: the 16-task ladder still cost
+1.6 times separate networks, because old neurons were frozen and that
+saved neurons, not training time. **`instructions`**: a network told what
+to do by a structured instruction answered tasks it was never trained on
+99% of the time, but only when a person wrote the instruction.
+**`games`**: one network can keep a small game while learning Connect
+Four, but Connect Four then learns more slowly. **`perception`**: a reader
+that first finds the board reads it wherever it is in the picture.
+(Findings J1, J7, J6, J8, J9.)

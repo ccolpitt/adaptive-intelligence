@@ -9,6 +9,13 @@ It is kept in the same repository as the code, so a result and its
 explanation never drift apart. The coordinator updates it at the end of every
 round.
 
+## Coming back after a break? Start here
+
+[[While you were away]] says, newest first, what was asked, what was done,
+what happened and what it means, in plain words, with every term explained
+on the page. It also lists the decisions that are waiting for the project
+owner.
+
 ## Start here
 
 1. [[Glossary]]. Every term, in plain words.
