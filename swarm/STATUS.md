@@ -42,7 +42,7 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round eight findings so far (updated 20:00 UTC 13 Dec)
+## Round eight findings
 
 Round eight started at 17:55 UTC with seven agents: `decide`
 1fe3ca34286d0977 (core 0), `scaling` da1a7d8304a9a239 (1), `deepladder`
@@ -91,6 +91,23 @@ Round eight started at 17:55 UTC with seven agents: `decide`
    designed (coordinator's rerun: 83 to 87%). Soft gates, squeezing and a
    penalty did not work. Two unseen pairs in one picture: 96 to 99.5%.
    Finding M5.
+
+6. **Three ways of adding a task each win on one kind of task, and no
+   rule yet picks between them** (agent `decide`). Fresh, protected
+   neurons keep unrelated tasks at about the cost of separate networks,
+   flat from 2 to 16 tasks, with no lessons. Reading the frozen answers of
+   old tasks costs 0.18 times separate networks on a chain of nested tasks
+   (coordinator's rerun: 0.18) and 1.2 to 3 times on unrelated ones. A
+   short trial could not tell the two kinds of task apart. Finding M6.
+7. **Why open weights do not scale to unrelated tasks** (agent
+   `scaling`). Old tasks slip again and again: about 8 times in the fourth
+   stage, about 100 in the sixteenth. Mixing a pool of old questions into
+   every step and growing the network cut the bill at 16 tasks from 57 to
+   13 times separate networks (coordinator's rerun: 59 to 13), and it is
+   still rising. Finding M7.
+
+**Round eight is closed** (20:10 UTC 13 Dec). Seven agents, about 250
+credits.
 
 ## Round seven findings
 

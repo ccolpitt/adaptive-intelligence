@@ -1961,3 +1961,112 @@ combinations.
 designed separation and the failures. The hard gate's success varies with
 its cost setting (40 to 84% at a lower cost). Nobody knows yet whether a
 gate would find colour where colour does not arrive on its own planes.
+
+### M6. Mixed. Three ways of putting a new task on one network each win on one kind of task, and no simple rule yet picks the right one. Fresh, protected neurons keep unrelated tasks at about the cost of separate networks, flat as tasks are added.
+
+**What was done.** The agent `decide` built one learner that can treat a
+new task in three ways, and measured each on the task families of round
+seven plus a new chain of eight tasks in which each task's answer is
+computed from the one before. Ratios are compute over separately tuned
+networks, ten seeds, every task right on every run unless said.
+
+| Way of adding a new task | What it does |
+|---|---|
+| Share everything | Weights left open, lessons on old tasks (rounds six and seven) |
+| Fresh and protected | The task gets new neurons; neurons of old tasks are frozen and not read |
+| Read old answers | The task reads the frozen answer neurons of old tasks, and gets new neurons only if that is not enough |
+
+**Evidence.**
+
+| Family | Share everything | Fresh and protected | Read old answers |
+|---|---|---|---|
+| Different operations on the same numbers, 8 tasks | 18 | 0.67 | 1.17 to 3.1 |
+| The same, 16 tasks | 69 | 0.73 | |
+| Mixed (bracket tasks among number and logic tasks), 8 tasks | | 0.75 | 1.45 |
+| Chain of eight nested tasks | failed on 5 of 5 runs | 1.91 | 0.18 |
+| Nested bracket tasks B1 to B4 | 0.83 | 0.67 | 2.7 |
+
+The coordinator's rerun on five other seeds: chain, read old answers 0.18
+and fresh 2.08; different operations at 8 tasks, fresh 0.69, read old
+answers 1.44 to 3.08, share everything 19.
+
+- **Fresh and protected is flat as tasks are added**: 0.61, 0.68, 0.67 and
+  0.73 at 2, 4, 8 and 16 different operations. It needs no lessons.
+- **Read the 0.6 to 0.8 with care.** By construction this learner is
+  separate networks kept in one place, so it should cost about 1. About a
+  third of its saving comes from a short warm-up that the separate
+  networks were not given. The fair reading is "about even", not "cheaper".
+- **Reading old answers is very cheap where each task builds on the last**
+  (0.18 on the chain), and costly where it does not.
+- **No rule chose well.** A short trial of each option could not tell the
+  chain from unrelated tasks: the rule reused on both about as readily. Its
+  cost also rose with the number of tasks, because each trial runs every
+  old network.
+- **Freezing beat lessons** in this learner on every family: lessons with
+  open weights cost 2.4 to 56 times and failed outright on the chain.
+
+**What it means.** The two halves of the wanted learner now exist. For
+tasks with nothing in common, protected fresh neurons hold the cost level
+with separate networks however many tasks are added, which removes the
+blow-up of finding L6. For tasks that build on earlier ones, reusing is
+far cheaper. What is missing is the choice between them. A short trial is
+not a good enough signal. The hard gate of finding M5, which learned by
+itself which inputs to ignore, is the obvious candidate: let a new task
+read old neurons through gates that cost something to keep open.
+
+On freezing against open weights, which the project owner wants settled by
+evidence: for unrelated tasks freezing wins clearly (this finding and
+M7). For the nested bracket tasks open weights win (findings K1 and M4).
+
+**How sure.** High for the direction in each cell. The size of the
+fresh-and-protected saving is not to be trusted, for the reason given. The
+separate networks' size search stopped at 64 neurons, where the largest
+tasks sit.
+
+### M7. Negative, with the cause found. With weights left open, the cost of keeping old tasks right grows faster than the number of tasks because old tasks slip again and again. The best recipe cut the bill four times and it still rises.
+
+**What was done.** The agent `scaling` took apart the bill for teaching 16
+different operations on the same two numbers to one network with weights
+left open, which costs 57 times separate networks, and tried to make it
+flat.
+
+**Evidence.**
+
+- **The cause is slipping.** A slip is a test finding that an old task,
+  right at the last test, is no longer right. In the fourth stage old
+  tasks slipped about 8 times; in the sixteenth about 100 times. The
+  sixteenth task needed 5.9 times the steps it needs alone.
+- **The bill at 16 tasks**: 57% lessons on old tasks, 30% the new task,
+  13% tests. From 4 to 16 tasks the separate bill grew 2.8 times, lessons
+  40 times and tests 98 times.
+- **What failed**: rarer or sampled tests; lessons only on the questions
+  an old task gets wrong; a larger network; ReLU neurons; a smaller
+  learning rate or a penalty on weights old tasks rely on.
+- **What worked**: every step trains the new task together with a fixed
+  pool of 256 questions drawn from old tasks; tests rotate over a few old
+  tasks; the network starts small and grows.
+
+| Tasks | Lessons on the two weakest old tasks | Pool of old questions | Pool, and the network grown from 8 neurons |
+|---|---|---|---|
+| 4 | 4.2 | 2.9 | 2.1 |
+| 8 | 15.3 | 8.5 | 6.5 |
+| 16 | 57.6 | 18.7 | 13.4 |
+
+The coordinator's rerun at 16 tasks on five other seeds: 59, 17 and 13.
+
+- **It does not carry over.** On the whole task ladder the pooled recipe
+  costs 1.20 where the old one costs 0.73; on four different skills 9.97
+  against 6.16. It helps where old tasks conflict and wastes lessons where
+  they do not.
+
+**What it means.** Open weights are not a way to hold many unrelated tasks
+in one small network: each new task disturbs the old ones, and the more
+there are, the more there is to disturb. Mixing old questions into every
+step is the best that was found and is still 13 times separate networks
+at 16 tasks and rising. Together with finding M6 this answers the project
+owner's question about freezing for now: open weights where a new task
+builds on old ones, protection where it does not.
+
+**How sure.** High for the direction and rough sizes on this family (the
+order of the three recipes held on all 15 seeds tried). Sizes were tuned
+for the first recipe only. One family of tasks.
