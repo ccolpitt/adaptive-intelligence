@@ -20,7 +20,7 @@ def ms(v):
 
 
 print("## exp-090: board reader, broad training (whole boards right, 1,000 pictures); round five for comparison")
-r5 = [json.loads(l) for l in (D.parent / "out" / "exp075.jsonl").open()]
+r5 = [json.loads(l) for l in (Path(__file__).parent / "out" / "exp075.jsonl").open()]
 r6 = rows("exp090.jsonl")
 conds = []
 for r in r6:

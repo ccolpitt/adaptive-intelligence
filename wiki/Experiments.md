@@ -4,7 +4,7 @@
 
 Every experiment was written down before it ran, with a prediction that a program checks. **Supported** means the prediction held. **Refuted** means it did not, which very often means the agent's guess was wrong and the measured result is still useful. What each experiment showed is summarised in [[Findings]].
 
-**127 experiments:** 71 refuted, 54 supported, 2 no result.
+**151 experiments:** 79 refuted, 70 supported, 2 no result.
 
 Connect Four experiments (`exp-…`) that are recorded in the older registry are listed by `python -m harness story`.
 
@@ -23,6 +23,15 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `exp-052-ttt-to-drop3-carry-over` | refuted | Does a network body that mastered tic-tac-toe make the drop-three game cheaper to learn than starting from nothing, and how much tic-tac-toe is lost? | rel | 3 |
 | `exp-054-ttt-grow-faster-and-sizes` | refuted | Does a faster stall test let the growth rule reach mastery on tic-tac-toe with a smaller head than the smallest fixed size that works? | rel | 3 |
 | `exp-053-drop3-to-connect4-carry-over` | refuted | Does the body of a network that learned the smaller falling-piece games make Connect Four cheaper to learn, measured by the existing solver ladder? | rel | 3 |
+
+## Agent `chooser`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `ch001-choosers-fixed-size` | supported | Does a learner that picks its next task by learning progress learn all 16 ladder tasks on one shared network (40 hidden neurons, open weights) with less total work than the fixed easy-to-hard order and than a random order? | binary (3 nodes per number, +1/-1 digits) | 10 |
+| `ch002-stall-fixed-small` | supported | With only 12 hidden neurons (too few for all 16 tasks), when does each chooser stall, and on which task? | binary (3 nodes per number, +1/-1 digits) | 10 |
+| `ch003-grow-on-stall` | supported | Starting with 4 hidden neurons and adding one at every stall, does a chooser end with fewer neurons than 40 and learn all 16 tasks? | binary (3 nodes per number, +1/-1 digits) | 10 |
+| `ch004-progress-vs-skipping-learned` | refuted | Is the saving of the learning-progress chooser over fixed order due to progress itself, or only to skipping tasks that are already learned? | binary (3 nodes per number, +1/-1 digits) | 10 |
 
 ## Agent `combine`
 
@@ -133,6 +142,15 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `l021-memory-with-a-delayed-connection` | refuted | Does one delayed connection give a network the memory needed to say whether the input is the same as the one before it? | +1/-1 inputs and targets; output read by its sign | 10 |
 | `l022-memory-with-a-delayed-connection` | supported | Does one delayed connection give a network the memory needed to say whether the input is the same as the one before it? | +1/-1 inputs and targets; output read by its sign | 10 |
 
+## Agent `milestone`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `ms001-milestone-bill-b1-b4` | supported | Can B1, B2, B3 and B4 be taught to one fixed-size network (weights open, mixed lessons) for less total compute than four separate networks, with all four right on every question at the end? | bridge one-hot layout (25 inputs), answer node per value, c… | 10 |
+| `ms002-milestone-controls` | supported | What explains any saving or loss in the sequence: reuse of earlier tasks, a general warm start, the order, or the size of the network? | bridge one-hot layout (25 inputs), answer node per value, c… | 10 |
+| `ms003-cheaper-lessons` | supported | Does training old tasks only when a test shows they slipped (instead of the two worst old tasks at every step) cut the shared network's total compute without losing a task? | bridge one-hot layout, cross-entropy, Adam 0.03, at most 80… | 10 |
+| `ms004-warm-start-versus-reuse` | refuted | Is the shorter B4 stage after B1 to B3 a general warm start, or does it come from the earlier tasks being real? | bridge one-hot layout, cross-entropy, Adam 0.03, at most 80… | 10 |
+
 ## Agent `open-weights`
 
 | Experiment | Verdict | Question | Representation | Runs |
@@ -144,6 +162,18 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `ow005-open-vs-freeze-hidden-reads-hidden` | supported | With hidden nodes allowed to read earlier hidden nodes, does freezing still beat open weights on work with every task kept? | signed (+1/-1), cross-entropy | 10 |
 | `ow006-freeze-then-open-at-cap` | supported | At a fixed size, does 'freeze while there is room, open when full' keep as many tasks as open weights with review, for less work? | signed (+1/-1), cross-entropy | 10 |
 | `ow007-confirm-open-wins-at-fixed-size` | refuted | At a fixed size, do open weights with mixed lessons of the weakest old tasks keep more tasks than freezing for less work? | signed (+1/-1), cross-entropy | 10 |
+
+## Agent `pointer`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `p001-pointer-smallest-size` | refuted | On the pointer task (k items, a pointer, answer = the named item), how many hidden neurons and how much compute per question does the smallest network need, with adding only, with the signed gate, and with a true product of two weighted sums, for k = 2, 4, 8? | one-hot item values (V inputs per item) and one-hot pointer… | 10 |
+| `p002-mixed-keeps` | supported | A network is given 8 adding neurons and 8 product neurons and a cost on connections. After training and removing every neuron that is not needed, which kind is left on the pointer task? | one-hot items and pointer | 10 |
+| `p003-growth-chooses` | refuted | When a growth rule may add either an adding neuron or a product neuron on a stall, choosing by fall in loss per connection added, which kind does it add on the pointer task, and does the grown network cost less than growing with adding neurons only? | one-hot items and pointer | 6 |
+| `p004-softmax-group` | supported | If a group of neurons gets an activation function that turns their scores into shares adding up to one (softmax), and the same small score circuit is applied at every item position, does the pointer task need a network whose number of stored numbers does not … | items one-hot; pointer as 3-bit code (+1/-1); position tags… | 10 |
+| `p005-product-on-calculator` | refuted | Does a true product of two weighted sums pay on the calculator task and on B1 and B2 (fewer hidden neurons or fewer connections per question than adding only), where the signed gate did not? | the layouts of growing_networks/work/brackets/data.py (one-… | 10 |
+| `p006-held-back-pairings` | supported | On the pointer task with three item values, when for pointer j the value j mod 3 is never the answer in training, do the networks answer those held-back combinations, beside the two baselines (commonest answer, nearest trained question)? | items one-hot; pointer one-hot (flat nets) or 3-bit code (a… | 10 |
+| `p007-mixed-no-penalty` | supported | Control for p002: the L1 penalty on weights may favour product neurons for a reason unrelated to selection (a product of two small weights is a small price for a large output). With no penalty at all, which kind is left after training 8 adding + 8 product neu… | one-hot items and pointer | 10 |
 
 ## Agent `search`
 
@@ -171,6 +201,25 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `s009-instruction-scale` | supported | Does zero-shot accuracy on never-trained combinations rise with the number of trained combinations (6, 12, 18, 26 of 32)? | logic bits +-1; instruction nodes +-1; one logit | 10 |
 | `s010-forty-tasks` | refuted | Does one shared yes/no output keep serving 40 logic tasks, and does the number of hidden nodes needed grow more slowly than the number of tasks? | logic bits +-1 (0 absent); one logit; cross-entropy | 10 |
 | `s011-fewshot-instruction` | refuted | Starting from a structured instruction, can a held-back combination be made fully right from 2 to 4 of its questions by changing a small offset, better than zero-shot and better than learning it from nothing on those questions? | logic bits +-1; instruction nodes +-1; one logit | 10 |
+
+## Agent `sparse`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `sp001-ways-to-be-silent` | refuted | With neurons that can be exactly silent and a small cost on activity, does each task fire only a small part of a shared network, do tasks of one skill fire overlapping parts, and is compute per question lower than separate networks? | signed inputs (+1/-1), full truth table of 64 questions per… | 10 |
+| `sp002-does-watching-work-now` | supported | On the sparsest arm that keeps every task (e_relu_gate_pen), does ranking neurons by whether they fire say which ones matter for a task, and does a stored vector or a gradient probe add anything? | signed inputs, cross-entropy, Adam | 10 |
+| `sp003-teach-in-sequence` | supported | Taught one after another on the sparse arm, does a new task of a known skill reuse that skill's region, and does a new skill take neurons that earlier tasks left unused? | signed inputs, cross-entropy, Adam | 10 |
+
+## Agent `streams`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `st001-symbols-from-nothing` | supported | Taught from nothing, how big a network and how much work does a task need when it is shown as symbols at fixed positions, against shown as numbers? | number code / one-hot symbols (see sl.py) | 10 |
+| `st002-embedding-meaning` | supported | When a task is shown as symbols with one shared learned vector per digit, do digits that are close in value get close vectors, more than shuffled symbols would, and does this depend on whether order matters in the task? | one-hot symbol -> learned vector shared by both positions | 10 |
+| `st003-reuse-across-channels` | refuted | Taught on one network from numbers first, does the symbol version of the same tasks take fewer steps and fewer new neurons than from nothing, and more than after a shuffled-answer warm start? And the other order? | number code / one-hot symbols (see sl.py) | 10 |
+| `st004-one-meaning-two-channels` | refuted | After the same tasks are learned from numbers and from symbols on one network, does the number 3 set the same hidden neurons going as the symbol 3, more than it matches other digits? | number code / one-hot symbols (see sl.py) | 10 |
+| `st005-symbol-stream` | supported | When the symbols are shown one at a time and the answer is asked at the end, can network 0.3 with delayed connections learn the tasks, and what does it cost against the fixed-position version? | one-hot symbols; 13 answer symbols, identity output activat… | 10 |
+| `st006-held-back-sums` | supported | Trained on some sums and tested on others, how accurate are symbols (one-hot, embedding, learned against a number-built network) beside numbers and the two baselines (commonest answer, nearest trained question)? | number code / one-hot symbols / embedding (see sl.py, emb.p… | 10 |
 
 ## Agent `tasks`
 

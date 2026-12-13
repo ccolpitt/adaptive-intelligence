@@ -1253,3 +1253,93 @@ itself.
 **How sure.** High for the sizes on the pointer task, the calculator and
 B1 (two agents' seeds and the coordinator's). Weaker for B2 and for the
 growth rule.
+
+### K6. Mixed. Counting from pictures joins the number tasks with no new labels. A meaning is partly shared across channels. Easier seeing tasks first did not help, for the third time.
+
+**What was done.** The agent `perception` built the seeing ladder the
+project owner described, ending in counting: pictures of 1 to 7 lines, with
+the count as the answer. It then placed that reader in front of a part of
+the network that already knows "less", "equal" and "add" on numbers. Part of
+the work was done before the machine restart and part after.
+
+**Evidence.**
+
+| Test | Result |
+|---|---|
+| Exact count of lines on unseen pictures, from 100, 300, 1,000 and 3,000 training pictures | 44%, 63%, 82%, 92% (four runs). Guessing the commonest count scores 15% |
+| The same, coordinator's rerun on a seed the agents did not use | 49%, 66%, 84%, 93% |
+| "Which picture has more lines", with no labelled pairs | 93.5% of 2,000 unseen pairs (always answering "no" scores about 70%) |
+| The same learned from labelled pairs alone | 76.8% with 100 pairs, 90.4% with 1,000 |
+| "Equal", and the exact sum, with no labelled pairs | 88.6%, 81.3% |
+| A count never shown in training (6 held back) | 2.6% exact; 99.8% within one |
+| A reader trained on lines, tested on dots | 66.5% (coordinator's rerun: 68%) |
+| One network naming a number given as a number, lines, dots or a pictured digit: does the hidden activity for a number in one channel pick out the same number in another? | 49% of the time. Chance is 14%; four separate networks score 11% |
+| Lower rungs first (light or dark, contrast, edge direction, shape, colour), then counting from 300 pictures | 63.3%, against 63.6% from nothing and 65.9% after rungs with shuffled answers |
+| Board reader at heavy noise, after training on varied noise and lighting | 47% of boards, up from 13.5%. Brightness changes 83 to 90%, up from 45 to 64% |
+
+**What it means.**
+
+- **Joining through a shared channel works again.** A new seeing skill gave
+  "more or fewer" for free once it spoke the number code, as the digit
+  reader did in round five. Labelled pairs needed about 1,000 examples to
+  catch up.
+- **A meaning is shared in part.** The number 3 as a number, as three lines
+  and as three dots set partly the same hidden neurons going: well above
+  chance, well short of the same. This is the first measurement of the
+  project owner's "experience the meaning as well as name it".
+- **The answer code blocks counts never seen.** With one output per count,
+  an unseen count cannot be given, though the reader lands within one of
+  it. A code that carries order should fix this.
+- **Easier tasks first did not help.** This is the third negative (rounds
+  four, five and six). Part of this test was flawed: later rungs overwrote
+  earlier ones.
+
+**How sure.** Good for the counting curve and the join (two to four runs
+and the coordinator's rerun). Fair for the shared meaning (two runs, one
+network shape). Weak for "rungs do not help": the shuffled control itself
+swung from 59.5% to 72.3%.
+
+### K7. Negative, about method. At 3,000 games, no Connect Four design choice could be told apart from the spread between two runs of the same design.
+
+**What was done.** The agent `games` built the standard curves the project
+owner asked for: twelve measures per training run, each drawn against games
+played, one line per run (`experiments/c4_curves.py`,
+`experiments/compare_runs.py` in the games working copy). It then trained
+the 81,885-weight network from random weights to 3,000 games, four times
+with the same design and once with each of eight changes.
+
+![Connect Four training curves, one line per run](images/c4_round6_curves.png)
+
+**Evidence.** "Level" is the mean score on the solver ladder, with no
+search, at 2,600, 2,800 and 3,000 games.
+
+| Run | Level |
+|---|---|
+| Baseline, four runs that differ only in their seed | 0.219, 0.097, 0.132, 0.077 |
+| Random draw of the move for 4 moves (baseline is 12) | 0.250 |
+| Random draw for the whole game (42 moves) | 0.109 |
+| 2 convolution layers; 5 convolution layers (baseline 3) | 0.166; 0.153 |
+| 32 detectors per layer; 16 detectors (baseline 64) | 0.176; 0.094 |
+| Learning rate 0.0003; 0.003 (baseline 0.001) | 0.092; 0.133 |
+
+Every arm lies inside the range of the four baseline runs, 0.077 to 0.219.
+
+- **Random draws for the whole game**, the project owner's suggestion, did
+  not help at this length, and it saw fewer distinct positions, not more:
+  32,064 against 44,353 to 48,366.
+- **A network of 11,325 weights** (16 detectors) reached 0.094 in two
+  thirds of the processor time.
+- **Dead units stay rare** (about 0.2% of units) except at the high
+  learning rate (1.0%). No unit's output blew up in any run.
+- All 338 tests pass, also after the perception code was merged in.
+
+**What it means.** The honest reading is that this experiment was too
+short and had too few runs to see anything but a large effect. One run per
+design cannot be read when two runs of the same design differ by 0.14. Any
+Connect Four comparison needs at least four runs per design, or a
+yardstick with less noise. The one arm worth repeating is the random draw
+for 4 moves. For the small networks the lesson is the same one already
+adopted: compare medians over many seeds, never single runs.
+
+**How sure.** High that the spread is large (four runs). Nothing can be
+said about whether any arm truly equals the baseline.

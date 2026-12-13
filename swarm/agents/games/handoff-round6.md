@@ -47,4 +47,5 @@ Sure the spread between same-design runs is large (four runs). Not sure any arm 
 `cd .worktrees/games && taskset -c 5 .venv/bin/python experiments/c4_curves.py --name chk --seed 5 --games 400 --out $KIROCREW_SCRATCH/chk` (about 7 minutes). Baseline seeds 1 to 4 at 400 games scored ladder 0.012 to 0.030 and win rate against the 1-ahead solver 0.06 to 0.13. A seed-5 result far outside those ranges would show that even the early curve is not stable across seeds. (Early spread is small; the large spread appears only after about 2,000 games, so this check tests the setup, not the 3,000-game claim.)
 
 ## Tests and code
+Full `python -m pytest -q` in the working copy: 338 tests, all dots (none failed); the run printed no final count line, so 338 is my count of the dots (4 rows of 72 plus 50).
 Code in `.worktrees/games`: experiments/c4_curves.py, experiments/compare_runs.py, experiments/exp_066_design_sweep.py (registers exp-066 to 069). Resume command: `swarm/agents/games/queue6b.sh`. No weight files in git (run folders are under the ignored runs/).

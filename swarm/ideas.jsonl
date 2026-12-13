@@ -391,3 +391,47 @@
 {"agent": "pointer", "cost": "medium", "event": "added", "id": "i202", "source": "", "stream": "", "text": "Let a growth rule find the shared score circuit: start from flat product neurons on the pointer task and add a rule that copies a neuron's weights to the other positions when it fits; the softmax group result had that sharing built in.", "theme": "", "time": "2026-12-13T15:09:21Z"}
 {"agent": "pointer", "cost": "small", "event": "added", "id": "i203", "source": "", "stream": "", "text": "Fix the growth trial in p003: 150-step loss fall per connection favours adding neurons; try loss fall per unit of compute after a longer trial, or always trying product first, and rerun on 10 seeds.", "theme": "", "time": "2026-12-13T15:09:21Z"}
 {"agent": "pointer", "cost": "small", "event": "added", "id": "i204", "source": "", "stream": "", "text": "A binary-coded pointer defeats product neurons (none up to 32 neurons at k=4 and 8) but the softmax group handles it; find the smallest block that turns a code into one-hot (a group of threshold neurons) and test whether product neurons then work.", "theme": "", "time": "2026-12-13T15:09:21Z"}
+{"agent": "perception", "cost": "small", "event": "added", "id": "i205", "source": "exp-095", "stream": "seeing", "text": "Keep curriculum rungs from being overwritten: edge direction fell to 32-44% right after later rungs even with mixed lessons. Try a lower learning rate on the body for later rungs, or replay more of the earlier rung, then retest whether counting gets cheaper.", "theme": "", "time": "2026-12-13T15:19:32Z"}
+{"agent": "perception", "cost": "medium", "event": "added", "id": "i206", "source": "exp-090", "stream": "seeing", "text": "Train the counting reader on noise, brightness and contrast spread (as exp-090 did for the board reader) and measure the same break table; step 6 (two pictures, how many moved) is still undone.", "theme": "", "time": "2026-12-13T15:19:32Z"}
+{"agent": "games", "cost": "medium", "event": "added", "id": "i207", "source": "", "stream": "", "text": "Rerun the Connect Four design sweep with a smoother yardstick (win rate against the 1-ahead solver over 800 games, or ladder averaged over five scorings) and three seeds per arm; the 168-game ladder spread of 0.14 between seeds hides every design effect. Candidate arms worth repeating: 4 random moves (+0.12) and 16 detectors (cheapest, level).", "theme": "", "time": "2026-12-13T15:20:12Z"}
+{"event": "tested", "experiment": "ms001", "id": "i186", "time": "2026-12-13T15:31:34Z"}
+{"event": "tested", "experiment": "sp001", "id": "i164", "time": "2026-12-13T15:31:34Z"}
+{"event": "tested", "experiment": "sp002", "id": "i165", "time": "2026-12-13T15:31:35Z"}
+{"event": "tested", "experiment": "st001", "id": "i166", "time": "2026-12-13T15:31:35Z"}
+{"event": "tested", "experiment": "p001", "id": "i167", "time": "2026-12-13T15:31:35Z"}
+{"event": "tested", "experiment": "p005", "id": "i177", "time": "2026-12-13T15:31:35Z"}
+{"event": "tested", "experiment": "ch001", "id": "i168", "time": "2026-12-13T15:31:35Z"}
+{"event": "tested", "experiment": "exp-093", "id": "i169", "time": "2026-12-13T15:31:35Z"}
+{"event": "tested", "experiment": "exp-067", "id": "i170", "time": "2026-12-13T15:31:35Z"}
+{"event": "tested", "experiment": "exp-066", "id": "i171", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i187", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i188", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i199", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i200", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i201", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i203", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i195", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i191", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i207", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i198", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i202", "priority": "high", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i189", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i190", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i192", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i193", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i194", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i196", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i197", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i204", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i205", "priority": "medium", "time": "2026-12-13T15:31:35Z"}
+{"event": "ranked", "id": "i206", "priority": "medium", "time": "2026-12-13T15:31:36Z"}
+{"agent": "ladder16", "event": "claimed", "id": "i187", "time": "2026-12-13T15:31:36Z"}
+{"agent": "ladder16", "event": "claimed", "id": "i188", "time": "2026-12-13T15:31:36Z"}
+{"agent": "router", "event": "claimed", "id": "i199", "time": "2026-12-13T15:31:36Z"}
+{"agent": "router", "event": "claimed", "id": "i200", "time": "2026-12-13T15:31:36Z"}
+{"agent": "products", "event": "claimed", "id": "i201", "time": "2026-12-13T15:31:36Z"}
+{"agent": "products", "event": "claimed", "id": "i203", "time": "2026-12-13T15:31:36Z"}
+{"agent": "products", "event": "claimed", "id": "i202", "time": "2026-12-13T15:31:36Z"}
+{"agent": "products", "event": "claimed", "id": "i195", "time": "2026-12-13T15:31:36Z"}
+{"agent": "language", "event": "claimed", "id": "i191", "time": "2026-12-13T15:31:36Z"}
+{"agent": "games", "event": "claimed", "id": "i207", "time": "2026-12-13T15:31:36Z"}

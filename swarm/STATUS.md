@@ -89,6 +89,23 @@ restart and have been started again.
    group answered held-back pairings at 1.00. It failed on B2, and a growth
    rule chose it only a third of the time. Finding K5.
 
+6. **Counting from pictures joins the number tasks with no new labels**
+   (agent `perception`). A reader that counts lines, placed in front of a
+   part that knows "less" on numbers, answered "which picture has more
+   lines" 93.5% right with no labelled pairs. Counting itself needs many
+   pictures (92% exact from 3,000; coordinator's rerun 93%). A number given
+   as a number, lines, dots or a digit sets partly the same hidden neurons
+   going (49% against a chance of 14%). Easier seeing tasks first did not
+   help, for the third round running. Finding K6.
+7. **No Connect Four design choice could be told apart at 3,000 games**
+   (agent `games`). Four runs of the same design scored 0.077 to 0.219, and
+   all eight changed designs fell inside that range, including random draws
+   for the whole game. The standard curves now exist
+   (`wiki/images/c4_round6_curves.png`). Finding K7.
+
+**Round six is closed** (15:45 UTC 13 Dec). About 180 credits, less than
+planned because four agents were cut off and restarted with shorter briefs.
+
 **The machine restarted at 03:27 UTC on 13 December** (it does so every
 Sunday at that time). Four agents were cut off about 90 minutes in:
 `sparse`, `pointer`, `games`, `perception`. Their files survived. They were
