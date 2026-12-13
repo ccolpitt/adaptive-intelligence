@@ -40,6 +40,35 @@ place.
 
 ---
 
+## 13 December 2026, 22:10 UTC: three core ideas named, and a proposed next round (not started)
+
+**You named three findings as core ideas to keep working on.**
+
+| Core idea | Finding |
+|---|---|
+| A learner that picks its own next task, and does not train tasks it has already learned | [[Findings]], finding K3 |
+| Going back only to a task that has slipped, instead of practising everything | finding E1 |
+| Adding a neuron when learning stalls, which learns tasks that ordinary training cannot | finding C2 |
+
+**The proposed next round. Nothing below has been started; it waits for
+your word.** Three agents from the present round are still running
+(`growshared`, `growprune`, `transfer`), and the plan for agents 5 and 6
+depends on what they report.
+
+| # | Agent | What it would work on | Which of your directions it serves |
+|---|---|---|---|
+| 1 | `selfpaced` | One learner that runs its own practice: it chooses the next task by where it is improving fastest, never trains what it has learned, and goes back to an old task only when a test shows that task has slipped. Tested on the 16-task ladder, on unrelated tasks, and on a mix that includes tasks too hard for it | Core ideas 1 and 2 |
+| 2 | `growrules` | Make "start small, add a neuron when stalled, remove what is idle" the standard learner, using whatever `growprune` finds. Map where a grown network finds the rule and where it still memorises, and try to get past half of unseen questions right | Core idea 3; rules that find what a large network does not |
+| 3 | `kinds` | More kinds of neuron (largest-of, comparing, power, running total, look-up), each defined exactly and offered to a growth rule that is judged on questions it has not trained on | More kinds of neuron |
+| 4 | `experts` | Parts of one network that switch on only for the tasks that need them, arising without being designed, with related tasks sharing neurons. Judged by the cost of answering a question, not only the cost of teaching | Emergent mixture of experts |
+| 5 | (depends on `growshared`) | If growing the shared network brings the cost of teaching below separate networks: extend it to all 16 tasks and to unrelated tasks. If not: find what is still in the way | Keep pressing on one network being cheaper |
+| 6 | (depends on `transfer`) | If learning one game helps the next: take it up to Connect Four. If not: find out why, starting with which layers carry anything over | Transfer between games |
+| 7 | `sources` | Check our main results against published work, with references: neurons that multiply, small networks finding rules, growing networks, choosing tasks by learning progress, keeping old tasks while learning new ones, mixtures of experts | Needed before the report is shared |
+
+Expected cost: about 230 credits, the same as earlier rounds.
+
+---
+
 ## 13 December 2026, 21:55 UTC: your direction after reading the report
 
 - **No new agents until you say so.** You need time to take in what has

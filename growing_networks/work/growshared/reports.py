@@ -71,23 +71,23 @@ def gate_estimate(seeds):
     tasks = run.get_tasks("nested", 4); out = dict(need_frac={t["name"]: [] for t in tasks}, gated_over_sep={t["name"]: [] for t in tasks}, need_n={t["name"]: [] for t in tasks}, N=[])
     for sd in seeds:
         r = gg.teach_groups(tasks, sd, final.hp_for("all1"), keep=True); rs = gg.teach_groups(tasks, sd, final.hp_for("sep_g"), keep=True)
-        g = r["kept"][0]; net = g["net"]; cols = g["cols"]
+        g = r["kept"][0]; net = g["net"]; keys = g["keys"]
         W = torch.cat([b[0].detach() for b in net.blocks]); bb = torch.cat([b[1].detach() for b in net.blocks]); Wo = torch.cat([b[2].detach() for b in net.blocks], 1); bo = net.bo.detach()
         dc = int(net.colmask.sum()); out["N"].append(len(W))
         sepC = {}
         for gs_ in rs["kept"]:
             for t in gs_["tasks"]: sepC[t["name"]] = gs_["net"].C()
         for t in tasks:
-            y = gg.view(t, cols)["y"]
+            v = gg.view(t, keys); y = v["y"]; idx = v["idx"]
             def ok(mask):
-                with torch.no_grad(): o = torch.tanh(t["x"] @ W[mask].T + bb[mask]) @ Wo[:, mask].T + bo
-                return bool(((o > 0) == (y > 0)).all())
+                with torch.no_grad(): o = (torch.tanh(t["x"] @ W[mask].T + bb[mask]) @ Wo[:, mask].T + bo)[:, idx]
+                return bool(((o > 0) == (y[:, idx] > 0)).all())
             keep = torch.ones(len(W), dtype=torch.bool); assert ok(keep)
             for k in torch.argsort(Wo.abs().sum(0)).tolist():
                 m = keep.clone(); m[k] = False
                 if ok(m): keep = m
             n = int(keep.sum()); out["need_n"][t["name"]].append(n); out["need_frac"][t["name"]].append(n / len(W))
-            out["gated_over_sep"][t["name"]].append(conn(n, dc, len(cols)) / sepC[t["name"]])
+            out["gated_over_sep"][t["name"]].append(conn(n, dc, len(idx)) / sepC[t["name"]])
     return out
 
 
