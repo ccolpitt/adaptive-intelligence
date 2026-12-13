@@ -16,3 +16,9 @@ Start: 2026-12-12 20:42 UTC (150 min -> stop by 23:10 UTC)
 Round five start: Sat Dec 12 23:18:47 UTC 2026
 - 23:35 round five: mix_s2/mix_s3 (exp-062) running (cores 1,9 / 2,10). queue.sh A/B (ml_s1..3 = exp-063/064 to 3,200 Connect Four games; scratch_s1..3 extended with --extend --no-cap) and queue_c.sh (three games, exp-065, after queue B) are waiting behind them. Patch scripts patch_ml.py, patch_cells.py were one-off edits to the working copy (long heredocs are refused by the host). Fine yardstick: harness/tasks/connect4_fine_yardstick.py.
 - Restart after a crash: nohup swarm/agents/games/queue.sh A &, queue.sh B &, queue_c.sh & (all resumable, finished runs skipped).
+
+## Round six restart (restart agent, started 14:25 UTC 13 Dec; stop by 16:05)
+Stock-take of runs/r6 (curves.jsonl last games): FINISHED at 3,000 before the restart: base_s1, base_s2, s42_s1, s4_s1, conv2_s1, conv5_s1, c16_s1.
+CUT OFF: c32_s1 (2,800), lr3e-3_s1 (2,200), lr3e-4_s1 (1,800), base_s3 (1,400; an extra third baseline).
+Code (experiments/c4_curves.py, compare_runs.py, exp_066_design_sweep.py) uncommitted; exp-066 to 069 already registered (store/registry modified, uncommitted).
+Resumed all four with queue6b.sh (adds base_s4 as a fourth baseline on the spare core). State is saved each cycle, so resume continues from last finished cycle.

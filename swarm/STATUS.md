@@ -72,6 +72,15 @@ restart and have been started again.
    learner: one network of 72 hidden neurons costs 1.03 times 16 separate
    networks, so about even, and not yet below 1. Finding K3.
 
+4. **With neurons that can be silent, each task fires about 8% of a shared
+   network** (agent `sparse`): ReLU neurons, a hard gate per task and a
+   small penalty on activity together, against 99% for tanh. All 32 tasks
+   kept on 10 of 10 runs (coordinator's rerun: 6 to 10% firing, all kept).
+   Watching which neurons fire now picks out a task's neurons better than a
+   stored vector or a gradient probe (0.97 against 0.88 and 0.87). Compute
+   per question is still 1.1 to 1.8 times separate networks, and regions
+   did not follow skills. Finding K4.
+
 **The machine restarted at 03:27 UTC on 13 December** (it does so every
 Sunday at that time). Four agents were cut off about 90 minutes in:
 `sparse`, `pointer`, `games`, `perception`. Their files survived. They were

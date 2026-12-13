@@ -1129,3 +1129,63 @@ cheaper.
 **How sure.** Firm that choosing beats the fixed order (direction held on
 30 of 30 runs across three sets of seeds). Fair for the whole-ladder ratio:
 ten runs, one learner, sizes from a coarse list.
+
+### K4. Positive on firing, negative on cost. With neurons that can be silent, each task fires about 8% of a shared network, and watching which neurons fire now identifies a task's neurons. Compute is still above separate networks, and regions do not follow skills.
+
+**What was done.** The agent `sparse` put 32 tasks on one shared network
+with shared outputs and compared five kinds of hidden neuron: tanh; ReLU;
+ReLU with a small penalty on activity; a hard gate per task; and ReLU with
+the gate and the penalty together. The tasks were either in three skills
+that use different inputs (logic on the first three inputs, logic on the
+last three, arithmetic on both) or random. Ten runs each. The work was done
+before the machine restart; a second agent rechecked one headline of each
+experiment afterwards, and so did the coordinator.
+
+**Evidence.**
+
+| Kind of hidden neuron | Share of hidden neurons firing on a question | All 32 tasks kept |
+|---|---|---|
+| tanh | 99% | 10 of 10 runs |
+| ReLU | 48% | 10 of 10 |
+| Hard gate per task | 90% | 10 of 10 |
+| ReLU, gate and activity penalty together | 8% (three skills), 5% (random tasks) | 10 of 10 |
+
+The coordinator's rerun on three other seeds gave 6.4%, 6.8% and 9.7% for
+the last row on the three-skill set, with all 32 tasks kept.
+
+- **Watching now works.** Ranking a task's neurons by whether they fire
+  scored 0.97 against switching each neuron off (0.5 is a coin toss). A
+  stored node vector scored 0.88 and a gradient probe 0.87. On tanh
+  networks watching scored 0.51 to 0.60 (finding J2). The coordinator's
+  rerun on five other seeds: 0.97 for watching, 0.87 for both others.
+- **Compute per question is still above separate networks.** Counting only
+  neurons that fire: 1.76 times on the three-skill set and 1.12 times on
+  random tasks. Counting also the sum a ReLU neuron must compute to learn
+  that it is silent: 5.9 and 4.8 times.
+- **Training compute is far above**: about 32 times separate networks on
+  the three-skill set. Separate networks are almost free here, because each
+  of these tasks needs less than one hidden neuron.
+- **Regions do not follow skills.** Two tasks of one skill share 27% of
+  their neurons; two tasks of different skills share 20%. Taught one after
+  another, a new skill took almost no unused neurons (0.8% of those it
+  used, against 76% expected by chance): it reused what was there.
+
+**What it means.**
+
+- **The project owner's question is answered: no separate sparsity reward
+  is needed to get sparse firing, but a cost on activity is.** ReLU alone
+  gives 48%. The gate alone gives 90%. Together with a small activity
+  penalty they give 8%.
+- **The simpler method wins once neurons can be silent.** Looking at which
+  neurons fire is better than any stored or computed vector. This is the
+  third result against keeping a vector at every neuron.
+- **Sparse firing alone does not reach the milestone.** A silent ReLU
+  neuron still costs the sum that found it silent. Only a gate decided
+  before the sum is computed makes a silent neuron free.
+- **Emergent regions by skill did not appear.** The network packs tasks
+  into whatever neurons it has, and overlap is nearly as large across
+  skills as within one.
+
+**How sure.** High for the firing shares and for watching. Fair for the
+cost ratios, which are on tiny six-input tasks where separate networks are
+at their cheapest. Weak for anything about skills: the gap is 0.02 to 0.07.

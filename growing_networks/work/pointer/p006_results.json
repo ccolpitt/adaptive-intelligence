@@ -580,5 +580,35 @@
   "learned": 0,
   "held_acc": 0.547325074672699,
   "train_acc": 0.547325074672699
+ },
+ "k8|attn_sigmoid|d3|405": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
+ },
+ "k8|attn_sigmoid|d3|406": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
+ },
+ "k8|attn_sigmoid|d3|407": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
+ },
+ "k8|attn_sigmoid|d3|408": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
+ },
+ "k8|attn_sigmoid|d3|409": {
+  "steps": 4000,
+  "learned": 0,
+  "held_acc": 0.547325074672699,
+  "train_acc": 0.547325074672699
  }
 }
