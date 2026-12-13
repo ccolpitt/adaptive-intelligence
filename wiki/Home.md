@@ -73,6 +73,7 @@ table is the one in [[Findings]], under "Where the convictions stand".
 | The same, but the separate networks may use product neurons (a neuron that multiplies two sums of its inputs) | about 1 (0.95 to 1.01) | Level, not cheaper | [[Findings]]: finding M4 |
 | Grown from small with a short warm-up (the cheapest separate networks known) | 2.0 to 2.64 on the four bracket tasks, even when the shared network is also grown from small | No | [[Findings]]: findings N4 and O1 |
 | The same, but the shared network joins a group of neurons only where a quick test (32 questions answered once, with no training) says it will help | 0.89 to 0.98 on the four bracket tasks | Level, not cheaper | [[Findings]]: finding O1 |
+| The same again, and a task that joins a group skips its warm-up (10 training steps on 32 questions) | 0.85 to 0.88 on the four bracket tasks, below 1 on 30 of 30 runs; 0.95 on the task ladder of 16 tasks | Yes, narrowly. The separate networks were tuned a little less hard, and a question still finds its group through a table outside the network | [[Findings]]: finding P1 |
 | Any of the above, for tasks that are not nested | 2 to 49 with weights left open; about the cost of separate networks with fresh, protected neurons | No | [[Findings]]: findings L6 and M6 |
 
 Two things hold in every row. The first is that on one shared network the

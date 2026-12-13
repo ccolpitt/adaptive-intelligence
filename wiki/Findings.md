@@ -24,7 +24,7 @@ follow one.
   can be read as a story.
 - **Every finding has a number** such as A2 or K1. The letter says roughly
   when it was found: A to I in the first four rounds of experiments (12
-  December 2026), then J, K, L, M, N and O for rounds five to ten (12 and 13
+  December 2026), then J, K, L, M, N, O and P for rounds five to eleven (12 to 14
   December). The numbers are permanent, and other documents cite them.
   Links such as [finding K1](#k1) jump to the finding.
 - **Every finding has the same blocks**: a small table saying when it was
@@ -74,7 +74,7 @@ is the central hypothesis the project began with.
 |---|---|---|
 | 1, fewer neurons | Shown. One network holds 16 tasks with about a third of the stored numbers of 16 separate networks ([finding L4](#l4)); four tasks fit in three hidden neurons ([finding A2](#a2)) | Nothing on this half |
 | 1, faster, counted in training steps | Shown for tasks that build on each other. On one shared network a later bracket task needs a fifth to a third of the steps it needs alone ([finding K1](#k1), [finding N4](#n4)) | Not shown for tasks that have little in common ([finding L6](#l6)) |
-| 1, faster, counted in compute (the arithmetic actually done) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)) | Not yet against the cheapest separate networks we know how to train, which start small and grow: one shared network costs 2.0 to 2.64 times as much, even when it is grown the same way ([finding N4](#n4), [finding O1](#o1)). Sharing only where a quick test says it will help came level with them, 0.89 to 0.98, on the bracket tasks ([finding O1](#o1)). Not yet for unrelated tasks ([finding L6](#l6), [finding M6](#m6)) |
+| 1, faster, counted in compute (the arithmetic actually done) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)) | Not yet against the cheapest separate networks we know how to train, which start small and grow: one shared network costs 2.0 to 2.64 times as much, even when it is grown the same way ([finding N4](#n4), [finding O1](#o1)). Sharing only where a quick test says it will help came level with them, 0.89 to 0.98, on the bracket tasks ([finding O1](#o1)). Skipping the warm-up for a task that joins then made sharing narrowly cheaper, 0.85 to 0.88, below 1 on 30 of 30 runs ([finding P1](#p1)). Not yet for unrelated tasks ([finding L6](#l6), [finding M6](#m6)) |
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)) |
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 
@@ -160,6 +160,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [N2](#n2) | Letting a new task read old neurons through switches that cost something to leave on did not make the choice between reusing old neurons and using fresh ones, because no single cost worked for both nested and unrelated tasks. | 13 December 2026, about 20:51 UTC | Against the hypothesis that a cost on switches makes the choice |
 | [N4](#n4) | A changeable copy of old neurons keeps the saving in training steps and protects old tasks but costs far too much, and against separate networks grown from small with a warm-up the shared network is not cheaper, a second correction to the milestone. | 13 December 2026, about 21:04 UTC | Mixed: a second correction to [finding K1] |
 | [O1](#o1) | A shared network that starts small and grows still costs about two and a half times as much to teach as the best separate networks, but a nearly free test of whether to reuse brought sharing level with them on the bracket tasks. | 13 December 2026, about 22:55 UTC | Not yet |
+| [P1](#p1) | Sharing neurons only where a quick test says to, and skipping the warm-up for a task that joins, made teaching the four bracket tasks cost about 0.86 times what separate grown networks cost: the first time sharing has been cheaper than the cheapest separate networks, though only narrowly. | 13 December 2026, about 23:45 UTC | Supports conviction 1, narrowly |
 | **[Part 2. Transfer: learning one task helps with a related one](#part-2)** | | | |
 | [B1](#b1) | A new task that can be answered by a neuron the network already has is learned about twenty times faster and needs no new neuron. | 12 December 2026, about 00:57 UTC | Supports the hypothesis |
 | [B2](#b2) | A new task that needs something the network does not have gets no help from earlier tasks, because with one layer of hidden neurons a new neuron cannot be built on top of an old one. | 12 December 2026, about 04:21 UTC | Not yet |
@@ -978,6 +979,44 @@ The coordinator repeated the bracket-task comparison on ten other random starts 
 **So what.** Growing the shared network was not enough: it still costs about two and a half times as much to teach as the best separate networks, so conviction 1 is "not yet" on compute. Two things were learned. First, a large part of the remaining cost is practice on old tasks and one task that did not benefit from sharing, not size. Second, the choice of whether to reuse can be made almost for free. One pass over 32 questions, with no training, told apart a task that builds on what is there from one that does not, and sharing only where it helps brought the cost level with separate networks. Level is not cheaper, and the reason is known: a task that joins a group runs the whole group's network from its first step, while a separate network starts small. The next step is to let a joining task start on only the part of the group it needs.
 
 **Records.** `gs001` to `gs009`; code and result rows in `growing_networks/work/growshared/`; handoff `swarm/agents/growshared/handoff.md`; the check that repeats the result is `growing_networks/work/growshared/verify.py`. The agent wrote its predictions after tuning had shown the direction, so the recorded verdicts ("supported") are weak evidence and the numbers are what count.
+
+<a id="p1"></a>
+### Finding P1. Sharing neurons only where a quick test says to, and skipping the warm-up for a task that joins, made teaching the four bracket tasks cost about 0.86 times what separate grown networks cost, which is the first time sharing has been cheaper than the cheapest separate networks, though only narrowly.
+
+| | |
+|---|---|
+| **When** | 13 December 2026, about 23:45 UTC; round eleven |
+| **Outcome** | Supports conviction 1, narrowly, on nested tasks only, with two cautions stated below |
+| **How sure** | Fair. The shared learner was cheaper on 30 of 30 runs (the agent's two sets of ten random starts and the coordinator's ten others), but the margin is small, the separate networks were tuned a little less hard than the shared learner, and the tasks are tiny. |
+
+**Where the research stood.** [Finding O1](#o1) had brought sharing level with the cheapest separate networks we know how to train. Those separate networks give each task a network of its own, start it small, add neurons only when learning stalls, and begin with a short warm-up. In finding O1 a new task joined an existing group of neurons only when a quick test said the group already answered it well, and that cost 0.89 to 0.98 times the separate networks on the four bracket tasks. The four bracket tasks are small sums with brackets, such as (2 - 1) x 2, and they are nested, which means each one contains the one before. Level is not cheaper, and the project owner holds that sharing must come out cheaper (conviction 1).
+
+**Hypothesis.** We expected that a task which joins a group would be cheaper to teach if it started on only the part of the group it needs, because each training step would then use fewer neurons. This rested on [finding O1](#o1), where the joined task learned in fewer steps but each step used the whole group.
+
+**Experiment.** The agent `joinsmall` built a learner that keeps tasks in groups of neurons. Each task has its own answer neurons and a list of the hidden neurons it reads (a hidden neuron sits between the inputs and the answer). Before a task is taught, the learner runs a **join test**: it measures, without changing anything, how well each existing group already answers the new task. If the loss is low enough the task joins that group; otherwise it gets a small network of its own. (The loss is cross-entropy, a measure of how wrong the answers are; 0.69 means the network knows nothing, and the threshold was 0.14.) The learner was compared with separate networks that used the same code and every same trick. Variants tried: the joined task reads only part of the group, chosen in three different ways; the shared neurons are locked; old tasks are practised more or less often; and the 10-step warm-up is skipped for a task that joins. (A warm-up is 10 training steps on only 32 of the task's questions before full training.) Every variant ran on ten random starts that were not used for tuning.
+
+The measure is the **learning compute ratio**: the multiplications and additions spent teaching all the tasks to the shared learner, including the join tests, practice and all checks, divided by the same count for the separate networks. Below 1 is good, because the shared learner was then cheaper to teach.
+
+**Result.**
+
+| Learner | Learning compute ratio on the four bracket tasks (below 1 is good) | Runs below 1 | Training steps for bracket task 3 (fewer is good; separate networks need 180) |
+|---|---|---|---|
+| Groups as in finding O1, rebuilt | 0.97 (level) | 6 of 10 | 115 |
+| **Groups, no warm-up for a task that joins** | **0.85 (good, narrowly); 0.88 on the agent's second ten starts; 0.87 on the coordinator's ten others** | **10 of 10, each time** | 70 (good) |
+| The joined task reads only part of the group (three ways of choosing the part) | 1.01, 1.22 and 1.29 (worse); 1.14 on the coordinator's starts | 5, 0 and 0 of 10 | 175 to 275 (bad) |
+| The shared neurons are locked | 1.81 (bad) | 0 of 10 | 290 (bad) |
+
+- **The hypothesis was wrong, and something else worked.** Reading only part of the group made teaching dearer, because the task then needed two to four times as many steps, which cost more than the smaller steps saved. What helped was not on the list: a task that joins a group already answers almost every question, and ten warm-up steps on 32 questions pulled it away from that good start. Skipping the warm-up for joined tasks took bracket task 3 from about 115 steps to 70.
+- **On the 16-task ladder** (the list of 16 tasks from easy to hard) the ratio was 0.95, below 1 on 8 of 10 runs. That is slightly good and not clearly cheaper. Three or four tasks joined a group in each run.
+- **On unrelated tasks** (4, 8 and 16 different operations on the same two numbers) no task joined any group on 30 of 30 runs, which is right, and the cost was 1.01, 1.03 and 1.06 times separate networks. The extra is the cost of the join tests.
+- **The other two ratios, on the bracket tasks.** The answering compute ratio (the arithmetic needed to answer one question after training, shared over separate) was 1.02, which is level. The memory ratio (stored numbers, shared over separate) was 0.83, which is good.
+- **Where the cost still is.** Bracket tasks 2 and 4 never pass the join test, so they cost what separate networks cost, and they are 61% of the bill. Only bracket task 3 is helped by sharing.
+
+Two cautions. First, the agent tuned the shared learner harder than the separate networks, and says this may favour the shared learner by a few percent; against round ten's separately tuned networks the ladder figure is 1.01, not 0.95. Second, the rule of no outside hands is not fully met: a question reaches its group because the program looks up the task's name in a table held outside the network. The learning decisions (join test, growth, practice) are all written rules that run by themselves and are charged.
+
+**So what.** This is the first result in which sharing neurons was cheaper to teach than the cheapest separate networks on every run, and it came from a rule about when to share and a rule about not disturbing what is already nearly right. It is a narrow win (about 14% cheaper) on four nested tasks. Three things would make it firm: tune the separate networks as hard as the shared learner; replace the look-up by task name with something inside the network; and make bracket tasks 2 and 4 cheaper, since sharing does not touch them. Answering is not yet cheaper at all, because bracket task 3 still runs every neuron of its group.
+
+**Records.** `js001` to `js005`; code in `growing_networks/work/joinsmall/` (`jg.py` is the learner); handoff `swarm/agents/joinsmall/handoff.md`, which ends with a one-minute command that repeats the main result on new random starts.
 
 <a id="part-2"></a>
 ## Part 2. Transfer: learning one task helps with a related one

@@ -100,6 +100,13 @@ Round eleven, reported so far (23:40 UTC 13 Dec):
   Findings K3, E1, C2, K5, M5 are known in the literature in some form;
   five results are "possibly new, at small scale". Fourteen claims to
   reword in `swarm/agents/sources/note.md`.
+- `joinsmall` (26.8 credits; reported 23:45 UTC): groups with a join
+  test, no warm-up for a joined task, cost 0.85 and 0.88 times separate
+  grown networks on the four bracket tasks (below 1 on 20 of 20 runs);
+  coordinator's repeat on seeds 2100 to 2109 gave 0.87, 10 of 10. Reading
+  part of a group is dearer (1.01 to 1.29; repeat 1.14). Ladder 0.95.
+  Unrelated tasks 1.01 to 1.06 with no joins. Routing by task name is a
+  table outside the network. Finding P1.
 
 ## Round nine findings
 

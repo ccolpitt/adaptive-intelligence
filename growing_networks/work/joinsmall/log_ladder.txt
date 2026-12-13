@@ -1,0 +1,10 @@
+ladder 1100 {'fresh_w': '8.18e+08', 'sep_g': '5.42e+08', 'sepfinal': '5.15e+08', 'jfinal': '4.61e+08'}
+ladder 1101 {'fresh_w': '6.79e+08', 'sep_g': '5.47e+08', 'sepfinal': '5.06e+08', 'jfinal': '4.57e+08'}
+ladder 1102 {'fresh_w': '8.42e+08', 'sep_g': '5.16e+08', 'sepfinal': '5.34e+08', 'jfinal': '5.00e+08'}
+ladder 1103 {'fresh_w': '8.24e+08', 'sep_g': '4.49e+08', 'sepfinal': '5.06e+08', 'jfinal': '4.89e+08'}
+ladder 1104 {'fresh_w': '7.55e+08', 'sep_g': '5.06e+08', 'sepfinal': '5.08e+08', 'jfinal': '5.34e+08'}
+ladder 1105 {'fresh_w': '7.27e+08', 'sep_g': '5.81e+08', 'sepfinal': '6.30e+08', 'jfinal': '6.14e+08'}
+ladder 1106 {'fresh_w': '7.04e+08', 'sep_g': '4.75e+08', 'sepfinal': '5.68e+08', 'jfinal': '4.34e+08'}
+ladder 1107 {'fresh_w': '7.64e+08', 'sep_g': '5.59e+08', 'sepfinal': '5.67e+08', 'jfinal': '4.93e+08'}
+ladder 1108 {'fresh_w': '7.45e+08', 'sep_g': '5.32e+08', 'sepfinal': '5.53e+08', 'jfinal': '5.79e+08'}
+ladder 1109 {'fresh_w': '7.13e+08', 'sep_g': '4.44e+08', 'sepfinal': '4.70e+08', 'jfinal': '4.63e+08'}

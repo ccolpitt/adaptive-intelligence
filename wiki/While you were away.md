@@ -40,6 +40,60 @@ place.
 
 ---
 
+## 13 December 2026, 23:55 UTC: sharing came out cheaper than the best separate networks for the first time, narrowly (finding P1)
+
+**What we wanted to know.** You hold that skills sharing neurons should be
+learned faster. Round ten got sharing level with the cheapest separate
+networks we know (one small network per task, grown only when needed).
+The agent named `joinsmall` was asked to make sharing clearly cheaper.
+
+**The setting.** Four bracket tasks: small sums with brackets, such as
+(2 - 1) x 2, where each task contains the one before. The learner keeps
+tasks in groups of neurons. Before teaching a new task it runs a quick
+test of how well an existing group already answers it. If the group
+answers it well, the task joins the group and shares its neurons. If not,
+the task gets a small network of its own.
+
+**The number.** The learning compute ratio: the multiplications and
+additions spent teaching the tasks to the sharing learner, divided by the
+same count for separate networks. Below 1 is good.
+
+| What was tried | Learning compute ratio (below 1 is good) | Good or bad |
+|---|---|---|
+| Round ten's sharing learner, rebuilt | 0.97 | Level |
+| The same, but a task that joins a group skips its warm-up (10 training steps on 32 questions) | 0.85, then 0.88 on ten more random starts; below 1 on 20 of 20 runs | Good, narrowly |
+| The coordinator's repeat of that on ten other random starts | 0.87, below 1 on 10 of 10 runs | Good, narrowly |
+| A task that joins reads only part of the group | 1.01 to 1.29 | Worse |
+| The shared neurons are locked | 1.81 | Bad |
+
+**What happened.** The idea we set out to test was wrong. Letting a
+joined task read only part of the group made teaching dearer, because the
+task then needed two to four times as many training steps. Something else
+worked. A task that joins a group already answers almost every question.
+The warm-up pulled it away from that good start. Skipping it cut bracket
+task 3 from about 115 training steps to 70 (separate networks need 180).
+
+**What it means.** This is the first time sharing was cheaper to teach
+than the cheapest separate networks on every run. It is narrow: about 14%
+cheaper, on four nested tasks. On the task ladder of 16 tasks the ratio
+was 0.95, which is only slightly good. On unrelated tasks nothing joined
+(which is right) and the ratio was 1.01 to 1.06.
+
+**Three cautions.**
+
+1. The agent tuned the sharing learner harder than the separate networks.
+   It says this may favour sharing by a few percent.
+2. Your rule of no outside hands is not fully met. A question finds its
+   group because the program looks up the task's name in a table held
+   outside the network.
+3. Answering a question is not cheaper (ratio 1.02, level). Bracket tasks
+   2 and 4 never pass the quick test, and they are 61% of the bill.
+
+**Decided by the coordinator.** Written up as finding P1 and added to the
+milestone table on the Home page as "Yes, narrowly", with the cautions.
+
+---
+
 ## 13 December 2026, 23:40 UTC: the two writing agents have finished
 
 Round eleven has ten agents. Two of them only write. Both are done. The

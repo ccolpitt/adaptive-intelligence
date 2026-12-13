@@ -1,0 +1,10 @@
+ops 1100 {'fresh_w': '4.78e+07', 'sepfinal': '6.99e+07', 'jfinal': '7.16e+07'}
+ops 1101 {'fresh_w': '4.58e+07', 'sepfinal': '5.46e+07', 'jfinal': '5.63e+07'}
+ops 1102 {'fresh_w': '4.38e+07', 'sepfinal': '5.74e+07', 'jfinal': '5.91e+07'}
+ops 1103 {'fresh_w': '4.78e+07', 'sepfinal': '5.23e+07', 'jfinal': '5.40e+07'}
+ops 1104 {'fresh_w': '4.78e+07', 'sepfinal': '5.17e+07', 'jfinal': '5.34e+07'}
+ops 1105 {'fresh_w': '4.33e+07', 'sepfinal': '6.20e+07', 'jfinal': '6.37e+07'}
+ops 1106 {'fresh_w': '4.78e+07', 'sepfinal': '5.35e+07', 'jfinal': '5.52e+07'}
+ops 1107 {'fresh_w': '4.52e+07', 'sepfinal': '5.35e+07', 'jfinal': '5.52e+07'}
+ops 1108 {'fresh_w': '4.33e+07', 'sepfinal': '5.80e+07', 'jfinal': '5.97e+07'}
+ops 1109 {'fresh_w': '4.33e+07', 'sepfinal': '6.78e+07', 'jfinal': '6.95e+07'}
