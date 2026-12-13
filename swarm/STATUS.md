@@ -80,6 +80,15 @@ b7980165dc60c404 (2), `products` 46ef3e1d18945521 (3), `language`
    stored weights. Order, room and shared answer neurons are what pay: a
    random order costs 2.24 times, half the neurons 3.83 times. Finding L4.
 
+5. **A task can switch off 96% of a shared network before anything is
+   computed, but compute per question stays at 1.2 times separate
+   networks** (agent `router`). On 24 harder tasks in three skills, each
+   task keeps about 9 of 256 neurons, with every task right. That is about
+   as many as it needs alone, so nothing is saved (coordinator's reruns:
+   1.09 and 1.17 times). Regions now follow skills (3.9% overlap within a
+   skill against 0.6% across). Sparse is not the same as shared.
+   Finding L5.
+
 ## Round six findings (closed 15:45 UTC 13 Dec)
 
 Three of the seven agents have reported. Four were cut off by a machine

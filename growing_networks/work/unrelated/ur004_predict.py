@@ -2,7 +2,6 @@
 on the network so far versus a fresh network of the same size."""
 import sys, time
 from ur import *
-from scipy.stats import spearmanr
 seeds = list(range(300, 310))
 CASES = [("a_brackets", 4, "easy_hard"), ("c_ops", 4, "easy_hard"), ("c_ops", 8, "easy_hard"), ("b_overlap", 4, "easy_hard"), ("e_same_pair", 4, "easy_hard"), ("e_same_pair", 8, "easy_hard"), ("d_mixed", 8, "mixed")]
 pts = []
@@ -22,9 +21,14 @@ for fam, n, tag in CASES:
                             p20=st["loss_shared"] / st["loss_fresh"], p0=st["loss0"] / st["loss0_fresh"], d20=st["loss_fresh"] - st["loss_shared"],
                             a20=st["acc_loss_shared"] if "acc_loss_shared" in st else st.get("acc_loss_shared", 0)))
     print("done", fam, flush=True); jsave(CACHE / "ur004_points.json", pts)
-import numpy as np
+def rank(v):
+    o = np.argsort(np.argsort(v, kind='stable'), kind='stable').astype(float)
+    for u in set(v):
+        m = [i for i, x in enumerate(v) if x == u]
+        if len(m) > 1: o[m] = np.mean(o[m])
+    return o
 def sp(a, b):
-    r = spearmanr(a, b); return float(r.correlation)
+    return float(np.corrcoef(rank(list(a)), rank(list(b)))[0, 1])
 y = [p["ratio"] for p in pts]
 print("pooled points", len(pts))
 for nm in ["p20", "p0", "d20"]:

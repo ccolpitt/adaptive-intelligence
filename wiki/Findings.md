@@ -1569,3 +1569,58 @@ agent `unrelated` is testing tasks that are not nested.
 seeds, against a carefully tuned separate side. Not sure it is below 0.9.
 The shared side was tuned on only three seeds, so it may have a little
 more to give.
+
+### L5. Mixed. A task can switch off 96% of a shared network before anything is computed, and regions then follow skills. But each task keeps as many neurons as it would need alone, so compute per question stays at 1.2 times separate networks.
+
+**What was done.** In round six a silent ReLU neuron still cost the sum
+that found it silent. The agent `router` used a hard gate per task and
+neuron: when a task's gate on a neuron is closed, that neuron's sum is
+never computed. It built 24 harder tasks on eight input bits, in three
+skills of eight tasks (two kinds of arithmetic on two four-bit numbers, and
+parity of six or seven bits). Alone, each needs about 7 hidden neurons, so
+separate networks are no longer almost free. Gates were closed by removing
+the least useful fifth of each task's open gates, retraining, and
+repeating while every task stayed right.
+
+**Evidence.** Ten seeds not used for tuning; all 24 tasks right on every
+run, on both sides.
+
+| Measure | One shared network of 256 hidden neurons against 24 separate networks |
+|---|---|
+| Share of the shared network a task leaves switched on | about 4% (a median of 9.2 neurons) |
+| Multiplications per question | 1.23 times (range 1.10 to 1.35); below 1 on 0 of 10 runs |
+| The same, coordinator's two reruns on other seeds | 1.09 and 1.17 times |
+| Training compute, final runs only | 7.2 times |
+| Training compute, if the search for each separate network's size is counted | 0.60 times |
+| Open neurons shared by two tasks of one skill; of different skills | 3.9%; 0.6% |
+
+- **Why it stops just above 1.** After pruning, each task keeps about as
+  many neurons (9.2) as its own separate network has (7.5), and each costs
+  the same. The 24 tasks use 145 of the 256 neurons, about 1.4 tasks per
+  neuron. Tasks are not sharing neurons; they are each renting their own.
+- **Regions now follow skills**, with no extra pressure: tasks of one skill
+  overlap six times more than tasks of different skills. In round six the
+  figures were 27% against 20%. But the overlap is small in absolute terms.
+- **A gate computed from an instruction** kept trained tasks right but did
+  not answer held-back tasks (0 of 6 fully right; 0.62 to 0.67 accuracy,
+  below copying the nearest trained task at 0.71 to 0.75).
+- **Closed gates alone do not protect old tasks.** Teaching eight new tasks
+  with no lessons kept 0 of 16 old tasks. Also freezing the incoming
+  weights of the neurons old tasks use kept 16 of 16, with all 8 new tasks
+  still learned.
+
+**What it means.** The project owner asked whether too much of the network
+would fire, and whether sparse firing should be rewarded. The answer after
+two rounds: firing can be made as sparse as wanted, and it then costs
+nothing extra. But sparse is not the same as shared. A wide network with
+closed gates behaves like separate networks stored in one place. To do
+fewer multiplications than separate networks, one neuron's sum has to
+serve several tasks, which is what happened on the nested bracket tasks
+(finding L4) and did not happen here. So the milestone depends on tasks
+having parts in common, and on the learner finding them.
+
+**How sure.** High that gates close to about 4% with every task right.
+Fairly high that compute per question stays above separate networks here
+(12 runs, none below 1). The 0.60 training figure depends on how wide a
+size search the separate side is charged for. The best shared size, 256,
+was the largest tried.

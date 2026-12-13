@@ -10,3 +10,4 @@
 - r002 done (refuted 1 of 6 parts: prune64 not <0.6x pen64). prune256: 8.5 open, pq 1.25x r001 sep. r005 done (refuted): gated alone 0/16 old kept; gated+freeze 16/16, no lessons.
 - r003 running since ~16:45 (prune 256, seeds 100-109, ~6 min/seed); seeds 100,101: pq ratio 1.10, 1.24; train with search 0.57, 0.61; final 6.8, 6.3.
 - handoff.md drafted with R003_* placeholders to fill.
+- 17:40 r003 done, REFUTED (2 of 4 parts): 10 test seeds, all kept; per question 1.23 (1.10-1.35, 0/10 below 1); train final 7.2; train with search 0.60 (10/10 below 1). Handoff filled. Nothing running.

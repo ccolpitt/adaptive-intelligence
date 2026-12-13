@@ -2,9 +2,9 @@
 
 ## Answer
 
-Partly. The task can switch off most of a shared network before anything is computed: with a hard gate per task and neuron, closed by prune-and-retrain, each task keeps only about 8.5 of 256 neurons open (3.3%), with all 24 tasks right. But the shared network still does more multiplications per question than separate networks: R003_PQ times as many on 10 seeds not used for tuning (R003_PQ_BELOW of 10 runs below 1). Training compute, counting separate networks' size search, is below separate networks (R003_TS times, R003_TS_BELOW of 10 below 1); counting only the final run of each separate network it is far above (R003_TF times).
+Partly. The task can switch off most of a shared network before anything is computed: with a hard gate per task and neuron, closed by prune-and-retrain, each task keeps only about 8.5 to 9 of 256 neurons open (3.3 to 3.6%), with all 24 tasks right on every run. But the shared network still does more multiplications per question than separate networks: 1.23 times as many on 10 seeds not used for tuning (0 of 10 runs below 1). Training compute, counting separate networks' size search, is below separate networks (0.60 times, 10 of 10 below 1); counting only the final run of each separate network it is far above (7.2 times).
 
-The reason it stops near 1 is plain. After pruning, a task uses about as many neurons as its own separate network needs (8.5 against 7.7 on the test seeds), each costing the same 9 multiplications, so per question the two cannot differ much. A shared network could only go below if one neuron's sum served several tasks, and in the pruned network it mostly does not: the 24 tasks use 145 of the 256 neurons between them, about 1.4 tasks per used neuron.
+The reason it stops near 1 is plain. After pruning, a task uses about as many neurons as its own separate network needs (a median 9.2 against 7.5 on the test seeds), each costing the same 9 multiplications, so per question the two cannot differ much. A shared network could only go below if one neuron's sum served several tasks, and in the pruned network it mostly does not: the 24 tasks use 145 of the 256 neurons between them, about 1.4 tasks per used neuron.
 
 ## The set-up
 
@@ -52,13 +52,24 @@ The part that failed: prune-and-retrain at 64 neurons was predicted to leave few
 
 The best size is at the edge of the grid (256). The trend is flattening, from 13.3 to 9.6 to 8.5 open per task, so 512 might give about 8 and a per-question ratio of about 1.2 against r001's separate networks. It was not run, for lack of time.
 
-### r003, milestone ratio on 10 seeds not used for tuning (R003_VERDICT; seeds 100 to 109)
+### r003, milestone ratio on 10 seeds not used for tuning (refuted on two of four parts; seeds 100 to 109)
 
 The shared side was prune-and-retrain with 256 neurons and learning rate 0.03, all chosen on seeds 0 to 2. The separate side used, for each task, the activation and learning rate that won most often in r001.
 
-R003_TABLE
+Medians over the 10 test seeds, with the range in brackets. All 24 tasks were right on 10 of 10 runs on both sides.
 
-On these seeds separate networks need a mean of R003_SEPH hidden neurons. That is more than the 6.75 of r001, because r001 picked the best of four settings per task on each seed, at four times the search cost. Against r001's 62 multiplications per question, the shared network's R003_SHPQ would be R003_ALT times.
+| Measure | Shared, prune-and-retrain, 256 neurons | 24 separate networks | Ratio, shared to separate | Runs below 1 |
+|---|---|---|---|---|
+| Open neurons per task (shared) or hidden neurons per task (separate) | 9.15 (8.4 to 9.8) | 7.52 (6.9 to 7.8) | | |
+| Multiplications per question | 83.3 (76.8 to 88.8) | 68.7 (63.2 to 71.1) | 1.23 (1.10 to 1.35) | 0 of 10 |
+| Training, final runs only | 2.6e10 | 3.7e9 | 7.2 (4.9 to 10.5) | 0 of 10 |
+| Training, including the separate side's size search and restarts | 2.6e10 | 4.4e10 | 0.60 (0.52 to 0.66) | 10 of 10 |
+
+Same-skill overlap of open gates was 0.039 against 0.006 for different skills, about 6.5 times.
+
+Verdict: refuted. The parts that held were all tasks kept, and the with-search training ratio below 1. The parts that failed were per question below 1 and final training below 1. The shared side's training figure does not include its own tuning runs on seeds 0 to 2. Neither does the separate side's, apart from the per-seed size search, which is part of how separate networks are defined here.
+
+On these seeds separate networks need a mean of 7.52 hidden neurons. That is more than the 6.75 of r001, because r001 picked the best of four settings per task on each seed, at four times the search cost. Against r001's 62 multiplications per question, the shared network's 83.3 would be 1.34 times.
 
 ### r004, the gate from an instruction (refuted on one of four parts; seeds 0 to 4, 18 tasks trained, 6 held back, 2 per skill)
 
@@ -90,7 +101,7 @@ Closing gates alone protects nothing. The new tasks still change the shared inco
 ## How sure I am
 
 - **Sure:** gates close to 3 to 8% open with every task right. This held on 13 runs at 128 and 256 neurons.
-- **Fairly sure:** per question stays a little above separate networks. The 10-seed test is in r003. The argument for why matches the measurements: open count per task is close to separate size.
+- **Fairly sure:** per question stays a little above separate networks. On 10 test seeds it was 1.10 to 1.35, with 0 of 10 below 1. The argument for why matches the measurements: open count per task is close to separate size.
 - **Less sure:** the training-with-search ratio. It depends on how wide the separate size grid is, and the shared side's own tuning runs are not charged.
 - **Weak:** anything about held-back tasks. One instruction code was tried, on tasks hard to interpolate.
 - **Not tested:** 512 neurons, and a cost on skills.
@@ -100,10 +111,10 @@ Closing gates alone protects nothing. The new tasks still change the shared inco
 Under ten minutes, any seed:
 
 ```
-cd /local/home/cmcol/projects/adaptive-intelligence && taskset -c 2 env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python growing_networks/work/router/r003_ratio.py prune 256 200,201 --dry
+cd /local/home/cmcol/projects/adaptive-intelligence && taskset -c 2 env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python growing_networks/work/router/r003_ratio.py prune 256 200 --dry
 ```
 
-This takes about 10 minutes for two seeds; use one seed for 5. Expect all 24 tasks kept, about 8.5 open per task, and a per-question ratio between 1.0 and 1.3. A ratio below 1 would show me wrong.
+This takes about 6 minutes for one seed, and accepts any comma-separated list of seeds. Expect all 24 tasks kept, about 9 open per task, a per-question ratio between 1.1 and 1.35, and a with-search training ratio of about 0.6. A ratio below 1 would show me wrong.
 
 ## What next
 
