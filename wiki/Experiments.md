@@ -4,7 +4,7 @@
 
 Every experiment was written down before it ran, with a prediction that a program checks. **Supported** means the prediction held. **Refuted** means it did not, which very often means the agent's guess was wrong and the measured result is still useful. What each experiment showed is summarised in [[Findings]].
 
-**183 experiments:** 102 refuted, 78 supported, 2 no result, 1 inconclusive.
+**223 experiments:** 118 refuted, 101 supported, 2 no result, 2 inconclusive.
 
 Connect Four experiments (`exp-…`) that are recorded in the older registry are listed by `python -m harness story`.
 
@@ -58,6 +58,26 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `c002b-signed-gate-on-the-shared-network` | supported | On the shared network 0.3, does a signed gate let one shared answer neuron with four hidden neurons learn all eight logic tasks, and does a gate from 0 to 1 fail? | logic bits +1/-1 (0 = absent), task as a one-hot instructio… | 10 |
 | `c003-delay-memory-on-the-shared-network` | supported | On the shared network 0.3, does one delayed connection give the network the memory to say whether the input is the same as the one before it? | +1/-1 inputs and targets; output read by its sign | 10 |
 
+## Agent `decide`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `d001-two-extremes-one-code-base` | supported | Measured on the same count, how do share-everything (round seven's open-weights learner) and separate-everything (fresh protected neurons per task) compare with round seven's separate networks? | one-hot number slots and bracket/logic inputs of round seve… | 10 |
+| `d002-hybrid-ratio-as-tasks-added` | refuted | Does a learner that chooses per task between reusing old neurons and taking fresh protected ones stay at or below separate networks for nested, unrelated and mixed tasks, and is the ratio flat as tasks are added? | one-hot number slots and bracket/logic inputs of round seve… | 10 |
+| `d003-what-did-it-choose` | refuted | Without being told which tasks are nested, does rule b read more old neurons on nested tasks than on unrelated ones? | one-hot number slots and bracket/logic inputs of round seve… | 10 |
+| `d004-cost-per-question-and-memory` | supported | After learning, is the per-question cost and the stored numbers of rule b at most those of separate networks? | one-hot number slots and bracket/logic inputs of round seve… | 10 |
+| `d005-freezing-against-lessons` | supported | Replacing freezing by lessons with old weights left open, which costs less? | one-hot number slots and bracket/logic inputs of round seve… | 10 |
+| `d006-choose-cheap-read-of-old-answers` | supported | When tasks truly build on earlier answers (a chain of eight nested tasks), does a learner that may read old answer neurons, with no new neurons at first, beat separate networks, and what does that option cost on tasks that do not build on each other? | as d001 | 10 |
+
+## Agent `deepladder`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `dl-001-separate-bill-products` | supported | How much lower is the bill of 16 separate networks when product neurons and two layers are allowed, both tuned, than with adding neurons only? | ladder slots, binary numbers (31 inputs), one answer group … | 10 |
+| `dl-002-ladder-with-products` | refuted | With two layers of product neurons allowed on both sides, both tuned, is the whole ladder on one network clearly below 16 separate networks? | ladder slots, binary numbers (31 inputs), one answer group … | 10 |
+| `dl-003-tuned-adding-only-ladder` | refuted | How far below separate networks does the adding-only ladder network go when the shared side is tuned as hard as the separate side (size, rate, test interval, number of lesson tasks)? | ladder slots, binary numbers (31 inputs), one answer group … | 10 |
+| `dl-004-why-products-lose-shared` | refuted | Why do product neurons not help the shared ladder network: do lessons on old tasks disturb them more, or is it the size of the shared network? | as dl-001 | 10 |
+
 ## Agent `growth`
 
 | Experiment | Verdict | Question | Representation | Runs |
@@ -85,6 +105,19 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `gr022-cheap-sharing-four-skills` | refuted | Can four skills (same_ab, same_bc, same_ac, parity3) share three hidden nodes at under ten times the work (connection uses) of one skill per node, with the non-fading error? | signed@0.1 | 20 |
 | `gr021-nodes-against-skills` | no result | How many hidden nodes does one network need for 8, 16 and 32 skills (random truth tables of 4 and 5 inputs) when each skill gets its own node, when skills are learned in a row with old skills frozen and readable, with a rethink before growing, or all at once?… | signed@0.1 (zero_one@0.1 in the zero_one arms) | 10 |
 | `gr023-nodes-against-skills` | refuted | How many hidden nodes does one network need for 8, 16 and 32 skills (random truth tables of 4 and 5 inputs) when each skill gets its own node, when skills are learned in a row with old skills frozen and readable, with a rethink before growing, or all at once?… | signed@0.1 (zero_one@0.1 in the zero_one arms) | 10 |
+
+## Agent `hearing`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `h001-hearing-rungs` | supported | How many clips does a small network need to reach 99% on unseen clips for each first hearing rung: sound or silence, loud or soft, high or low, one tone or two, rising or falling? | hearing channel v1 (see swarm/agents/hearing/handoff.md) | 4 |
+| `h002-count-beeps` | supported | Can a small network count 1 to 7 beeps of varied pitch and time from band-energy features, answering with one number, and name a count never shown in training? How many clips does it need? | hearing channel v1 (see swarm/agents/hearing/handoff.md) | 4 |
+| `h003-fast-slow` | supported | Can the rate of evenly spaced beeps be read as one number, and does placing that reader in front of a part that knows 'less' on numbers answer 'which of two clips is faster' with no labelled clip pairs, including for a rate never shown? | hearing channel v1 (see swarm/agents/hearing/handoff.md) | 4 |
+| `h005-tunes` | supported | Can a small network say whether a three-note tune (notes from five) is the same as a reference tune, and what does it do, untaught, with the same tune moved up in pitch? | hearing channel v1 (see swarm/agents/hearing/handoff.md) | 4 |
+| `h006-ladder-helps-counting` | supported | Does teaching the five first hearing rungs make counting beeps (150 training clips) cheaper, beyond what any earlier training does? | hearing channel v1 (see swarm/agents/hearing/handoff.md) | 6 |
+| `h004-join-number-beeps-lines` | supported | Does counting beeps join the number and seeing channels: after one network is trained to name the count from the number, from beeps and from lines, does a count's hidden pattern in one channel pick out the same count in another? | hearing channel v1 (see swarm/agents/hearing/handoff.md) | 4 |
+| `h007-join-stricter` | supported | Is the join of beeps, lines and number real, or an effect of the order in the answer? Repeat of h004 on eight new seeds, with retrieval also scored on the middle counts 2 to 6, where an ordered code cannot win by matching the ends. | hearing channel v1 (see swarm/agents/hearing/handoff.md) | 8 |
+| `h008-count-few-clips` | supported | How few training clips does counting 1 to 7 beeps need, and does the counting body (sum over time of local patterns) matter against a plain network on the flattened features? | hearing channel v1 (see swarm/agents/hearing/handoff.md) | 4 |
 
 ## Agent `instructions`
 
@@ -217,6 +250,18 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `r005-sequence-with-gates` | refuted | When the parity skill is taught after the residue skills with no lessons on old tasks, do closed gates leave more old tasks right than open gates, and does freezing the weights into old tasks' open neurons keep them all at no cost to the new skill? | 8 input bits +-1 | 3 |
 | `r003-milestone-ratio` | refuted | With both sides tuned on other seeds, does the shared network with closed gates do fewer multiplications per question, and in training, than 24 separate networks? | 8 input bits +-1 | 10 |
 
+## Agent `scaling`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `sc001-bill-taken-apart` | supported | For different operations on the same two numbers taught to one network (weights open), which part of the compute bill grows fastest from 4 to 16 tasks: training on the new task, lessons on old tasks, or tests of old tasks? | as unrelated ur001: one-hot number slots plus one-hot task … | 10 |
+| `sc002-cheaper-tests-and-lessons` | refuted | Do cheaper tests (sampled, rarer, fewer tasks) or cheaper lessons (fewer questions, only wrong ones) cut the cost of 16 different operations on one network, with every task still right? | as sc001 | 10 |
+| `sc003-less-damage` | refuted | Do larger networks, ReLU neurons, a penalty on moving weights old tasks rely on, or a smaller step on those weights make old tasks slip less often, and does that lower the bill at 16 tasks? | as sc001 | 10 |
+| `sc004-wider-replay` | refuted | In sc002 more lessons per step was cheaper and fewer was dearer. Does a broader or constant-size lesson (all old tasks, eight old tasks, or a fixed pool of 64, 128 or 256 questions drawn from all old tasks together each step) lower the 16-task bill, and does … | as sc001 | 10 |
+| `sc005-best-recipe-curve` | supported | Put together the cheaper pieces found so far: each task reads only its own answer nodes, each step trains the new task plus a fixed-size random pool of old questions, tests rotate over four old tasks on a quarter of the questions. What is the cost of adding t… | as sc001 | 10 |
+| `sc006-does-it-carry-over` | refuted | Does fixed-size pooled replay with rotating partial tests (the best recipe so far on different operations) also lower the bill on four different skills and on the whole 16-task ladder, where the figure to beat is 0.85 of separate networks? | as sc001; ladder: ladder16's binary-number ladder with its … | 10 |
+| `sc007-grow-the-network` | supported | If the shared network starts with 8 hidden neurons and grows toward the size tuned for the final number of tasks (neurons added at the start of each stage, computing the same function), does the cost of adding one more task, as a multiple of what that task co… | as sc001 | 10 |
+
 ## Agent `search`
 
 | Experiment | Verdict | Question | Representation | Runs |
@@ -251,6 +296,31 @@ Connect Four experiments (`exp-…`) that are recorded in the older registry are
 | `sp001-ways-to-be-silent` | refuted | With neurons that can be exactly silent and a small cost on activity, does each task fire only a small part of a shared network, do tasks of one skill fire overlapping parts, and is compute per question lower than separate networks? | signed inputs (+1/-1), full truth table of 64 questions per… | 10 |
 | `sp002-does-watching-work-now` | supported | On the sparsest arm that keeps every task (e_relu_gate_pen), does ranking neurons by whether they fire say which ones matter for a task, and does a stored vector or a gradient probe add anything? | signed inputs, cross-entropy, Adam | 10 |
 | `sp003-teach-in-sequence` | supported | Taught one after another on the sparse arm, does a new task of a known skill reuse that skill's region, and does a new skill take neurons that earlier tasks left unused? | signed inputs, cross-entropy, Adam | 10 |
+
+## Agent `squeeze`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `sq001-size-vs-held-back` | refuted | Across four tasks, is the smallest network that fits the training questions also the one that answers held-back questions best, and is there a size beyond which it falls to chance? | sums/differences and comparisons: symbols at 3 slots with o… | 10 |
+| `sq002-ways-of-squeezing` | supported | Which way of squeezing gives the best held-back accuracy for the least work: weight decay, a cost on activity, removing connections after training, growing from nothing, or fewer neurons? | sums/differences and comparisons: symbols at 3 slots with o… | 10 |
+| `sq003-kinds-of-neuron-squeezed` | inconclusive | Does squeezing change which kind of neuron answers held-back questions: adding, product, or a softmax group? | sums/differences and comparisons: symbols at 3 slots with o… | 10 |
+| `sq004-train-longer` | supported | Does held-back accuracy on sums rise long after the training sums are all right if training goes on with weight decay, and at what cost? | sums/differences and comparisons: symbols at 3 slots with o… | 10 |
+| `sq005-headline-on-new-seeds` | refuted | Do the headline contrasts of sq001 and sq002 hold on seeds that were not used? | sums/differences and comparisons: symbols at 3 slots with o… | 10 |
+| `sq006-grow-with-decay-then-prune` | supported | If a network is grown from nothing with weight decay and stopped at the first size that fits, and then pruned, how do its held-back accuracy and work compare with growing without decay and with the large plain network? | sums/differences and comparisons: symbols at 3 slots with o… | 10 |
+| `sq007-train-much-longer-small-decay` | refuted | With a small weight decay, does held-back accuracy on sums keep rising for tens of thousands of steps after every training sum is right (the sq004 run showed 0.04 rising to 0.10 over 10000 steps at decay 0.01)? | sums/differences and comparisons: symbols at 3 slots with o… | 8 |
+| `sq008-grow-with-decay-new-seeds` | supported | Does growing a network from one neuron with weight decay, and stopping at the first size that fits, answer held-back sums on seeds not used before, and how much decay does it need? | sums/differences and comparisons: symbols at 3 slots with o… | 10 |
+| `sq009-how-patient-to-grow` | refuted | How long should a growing network wait before adding a neuron, when it is grown from one neuron with weight decay and stopped at the first fit? | sums/differences and comparisons: symbols at 3 slots with o… | 10 |
+
+## Agent `stream`
+
+| Experiment | Verdict | Question | Representation | Runs |
+|---|---|---|---|---|
+| `sm001-smallest-memory` | supported | Which delayed connections are needed to get the last symbol of every one of 235 arithmetic sentences (five kinds) right when the symbols are read one at a time? How large, how many steps, how much work? | symbols read one at a time, learned vector per symbol, dela… | 10 |
+| `sm002-predict-every-symbol` | supported | When the network must give the next symbol at every step of every sentence (not only the last), does it reach the best possible loss at the positions that cannot be predicted exactly, and get the determined positions right? | symbols read one at a time, learned vector per symbol, dela… | 10 |
+| `sm003-heldback-stream` | supported | Does reading the sentences one symbol at a time change which held-back sentences the network answers? Round seven (symbols at fixed positions): add 0.04 with room (20 hidden), 0.42 squeezed (4 hidden, weight decay 0.01). | symbols read one at a time, learned vector per symbol, dela… | 10 |
+| `sm004-longer-sentences` | refuted | After learning two-term sentences one symbol at a time, can the same network answer three-term sums it has never been shown, and does it learn them in fewer steps than from nothing? | symbols read one at a time, learned vector per symbol, dela… | 10 |
+| `sm005-growth-finds-memory` | refuted | Starting with no delayed connection, does a rule that adds a part when learning stalls, scored on loss fall per unit of work, add delayed connections where they are needed, and reach the last symbol of every sentence? | symbols read one at a time, learned vector per symbol, dela… | 10 |
+| `sm006-squeezed-recurrent-finished` | refuted | In sm003 recurrent networks with 4 hidden neurons and weight decay answered 0.53 of held-back sums but mastered the training sentences on only 2 of 10 seeds in 8000 steps. With 20000 steps, do they master the training sentences, and do they still answer more … | symbols read one at a time, learned vector per symbol, dela… | 10 |
 
 ## Agent `streams`
 
