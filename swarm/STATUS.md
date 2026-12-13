@@ -42,7 +42,23 @@ PyTorch computes them.
 | `games` | Two games on one network with mixed lessons, three runs; tic-tac-toe as a first game | 1, 2, 9, 10 |
 | `perception` | A reader that finds the board before reading it; a seeing curriculum done properly; digits | 8 |
 
-## Round six findings so far (updated 14:30 UTC 13 Dec)
+## Round seven findings so far (updated 16:55 UTC 13 Dec)
+
+Round seven started at 15:50 UTC with seven agents: `ladder16`
+aa1734f37de05bde (core 0), `unrelated` 75cfa0d201246f12 (1), `router`
+b7980165dc60c404 (2), `products` 46ef3e1d18945521 (3), `language`
+8435d56fb8c13e9e (4), `games` e4e0788973e0efab (5, 6, 7, 13, 14, 15),
+`perception` 5471306c0586dfcf (11, 12). One has reported.
+
+1. **A small language of arithmetic is learned by memorising, and costs 5
+   to 10 times separate networks** (agent `language`). Five kinds of
+   sentence on one network with shared symbol vectors. With room (20 hidden
+   neurons) it answers no held-back sum (0.04). Squeezed to 4 hidden
+   neurons with weight decay it answers 0.42. One case of carry-over held
+   up: "subtract" after "add" answers 0.38 of held-back sentences against
+   0.08 from nothing (coordinator's rerun: 0.34 against 0.06). Finding L1.
+
+## Round six findings (closed 15:45 UTC 13 Dec)
 
 Three of the seven agents have reported. Four were cut off by a machine
 restart and have been started again.

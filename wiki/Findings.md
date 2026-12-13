@@ -1343,3 +1343,49 @@ adopted: compare medians over many seeds, never single runs.
 
 **How sure.** High that the spread is large (four runs). Nothing can be
 said about whether any arm truly equals the baseline.
+
+## L. Round seven (in progress, 2026-12-13)
+
+### L1. Negative, with one positive inside. One network can learn a small language of arithmetic, but it does so by memorising and costs 5 to 10 times separate networks. Only "add" before "subtract" carried anything over.
+
+**What was done.** The agent `language` gave one network five kinds of
+sentence on the digits 0 to 7: `a < b`, `a + b`, `a - b`, `next a` and
+`max a b`, 235 sentences in all. The task is to give the last symbol. Every
+symbol has one learned vector of four numbers, shared by all sentence
+kinds. A third of each kind was held back from training. Thirteen
+registered experiments, ten or more runs each.
+
+**Evidence.**
+
+| Question | Result |
+|---|---|
+| Compute of one network against five separate networks, both tuned | 5.3 to 9.9 times |
+| The same, with the kinds taught one after another | 14.9 to 32.5 times |
+| Held-back sums right, 20 hidden neurons | 0.04. The commonest answer scores 0.05 |
+| Held-back sums right, 4 hidden neurons with weight decay | 0.42, the best of six settings |
+| The rule "a + b equals b + a" | 0.64 |
+| "Subtract" held-back sentences right, after "add" was taught first | 0.38, against 0.08 from nothing and 0.07 after "add" with shuffled answers |
+| The same on 30 further seeds; and the coordinator's 20 seeds | 0.375 against 0.061 and 0.064; 0.337 against 0.058 and 0.037 |
+| "Add" after "less" | no gain on 20 seeds (0.29 against 0.29 and 0.31) |
+| Digit vectors ordered by value | rank correlation 0.66, above the shuffled cutoff on 10 of 10 runs |
+| A new symbol `8` shown only in "less" and "next" sentences, then asked in sums | 0.14 to 0.20, against 0 to 0.08 for controls; weak |
+
+**What it means.**
+
+- **A network with room memorises.** With 20 hidden neurons it gets every
+  training sentence right in about 70 steps and answers nothing new. Only
+  when squeezed to 4 hidden neurons, with weight decay, does it find a rule
+  that carries to sentences it has not seen. This agrees with the old
+  finding that small networks generalise and large ones memorise, and it is
+  a reason to keep minimising work.
+- **Sharing did not pay here.** Five sentence kinds on tiny numbers are too
+  cheap alone and share too little for one network to win. This is the
+  same pattern as the random tasks of round five.
+- **One real case of carry-over between kinds**: "add" then "subtract",
+  which are the same table read two ways. It held on three sets of seeds
+  and the coordinator's. It appeared only in the squeezed network.
+- **The digit vectors again took on order** without being told to.
+
+**How sure.** High for the cost and for "add" before "subtract" in the
+squeezed network. Low that it carries to other sizes or pairs. The step of
+reading one symbol at a time was not done. All networks are tiny.

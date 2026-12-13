@@ -22,3 +22,5 @@ Stock-take of runs/r6 (curves.jsonl last games): FINISHED at 3,000 before the re
 CUT OFF: c32_s1 (2,800), lr3e-3_s1 (2,200), lr3e-4_s1 (1,800), base_s3 (1,400; an extra third baseline).
 Code (experiments/c4_curves.py, compare_runs.py, exp_066_design_sweep.py) uncommitted; exp-066 to 069 already registered (store/registry modified, uncommitted).
 Resumed all four with queue6b.sh (adds base_s4 as a fourth baseline on the spare core). State is saved each cycle, so resume continues from last finished cycle.
+Round seven start 15:37 UTC; stop by 18:07. queue7.sh launched 15:42
+16:25 queue7b.sh launched (extends base_s1-4, s4_s1, s4_s2 to 6000 when core frees; hard stop 17:55). solved500.json done; analyze7.py ckpt|yard|designs. kept_hard added: rerun ckpt (ckpt_measures_v1.json is the old).

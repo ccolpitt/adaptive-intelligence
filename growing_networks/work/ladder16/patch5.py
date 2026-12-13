@@ -1,0 +1,8 @@
+s = open('sweep_sep.py').read()
+s = s.replace('        for lr in (0.01, 0.03, 0.1, 0.3):', '        for lr in ((0.01, 0.03, 0.1, 0.3) if PF == 0 else (0.03, 0.1, 0.3)):')
+s = s.replace('    for L in (1, 2):', '    for L in ((1, 2) if PF == 0 else (1,)):')
+open('sweep_sep.py', 'w').write(s)
+t = open('sweep_shared.py').read()
+t = t.replace('"prod50": dict(layers=(1, 2)', '"prod50": dict(layers=(1,)').replace('"prod100": dict(layers=(1, 2)', '"prod100": dict(layers=(1,)')
+t = t.replace('    for L in cfg["layers"]:\n        for lr in LRS:', '    for L in cfg["layers"]:\n        for lr in (LRS if cfg["pf"] == 0 else LRS[1:]):')
+open('sweep_shared.py', 'w').write(t)
