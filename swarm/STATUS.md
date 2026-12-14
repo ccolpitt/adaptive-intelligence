@@ -131,6 +131,15 @@ Round eleven, reported so far (times are UTC, 13 Dec; writers at 23:36):
   (coordinator ran it: all seven checks pass; own count agrees; `add3`
   learned by a plain PyTorch network). Map copied to
   `wiki/images/task_bank_map.png`. No experiment on the new bank yet.
+- `nohands` (39.0 credits; reported 00:26 UTC 14 Dec): audit of 85
+  findings on Part 1 of the rule: 37 met, 20 broken, 25 grey, 3 cannot
+  tell (`swarm/agents/nohands/audit.md`). No earlier compute figure was
+  timed. One PyTorch program (`growing_networks/work/nohands/onenet.py`):
+  J4 kept on 7 of 10 runs; brackets all right on 10 of 10 but 2.1 times
+  in seconds and 8.8 by formula; L5 not reproduced (0 of 10 with a gate
+  cost). Coordinator's repeat on seeds 400 to 402: all right, 5.9, 8.6,
+  6.2 by formula. Ten-question check added to `wiki/Formal
+  definitions.md` section 0. Nine grey areas need the owner. Finding P4.
 
 ## Round nine findings
 

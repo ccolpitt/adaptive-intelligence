@@ -235,6 +235,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [H1](#h1) | Writing a rule in the formal language catches mistakes: an ordering slip made up about 84% of the damage from plain training reported in round one. | 12 December 2026, 03:06 UTC | A fact about method |
 | [H2](#h2) | Several early headline numbers were overstated and had to be corrected. | 12 December 2026, 03:06 to 11:16 UTC | A fact about method |
 | [H3](#h3) | Much of the evidence is still thin. | 12 December 2026, round three | A fact about method |
+| [P4](#p4) | An audit against the rule of no outside hands found that 20 of 85 findings break it when the network answers, that no compute figure had ever been timed in running code, and that three of four main results did not carry over when rebuilt as one plain PyTorch program. | 14 December 2026, about 00:28 UTC | A fact about method; not yet for conviction 1 in strict form |
 
 <a id="part-1"></a>
 ## Part 1. Sharing neurons between tasks
@@ -3141,3 +3142,54 @@ This part is about the project's own methods rather than about networks. The que
 **So what.** Each finding carries a rating (Solid, Fair or Thin), and later rounds added the coordinator's repeat.
 
 **Records.** None.
+
+<a id="p4"></a>
+### Finding P4. An audit against the rule of no outside hands found that 20 of 85 findings break it when the network answers, that no compute figure in the project had ever been timed in running code, and that three of four main results did not carry over when rebuilt as one plain PyTorch program.
+
+| | |
+|---|---|
+| **When** | 14 December 2026, about 00:28 UTC; round eleven |
+| **Outcome** | A fact about method, and a "not yet" for conviction 1 in the strict form the owner's rule asks for |
+| **How sure** | Fair on the rebuilt program (ten runs for each result, and the coordinator's repeat on three other random starts agreed). Fair to thin on the audit, which read each finding and the opening description of its code and searched the code for look-ups by task, and did not step through every line. |
+
+**Where the research stood.** On 13 December the project owner set the rule of no outside hands. It has three parts. Part 1: when the network answers, it does everything itself, and nothing outside may look up which task is asked and then switch neurons, choose weights or pick an output. Part 2: every change while learning is made by a written rule that runs by itself, with its compute counted. Part 3: it runs as ordinary code in PyTorch or the like, and a saving counted on paper must also show when the code runs. Eighty-five findings had been written before anybody checked them against this rule. The coordinator's quick look had found [finding L5](#l5) in breach.
+
+**Hypothesis.** We expected the main results to survive being rebuilt under the rule, since the ideas behind them (share neurons, choose what to practise, grow when stuck) do not need an outside hand. This rested on [finding M5](#m5), where a gate learned inside the network already met the rule.
+
+**Experiment.** The agent `nohands` did two things. First, it read every finding and the code behind it and gave each a verdict on each part of the rule. Second, it wrote one PyTorch module and one training loop that meet the rule, and reran four main results in it. In that program the task arrives as an instruction on ordinary input neurons. A **gate** is a connection from an instruction neuron to a hidden neuron that multiplies the hidden neuron's output by 0 or 1, so a neuron is switched off only by another neuron. All tasks share the same answer neurons. Choosing the next task, practice, adding neurons, removing neurons and deciding that a task is learned are all rules inside the one loop. Neurons that are switched off are really skipped. The trained network was saved and loaded with the standard tools and gave identical answers. Cost was measured two ways: **by formula**, which adds up multiplications and additions as every earlier finding did, and **in seconds**, which is processor time measured while the code runs.
+
+**Result.**
+
+The audit:
+
+| Verdict on Part 1 (the network answers by itself) | Findings, of 85 |
+|---|---|
+| Met | 37 |
+| Broken | 20 |
+| Met only if a bare task number counts as an instruction | 25 |
+| Could not tell | 3 |
+
+- **The common break** is one set of answer neurons for each task, picked by the program from the task's name or number. The task-ladder findings ([B4](#b4), [J7](#j7), [L4](#l4), [M4](#m4)), the reuse findings ([M6](#m6), [N2](#n2), [N4](#n4)) and the chooser of [finding K3](#k3) all do this. The rules of the three core ideas (choose the next task, go back only to what slipped, add a neuron when stuck) are not what breaks the rule; the answer neurons and the way of counting are.
+- **The worst case is [finding L5](#l5)**: a table of on-or-off settings looked up by task number, closed by an outside program, with a saving that was counted and never run.
+- **No compute figure before this round was timed.** Every one is a formula. "A silent neuron costs nothing" ([finding K4](#k4)) was true on paper while the code still did the arithmetic.
+
+The four results rebuilt in the one program, ten runs each. A ratio is the shared network's cost divided by the cost of separate networks, one per task; below 1 is good.
+
+| Result rebuilt | The original figure | In the one program | Did it carry over? |
+|---|---|---|---|
+| 32 unrelated true-or-false tasks kept on one network ([finding J4](#j4)) | All 32 tasks kept on 10 of 10 runs | All 32 kept on 7 of 10 runs (worse). Teaching cost 639 times separate networks by formula and 16 times in seconds (both bad) | No |
+| The four bracket tasks on one network ([findings K1](#k1), [N4](#n4), [O1](#o1)) | 0.71 to 0.85 (K1); 2.0 to 2.64 (N4, O1) | All four tasks right on 10 of 10 runs (good). Teaching cost 8.8 times by formula and 2.1 times in seconds (bad). Answering cost 5.5 times (bad). Stored numbers 1.19 times | The tasks are kept. The cheaper teaching of K1 is not seen |
+| A network grown from one neuron answers unseen sums ([finding M2](#m2)) | 35% to 46% of unseen sums right; a large network 3% to 5% | With each number given as one value: 93% right with 3 neurons, but a fixed 64-neuron network also got 90%. With each digit on its own input: 0% for both | In direction only. "A large network only memorises" was not seen here |
+| Switched-off neurons as a real saving ([finding L5](#l5)) | 4% of neurons left on | With a cost on open gates, 0 of 10 runs learned every task (bad). With no cost, 39% of neurons stay on, and skipping them took 1.14 times the seconds of computing everything (no saving) | No, in this design |
+
+The coordinator ran the bracket test on three other random starts: all four tasks right each time, with teaching 5.9, 8.6 and 6.2 times separate networks by formula, which agrees.
+
+Three things must be read with this table.
+
+1. **The formula and the stopwatch disagree, by up to forty times.** The separate networks here are so small that the time to call the code swamps the arithmetic, so the stopwatch understates the gap and the formula overstates it. Neither is the true ratio at this size.
+2. **The program is one first design, tuned on two random starts.** It has no rule for deciding when to share, which is what made sharing level or cheaper in [finding O1](#o1) and [finding P1](#p1). A worse number here means the claim does not carry over by itself, not that the claim is false.
+3. **Another design in the same round did better on the last row.** In [finding P3](#p3), gates computed by neurons from a written instruction, with a cost on open gates that starts only once a task is right, kept every task and left 6% of neurons on. So switching off neurons from inside the network can be done; this program's way of doing it failed.
+
+**So what.** The project's numbers on sharing so far are counts by formula, mostly with answer neurons picked by the program. From now on a result on sharing should state which parts of the rule it meets, give seconds as well as the formula count, and say whether the comparison networks were given the same rules. The agent wrote a ten-question check for this, now in section 0 of `wiki/Formal definitions.md`. The next step for conviction 1 is to put the pieces that worked in this round into the one program: the test of when to share ([finding P1](#p1)), the learner that runs its own practice ([finding P2](#p2)) and the gates of [finding P3](#p3). Nine grey areas need a ruling from the project owner; the first three decide whether 25 findings count as meeting the rule. They are listed in `swarm/agents/nohands/handoff.md`, section 4.
+
+**Records.** `nh001` to `nh004` (`nh001` and `nh004` are recorded as refuted, `nh002` and `nh003` as supported); the program is `growing_networks/work/nohands/onenet.py`; the audit, one row for each finding, is `swarm/agents/nohands/audit.md`; handoff `swarm/agents/nohands/handoff.md`.

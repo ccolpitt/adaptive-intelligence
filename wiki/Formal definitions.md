@@ -47,6 +47,34 @@ neuron, or leaving it alone. That is allowed. A table of on-or-off
 settings per task, held outside the network and looked up by the task's
 number, is not.
 
+**How to check an experiment against this rule (added 14 December 2026,
+from the audit in finding P4 of [[Findings]]).** Answer each question yes
+or no from the experiment's code and write-up. A "no" to any of 1 to 6
+breaks part 1 or part 2. A "no" to any of 7 to 10 breaks part 3.
+
+1. Is the task named to the network only by values on its input neurons?
+2. Are the answer neurons used for a question chosen by the network's own
+   connections, and not by the code looking up the task's name or number?
+3. Is every neuron that is switched off for a task switched off by a
+   connection from another neuron, and not by a table the code builds?
+4. Is every change while learning (add, remove, lock, open a gate, choose
+   what to practise) a written rule that runs by itself, with its compute
+   counted?
+5. Is every setting the same for all tasks and fixed before the run, or
+   chosen by a rule inside the system?
+6. Does the learner decide for itself when a task is learned?
+7. Is it ordinary framework code with automatic gradients, and is the
+   trained network saved and loaded with the standard tools?
+8. After loading, does the network answer every task with nothing
+   attached except the question and the instruction?
+9. Is every claimed saving shown in seconds by running code, and not only
+   counted by a formula?
+10. If separate networks are the comparison, were they given the same
+    rules, and is it said whether a person picked their inputs or sizes?
+
+Nine grey areas wait for a ruling from the project owner. They are in
+`swarm/agents/nohands/handoff.md`, section 4.
+
 ## 1. The network (in use, except where marked)
 
 A network is a directed graph $G = (V, E)$.

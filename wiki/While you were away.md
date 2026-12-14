@@ -40,6 +40,89 @@ place.
 
 ---
 
+## 14 December 2026, 00:31 UTC: the audit against your rule of no outside hands (finding P4). Please read this one.
+
+**What you asked for.** You ruled that nothing may reach into the network
+from outside, that every change while learning must be a rule that runs
+by itself, and that it must all run as ordinary PyTorch with savings
+shown in running code. The agent named `nohands` checked every finding
+against that rule, then rebuilt four main results as one plain PyTorch
+program that meets it.
+
+**The audit of 85 findings.** Part 1 of your rule says the network must
+answer by itself.
+
+| Verdict on "the network answers by itself" | Findings, of 85 |
+|---|---|
+| Meets it | 37 |
+| Breaks it | 20 |
+| Meets it only if a bare task number counts as an instruction | 25 |
+| Could not tell | 3 |
+
+- **The usual break:** each task has its own answer neurons, and the
+  program picks them from the task's name. The task-ladder results, the
+  reuse results and the round-six chooser (finding K3) all do this.
+- **The worst break** is finding L5 ("a task switches off 96% of the
+  network"). Its switches were a table kept by the program.
+- **Your three core ideas are not what breaks the rule.** Choosing the
+  next task, going back only to what slipped, and adding a neuron when
+  stuck all ran as rules inside the one program.
+- **No compute figure in the project had ever been timed.** Every one was
+  added up by a formula. "A silent neuron costs nothing" was true on
+  paper while the code still did the arithmetic.
+
+**Four results rebuilt in one PyTorch program, ten runs each.** A ratio
+is the shared network's cost divided by the cost of separate networks,
+one per task. Below 1 is good.
+
+| Result rebuilt | Before | In the one program | Carried over? |
+|---|---|---|---|
+| 32 unrelated true-or-false tasks kept on one network (finding J4) | All 32 kept on 10 of 10 runs | All 32 kept on 7 of 10 runs. Teaching cost 16 times separate networks in seconds | No (bad) |
+| Four bracket tasks on one network (findings K1, N4, O1) | 0.71 to 0.85, later 2.0 to 2.64 | All tasks right on 10 of 10 runs. Teaching cost 2.1 times in seconds, 8.8 times by formula. Answering cost 5.5 times | Tasks kept (good). Not cheaper (bad) |
+| A network grown from one neuron answers unseen sums (finding M2) | 35% to 46% of unseen sums right | 93% right with 3 neurons when a number is given as one value. A fixed 64-neuron network got 90% | In direction only |
+| Switched-off neurons as a real saving (finding L5) | 4% of neurons left on | With a cost on open switches, 0 of 10 runs learned every task. With no cost, 39% stay on and skipping them saved no time | No (bad) |
+
+The coordinator ran the bracket test on three other random starts. All
+tasks were right, and teaching cost 5.9, 8.6 and 6.2 times by formula.
+That agrees with the agent.
+
+**How to read this without over-reading it.**
+
+1. The rebuilt program is a first design, tuned on two random starts. It
+   has no rule for when to share neurons. That rule is what made sharing
+   level or cheaper in findings O1 and P1. A worse number here means the
+   result does not carry over by itself. It does not mean the idea is
+   wrong.
+2. The formula and the stopwatch disagree by up to forty times on these
+   tiny networks. Neither is the true ratio at this size.
+3. In this same round the agent `experts` (finding P3) did switch off
+   neurons from inside the network, with every task right and 6% of
+   neurons left on. So the last row can be done. This program's way of
+   doing it failed.
+
+**What it means.** Our numbers on sharing are counts by formula, mostly
+with answer neurons picked by the program. The next step for your
+conviction is one program that meets your rule and holds the three
+pieces that worked this round: the test of when to share (P1), the
+learner that runs its own practice (P2), and switches set by neurons
+(P3). Nothing has been started.
+
+**Decided by the coordinator.** A ten-question check for any experiment
+is now in section 0 of `wiki/Formal definitions.md`. The full audit, one
+row for each finding, is `swarm/agents/nohands/audit.md`.
+
+**Waiting for you: three rulings that decide 25 findings.** The other six
+grey areas are in `swarm/agents/nohands/handoff.md`, section 4.
+
+1. The program says when a new task begins. Is that a teacher (allowed)
+   or an outside hand?
+2. Is a bare task number a valid instruction, or must an instruction
+   describe the task?
+3. Each task having its own answer neurons: allowed if the instruction
+   selects them through a switch, or never?
+
+---
+
 ## 14 December 2026, 00:22 UTC: the task bank is doubled, with a map of which task builds on which
 
 **What you asked for.** Double the number of skills and tasks. Make them
