@@ -123,6 +123,14 @@ Round eleven, reported so far (times are UTC, 13 Dec; writers at 23:36):
   Held-back tasks 0.70 against 0.75 for the nearest-instruction copy.
   Coordinator's repeat on seed 400: 8.1 open, 1.14 and 1.29; pilot on
   seeds 311 and 312: 24 right, 8.6 open. Finding P3.
+- `taskbank` (33.8 credits; reported 00:13 UTC 14 Dec): bank grown from
+  61 tasks in 12 skills to 130 in 24; 69 tasks build on another with the
+  relation checked on every question (77 edges, chains to 6 steps). Page
+  `wiki/The task bank.md`, generator
+  `growing_networks/work/taskbank/bank.py`, check `check_bank.py`
+  (coordinator ran it: all seven checks pass; own count agrees; `add3`
+  learned by a plain PyTorch network). Map copied to
+  `wiki/images/task_bank_map.png`. No experiment on the new bank yet.
 
 ## Round nine findings
 

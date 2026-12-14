@@ -103,6 +103,9 @@ memory ratio.
 
 ## Then, by interest
 
+- [[The task bank]]. All 130 tasks in 24 skills, with a map of which task
+  builds on which, and the code that writes out every question. Added in
+  round eleven, when the bank was doubled.
 - [[Formal definitions]]. The mathematics, and section 0, the rule of no
   outside hands: once a network has its rules, nothing may reach into it from
   outside to switch parts off when it is given a task.

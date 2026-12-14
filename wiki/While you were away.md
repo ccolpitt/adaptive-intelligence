@@ -40,6 +40,63 @@ place.
 
 ---
 
+## 14 December 2026, 00:22 UTC: the task bank is doubled, with a map of which task builds on which
+
+**What you asked for.** Double the number of skills and tasks. Make them
+related, so that they build on each other.
+
+**What the agent named `taskbank` did.**
+
+| | Before round eleven | Now |
+|---|---|---|
+| Tasks | 61 | 130 |
+| Skills (a skill is a family of related tasks) | 12 | 24 |
+| Tasks that build on another task, checked on every question | 3 | 69 |
+| Longest chain of tasks, each building on the one before | 2 steps | 6 steps |
+
+"Task B builds on task A" means this: to answer a question of B, you can
+first answer a question of A, then apply one small finishing rule.
+Example: `add3` asks "what is a + b + c?". It builds on `n_add`, which
+asks "what is a + b?". The finishing rule is "add c". The code checks
+this on every question of every task, and 77 such links hold.
+
+**The twelve new skills.** Counting switches. Logic on more inputs.
+Longer arithmetic. Yes-or-no tests on arithmetic. Ordering several
+numbers. Counting on. Other bracket shapes. Rules of motion. Grid
+pictures (a 3 by 3 grid of lit or dark cells). Clips of beeps (8 time
+slots). Remainders. Take-away games. Some picture and beep tasks feed a
+number task, which joins a sense to symbols.
+
+**Where to look.** The page is `wiki/The task bank.md`. It lists every
+task, shows the map, gives three teaching orders (easiest first;
+following the arrows; mixed across skills) and says how to run the bank.
+The code that writes every question is
+`growing_networks/work/taskbank/bank.py`.
+
+**How the coordinator checked it.** Ran the bank's own check: all seven
+checks pass (101 tasks and 13,920 questions written out by code, no two
+tasks the same, every link holds, no loops). Counted the bank separately:
+69 new tasks, 12 new skills, 58 new tasks that build on another. Trained
+an ordinary 16-neuron PyTorch network on the new task `add3`; it got
+every question right after 610 training steps.
+
+**Limits, stated by the agent.**
+
+1. The code checks that each link holds. It does not measure that the
+   finishing rule is simpler than the task. That is judged, not measured.
+2. 29 older tasks (games, the ball world, noisy pictures, sounds) live in
+   other code. They are listed, and 15 of their links are stated from
+   their design without being rechecked.
+3. The new pictures and beeps are exact toy versions with no noise.
+4. A rough measure found that a one-layer network of at most 64 neurons
+   learns each of 100 tasks. It is a guide, not an experiment.
+
+**What the bank is for.** Until now, almost every result about sharing
+rested on three bracket tasks. The same question can now be asked on 69
+tasks in 15 skills. No experiment has been run on the new bank yet.
+
+---
+
 ## 14 December 2026, 00:05 UTC: a network that switches its own parts off, with no outside hand (finding P3)
 
 **What we wanted to know.** You asked for a mixture of experts that

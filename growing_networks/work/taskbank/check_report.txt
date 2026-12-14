@@ -1,0 +1,14 @@
+=== 1 and 2: completeness, no repeats, two ways to the same answer
+checked 101 tasks, 13920 questions in all
+=== 3: stock tasks against the project's own files
+stock tasks regenerated here match the project's files
+=== 4: no two tasks are the same task under two names
+pairs that are exact opposites (different tasks, listed for information): copy/not, different/same, none3/or3
+=== 5: every 'builds on' edge holds on every question
+77 edges checked
+=== 6: the 'builds on' map has no loop
+longest chain: 6 steps (a task with no parent is at 0)
+=== 7: coding for the learners, and the core scorer
+every task converts, and an oracle that outputs the coded right answers is scored as having learned it
+
+RESULT: ALL CHECKS PASSED

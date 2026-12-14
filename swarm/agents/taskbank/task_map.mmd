@@ -1,0 +1,300 @@
+flowchart LR
+  subgraph sk0["Logic on true-or-false inputs"]
+    t_copy["copy"]
+    t_not["not"]
+    t_and["and"]
+    t_or["or"]
+    t_same["same"]
+    t_different["different"]
+    t_and_then_or["and_then_or"]
+    t_or_then_and["or_then_and"]
+    t_same_ab["same_ab"]
+    t_same_bc["same_bc"]
+    t_same_ac["same_ac"]
+    t_parity3["parity3"]
+  end
+  subgraph sk1["Comparing small numbers"]
+    t_n_equal["n_equal"]
+    t_n_less["n_less"]
+    t_n_plus_one_check["n_plus_one_check"]
+    t_n_compare["n_compare"]
+    t_n_plus_one["n_plus_one"]
+    t_n_max["n_max"]
+  end
+  subgraph sk2["Arithmetic on small numbers"]
+    t_n_add["n_add"]
+    t_n_sub["n_sub"]
+    t_n_mul["n_mul"]
+    t_n_add_check["n_add_check"]
+  end
+  subgraph sk3["The calculator"]
+    t_c_plus_minus["c_plus_minus"]
+    t_c_all_ops["c_all_ops"]
+  end
+  subgraph sk4["Expressions with brackets"]
+    t_B1["B1"]
+    t_B2["B2"]
+    t_B3["B3"]
+    t_B4["B4"]
+    t_B5["B5"]
+  end
+  subgraph sk5["Fractions"]
+    t_f_equal["f_equal"]
+    t_f_less["f_less"]
+  end
+  subgraph sk6["Selection"]
+    t_pointer["pointer"]
+  end
+  subgraph sk7["The stones game"]
+    t_stones_game["stones_game"]
+  end
+  subgraph sk8["Board games"]
+    t_tic_tac_toe["tic_tac_toe"]
+    t_drop_three["drop_three"]
+    t_connect_four["connect_four"]
+  end
+  subgraph sk9["The ball world"]
+    t_P1["P1"]
+    t_P2["P2"]
+    t_P3["P3"]
+    t_P4["P4"]
+    t_C1["C1"]
+    t_C2["C2"]
+    t_C3["C3"]
+    t_C4["C4"]
+  end
+  subgraph sk10["Seeing"]
+    t_light_or_dark["light_or_dark"]
+    t_contrast["contrast"]
+    t_edge_direction["edge_direction"]
+    t_shape["shape"]
+    t_colour["colour"]
+    t_count_lines["count_lines"]
+    t_more_lines["more_lines"]
+    t_equal_lines["equal_lines"]
+    t_sum_lines["sum_lines"]
+    t_shape_and_colour["shape_and_colour"]
+  end
+  subgraph sk11["Hearing"]
+    t_high_or_low["high_or_low"]
+    t_rising_or_falling["rising_or_falling"]
+    t_sound_or_silence["sound_or_silence"]
+    t_loud_or_soft["loud_or_soft"]
+    t_one_or_two_tones["one_or_two_tones"]
+    t_count_beeps["count_beeps"]
+    t_faster_clip_real["faster_clip_real"]
+  end
+  subgraph sk12["Counting switches"]
+    t_count2["count2"]
+    t_count3["count3"]
+    t_count4["count4"]
+    t_count5["count5"]
+    t_count6["count6"]
+    t_majority3["majority3"]
+    t_majority5["majority5"]
+    t_half6["half6"]
+    t_exactly_two3["exactly_two3"]
+    t_parity4["parity4"]
+    t_parity6["parity6"]
+  end
+  subgraph sk13["Logic on more inputs"]
+    t_and3["and3"]
+    t_or3["or3"]
+    t_and4["and4"]
+    t_or4["or4"]
+    t_none3["none3"]
+    t_all_same3["all_same3"]
+  end
+  subgraph sk14["Longer arithmetic"]
+    t_add3["add3"]
+    t_add4["add4"]
+    t_sub3["sub3"]
+    t_addsub["addsub"]
+    t_abs_diff["abs_diff"]
+    t_mul3["mul3"]
+    t_mul_add["mul_add"]
+  end
+  subgraph sk15["Yes-or-no tests on arithmetic"]
+    t_sub_check["sub_check"]
+    t_mul_check["mul_check"]
+    t_add3_check["add3_check"]
+    t_diff_at_least_2["diff_at_least_2"]
+    t_within_one["within_one"]
+  end
+  subgraph sk16["Ordering several numbers"]
+    t_max3["max3"]
+    t_max4["max4"]
+    t_largest_is_first["largest_is_first"]
+    t_between["between"]
+    t_equal3["equal3"]
+    t_rank_of_first["rank_of_first"]
+  end
+  subgraph sk17["Counting on"]
+    t_plus_two["plus_two"]
+    t_plus_three["plus_three"]
+    t_plus_four["plus_four"]
+    t_minus_one["minus_one"]
+    t_minus_two["minus_two"]
+  end
+  subgraph sk18["Other bracket shapes"]
+    t_right3["right3"]
+    t_right4["right4"]
+    t_mid4["mid4"]
+    t_precedence3["precedence3"]
+  end
+  subgraph sk19["Rules of motion"]
+    t_push_speed["push_speed"]
+    t_next_pos_pushed["next_pos_pushed"]
+    t_two_steps["two_steps"]
+    t_three_steps["three_steps"]
+    t_will_leave["will_leave"]
+  end
+  subgraph sk20["Grid pictures"]
+    t_grid_lit["grid_lit"]
+    t_full_rows["full_rows"]
+    t_full_cols["full_cols"]
+    t_any_row_full["any_row_full"]
+    t_has_line["has_line"]
+    t_mirror_lr["mirror_lr"]
+    t_lit_less["lit_less"]
+    t_lit_diff["lit_diff"]
+  end
+  subgraph sk21["Clips of beeps"]
+    t_beep_count4["beep_count4"]
+    t_beep_count8["beep_count8"]
+    t_first_beep_slot["first_beep_slot"]
+    t_echo["echo"]
+    t_faster_clip["faster_clip"]
+    t_beep_sum["beep_sum"]
+  end
+  subgraph sk22["Remainders"]
+    t_rem3["rem3"]
+    t_rem4["rem4"]
+  end
+  subgraph sk23["Take-away games"]
+    t_stones_move2["stones_move2"]
+    t_stones_move3["stones_move3"]
+    t_stones_win2["stones_win2"]
+    t_stones_misere2["stones_misere2"]
+  end
+  t_same --> t_different
+  t_and --> t_and_then_or
+  t_or --> t_or_then_and
+  t_count3 --> t_parity3
+  t_different --> t_parity3
+  t_n_compare --> t_n_equal
+  t_n_compare --> t_n_less
+  t_n_add --> t_n_add_check
+  t_c_all_ops -.-> t_c_plus_minus
+  t_c_all_ops -.-> t_B1
+  t_B1 --> t_B2
+  t_B1 --> t_B3
+  t_B2 --> t_B4
+  t_B1 --> t_B5
+  t_copy --> t_count2
+  t_count2 --> t_count3
+  t_count3 --> t_count4
+  t_count4 --> t_count5
+  t_count5 --> t_count6
+  t_count3 --> t_majority3
+  t_count5 --> t_majority5
+  t_count6 --> t_half6
+  t_count3 --> t_exactly_two3
+  t_count4 --> t_parity4
+  t_parity3 --> t_parity4
+  t_different --> t_parity4
+  t_count6 --> t_parity6
+  t_and --> t_and3
+  t_or --> t_or3
+  t_and3 --> t_and4
+  t_or3 --> t_or4
+  t_or3 --> t_none3
+  t_same_ab --> t_all_same3
+  t_same_bc --> t_all_same3
+  t_and --> t_all_same3
+  t_n_add --> t_add3
+  t_add3 --> t_add4
+  t_n_sub --> t_sub3
+  t_n_add --> t_addsub
+  t_n_sub --> t_abs_diff
+  t_n_mul --> t_mul3
+  t_n_mul --> t_mul_add
+  t_n_sub --> t_sub_check
+  t_n_mul --> t_mul_check
+  t_add3 --> t_add3_check
+  t_n_sub --> t_diff_at_least_2
+  t_abs_diff --> t_within_one
+  t_n_max --> t_max3
+  t_max3 --> t_max4
+  t_max3 --> t_largest_is_first
+  t_n_less --> t_between
+  t_and --> t_between
+  t_n_equal --> t_equal3
+  t_and --> t_equal3
+  t_n_less --> t_rank_of_first
+  t_count2 --> t_rank_of_first
+  t_n_plus_one --> t_plus_two
+  t_plus_two --> t_plus_three
+  t_n_plus_one --> t_plus_three
+  t_plus_three --> t_plus_four
+  t_n_plus_one --> t_plus_four
+  t_minus_one --> t_minus_two
+  t_B1 --> t_right3
+  t_right3 --> t_right4
+  t_B1 --> t_mid4
+  t_B3 -.-> t_precedence3
+  t_push_speed --> t_next_pos_pushed
+  t_P1 --> t_two_steps
+  t_two_steps --> t_three_steps
+  t_P1 --> t_three_steps
+  t_and3 --> t_full_rows
+  t_count3 --> t_full_rows
+  t_and3 --> t_full_cols
+  t_count3 --> t_full_cols
+  t_full_rows --> t_any_row_full
+  t_full_rows --> t_has_line
+  t_full_cols --> t_has_line
+  t_same --> t_mirror_lr
+  t_and3 --> t_mirror_lr
+  t_count3 --> t_lit_less
+  t_n_less --> t_lit_less
+  t_count3 --> t_lit_diff
+  t_n_sub --> t_lit_diff
+  t_beep_count4 --> t_beep_count8
+  t_same --> t_echo
+  t_and4 --> t_echo
+  t_beep_count4 --> t_faster_clip
+  t_n_compare --> t_faster_clip
+  t_beep_count4 --> t_beep_sum
+  t_n_add --> t_beep_sum
+  t_rem3 -.-> t_stones_move2
+  t_rem4 -.-> t_stones_move3
+  t_stones_move2 --> t_stones_win2
+  t_rem3 --> t_stones_win2
+  t_rem3 --> t_stones_misere2
+  t_stones_move2 -.-> t_stones_game
+  t_tic_tac_toe -.-> t_drop_three
+  t_drop_three -.-> t_connect_four
+  t_P1 -.-> t_P2
+  t_P2 -.-> t_P3
+  t_push_speed -.-> t_P3
+  t_P3 -.-> t_P4
+  t_P3 -.-> t_C1
+  t_C1 -.-> t_C2
+  t_C1 -.-> t_C3
+  t_C1 -.-> t_C4
+  t_count_lines -.-> t_more_lines
+  t_n_less -.-> t_more_lines
+  t_count_lines -.-> t_equal_lines
+  t_n_equal -.-> t_equal_lines
+  t_count_lines -.-> t_sum_lines
+  t_n_add -.-> t_sum_lines
+  t_shape -.-> t_shape_and_colour
+  t_colour -.-> t_shape_and_colour
+  t_count_beeps -.-> t_faster_clip_real
+  t_n_less -.-> t_faster_clip_real
+  classDef join stroke:#c0392b,stroke-width:3px;
+  classDef ext fill:#eee,stroke:#999,color:#555;
+  classDef multi stroke:#2471a3,stroke-width:3px;
+  class t_lit_less,t_lit_diff,t_faster_clip,t_beep_sum,t_more_lines,t_equal_lines,t_sum_lines,t_faster_clip_real join;
+  class t_stones_game,t_tic_tac_toe,t_drop_three,t_connect_four,t_P2,t_P3,t_P4,t_C1,t_C2,t_C3,t_C4,t_light_or_dark,t_contrast,t_edge_direction,t_shape,t_colour,t_count_lines,t_more_lines,t_equal_lines,t_sum_lines,t_shape_and_colour,t_high_or_low,t_rising_or_falling,t_sound_or_silence,t_loud_or_soft,t_one_or_two_tones,t_count_beeps,t_faster_clip_real,t_pointer ext;
