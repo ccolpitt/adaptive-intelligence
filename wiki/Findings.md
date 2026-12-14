@@ -76,7 +76,7 @@ is the central hypothesis the project began with.
 | 1, faster, counted in training steps | Shown for tasks that build on each other. On one shared network a later bracket task needs a fifth to a third of the steps it needs alone ([finding K1](#k1), [finding N4](#n4)) | Not shown for tasks that have little in common ([finding L6](#l6)) |
 | 1, faster, counted in compute (the arithmetic actually done) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)) | Not yet against the cheapest separate networks we know how to train, which start small and grow: one shared network costs 2.0 to 2.64 times as much, even when it is grown the same way ([finding N4](#n4), [finding O1](#o1)). Sharing only where a quick test says it will help came level with them, 0.89 to 0.98, on the bracket tasks ([finding O1](#o1)). Skipping the warm-up for a task that joins then made sharing narrowly cheaper, 0.85 to 0.88, below 1 on 30 of 30 runs ([finding P1](#p1)). Not yet for unrelated tasks ([finding L6](#l6), [finding M6](#m6)). A learner that runs its own practice and grows reached 0.58 on 16 unrelated tasks against fixed-size separate networks, a comparison that still favours it ([finding P2](#p2)) |
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)) |
-| 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
+| 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)); telling the network the line length or building in a count of run length did not change that, though four in a row does help three ([finding P7](#p7)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 
 ### Working hypotheses
 
@@ -169,6 +169,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [B8](#b8) | Learning a small game first gave Connect Four an early head start that faded, and counting the cost of the small game removed it. | 12 December 2026, about 23:03 UTC | Mixed |
 | [J8](#j8) | One network can hold a small game while learning Connect Four, but holding it slowed Connect Four, and the head start is not a saving. | 13 December 2026, about 01:30 UTC | Mixed |
 | [O3](#o3) | A network that has learned one small game plays a second game well before playing it at all, and learns it in about a tenth of the games, when the two games share the rule for winning; when the winning rule changes, nothing carries over. | 13 December 2026, about 23:10 UTC | Supports conviction 2, within a stated limit |
+| [P7](#p7) | Nothing we tried made three in a row carry over to four in a row: telling the network the line length, repeating its detectors and giving it a layer that counts runs all left it barely above random play on the new game. | 14 December 2026, about 01:20 UTC | Not yet |
 | **[Part 3. How the network learns: loss, growing, removing, kinds of neuron](#part-3)** | | | |
 | [C2](#c2) | A network that adds a hidden neuron when learning stalls learns tasks that plain training cannot, and deleting the neurons and connections it did not need afterwards gave the smallest known network on 180 of 180 runs. | 12 December 2026, about 01:00 UTC | Supports the hypothesis |
 | [C6](#c6) | Plain training never learned the expressions with brackets, but a per-connection step size learned all 486 questions of the hardest one with 128 hidden neurons on 5 of 5 runs. | 12 December 2026, about 04:04 UTC | Mixed |
@@ -188,6 +189,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [N3](#n3) | One growth rule, offered four kinds of part and told nothing about the task, picked the right part on the selection task and the calculator, and picked the wrong one on a task where a shortcut was available. | 13 December 2026, about 20:50 UTC | Mixed |
 | [O2](#o2) | The policy "add a neuron when learning stalls, then remove what is not needed" reached the smallest possible network on 360 of 360 new runs on small tasks, and we now know which of its choices matter. | 13 December 2026, about 22:55 UTC | Supports the hypothesis on small tasks |
 | [P5](#p5) | Four kinds of neuron give the smallest known network on eight of nine tasks and a fifth covers the ninth, but a growth rule choosing among them did little better than ordinary neurons alone, a charge for each extra kind changed nothing, and no bundle of neurons helped. | 14 December 2026, about 01:00 UTC | Mixed |
+| [P6](#p6) | On tasks that need several hidden neurons, "grow from one neuron, then remove" still ended at the smallest known network, and it raised the share of unseen sums answered to about 0.7, but on the calculator and the bracket tasks every network only memorised. | 14 December 2026, about 01:20 UTC | Supports on size; mixed on unseen questions |
 | **[Part 4. Telling the network which task is being asked](#part-4)** | | | |
 | [D2](#d2) | Writing true and false as +1 and -1 let a network learn faster and with fewer neurons than writing them as 1 and 0. | 12 December 2026, about 00:58 UTC | Supports the hypothesis |
 | [D4](#d4) | A description of each task learned by the network placed similar tasks close together but did not let the network find the description of a new task, and one shared answer neuron with a task signal lost to one answer neuron per task. | 12 December 2026, about 03:40 UTC | Against the hypothesis |
@@ -1260,6 +1262,49 @@ The coordinator repeated the first lines from two other random starts. The carri
 
 **Records.** `exp-120` to `exp-125` (registry in the games working copy); code in `growing_networks/work/transfer/`; tables in `swarm/agents/transfer/out/analysis.txt`; handoff `swarm/agents/transfer/handoff.md`; all 338 tests of the game code pass.
 
+<a id="p7"></a>
+### Finding P7. Nothing we tried made three in a row carry over to four in a row: telling the network the line length, repeating its detectors and giving it a layer that counts runs all left it barely above random play on the new game.
+
+| | |
+|---|---|
+| **When** | 14 December 2026, about 01:20 UTC; round eleven |
+| **Outcome** | Not yet (conviction 2, between games whose winning rule differs) |
+| **How sure** | Good that the carry-over fails: five designs, six runs each, and the coordinator's run on another random start agreed. Fair that the networks ignore the length they are told. |
+
+**Where the research stood.** [Finding O3](#o3) showed that a network which has learned one small game learns a second in about a tenth of the games when the two share the rule for winning, for example the same game on a larger board. When the winning rule changed, from three in a row to four in a row, nothing carried over. The project owner holds that related tasks must make the next task cheaper (conviction 2), and three in a row is plainly related to four in a row. The question was whether the network was missing a way to hold "a line" apart from "how long".
+
+**Hypothesis.** We expected that a network told the winning length as an input, or built so that the idea of a line is kept apart from its length, would carry what it learned on two and three in a row to four in a row. This rested on [finding O3](#o3) and on [finding J6](#j6), where a written instruction let a network answer tasks it was not trained on.
+
+**Experiment.** The agent `linelength` used a 4 by 4 board where pieces fall to the lowest empty cell and the first player to get k in a row wins, with k of 2, 3 or 4. Each game is solved by search, so the best result from every position is known. The **exact score** is the share of positions in which the network's move keeps the best result that perfect play allows; 1.0 is perfect, and choosing moves at random scores 0.769 on four in a row. The aim was 0.90 on four in a row before the network had played it. Five networks were tried, all ordinary PyTorch modules: the plain network of finding O3; one given the length k as an extra input; one whose pattern detectors are applied repeatedly, so that a detector for three can be reused inside four; one with a layer that counts the length of unbroken runs; and one where that layer also compares the run with k. Each was taught the shorter games and then given four in a row. A control taught the shorter games with the winner decided by a coin flip, to show what mere training gives. Every arm had six runs.
+
+**Result.**
+
+| Network, taught two and three in a row first | Exact score on four in a row before playing it (random play scores 0.769; the aim was 0.90) | Good or bad |
+|---|---|---|
+| Any network taught nothing | 0.77 | The same as random play |
+| Plain network | 0.816 | Bad: barely above random play |
+| Told the length as an input (best arm) | 0.836 | Bad |
+| Repeated detectors | 0.812 | Bad |
+| Layer that counts runs | 0.818 | Bad |
+| Layer that counts runs and compares with the length | 0.815 | Bad |
+| Coin-flip control | 0.76 to 0.77 | No gain, as it should be |
+
+- **No design needed fewer games to reach 0.90 on four in a row** than a network started from nothing. Most runs of both kinds did not reach 0.90 within 9,000 games.
+- **The networks barely use the length they are told.** On four in a row, telling the network "three" or "four" changed its play by less than 0.01. They learned "a line of at least three" as a single thing.
+- **Carry-over ran the other way.** A network taught two and four in a row, then asked for three in a row, which it was never taught, scored 0.856 before playing against 0.68 from nothing, and reached 0.90 in 320 games against 1,920 to 3,200. A control showed that this came from having learned four in a row, not from the length input: a network taught only four in a row did as well. The longer line helps the shorter one, and not the reverse.
+
+The coordinator ran the agent's check on another random start: 0.830 for the network taught two and three in a row, against 0.771 for one taught nothing, which agrees. All 346 tests of the games code pass, and the code is now on the `research` branch.
+
+![Exact score while learning the new game, one line for each run](images/linelength_curves.png)
+
+How to read the picture. Each line is one run. The left edge of a line is the exact score before the network has played the new game, and the dotted line is the aim of 0.90. In the first three panels the new game is four in a row, and the lines taught shorter games first start only a little above the lines taught nothing. In the fourth panel the new game is three in a row, and the networks taught four in a row first start higher and reach 0.90 sooner. In the legends, `plain` is the plain network, `kin` is the one told the length, `rec` has repeated detectors, `run` counts runs, and `runk` counts runs and compares with the length. `scratch` means taught nothing first, and `rw` marks the coin-flip control.
+
+On the rule of no outside hands: the length reaches the network only as an input. The order of teaching and when each stage stops were fixed by the agent beforehand, not chosen by the learner.
+
+**So what.** Putting a count of run length inside the network was not enough, and neither was telling it the length. What the network learns on three in a row is "three is enough", and that is wrong on four in a row, so it has to be unlearned. The other direction works because a network that can see a line of four can already see the three inside it. This matches the definition of "builds on" in this project: three in a row is contained in four in a row, so four helps three. For conviction 2 the lesson is to teach the task that contains the others first, or to find a way of learning a line so that its length is truly a separate input, which has not been found.
+
+**Records.** `exp-130` to `exp-134` (the first four recorded as refuted, the fifth as supported); code in `growing_networks/work/linelength/` (`llib.py` holds the networks, `show_wrong.py` a three-minute check); tables in `swarm/agents/linelength/out/analysis.txt`; handoff `swarm/agents/linelength/handoff.md`.
+
 <a id="part-3"></a>
 ## Part 3. How the network learns: loss, growing, removing, kinds of neuron
 
@@ -1883,6 +1928,59 @@ One caution on the rule of no outside hands. Every kind is computed from the neu
 **So what.** The owner's picture of a few kinds is supported: four kinds cover almost everything we have, and each new kind should have to earn its place on a task where nothing else works, as the softmax group and the maximum neuron do. The way to keep the list short is to offer a short menu, not to charge for kinds. Bundles of two neurons are not the dense general-purpose units the owner asked for; the one form not yet tried is a single small circuit repeated at many places with the same weights. The weak point is the growth rule's short trial, and the hand-written list of which inputs are items.
 
 **Records.** `kinds001` to `kinds006` (three recorded as supported, four as refuted, counting the two charge experiments apart); code in `growing_networks/work/kinds/` (`kinds.py` holds the kinds and the growth rule); the formula for each kind is in `swarm/agents/kinds/definitions.md`; handoff `swarm/agents/kinds/handoff.md`.
+
+<a id="p6"></a>
+### Finding P6. On tasks that need several hidden neurons, "grow from one neuron, then remove" still ended at the smallest known network, and it raised the share of unseen sums answered to about 0.7, but on the calculator and the bracket tasks every network only memorised.
+
+| | |
+|---|---|
+| **When** | 14 December 2026, about 01:20 UTC; round eleven |
+| **Outcome** | Supports the hypothesis on network size; on unseen questions, supports it for sums and comparisons and goes against it for the calculator and bracket tasks |
+| **How sure** | Good on sizes with product neurons (10 of 10 runs, and the coordinator's 3 of 3 on other random starts). Fair on unseen sums: the agent's best figure was the best of five settings tried on the same six random starts, and the coordinator's repeat on six others came out a little lower. |
+
+**Where the research stood.** The policy "start from one neuron, add a neuron when learning stalls, then remove what is not needed" reached the proven smallest network on 360 of 360 runs ([finding O2](#o2)), but only on tasks that need at most one hidden neuron. (A hidden neuron sits between the inputs and the answer.) The same policy with weight decay answered 35% to 59% of sums it had never been shown ([finding M2](#m2), [finding O2](#o2)). Weight decay is a small pull of every weight toward zero at each training step. Two questions were open: does the policy work on tasks that need several neurons, and can a small grown network be made to learn the rule and not only its training questions?
+
+**Hypothesis.** We expected the policy to end at the smallest known network on larger tasks too, and a longer wait before adding a neuron to raise the share of unseen sums answered well past half. This rested on [finding O2](#o2), where a longer wait raised that share from 35% to 59%.
+
+**Experiment.** The agent `growrules` ran the policy on the calculator task (a, an operator, b) and on bracket tasks 1 and 2 (small sums with brackets), with ordinary adding neurons and with product neurons. A product neuron multiplies two weighted sums of its inputs. Each case had 10 runs from different random starts, and the result was compared with the smallest fixed-size network known to learn the task. It also varied the choices that finding O2 had studied, and four ways of doing the removal. For unseen questions, a third of each task's questions were held back, which means kept out of training and used only for testing. The **held-back share** is the share of those questions answered right; higher is better. It is compared with the share one would get by always giving the commonest answer.
+
+**Result.**
+
+Size of the network at the end:
+
+| Task and kind of neuron | Runs that learned every question, of 10 | Hidden neurons at the end (lower is better) | Smallest fixed-size network known |
+|---|---|---|---|
+| Calculator, product neurons | 10 | 4 | 4 |
+| Bracket task 1, product neurons | 10 | 3 | 3 |
+| Bracket task 2, product neurons, two layers | 10 | 8 | 8 |
+| Bracket task 1, adding neurons | 10 | 5 (one fewer, which is good) | 6 |
+| Calculator, adding neurons | 6 (bad) | 8 | 8 |
+| Bracket task 2, adding neurons | 0 (bad) | none | 16 |
+
+- **With product neurons the policy matched the smallest known size every time**, and ended with fewer connections than a fixed network of that size (143 against 161 on the calculator, 80 against 184 on bracket task 1). With adding neurons it failed on the hardest task, where a fixed network of the right size learned on 5 of 10 runs.
+- **Choices.** How a new neuron is started, and the order in which neurons are tried for removal, made no difference to the final size, as in finding O2. One thing differed from O2: adding three neurons at a time learned in about half the training steps (1,065 against 2,280 on the calculator), and removal then took the surplus away, so the final size was the same.
+- **Removal is where the cost is.** Testing every removal by retraining ended with the fewest connections (95 on the calculator) but cost 42 times the compute of growing. Retraining only when a neuron is removed, and removing connections with no retraining, cost 0.7 times the compute of growing and reached the same number of neurons, but left a third to a half more connections (143). Compute means multiplications and additions performed.
+
+Unseen questions (six runs for each setting):
+
+| Task | Best held-back share (higher is better) | Share from always giving the commonest answer | What the network did |
+|---|---|---|---|
+| Comparisons (less, equal, greater) | 0.88 to 0.90, with 1 neuron | 0.36 | Learned the rule |
+| Sums and differences | 0.71, with 2 neurons, weight decay 0.03 and a wait of 1,000 to 3,000 steps. The coordinator's repeat: 0.67 | 0.03 | Learned the rule in part |
+| Sums and differences, fixed network of 20 neurons | 0.03 (as bad as guessing) | 0.03 | Memorised |
+| Calculator, bracket task 1, bracket task 2 | 0.00 to 0.30, for every setting and both kinds of neuron | 0.19 to 0.33 | Memorised |
+
+- **A longer wait helped only together with weight decay** (0.32 to 0.59 on sums with decay; 0.08 to 0.09 without).
+- **A steady pull of every weight toward zero, with a weight deleted when it reaches zero, did nothing.** The steps of the training method were far larger than the pull.
+- **0.71 is above the shortcut noted in finding M2.** Knowing only that "a + b equals b + a" gives 0.38 to 0.46, so the network has more than that, though not the whole rule, which would give 1.00.
+
+The coordinator's repeats on other random starts: the calculator ended at 4 product neurons and bracket task 1 at 3, on 3 of 3 runs each, which agrees. On unseen sums, six new random starts gave a median held-back share of 0.67 with weight decay 0.03 (range 0.36 to 0.85) and also 0.67 with weight decay 0.01 (range 0.24 to 0.85). So about 0.7 holds, the spread between runs is wide, and the agent's preference for 0.03 over 0.01 was not seen.
+
+On the rule of no outside hands: every decision is made by one program with fixed rules, and none reads the held-back questions. Set by hand: the largest number of neurons allowed, the cap on training steps, and which kind of neuron a run uses.
+
+**So what.** The growth policy now holds on tasks that need up to eight neurons, provided the right kind of neuron is on offer. For unseen questions the pattern is clear. Where one weighted sum of the inputs can express the rule (comparisons, sums), a small grown network with weight decay finds much of it. Where an operator must choose which arithmetic to apply, and the held-back questions are pairings of operator and number never shown, nothing we have learns the rule; the network memorises however small it is. That is the wall for "learning meaning and not memorising": it needs a part that can apply an operation it knows to a number it has not seen that operation with, which neither adding nor product neurons gave here. Removal should retrain only for neurons unless the smallest count of connections is worth 40 times the compute.
+
+**Records.** `gr01` to `gr05` (`gr01`, `gr02` and `gr03` are recorded as refuted because one part of each prediction failed; `gr04` and `gr05` as supported); code and tables in `growing_networks/work/growrules/` (`gr.py` is the policy); handoff `swarm/agents/growrules/handoff.md`, which holds the exact policy.
 
 <a id="part-4"></a>
 ## Part 4. Telling the network which task is being asked

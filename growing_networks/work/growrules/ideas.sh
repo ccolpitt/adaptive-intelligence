@@ -1,0 +1,6 @@
+cd /local/home/cmcol/projects/adaptive-intelligence
+P() { .venv/bin/python swarm/ideas.py add --agent growrules --stream "growing networks" --source gr04 --cost "$1" --text "$2"; }
+P small "Add three neurons at a time when learning stalls: on the calculator with product neurons it learned in 1,065 steps against 2,280 and spent 1.8e7 growing compute against 3.3e7, and removal repaired the surplus (gr02). Try it as the default in the growth rule."
+P medium "The steady pull toward zero with deletion at zero (0.0001 per step) did nothing against Adam: sums ended with 7 to 9 neurons. Try shrinking every weight in proportion to its size after the first fit, then retraining, to see whether decay-like removal finds the 2-neuron sums network without decay in the loss."
+P medium "Sums reached 0.71 held-back with 2 neurons under weight decay 0.03 and a wait of 1,000 to 3,000 steps (gr05). Test whether the program can choose its own decay, for example by the loss on a slice of training questions it keeps out (finding N3), and reach the same without tuning."
+P small "On the calculator and bracket tasks every arm was at or below the commonest-answer share on held-back operator-and-number pairings. Hold back whole numbers instead of operator pairings to test whether the failure is about the pairing design or about operators."

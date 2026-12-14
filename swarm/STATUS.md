@@ -150,6 +150,26 @@ Round eleven, reported so far (times are UTC, 13 Dec; writers at 23:36):
   than registered (4 to 6). Coordinator's repeat on seeds 9700 to 9703:
   pointer 1.00 against 0.00, largest-of-four 18 against 55 connections.
   Finding P5.
+- `growrules` (32.6 credits; reported 01:20 UTC 14 Dec): grow-then-remove
+  ends at the smallest known size with product neurons on the calculator
+  (4), bracket task 1 (3) and bracket task 2 (8), 10 of 10 runs each;
+  adding neurons fail on bracket task 2. Held-back sums 0.71 with decay
+  0.03 and a long wait; calculator and bracket tasks memorised (0.00 to
+  0.30). Full retraining in removal costs 42 times growing. Coordinator's
+  repeat: sizes 3 of 3 on seeds 9800 to 9802; held-back sums 0.67 on
+  seeds 9900 to 9905 (0.67 with decay 0.01 too). Finding P6.
+- `linelength` (30.5 credits; reported 01:20 UTC 14 Dec): no design
+  carried three in a row to four (0.81 to 0.84 before playing; random
+  play 0.769; aim 0.90). Networks ignore the length input. Four in a row
+  helps three (0.90 in 320 games against 1,920 to 3,200). Coordinator's
+  repeat on seed 31: 0.830 against 0.771. 346 tests pass; games code
+  (`swarm/games` at `23be0c5`) brought into `research`. Finding P7.
+
+**Round eleven is closed** (01:40 UTC 14 Dec). Ten agents, none failed,
+about 302 credits. Findings P1 to P7, the task bank, eleven rewritten
+wiki pages and a related-work draft. **Nothing is started after this
+round until the owner has talked with the coordinator.** The recap for
+that talk is `docs/20261214-recap.md`.
 
 ## Round nine findings
 

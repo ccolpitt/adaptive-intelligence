@@ -40,6 +40,110 @@ place.
 
 ---
 
+## 14 December 2026, 01:35 UTC: three in a row still does not carry over to four in a row (finding P7)
+
+**What we wanted to know.** Round ten found that a network which knows
+one small game learns a second quickly when the two share the rule for
+winning, and gets no help when the winning rule changes from three in a
+row to four. You hold that related tasks must make the next one cheaper.
+The agent named `linelength` was asked to make three carry over to four.
+
+**The setting.** A 4 by 4 board; the first player to get k in a row
+wins. The **exact score** is the share of positions where the network's
+move keeps the best result perfect play allows. 1.0 is perfect. Random
+play scores 0.769 on four in a row. The aim was 0.90 on four in a row
+before the network had played it at all.
+
+| Network, taught two and three in a row first | Exact score on four in a row before playing it | Good or bad |
+|---|---|---|
+| Taught nothing | 0.77 | Same as random play |
+| Plain network | 0.816 | Bad |
+| Told the winning length as an input | 0.836 | Bad |
+| Pattern detectors applied repeatedly | 0.812 | Bad |
+| A layer that counts unbroken runs | 0.818 | Bad |
+| That layer, also comparing the run with the length | 0.815 | Bad |
+
+None reached 0.90, and none needed fewer games on four in a row than a
+network started from nothing. Six runs each. The coordinator's run on
+another random start gave 0.830 against 0.771, which agrees.
+
+**Two things were learned.**
+
+1. **The networks ignore the length they are told.** Telling a network
+   "three" or "four" changed its play by less than 0.01. It learned "a
+   line of at least three" as one thing.
+2. **Carry-over runs the other way.** A network that had learned four in
+   a row reached 0.90 on three in a row in 320 games, against 1,920 to
+   3,200 from nothing. Four in a row contains three in a row, so four
+   helps three.
+
+**What it means.** "Not yet" for your second conviction when the winning
+rule changes. What the network learns on three in a row is "three is
+enough", which is wrong for four and has to be unlearned. The lesson is
+to teach the task that contains the others first, or to find a way of
+learning "a line" with its length truly separate. That has not been
+found.
+
+**Also done.** All 346 tests of the games code pass. The games code is
+now on the `research` branch.
+
+---
+
+## 14 December 2026, 01:32 UTC: growing then removing, on bigger tasks (finding P6)
+
+**What we wanted to know.** Your third core idea is a rule that adds a
+neuron when learning stalls. Round ten showed that "grow from one neuron,
+then remove what is not needed" reaches the smallest possible network,
+but only on tasks needing one hidden neuron. The agent named `growrules`
+asked two things. Does it work on tasks that need several neurons? Does
+a small grown network learn the rule, or only memorise?
+
+**Size of the network** (10 runs each; a product neuron multiplies two
+sums of its inputs):
+
+| Task and kind of neuron | Runs that learned every question | Hidden neurons at the end | Smallest fixed-size network known | Good or bad |
+|---|---|---|---|---|
+| Calculator, product neurons | 10 of 10 | 4 | 4 | Good: matches |
+| Bracket task 1, product neurons | 10 of 10 | 3 | 3 | Good: matches |
+| Bracket task 2, product neurons | 10 of 10 | 8 | 8 | Good: matches |
+| Bracket task 1, ordinary neurons | 10 of 10 | 5 | 6 | Good: one fewer |
+| Calculator, ordinary neurons | 6 of 10 | 8 | 8 | Poor: 4 runs failed |
+| Bracket task 2, ordinary neurons | 0 of 10 | none | 16 | Bad: never learned |
+
+**Questions never shown in training** (a third of each task was held
+back; "share right" is the share of those answered correctly):
+
+| Task | Best share right on unseen questions | Share from always giving the commonest answer | What the network did |
+|---|---|---|---|
+| Comparing two numbers | 0.88 to 0.90 | 0.36 | Learned the rule |
+| Sums and differences | 0.71 (the coordinator's repeat: 0.67) | 0.03 | Learned much of the rule |
+| Sums, with a fixed network of 20 neurons | 0.03 | 0.03 | Memorised |
+| Calculator and both bracket tasks | 0.00 to 0.30 | 0.19 to 0.33 | Memorised, every time |
+
+**What it means.**
+
+1. The growth rule holds up on tasks needing up to 8 neurons, when the
+   right kind of neuron is on offer.
+2. About 0.7 on unseen sums is the best so far. It beats the shortcut of
+   knowing only that "a + b equals b + a" (0.38 to 0.46). It needs both
+   weight decay (a small pull of every weight toward zero) and a long
+   wait before adding a neuron.
+3. There is a wall. Where one sum of the inputs expresses the rule, a
+   small grown network finds much of it. Where an operator must choose
+   which arithmetic to do, every network memorised, however small. Your
+   point that a constrained network is forced to learn meaning holds for
+   the first kind of task and not yet for the second.
+4. Removal is the costly part. Testing every removal by retraining gives
+   the fewest connections but costs 42 times the compute of growing. The
+   cheap way costs 0.7 times and leaves a third to a half more
+   connections.
+
+**The coordinator's repeats.** Calculator 4 neurons and bracket task 1
+3 neurons, on 3 of 3 other random starts. Unseen sums on six other
+random starts: 0.67, with a wide spread (0.36 to 0.85).
+
+---
+
 ## 14 December 2026, 01:07 UTC: how few kinds of neuron do we need? (finding P5)
 
 **What you asked for.** More kinds of neuron, then a cost on having too
