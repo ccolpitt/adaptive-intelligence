@@ -40,6 +40,71 @@ place.
 
 ---
 
+## 14 December 2026, 01:39 UTC: round eleven is closed. Start here.
+
+All ten agents of round eleven have reported. None failed. The round cost
+about 302 credits. **Nothing has been started since, and nothing will be
+until we have talked.** No process of ours is running on the machine.
+
+**Two documents are ready for our talk.**
+
+- `docs/20261214-recap.md`: what we have learned, where your two
+  convictions stand, what does not work yet, what we got wrong, and the
+  decisions waiting for you. It can be shared.
+- `demos/README.md`: eleven demonstrations. Each is one command
+  (`demos/run.sh <name>`), takes under two minutes, and was run by the
+  coordinator on 14 December. The page shows what each prints and how to
+  read it.
+
+**Round eleven in one table.** The entries below this one give each in
+full. A ratio is the cost of one shared network divided by the cost of
+separate networks (one small network for each task). Below 1 is good.
+
+| Agent | What it found | Good or bad for your aims | Finding |
+|---|---|---|---|
+| `joinsmall` | Sharing neurons only where a quick test says to cost 0.85 to 0.88 times the cheapest separate networks to teach, on 30 of 30 runs | Good, narrowly: the first time sharing was cheaper | P1 |
+| `selfpaced` | Your three core ideas ran as one learner: about 0.7 times the work of practice laid out by hand; 0.58 times separate networks on 16 unrelated tasks | Good; answering is not cheaper | P2 |
+| `experts` | A network switched itself down to 6% of its neurons for a task, with nothing reaching in from outside. Answering still cost 1.13 to 1.29 times | Your rule is met; the cost is not yet | P3 |
+| `nohands` | 20 of 85 findings break your rule when the network answers. No compute figure had been timed. Three of four main results did not carry over into one plain PyTorch program | A hard check on our own work | P4 |
+| `kinds` | Four kinds of neuron cover eight of nine tasks. A cost on extra kinds did nothing. Bundles of two neurons did not help | A short alphabet: yes. Bundles: not yet | P5 |
+| `growrules` | Grow-then-remove matched the smallest known network on bigger tasks. About 0.7 of unseen sums right. The calculator and bracket tasks were memorised | Good on size; a wall on meaning | P6 |
+| `linelength` | Three in a row does not carry over to four in a row in any of five designs. Four helps three | Not yet | P7 |
+| `taskbank` | The task bank grew from 61 tasks to 130, with 69 checked "builds on" links | Done | the task bank page |
+| `clarity` | Eleven wiki pages rewritten, dated, with terms explained in place | Done | |
+| `sources` | Our results set beside 138 published papers. Much is known under other names; five things are possibly new | Tells us what we may claim | `docs/related-work-draft.md` |
+
+**The three things most worth your attention.**
+
+1. **Sharing was cheaper to teach for the first time (P1), and your three
+   core ideas work as one learner (P2).** Both are narrow or carry a
+   caution, and both still pick answer neurons by task name.
+2. **Answering is not cheaper anywhere.** You said cheap answering is
+   what matters. Every measure is at or above separate networks, from
+   1.02 to 5.5 times. The reason found: a task needs about as many
+   neurons on a shared network as alone.
+3. **The audit (P4).** Our sharing numbers are counts by formula, mostly
+   with answer neurons picked by the program. The next step should be one
+   program that meets your rule and holds the pieces that worked.
+
+**Decisions waiting for you** (in full in the recap, section 8):
+
+1. Three rulings on your rule of no outside hands: may the program say
+   when a task begins; is a bare task number an instruction; may each
+   task have its own answer neurons if a switch inside the network
+   selects them.
+2. Whether "cheaper to answer" becomes part of your first conviction.
+3. Whether shared documents use the field's names.
+4. Whether the coordinator may edit your report draft, which needs
+   corrections.
+5. Connect Four: resume or not, and what mastery means.
+6. Whether to merge the branch `research` into `main`.
+
+**Housekeeping.** The games code passed its 346 tests and is on the
+`research` branch. Everything is committed and pushed. No network weights
+are in git.
+
+---
+
 ## 14 December 2026, 01:35 UTC: three in a row still does not carry over to four in a row (finding P7)
 
 **What we wanted to know.** Round ten found that a network which knows

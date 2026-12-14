@@ -3,7 +3,7 @@
 *This page is the front door of the wiki. It says what the project is trying
 to do, where that stands, and which page to read next. Read it first if you
 are new, or if you have been away. Brought up to date on 13 December 2026,
-after round ten.*
+after round ten, and again on 14 December 2026 after round eleven.*
 
 This folder is a wiki for people. It explains what the project is doing, what
 every term means, and what has been found, in full sentences. It is plain
@@ -19,6 +19,13 @@ one main result of each) updates it at the end of every round.
 what happened and what it means, in plain words, with every term explained
 on the page. It also lists the decisions that are waiting for the project
 owner.
+
+Two documents were written on 14 December 2026 for the talk the owner
+asked for after round eleven. `docs/20261214-recap.md` says what we have
+learned, where the two convictions stand, what does not work yet and
+which decisions are waiting. `demos/README.md` lists eleven
+demonstrations, each one command, with what each prints and how to read
+it.
 
 ## The project in a paragraph
 
@@ -136,8 +143,9 @@ prediction that a program can check. A coordinator assigns the work,
 repeats one main result of each agent from random starts the agent did not
 use, and writes this wiki. Rounds one to four were run on 12 December 2026,
 with twenty-six agent runs and more than 130 recorded experiments. Rounds
-five to ten followed on 12 and 13 December. Round eleven started on 13
-December at 23:20 UTC.
+five to ten followed on 12 and 13 December. Round eleven ran from 23:20
+UTC on 13 December to 01:20 UTC on 14 December, with ten agents. Nothing
+has been started since.
 
 ## Other places to look
 
