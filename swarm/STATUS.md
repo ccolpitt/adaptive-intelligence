@@ -115,6 +115,14 @@ Round eleven, reported so far (times are UTC, 13 Dec; writers at 23:36):
   1.54 to 1.80). Coordinator's repeat on seeds 3300 to 3304: 0.68, 0.59,
   1.56, grown ladder against grown separate networks 1.12. Answering
   3.34 times on the ladder. Finding P2.
+- `experts` (11.6 credits; reported 23:53 UTC): gates computed by 16
+  controller neurons from the instruction (no outside table). 128 hidden
+  neurons: 24 of 24 tasks right, 8.2 neurons open per task (6%), overlap
+  0.16 same skill against 0.017, 2.35 tasks per used neuron. Answering
+  compute ratio 1.13 (1.29 with the switches), memory ratio 3.0.
+  Held-back tasks 0.70 against 0.75 for the nearest-instruction copy.
+  Coordinator's repeat on seed 400: 8.1 open, 1.14 and 1.29; pilot on
+  seeds 311 and 312: 24 right, 8.6 open. Finding P3.
 
 ## Round nine findings
 

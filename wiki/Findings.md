@@ -161,6 +161,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [N4](#n4) | A changeable copy of old neurons keeps the saving in training steps and protects old tasks but costs far too much, and against separate networks grown from small with a warm-up the shared network is not cheaper, a second correction to the milestone. | 13 December 2026, about 21:04 UTC | Mixed: a second correction to [finding K1] |
 | [O1](#o1) | A shared network that starts small and grows still costs about two and a half times as much to teach as the best separate networks, but a nearly free test of whether to reuse brought sharing level with them on the bracket tasks. | 13 December 2026, about 22:55 UTC | Not yet |
 | [P1](#p1) | Sharing neurons only where a quick test says to, and skipping the warm-up for a task that joins, made teaching the four bracket tasks cost about 0.86 times what separate grown networks cost: the first time sharing has been cheaper than the cheapest separate networks, though only narrowly. | 13 December 2026, about 23:45 UTC | Supports conviction 1, narrowly |
+| [P3](#p3) | With nothing reaching in from outside, a network learned to switch itself down to about 6% of its neurons for each task, and related tasks came to use the same neurons, but answering a question still took 1.13 to 1.29 times the multiplications of separate networks. | 13 December 2026, about 23:53 UTC | Not yet |
 | **[Part 2. Transfer: learning one task helps with a related one](#part-2)** | | | |
 | [B1](#b1) | A new task that can be answered by a neuron the network already has is learned about twenty times faster and needs no new neuron. | 12 December 2026, about 00:57 UTC | Supports the hypothesis |
 | [B2](#b2) | A new task that needs something the network does not have gets no help from earlier tasks, because with one layer of hidden neurons a new neuron cannot be built on top of an old one. | 12 December 2026, about 04:21 UTC | Not yet |
@@ -1018,6 +1019,44 @@ Two cautions. First, the agent tuned the shared learner harder than the separate
 **So what.** This is the first result in which sharing neurons was cheaper to teach than the cheapest separate networks on every run, and it came from a rule about when to share and a rule about not disturbing what is already nearly right. It is a narrow win (about 14% cheaper) on four nested tasks. Three things would make it firm: tune the separate networks as hard as the shared learner; replace the look-up by task name with something inside the network; and make bracket tasks 2 and 4 cheaper, since sharing does not touch them. Answering is not yet cheaper at all, because bracket task 3 still runs every neuron of its group.
 
 **Records.** `js001` to `js005`; code in `growing_networks/work/joinsmall/` (`jg.py` is the learner); handoff `swarm/agents/joinsmall/handoff.md`, which ends with a one-minute command that repeats the main result on new random starts.
+
+<a id="p3"></a>
+### Finding P3. With nothing reaching in from outside, a network learned to switch itself down to about 6% of its neurons for each task, and related tasks came to use the same neurons, but answering a question still took 1.13 to 1.29 times the multiplications of separate networks.
+
+| | |
+|---|---|
+| **When** | 13 December 2026, about 23:53 UTC; round eleven |
+| **Outcome** | Not yet (conviction 1, counted in the compute of answering); the rule of no outside hands is met, which the earlier attempt did not manage |
+| **How sure** | Fair. Three random starts per set-up, which is few, with every task right on all three. The coordinator's repeats on other random starts agreed. Only one hidden layer and at most 128 neurons were tried. |
+
+**Where the research stood.** The project owner asked for a mixture of experts that arises by itself, so that a task uses only the neurons it needs, in the way a person does not use the neurons for smell while typing. The number that matters is the **answering compute ratio**: the multiplications needed to answer one question on the shared network, divided by the same on separate networks, one per task. Below 1 is good. [Finding L5](#l5) had shown that a task can switch off 96% of a shared network, yet answering still cost 1.23 times separate networks. That experiment also broke the owner's rule of no outside hands, because the switches were a table for each task, held and applied by the program and not by neurons.
+
+**Hypothesis.** We expected that if neurons inside the network compute the switches from a written instruction, parts would form by themselves, related tasks would share them, and answering would then cost less than on separate networks. This rested on [finding L5](#l5), where tasks did group by skill, and on [finding J6](#j6), where a written instruction built from shared pieces let a network answer tasks it was not trained on.
+
+**Experiment.** The agent `experts` used 30 small true-or-false tasks in three skills of ten: "is (a times b), divided by m, left with a remainder of at least k?", the same for a sum, and "is the number of ones among chosen bits odd?". Twenty-four tasks were trained and six were held back. Each question is 8 bits. The task is told to the network by an instruction of 14 numbers on ordinary input neurons. A small controller, which is 16 neurons that read only the instruction, computes one **gate** for each hidden neuron. A gate is a switch: it is exactly 1 (the neuron runs) or exactly 0 (the neuron is skipped), and it is computed by neurons, so nothing outside the network switches anything. Training adds a small cost for every open gate once a task is right. To make the saving real and not only counted, the answering code picks out the open neurons first and multiplies only those. The separate networks were given every trick of earlier rounds: the smallest size that learns each task, found by search, with the search charged.
+
+**Result.** Every figure is a median over three random starts that were not used for tuning. "Right" means right on all 256 questions of a task.
+
+| Set-up | Tasks right, of 24 | Neurons open for a task (fewer is good) | Tasks served by each used neuron (more is good) | Answering compute ratio (below 1 is good) |
+|---|---|---|---|---|
+| 128 hidden neurons | 24 | 8.2, which is 6% of the network | 2.35 | 1.13 counting the hidden neurons only; 1.29 with the cost of the switches spread over a task's 256 questions |
+| 48 hidden neurons | 24 (18 on one start) | 14.2 | 7.1 | 1.91 to 2.0 (bad) |
+| 128 neurons, with an extra cost on neurons ever used | 24 | 9.0 (one start kept 84 open) | 2.7 | 1.26 to 1.42 (bad) |
+| 128 neurons, one skill taught at a time first | 16 (bad) | 7.8 | 2.5 | 1.06 to 1.20, and it does not count because a third of the tasks were wrong |
+
+- **Parts do form, and related tasks share them.** Two tasks of the same skill share 16% of their open neurons. Two tasks of different skills share 1.7%. Each used neuron serves 2.35 tasks, against 1.4 in finding L5.
+- **Why answering is still not cheaper.** A task opens about 8 neurons, and a separate network for the same task needs about 7. Sharing does not make a task need fewer neurons; it only lets some of them be the same neurons.
+- **The saving is real in code, but not enough.** Picking out the open neurons first made answering 16 times faster than computing every neuron and then multiplying by the gate. It was still 1.9 times slower per question than separate networks, measured by the clock on one core.
+- **If the switches are worked out afresh for every single question**, the ratio is about 39, which is very bad. The 1.29 assumes that many questions of one task arrive together.
+- **Teaching.** The learning compute ratio (teaching work, shared over separate) was 0.15 when the separate networks are charged for their search over sizes, and 8.9 when only their final runs are charged. The 0.15 flatters the shared network, because its own tuning was not charged.
+- **Memory.** The shared network stores 3.0 times the numbers of the separate networks, which is bad.
+- **Held-back tasks.** The six tasks never trained were answered at 0.70 of questions right, and none was fully right. Copying the trained task with the nearest instruction would score 0.75. So the network has not learned a rule for new tasks.
+
+**The coordinator's repeats.** On one new random start, running the agent's whole experiment, the 128-neuron network got all 24 tasks right with 8.1 neurons open for a task, an answering compute ratio of 1.14 (1.29 with the switches), and a memory ratio of 3.1. By the clock it was 1.3 times slower per question than separate networks, where the agent measured 1.9. On that start the set-up with an extra cost on neurons ever used kept 82 neurons open, the same failure the agent saw on one of its starts. On two further random starts, a shorter check gave 24 tasks right and 8.6 neurons open both times. These agree with the agent.
+
+**So what.** This is the first design in the project where the network itself decides which of its parts run for a task, with every task right and the rule of no outside hands met. Parts form and are shared by skill without being asked for. But the answering compute ratio stays above 1, for a plain reason: each task still needs about as many neurons as it would need alone. Two directions follow. One is to make a shared neuron do more for each task than a private one does, for example by letting tasks that differ only in a threshold share one sum. The other is to train on many more tasks per skill, since the task bank is being doubled, and see whether new tasks then come nearly free.
+
+**Records.** `e001-switches-from-instruction`; code in `growing_networks/work/experts/` (`exlib.py` is the network, `pilot1.py` a one-minute check); handoff `swarm/agents/experts/handoff.md`.
 
 <a id="part-2"></a>
 ## Part 2. Transfer: learning one task helps with a related one

@@ -40,6 +40,58 @@ place.
 
 ---
 
+## 14 December 2026, 00:05 UTC: a network that switches its own parts off, with no outside hand (finding P3)
+
+**What we wanted to know.** You asked for a mixture of experts that
+arises by itself: a task should use only the neurons it needs, as you do
+not use smell neurons when typing. You also ruled that nothing may reach
+into the network from outside. The agent named `experts` was asked
+whether both can hold at once, and whether answering then gets cheaper.
+
+**The design.** The task is told to the network by a written instruction
+on ordinary input neurons. A small group of 16 neurons reads the
+instruction and computes a switch for every hidden neuron: exactly 1 (the
+neuron runs) or exactly 0 (the neuron is skipped). Neurons set the
+switches. No table and no program does. The answering code really skips
+the switched-off neurons. The tasks are 24 small true-or-false tasks in
+three skills, each with 256 questions.
+
+**The number.** The answering compute ratio: multiplications to answer
+one question on the shared network, divided by the same on separate
+networks, one per task. Below 1 is good.
+
+| What was measured, on a network of 128 hidden neurons | Result | Good or bad |
+|---|---|---|
+| Tasks with every question right, of 24 | 24, on 3 of 3 random starts | Good |
+| Neurons a task leaves switched on | About 8 of 128, which is 6% | Good |
+| Neurons shared by two tasks of the same skill | 16% | Good: parts formed by skill |
+| Neurons shared by two tasks of different skills | 1.7% | Good: unrelated tasks stay apart |
+| Tasks served by each used neuron | 2.35 (round seven: 1.4) | Better than before |
+| Answering compute ratio | 1.13, or 1.29 with the cost of the switches | Bad: not below 1 |
+| Stored numbers, shared over separate (memory ratio) | 3.0 | Bad |
+| Unseen tasks: share of questions right | 70%; copying the nearest known task gets 75% | Bad: no rule learned |
+
+The coordinator ran the whole experiment on one other random start and
+got the same: 24 tasks right, 8.1 neurons on, ratio 1.14 and 1.29.
+
+**What it means.** Your rule can be met. A network can decide for itself
+which parts run, and related tasks do come to share parts without being
+told to. But answering is not cheaper yet, for a plain reason: a task
+switches on about 8 neurons, and a separate network for that task needs
+about 7. Sharing made some of a task's neurons the same neurons as
+another task's. It did not make a task need fewer neurons.
+
+**What was tried to push sharing further, and failed.** A smaller network
+(48 neurons) shared much more, but each task then needed 14 neurons, and
+answering cost twice as much. An extra cost on neurons ever used did
+nothing, or broke down. Teaching one skill at a time left a third of the
+tasks wrong.
+
+**What comes next (not started).** Make a shared neuron do more for each
+task than a private one, and train on many more tasks per skill.
+
+---
+
 ## 13 December 2026, 23:52 UTC: your three core ideas work as one learner (finding P2)
 
 **What we wanted to know.** You named three ideas as the core of the
