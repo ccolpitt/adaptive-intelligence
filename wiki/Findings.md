@@ -187,6 +187,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [M2](#m2) | Growing a network from one neuron with weight decay, and stopping at the first size that fits, made it answer far more questions it had not seen where a rule is within reach, and where no rule is within reach no amount of squeezing helped. | 13 December 2026, about 19:20 UTC | Mixed |
 | [N3](#n3) | One growth rule, offered four kinds of part and told nothing about the task, picked the right part on the selection task and the calculator, and picked the wrong one on a task where a shortcut was available. | 13 December 2026, about 20:50 UTC | Mixed |
 | [O2](#o2) | The policy "add a neuron when learning stalls, then remove what is not needed" reached the smallest possible network on 360 of 360 new runs on small tasks, and we now know which of its choices matter. | 13 December 2026, about 22:55 UTC | Supports the hypothesis on small tasks |
+| [P5](#p5) | Four kinds of neuron give the smallest known network on eight of nine tasks and a fifth covers the ninth, but a growth rule choosing among them did little better than ordinary neurons alone, a charge for each extra kind changed nothing, and no bundle of neurons helped. | 14 December 2026, about 01:00 UTC | Mixed |
 | **[Part 4. Telling the network which task is being asked](#part-4)** | | | |
 | [D2](#d2) | Writing true and false as +1 and -1 let a network learn faster and with fewer neurons than writing them as 1 and 0. | 12 December 2026, about 00:58 UTC | Supports the hypothesis |
 | [D4](#d4) | A description of each task learned by the network placed similar tasks close together but did not let the network find the description of a new task, and one shared answer neuron with a task signal lost to one answer neuron per task. | 12 December 2026, about 03:40 UTC | Against the hypothesis |
@@ -1830,6 +1831,58 @@ On larger tasks:
 **So what.** The method is reliable where it has been tried, and its important parts are now known: start a new neuron lined up with the remaining error, add one at a time, and keep a removal only if the network gets every question right again after a little training. A longer wait before adding does not change the size of the network but does raise the share of unseen questions answered, which agrees with [finding M2](#m2). Two gaps remain. The method has not been shown on a task that needs several hidden neurons, and removing costs several times as much compute as training. Both need closing before this becomes the standard way to size a network.
 
 **Records.** `gp01` to `gp11`; the exact policy is the first section of `swarm/agents/growprune/handoff.md`; code in `growing_networks/work/growprune/`; the check that repeats the result is `growing_networks/work/growprune/wrongcheck.sh`.
+
+<a id="p5"></a>
+### Finding P5. Four kinds of neuron give the smallest known network on eight of nine tasks and a fifth covers the ninth, but a growth rule choosing among them did little better than ordinary neurons alone, a charge for each extra kind changed nothing, and no bundle of neurons helped.
+
+| | |
+|---|---|
+| **When** | 14 December 2026, about 01:00 UTC; round eleven |
+| **Outcome** | Mixed: a short list of kinds is supported; the charge for each kind and the bundles went against the working hypothesis |
+| **How sure** | Fair. Each experiment ran on 4 to 6 random starts, fewer than the agent had registered (10 for one of them). The two surest results were repeated by the coordinator on four other random starts and held. |
+
+**Where the research stood.** A kind of neuron is a rule for what a neuron computes from its inputs. The ordinary neuron adds its weighted inputs and applies an activation function. Two other kinds had already earned a place: the product neuron, which multiplies two weighted sums ([finding L2](#l2)), and the softmax group, a group of neurons whose outputs are made to add up to one, so that they act as "how much weight to give each item" ([finding K5](#k5)). A growth rule had been shown to pick between kinds by itself ([finding N3](#n3)). The project owner asked for more kinds to be tried, then for a cost on having too many, in the way DNA uses four letters, and for dense general-purpose bundles of neurons that work together.
+
+**Hypothesis.** We expected a small set of kinds to cover all our tasks, a charge for each new kind to push a growth rule toward fewer kinds, and a few small bundles (two neurons added as one unit) to be reused across many tasks. This rested on [finding N3](#n3) and [finding L2](#l2).
+
+**Experiment.** The agent `kinds` defined nine kinds: the ordinary adding neuron, the product neuron, the softmax group, and six others. The six were a maximum neuron (passes on the largest of its inputs), a running-total neuron (the same small sum repeated over every item), two hard gates (switches that are exactly 0 or 1), an equality neuron and a division neuron. It used nine tasks, two of them new: "largest of four numbers" and "count how many of eight inputs are on". A third of each task's questions were held back, which means never trained on, and used only to test. Three numbers are reported. **Share right** is the fraction of held-back questions answered correctly; higher is better. **Connections per answer** is the count of multiplications and additions one answer costs after training; lower is better. **Hidden neurons** is the count of neurons between inputs and answers; lower is better. First each kind was tried alone at fixed sizes. Then a growth rule was given a menu of kinds: when learning stalls it tries each kind for 150 training steps and keeps the one that lowers the loss most for its cost.
+
+**Result.**
+
+What each kind is for, tried alone (5 random starts):
+
+| Kind | Where it wins | The figures |
+|---|---|---|
+| Softmax group | The pointer task (give the item that a pointer names) | Share right on held-back questions 1.00 with 1 neuron; every other kind scores 0.00 to 0.01 (as bad as it can be) |
+| Maximum neuron (new) | Largest of four numbers | 1 hidden neuron and 18 connections per answer; ordinary neurons need 8 neurons and 85 connections |
+| Product neuron | Sums and differences; bracket task 2 | Sums: 2 neurons against 6, share right 0.73 against 0.15. Bracket task 2: 5 neurons against 8 |
+| Running-total neuron (new) | Counting | The same size of network, learned with about a third of the work |
+| A hard gate on each input | Comparing two numbers | 11 connections per answer against 19 |
+| Hard gate from a neuron, equality neuron, division neuron | Nowhere | None gave the smallest network on any task |
+
+So the short list is four kinds: adding, product, softmax group and maximum. They give a network within a quarter of the smallest known on eight of the nine tasks. A hard gate on each input covers the ninth.
+
+When the growth rule had to choose (6 random starts, all nine tasks pooled):
+
+| Menu given to the growth rule | Connections per answer, median (lower is better) | Runs that learned every training question | Share right on held-back questions (higher is better) |
+|---|---|---|---|
+| Adding neurons only | 63 | 54 of 54 | 0.56 |
+| All nine kinds | 50 | 84 of 90 (worse) | 0.65 to 0.68 |
+| Adding, product, softmax group | 51 | 54 of 54 | 0.68 |
+| Adding, product, softmax group, maximum | 44 (best) | 54 of 54 | 0.69 (best) |
+
+- **A smaller menu was both safer and better than the full menu.** With nine kinds the rule sometimes failed to learn.
+- **The rule did not make the most of the kinds.** Counted task by task, the best menu came within a quarter of the smallest known network on seven of nine tasks, and so did adding neurons alone. Adding neurons alone fail on exactly the two tasks the new kinds are for: the pointer task and largest of four. The agent's reading is that the 150-step trial is too short to judge a kind.
+- **A charge for each new kind did nothing.** With charges of 0.5, 3 and 10 the mean number of kinds in a network was 1.67, 1.59 and 1.54, against 1.69 with no charge. The kinds differ in how much they help by more than any of these charges, and most networks hold only one or two kinds anyway. What reduced the number of kinds was a shorter menu.
+- **No bundle helped.** Six bundles of two neurons were taken from networks the rule had already built. The rule chose each of them on 3 to 7 different tasks, but networks then needed 57 to 65 connections per answer against 44 without bundles. Bundles cut the work of learning on three tasks and made answering dearer.
+
+The coordinator's repeat on four other random starts: the four-kind menu answered 1.00 of held-back pointer questions (adding only: 0.00), and built largest-of-four in 18 connections per answer (adding only: 55). Both agree with the agent. On comparing two numbers and on counting, the four-kind menu built larger networks than adding neurons alone (33 against 19, and 37 against 27 connections), which agrees with the agent's remark that the rule does not always choose well.
+
+One caution on the rule of no outside hands. Every kind is computed from the neuron's own inputs and stored numbers, and the growth rule runs by itself with its work counted. But the softmax group and the running-total neuron were offered only on tasks where the agent had written down which inputs are the items. That is a choice by a person for each task, which the rule does not allow.
+
+**So what.** The owner's picture of a few kinds is supported: four kinds cover almost everything we have, and each new kind should have to earn its place on a task where nothing else works, as the softmax group and the maximum neuron do. The way to keep the list short is to offer a short menu, not to charge for kinds. Bundles of two neurons are not the dense general-purpose units the owner asked for; the one form not yet tried is a single small circuit repeated at many places with the same weights. The weak point is the growth rule's short trial, and the hand-written list of which inputs are items.
+
+**Records.** `kinds001` to `kinds006` (three recorded as supported, four as refuted, counting the two charge experiments apart); code in `growing_networks/work/kinds/` (`kinds.py` holds the kinds and the growth rule); the formula for each kind is in `swarm/agents/kinds/definitions.md`; handoff `swarm/agents/kinds/handoff.md`.
 
 <a id="part-4"></a>
 ## Part 4. Telling the network which task is being asked

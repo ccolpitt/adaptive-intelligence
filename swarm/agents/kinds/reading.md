@@ -1,0 +1,2 @@
+# 20261214 Reading, `kinds`
+I read no outside sources this round. The kinds of neuron are my own definitions, built on the product neuron and softmax group of earlier rounds (handoffs of `products`, `pointer`, `parts`). The maximum neuron is the maxout idea (Goodfellow et al. 2013) in a one-piece-per-input form and the equality neuron resembles a radial basis unit; I am going from memory on both and did not check the sources. The `sources` agent should check them.

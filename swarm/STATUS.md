@@ -140,6 +140,16 @@ Round eleven, reported so far (times are UTC, 13 Dec; writers at 23:36):
   cost). Coordinator's repeat on seeds 400 to 402: all right, 5.9, 8.6,
   6.2 by formula. Ten-question check added to `wiki/Formal
   definitions.md` section 0. Nine grey areas need the owner. Finding P4.
+- `kinds` (36.1 credits; reported 01:01 UTC 14 Dec): nine kinds on nine
+  tasks. Four kinds (adding, product, softmax group, maximum) are within
+  a quarter of the smallest known network on eight of nine tasks; an
+  input-wise hard gate covers comparisons. Growth rule with the four-kind
+  menu: 44 connections per answer against 63 for adding only, 54 of 54
+  runs learned; nine-kind menu 84 of 90. A charge per kind (0.5, 3, 10)
+  did not reduce kinds. Six bundles made networks larger. Fewer seeds
+  than registered (4 to 6). Coordinator's repeat on seeds 9700 to 9703:
+  pointer 1.00 against 0.00, largest-of-four 18 against 55 connections.
+  Finding P5.
 
 ## Round nine findings
 

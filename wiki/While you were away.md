@@ -40,6 +40,73 @@ place.
 
 ---
 
+## 14 December 2026, 01:07 UTC: how few kinds of neuron do we need? (finding P5)
+
+**What you asked for.** More kinds of neuron, then a cost on having too
+many ("DNA has 4 types"), and dense general-purpose bundles of neurons.
+A kind of neuron is a rule for what a neuron computes from its inputs.
+The ordinary neuron adds its weighted inputs.
+
+**What the agent named `kinds` did.** It defined nine kinds and tried
+them on nine tasks. A third of each task's questions were held back,
+which means never trained on, and used only to test.
+
+**Each kind tried alone.** "Share right" is the fraction of held-back
+questions answered correctly; higher is better. "Connections per answer"
+is the arithmetic one answer costs; lower is better.
+
+| Kind | Where it wins | Figures | Verdict |
+|---|---|---|---|
+| Softmax group (neurons whose outputs add to one, so they weigh items) | Give the item a pointer names | Share right 1.00; every other kind 0.00 to 0.01 | Keep |
+| Maximum neuron (new: passes on its largest input) | Largest of four numbers | 18 connections per answer; ordinary neurons need 85 | Keep |
+| Product neuron (multiplies two sums) | Sums; bracket task 2 | Sums: 2 neurons against 6, share right 0.73 against 0.15 | Keep |
+| Ordinary adding neuron | Everything else | | Keep |
+| Hard gate on each input (a switch, exactly 0 or 1) | Comparing two numbers | 11 connections against 19 | Useful on one task |
+| Running-total neuron (new) | Counting | Same size, a third of the learning work | Useful on one task |
+| Hard gate from a neuron, equality neuron, division neuron | Nowhere | | Drop |
+
+So four kinds cover eight of the nine tasks, and a fifth covers the
+ninth. That fits your picture of a short alphabet.
+
+**When a growth rule had to choose the kinds itself** (it tries each kind
+for 150 training steps when learning stalls, and keeps the best):
+
+| Menu given to the rule | Connections per answer (lower is better) | Runs that learned every training question | Share right on held-back questions |
+|---|---|---|---|
+| Ordinary neurons only | 63 | 54 of 54 | 0.56 |
+| All nine kinds | 50 | 84 of 90 (worse: some runs failed) | 0.65 to 0.68 |
+| The four kinds | 44 (best) | 54 of 54 | 0.69 (best) |
+
+**Three things went against what we expected.**
+
+1. **A charge for each extra kind did nothing.** With charges of 0.5, 3
+   and 10, a network held 1.67, 1.59 and 1.54 kinds on average, against
+   1.69 with no charge. What kept the number of kinds down was offering a
+   shorter menu.
+2. **No bundle helped.** Six bundles of two neurons, taken from networks
+   the rule had built, were each chosen on 3 to 7 tasks. Networks with
+   bundles were larger: 57 to 65 connections per answer against 44.
+3. **The growth rule does not make the most of the kinds.** Task by task,
+   the best menu came close to the smallest known network on seven of
+   nine tasks. Ordinary neurons alone also did on seven. The agent thinks
+   150 steps is too short a trial to judge a kind.
+
+**The coordinator's repeat** on four other random starts: the four-kind
+menu got 1.00 of held-back pointer questions right (ordinary neurons
+0.00), and built "largest of four" in 18 connections (ordinary neurons
+55). Both agree with the agent.
+
+**One breach of your rule of no outside hands.** The softmax group and
+the running-total neuron were offered only on tasks where the agent
+wrote down by hand which inputs are the items.
+
+**What it means.** Keep the list short by offering few kinds, and make
+each new kind earn its place on a task nothing else can do. Bundles of
+two neurons are not the dense units you asked for. One form is untried:
+one small circuit repeated at many places with the same weights.
+
+---
+
 ## 14 December 2026, 00:31 UTC: the audit against your rule of no outside hands (finding P4). Please read this one.
 
 **What you asked for.** You ruled that nothing may reach into the network
