@@ -40,6 +40,22 @@ place.
 
 ---
 
+## 15 December 2026, 23:42 UTC: five new goals from the owner, filed for the next round
+
+The owner read this page and set new directions. Nothing has been
+started. Each is filed as a high-priority idea, to go into the next
+round's briefs.
+
+| Idea | The goal, in the owner's sense | Where we are today |
+|---|---|---|
+| i330 | **Fewest exposures.** An exposure is one showing of one question. A baby learns an easy task from tens of showings. Find the fewest showings at which a learner gets every answer right, and report that number in every experiment | A task learned alone: 15 of 100 tasks need 10 to 30 showings of each question (good). The middle task needs 295. The calculator and bracket tasks need 500 to 1,450 (bad) |
+| i331 | **Does showing a learned task again protect it?** Test whether extra showings of tasks already learned make them less likely to be forgotten | Not tested directly. We only know that practising what slipped is enough to keep tasks (finding E1) |
+| i332 | **The network chooses its own output.** The network, not the task, decides how to give the answer. The evaluator knows which forms of answer are acceptable (a number on one neuron first; later fingers, speech, writing) | Today the program picks the answer neurons from the task's name. That is the commonest break of the rule of no outside hands (finding P4) |
+| i333 | **Fewer hand-set numbers in the self-paced learner.** Sweep each one, then replace fixed numbers by things the learner measures | About ten numbers are hand-set. Growth size, window, test period and step size were tried at two or three values. The give-up numbers were not varied |
+| i334 | **Can the network tell which tasks are related?** Check the network's own quick test against the task bank's map of which task builds on which | Both exist. They have not been compared |
+
+---
+
 ## 14 December 2026, 01:39 UTC: round eleven is closed. Start here.
 
 All ten agents of round eleven have reported. None failed. The round cost
