@@ -40,6 +40,73 @@ place.
 
 ---
 
+## 16 December 2026, 03:35 UTC: six old findings re-tested under your rule (finding R4). Please read this one: the milestone is corrected again
+
+**What you asked.** "Please continue to be paranoid and revisit what we
+think was true."
+
+**What the agent named `recheck` did.** It took six older findings that
+other results lean on, and rebuilt each in the one program that meets
+your rule of no outside hands (finding Q3): the task arrives only as a
+sentence on input neurons, all tasks share the same answer neurons, and
+time is measured in seconds as well as counted by formula.
+
+**The learning compute ratio** is the cost of teaching one shared
+network divided by the cost of teaching separate networks, one for each
+task. Below 1 means sharing was cheaper.
+
+| Old finding | What it claimed | Rebuilt under your rule | Verdict |
+|---|---|---|---|
+| K1: four bracket tasks on one network | Ratio 0.71 to 0.85 (sharing cheaper) | 1.3 to 1.5 in seconds; cheaper on 0 of 40 runs | Does not hold |
+| L4: the 16-task ladder on one network | Ratio about 0.85 | 1.65 in seconds; cheaper on 0 of 10 runs | Does not hold |
+| K3: a learner that picks its next task | Cheaper than a fixed order, by skipping learned tasks | Cheaper by formula (0.83 times), dearer in seconds (1.16 times); nothing was ever skipped | Holds in part |
+| E1: go back only to a task that slipped | As many tasks learned, for a fifth of the compute | As many tasks learned, for half the compute | Holds in part |
+| C2: add a neuron when stuck, then remove | Learns what a small fixed network cannot; ends smallest | Growth holds (20 of 20 runs against 0 of 20). Removal reached the smallest size on 40% of runs | Holds in part |
+| M2: small grown networks answer unseen sums | 0.3 more of unseen sums right than a large network | 0.155 more (0.43 against about 0.22) | Holds in part |
+
+The coordinator repeated the first row on five other random starts:
+every task learned, 1.23 to 1.63 times in seconds, cheaper on none.
+That agrees.
+
+**Why the two cost findings fail.** The old count charged the shared
+network only for the inputs and answer neurons of the task in hand. A
+program that obeys your rule computes every input and every answer
+neuron on every question. In your two kinds of correction, all six are
+"the agent made an assumption that does not hold, and more investigation
+is needed". None is "the agent was wrong": no original number was shown
+false under its original conditions.
+
+**What this does to the milestone.** This is the third correction, and
+each one came from making the comparison fairer.
+
+| When | What we said about one network against separate networks, in the cost of teaching |
+|---|---|
+| 13 December | Cheaper: 0.71 |
+| 13 December, later | 0.85 after fair tuning; then 2.0 to 2.64 against separate networks grown from small |
+| 14 December | 0.85 to 0.88 with a rule for when to share, on four tasks (finding P1) |
+| 16 December | Under your rule of no outside hands, and in seconds: not yet cheaper on any comparison we have |
+
+Memory too: under your rule the one network stores 1.6 to 2.1 times the
+numbers of separate networks on the bracket tasks, where we had said a
+quarter to a third.
+
+**What still stands.** Every task is learned on one network. Going back
+only to what slipped loses nothing. Growing when stuck learns what a
+fixed small network cannot. A bad order costs more.
+
+**Not yet, and what is in the way.** A shared network pays for every
+input and every answer neuron on every question, and nearly half of what
+it stores is the record of which neurons are on (finding R1). The two
+results that came out ahead, sharing by a quick test (finding P1) and
+reading an earlier answer (finding R2), have not yet been rebuilt in the
+program that meets your rule. That is the next thing to do.
+
+**Decided by the coordinator.** The convictions table in
+`wiki/Findings.md` and the milestone table on `wiki/Home.md` now carry
+this correction.
+
+---
+
 ## 16 December 2026, 03:28 UTC: an embedding space that emerges (finding R3). Half of your conviction holds; the other half is not yet
 
 **Your conviction.** "Emergent embedding spaces are a form of world

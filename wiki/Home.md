@@ -74,6 +74,18 @@ Where it stands depends on how good the separate networks are, and they have
 kept getting better as we learned to train a single task more cheaply. This
 table is the one in [[Findings]], under "Where the convictions stand".
 
+**Correction of 16 December 2026 (finding R4 in [[Findings]]).** Every
+row of the table below was counted by formula, in programs that pick each
+task's answer neurons by the task's name. When the first row was rebuilt
+in one program that meets the rule of no outside hands, with shared
+answer neurons and timing in seconds, one network cost more to teach than
+separate networks on every run: 1.3 to 1.65 times in seconds, where the
+row says 0.62 to 0.85. The original count charged the shared network only
+for the inputs and answer neurons of the task in hand, which the running
+program does not do. So no row of this table is yet reached under the
+rule. The rows stand as a record of what was measured, and the convictions
+table in [[Findings]] has the present state.
+
 | Separate networks the shared network is compared with | Learning compute ratio of one shared network (below 1 is good) | Reached? | Findings |
 |---|---|---|---|
 | Fixed size, tuned for each task, ordinary neurons (a neuron that only adds its inputs) | 0.62 to 0.85 on nested tasks, tasks where each contains the one before | Yes | [[Findings]]: findings K1, L4 and M4 |

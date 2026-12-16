@@ -311,6 +311,13 @@ Round thirteen, reported so far (times are UTC, 16 Dec):
   separate: showings 2.1 times, memory 1.6 times, all runs at the
   256-neuron cap. Coordinator's check on seeds 13380 to 13384: 0.55,
   0.64, -0.20. Finding R3.
+- `recheck` (29.5 credits; 03:28): six findings rebuilt in the Q3
+  program. K1 and L4 do not hold (learning compute ratio 1.3 to 1.65 in
+  seconds, 6.7 to 66 by formula, below 1 on 0 of 90 runs; memory ratio
+  1.6 to 2.1). K3, E1, C2, M2 hold in part. All labelled "assumption
+  does not hold". Coordinator's repeat on seeds 13795 to 13799: 6.8 to
+  10.7 by formula, 1.23 to 1.63 in seconds, memory 1.5 to 1.85. Finding
+  R4; convictions table and Home milestone table corrected.
 
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to
