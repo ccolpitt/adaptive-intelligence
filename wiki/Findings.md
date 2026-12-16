@@ -210,6 +210,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [E3](#e3) | Ranking strategies on compute alone already favoured reuse of old neurons. | 12 December 2026, about 11:43 UTC | Supports the hypothesis |
 | [K3](#k3) | A learner that chose its own next task learned the 16 tasks of the task ladder for less compute than a fixed order, and most of the saving came from skipping tasks already learned. | 13 December 2026, about 03:12 UTC | Mixed |
 | [P2](#p2) | One learner that runs all of its own practice by five written rules learned the 16-task ladder with about 0.7 times the work of learners whose practice is laid out, and 16 unrelated tasks with about 0.6 times the work of separate networks, but it was no better than the round-six chooser and does not make answering cheaper. | 13 December 2026, about 23:50 UTC | Supports the core ideas together; not yet for answering |
+| [Q2](#q2) | Showing a network tasks it has already learned does make it forget them less: every 25 steps cut slips from 88 to about 20 on the task ladder and raised durability from 0.79 to 0.90, and spacing the showings out got most of that for less; of the self-paced learner's hand-set numbers, only the step size and the stall window changed the cost much. | 16 December 2026, about 00:40 UTC | Supports the hypothesis |
 | **[Part 6. Searching for rules](#part-6)** | | | |
 | [F1](#f1) | A blind search over teaching strategies found rules that worked on tasks it never saw and rediscovered the hand-written ideas. | 12 December 2026, about 02:37 UTC | Supports the hypothesis |
 | [F2](#f2) | Search tied the best hand-written rule on tasks learned, and did not beat it. | 12 December 2026, about 04:44 UTC | Against the hypothesis |
@@ -2478,6 +2479,70 @@ Cautions. On the unrelated tasks the comparison favours the shared learner in tw
 **So what.** The three core ideas work as one learner with no outside schedule, and that learner turned the project's worst case for sharing (unrelated tasks, 2 to 49 times) into about 0.6 times, subject to the caution above. What it does not do is make answering cheaper: every question still runs every shared neuron. The next steps are to remove neurons after learning, to replace the look-up by task number with something inside the network, and to repeat the unrelated-task comparison against separate networks that have the same links and are grown from small.
 
 **Records.** `sp001` to `sp008` (`sp001` is recorded as refuted, because the learner missed the agent's own 5% margin against the chooser); code in `growing_networks/work/selfpaced/` (`sp.py` holds the learner, `sp_torch.py` the PyTorch rewrite, `verify.py` a 49-second repeat on new random starts); handoff `swarm/agents/selfpaced/handoff.md`.
+
+<a id="q2"></a>
+### Finding Q2. Showing a network tasks it has already learned does make it forget them less: showing them again every 25 steps cut slips from 88 to about 20 on the task ladder and raised durability from 0.79 to 0.90, and spacing the showings out got most of that for less; of the self-paced learner's hand-set numbers, only the step size and the stall window changed the cost much.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 00:40 UTC; round twelve |
+| **Outcome** | Supports the hypothesis that showing learned tasks again protects them; a measurement on the hand-set numbers |
+| **How sure** | Good on slips (10 random starts on two sets of tasks, and the coordinator's five others agreed closely). Fair on durability (differences of 0.01 to 0.03 between arms on the task bank are inside the spread between random starts). Fair on the hand-set numbers (5 random starts, each number only halved and doubled). The cost in compute is not settled: see the coordinator's repeat. |
+
+**Where the research stood.** The self-paced learner of [finding P2](#p2) follows five rules: train the open task whose loss is falling fastest; every 25 steps test every task it believes it has learned; train again only a task that a test found wrong; add 4 neurons when the open tasks stop improving; give up on a task after 3 additions of neurons that did not help. A **slip** is a task that was fully right and is found wrong again. Practising only slipped tasks had matched practising everything at about a fifth of the work ([finding E1](#e1)). The project owner asked two things: whether showing a network tasks it has already learned makes it less likely to forget them, and whether the learner's many hand-set numbers had been tested. The owner also asked that the durability of learning be measured.
+
+**Hypothesis.** We expected that showing learned tasks again would cut slips and raise durability, at a cost in exposures, and that only a few of the hand-set numbers would matter. This rested on [finding E1](#e1) and on [finding M7](#m7), where slips grew from 8 to 100 as tasks were added.
+
+**Experiment.** The agent `durable` gave the self-paced learner five other rules for practice, each run inside the learner:
+
+- **Today's rule**: practise only a task a test found wrong.
+- **Show again at a fixed interval**: every learned task gets one training step every 25 steps, or every 100.
+- **Show again at growing intervals**: the interval starts at 25 steps and doubles each time the task is found still right.
+- **Extra steps**: train a task for 10 or 30 more steps after every question is right, before counting it as learned.
+- **Control**: no tests and no practice at all.
+
+The tasks were the task ladder (16 tasks from easy to hard, on 40 hidden neurons) and 24 tasks of the task bank in an order mixed across skills. Ten random starts each. Slips were counted by a separate check every 25 steps that the learner never sees. An **exposure** is one showing of one question. **Durability** was measured in two phases: the first tasks were taught under each rule; then the remaining tasks were taught with no test and no practice of the first; durability is the share of the first tasks' questions still right. **Relearning saving** is how much cheaper a task is to learn again afterwards, from 0 (no cheaper) to 1 (free). For the hand-set numbers, each was halved and doubled in turn on the task ladder, 5 random starts.
+
+**Result.**
+
+| Rule for practice | Slips on the task ladder (fewer is good) | Slips on 24 tasks of the bank | Tasks still right at the end, ladder / bank |
+|---|---|---|---|
+| Today's rule: practise only what slipped | 88 | 94 | 16 of 16 / 24 of 24 |
+| Show again every 25 steps | 19.5 (good) | 37.5 (good) | 16 / 24 |
+| Show again every 100 steps | 55.5 | 80 | 16 / 24 |
+| Show again at growing intervals | 36 (good) | 46.5 (good) | 16 / 24 |
+| 30 extra steps after "every question right" | 77.5 (no real gain) | 154.5 (worse) | 16 / 24 |
+| Control: no tests, no practice | few, because little is left to slip | | 4 of 16 / 3 of 24 (very bad) |
+
+| Durability: share of the first tasks' questions still right after the later tasks (higher is good) | Today's rule | Show again every 25 steps | Growing intervals | 30 extra steps | Control |
+|---|---|---|---|---|---|
+| Task ladder, first 8 tasks, then 8 more | 0.79 | 0.90 | 0.89 | 0.97 | 0.75 |
+| Task ladder, first 12 tasks, then 4 more | 0.81 | 0.87 | 0.86 | 0.89 | 0.73 |
+
+- **Without tests and practice, almost everything is forgotten.** The control ended with 4 of 16 ladder tasks right and 3 of 24 bank tasks right.
+- **Showing learned tasks again works, and spacing it out is the best value.** Growing intervals got about three quarters of the cut in slips of the 25-step rule for about half the extra compute.
+- **Extra steps after learning** give the highest durability on small tasks but cost 10 to 100 times more for each exposure spent, and do not cut slips while learning goes on.
+- **Relearning saving** was 0.64 to 0.92 across the rules and rose with durability: a task that had been shown again came back more cheaply.
+- **Compute.** The agent found that the rules which show tasks again cost 1.08 to 1.15 times the compute of today's rule on the task ladder. The coordinator's repeat found them no dearer (0.86 to 1.00 times). The difference is inside the spread between random starts, so the cost in compute is small and not settled.
+
+The hand-set numbers:
+
+| What changing the number does | Numbers |
+|---|---|
+| Changes the cost much | The step size (a step half as large cost 1.41 times the compute; a step twice as large changed nothing). The stall window, which is the number of steps without progress before neurons are added (1.13 to 1.21 times the compute) |
+| Changes exposures and slips, not compute | The number of neurons added at a time. The number of steps between tests (testing every 12 steps instead of 25 halved the slips for no more compute) |
+| Changes nothing, within about 10% | The window for judging progress, the share of random choices, how large a fall counts as progress, the share of questions tested, the starting size, the spread of the starting weights |
+| Never came into play on the task ladder | The cap on neurons and the two give-up numbers, which act only on a task that cannot be learned |
+
+- **One number was replaced by something the learner measures.** Adding as many neurons as there are open tasks, in place of "add 4", cost 0.94 times the compute and 0.80 times the exposures on the task ladder. On the bank it cost 1.15 times the compute and 0.77 times the exposures. A stall test that the learner sets for itself was worse (1.24 times the compute).
+
+The coordinator's repeat on five other random starts, task ladder: slips 91 for today's rule, 21 for every 25 steps, 58 for every 100 steps, 34 for growing intervals, 79 for 30 extra steps, and the control ended with 3 of 16 tasks right. These agree with the agent.
+
+Under the rule of no outside hands this experiment, like [finding P2](#p2), picks each task's answer neurons by the task's number, and its code is not PyTorch. Every task was true.
+
+**So what.** The answer to the owner's question is yes. Tasks already learned should be shown again now and then, at intervals that grow while the task stays right; this is cheaper than waiting for a task to slip and much cheaper than over-practising it at the start. It also means the learner's default should change: test more often (every 12 steps) and add neurons by the number of open tasks. What this does not give is learning that lasts with no practice at all. With practice stopped, a network forgot three quarters of its tasks. Durability without practice is still an open problem, and it is the one the owner cares most about.
+
+**Records.** `dp001` to `dp009` (seven recorded as supported; `dp002` refuted because its first way of measuring durability left later tasks unlearned, and it was redone as `dp003` and `dp004`; `dp009` refuted because the rule for neurons added cost 1.15 times the compute on the bank, above the agent's own limit of 1.1). Code in `growing_networks/work/durable/` (`dp.py` is the learner); handoff `swarm/agents/durable/handoff.md`. The agent changed `dp.py` after the first seven experiments ran and did not re-run them.
 
 <a id="part-6"></a>
 ## Part 6. Searching for rules

@@ -40,6 +40,62 @@ place.
 
 ---
 
+## 16 December 2026, 00:47 UTC: does showing learned tasks again stop forgetting? Yes (finding Q2)
+
+**What you asked.** "See whether exposing the network to already-mastered
+tasks makes the network less likely to forget." And: "There are a lot of
+magic numbers in the self-paced agent. Did you test the hyperparams?"
+
+**What the agent named `durable` did.** It took the self-paced learner of
+finding P2 and gave it different rules for practice. A **slip** is a task
+that was fully right and is found wrong again. **Durability** is the
+share of the first tasks' questions still right after later tasks are
+taught with no practice of the first. The tasks were the task ladder (16
+tasks from easy to hard) and 24 tasks of the task bank. Ten random starts
+each.
+
+| Rule for practice | Slips on the task ladder (fewer is good) | Durability, first 8 ladder tasks (higher is good) | Verdict |
+|---|---|---|---|
+| Today's rule: practise only a task found wrong | 88 | 0.79 | The baseline |
+| Show every learned task again every 25 steps | 19.5 | 0.90 | Good |
+| Show again at intervals that double while the task stays right | 36 | 0.89 | Good, and the best value |
+| Show again every 100 steps | 55.5 | 0.79 | A little better on slips |
+| 30 extra steps after "every question right" | 77.5 | 0.97 | Most durable, but 10 to 100 times dearer for each exposure |
+| No tests and no practice at all | (little left to slip) | 0.75 | Very bad: 4 of 16 tasks still right at the end |
+
+The coordinator's repeat on five other random starts gave slips of 91,
+21, 34, 58 and 79 for the first five rows, and 3 of 16 tasks right for
+the last. That agrees.
+
+**What it means.**
+
+1. Yes: showing learned tasks again protects them. Spacing the showings
+   out, further apart each time the task is still right, gets most of the
+   gain for about half the extra cost.
+2. With all practice stopped, a network forgot three quarters of its
+   tasks. Learning that lasts with no practice is still an open problem.
+3. Over-practising a task when it is first learned makes it last, but is
+   a poor use of exposures.
+
+**The hand-set numbers.** Each was halved and doubled on the task ladder.
+
+| Effect of changing the number | Which numbers |
+|---|---|
+| Changes the cost much | The step size; the number of steps without progress before neurons are added |
+| Changes exposures and slips | The number of neurons added at a time; the steps between tests (testing every 12 steps, not 25, halved the slips for no more compute) |
+| Changes nothing, within about 10% | Six others, among them the share of random choices and the starting size |
+| Never came into play | The cap on neurons and the two give-up numbers |
+
+One number was replaced by something the learner measures: add as many
+neurons as there are unfinished tasks, in place of "add 4". That cost
+0.94 times the compute and 0.80 times the exposures on the task ladder.
+
+**One thing not settled.** The agent found that showing tasks again cost
+8% to 15% more compute. The coordinator's repeat found no extra cost. The
+difference is inside the spread between random starts.
+
+---
+
 ## 16 December 2026, 00:44 UTC: your two-arm test on 51 pairs of tasks (finding Q1)
 
 **What you asked for.** "In test A we single-shot train the complex

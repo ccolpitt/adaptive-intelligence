@@ -202,6 +202,15 @@ b467b774c344e522 (8), `terms` 308f141acc0dce58 (none), `report`
   0.52, `two_steps`->`three_steps` 0.68. 33 of 51 children memorised.
   Coordinator's repeat on seeds 12270 to 12279: 0.25, 0.42, 0.69; `add3`
   1.00, `B2` 1.01. Finding Q1.
+- `durable` (19.9 credits; 00:41): re-showing learned tasks cuts slips
+  on the ladder from 88 (practise only slipped) to 19.5 (every 25 steps)
+  and 36 (doubling intervals); durability of the first 8 tasks 0.79 to
+  0.90; 30 extra steps give 0.97 at 10 to 100 times the cost per
+  exposure; no tests and no practice leaves 4 of 16 tasks right. Of the
+  hand-set numbers only step size and stall window move compute; testing
+  every 12 steps halves slips. Coordinator's repeat on seeds 12190 to
+  12194: slips 91, 21, 58, 34, 79; control 3 of 16 right; compute of the
+  re-showing arms 0.86 to 1.00 times (agent: 1.08 to 1.15). Finding Q2.
 
 ## Round nine findings
 
