@@ -40,6 +40,59 @@ place.
 
 ---
 
+## 16 December 2026, 03:28 UTC: an embedding space that emerges (finding R3). Half of your conviction holds; the other half is not yet
+
+**Your conviction.** "Emergent embedding spaces are a form of world
+model, and we need to encourage these spaces to emerge organically." An
+**embedding** is a list of numbers that stands for a thing, so that
+things with similar meanings get similar lists.
+
+**What the agent named `embeddings` did.** It built one network in which
+every symbol (each number, each word of the instruction, each answer)
+has its own learned list of numbers, which starts short and grows. It
+taught 37 tasks from the task bank, simple ones first, on 30 random
+starts in all.
+
+**The main measure.** The **order score** asks: are the lists for 3 and
+4 closer together than the lists for 3 and 7? It runs from -1 to 1. A
+score near 0 means the lists show no order of value.
+
+| What was compared | Order score of the number lists | Good or bad |
+|---|---|---|
+| Lists the network learned | 0.55 | Good: the numbers lined up by value |
+| The same list used whether a value is read or given as an answer | 0.64 | Best |
+| Random lists that were never trained | -0.02 | None, as expected |
+| Network taught only "are the two numbers the same?" | 0.04 | None: this task does not need order |
+| Network taught only "is the first smaller?" | 0.76 | Strong: this task needs order |
+
+The coordinator's check on five other random starts gave 0.55, 0.64 and
+-0.20 for the first three rows. That agrees.
+
+**What holds.** Structure that mirrors a true property of the world
+does emerge by itself, and only when the tasks call for it. That is the
+first half of your conviction, at small scale.
+
+**What does not hold yet.**
+
+1. The learned lists did not make learning faster. Random, untrained
+   lists needed no more showings of questions.
+2. Closeness in the space did not predict which task informs which. The
+   link was slightly negative (-0.13, then -0.16). Tasks that share
+   words but want different answers to the same inputs got in each
+   other's way.
+3. "True" and "on" did not end up alike.
+4. The shared network cost more than separate networks: 2.1 times the
+   showings and 1.6 times the stored numbers. Every run hit its limit of
+   256 neurons, so it may simply have been too small.
+
+**What it points to.** Using one list for a value whether it is read or
+answered helped the network learn the rule (accuracy on held-back
+questions rose on 16 of 20 random starts). And the result of finding R2
+suggests what makes earlier learning useful to a later task: being able
+to read an earlier answer, not merely being nearby in the space.
+
+---
+
 ## 16 December 2026, 03:01 UTC: letting a later task read earlier answers (finding R2). Your "simple first" works where the simple answer is a step of the complex one
 
 **Why this was run.** Last night's two-arm test (finding Q1) found that

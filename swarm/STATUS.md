@@ -302,6 +302,15 @@ Round thirteen, reported so far (times are UTC, 16 Dec):
   (R); held-back accuracy unchanged; chains no better than controls.
   Coordinator's check on seeds 13282 to 13293: parent beats both
   controls on 8 of 9 links. Finding R2.
+- `embeddings` (32.5 credits; 03:22, about 20 minutes over time): one
+  network with learned vectors for symbols and answers, 37 bank tasks
+  simple-first, 30 starts. Order score of number vectors 0.55 (tied
+  0.64, frozen -0.02); order only when tasks need it (0.04 for "same",
+  0.76 for "less"). Learned vectors do not cut showings; instruction
+  closeness against forward help -0.13 and -0.16; shared against
+  separate: showings 2.1 times, memory 1.6 times, all runs at the
+  256-neuron cap. Coordinator's check on seeds 13380 to 13384: 0.55,
+  0.64, -0.20. Finding R3.
 
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to

@@ -1,0 +1,15 @@
+starts: 20  ordered pairs: 380  pairs with a 'builds on' edge in this set: 14
+rank correlation of feature with excess help, per start: median [min, max]
+  cosine                 -0.158 [-0.265, -0.027]
+  word_overlap           -0.190 [-0.270, -0.125]
+  shared_symbols         -0.387 [-0.467, -0.292]
+  builds_on              0.047 [-0.041, 0.123]
+  same_skill             -0.199 [-0.255, -0.113]
+  auc_cosine_builds_on   0.894 [0.822, 0.959]
+  auc_word_builds_on     0.954 [0.954, 0.954]
+  rho_help_raw_cosine    -0.149 [-0.259, 0.027]
+pooled over starts (mean excess help per pair, mean cosine per pair): {'cosine': -0.265, 'word_overlap': -0.262, 'shared_symbols': -0.525, 'builds_on': 0.077, 'same_skill': -0.273}
+mean excess help (showings of B saved beyond unrelated tasks): pairs with a builds-on edge 4.9 ; other pairs -1.8 ; mean raw help from unrelated tasks -8.0
+mean showings to learn each task from nothing: {'and': np.float64(4.2), 'or': np.float64(4.1), 'and3': np.float64(10.0), 'or3': np.float64(13.0), 'and4': np.float64(21.3), 'or4': np.float64(27.0), 'same': np.float64(6.1), 'different': np.float64(6.3), 'count2': np.float64(7.4), 'count3': np.float64(35.4), 'count4': np.float64(72.1), 'n_plus_one': np.float64(3.8), 'plus_two': np.float64(4.2), 'plus_three': np.float64(2.8), 'n_add': np.float64(55.4), 'n_sub': np.float64(50.2), 'abs_diff': np.float64(75.6), 'n_max': np.float64(29.8), 'n_less': np.float64(14.4), 'n_equal': np.float64(107.4)}
+ten pairs with most excess help (mean showings saved): [('n_sub>abs_diff', 36.5, True), ('count4>count3', 32.6, False), ('n_sub>n_equal', 30.0, False), ('or4>n_sub', 29.5, False), ('and4>n_max', 25.1, False), ('and>n_max', 25.0, False), ('or3>or4', 25.0, True), ('or>n_max', 24.1, False), ('and4>n_sub', 23.3, False), ('and3>n_max', 21.6, False)]
+six pairs with most harm: [('n_less>n_plus_one', -67.2), ('abs_diff>n_max', -64.0), ('n_equal>n_less', -61.2), ('n_sub>n_max', -54.5), ('n_less>n_sub', -52.6), ('n_less>plus_two', -51.9)]
