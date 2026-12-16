@@ -1,0 +1,11 @@
+r01_fixed 60 compute(target+later) 1.19e+08 live 32.0 +added 0.0 secs 0.2
+r04_grown_wd003 120 compute(target+later) 4.00e+07 live 3.3 +added 0.8 secs 1.5
+r31_grown_wd003_range 60 compute(target+later) 3.93e+07 live 3.4 +added 0.7 secs 1.5
+r32_grown_wd003_range_lock 120 compute(target+later) 4.00e+07 live 3.3 +added 4.6 secs 2.1
+r33_fixed_range 120 compute(target+later) 1.20e+08 live 32.0 +added 0.0 secs 0.2
+r34_grown_wd01_range_lock 60 compute(target+later) 3.99e+07 live 3.4 +added 4.7 secs 2.4
+r35_grown_together_range_lock 120 compute(target+later) 5.64e+07 live 3.8 +added 4.3 secs 2.2
+r36_grown_prune_range_lock 60 compute(target+later) 3.93e+07 live 3.3 +added 4.4 secs 2.7
+r32_grown_wd003_range_lock {'add3': (17, 20), 'add4': (18, 20), 'sub3': (15, 20), 'count6': (20, 20), 'lit_less': (0, 20), 'B2': (2, 20)}
+r33_fixed_range {'add3': (0, 20), 'add4': (17, 20), 'sub3': (0, 20), 'count6': (4, 20), 'lit_less': (0, 20), 'B2': (2, 20)}
+r04_grown_wd003 {'add3': (0, 20), 'add4': (0, 20), 'sub3': (0, 20), 'count6': (0, 20), 'lit_less': (0, 20), 'B2': (0, 20)}

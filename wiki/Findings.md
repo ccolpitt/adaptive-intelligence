@@ -121,7 +121,7 @@ this. I think it's impossible, or not worth doing now."
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)). On 51 links of the task bank, a simpler task first helped on about one in five and gave no general gain in durability, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)) |
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)); telling the network the line length or building in a count of run length did not change that, though four in a row does help three ([finding P7](#p7)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 | 3, embedding spaces that emerge are a world model | One sign so far: when numbers were shown as symbols, the vectors the network gave the digits came out in order of value ([finding K2](#k2)). In one network taught 37 tasks the number vectors came out in order of value (order score 0.55, against 0 for untaught vectors), and only when the tasks needed order ([finding R3](#r3)) | Not yet tested as a goal. A vector stored at every neuron did not help growth or protection in three attempts ([finding C9](#c9), [finding J2](#j2), [finding K4](#k4)); that was a different thing from an embedding that emerges. In a first test, networks made to hold a true hidden quantity did not help later tasks more ([finding Q7](#q7)); that test used one hand-picked number and one layer, not an embedding space that emerges. The space that emerged did not make later learning cheaper, and closeness in it did not predict which task informs which ([finding R3](#r3)) |
-| 4, deep learning over memorising | Where one weighted sum of the inputs can express the rule, a small network grown from one neuron learns much of it: about 0.7 of held-back sums right and 0.9 of held-back comparisons ([finding M2](#m2), [finding P6](#p6)) | On the calculator and the bracket tasks every network memorised ([finding P6](#p6)); 33 of 51 complex tasks were memorised in the two-arm test ([finding Q1](#q1)); and with practice stopped a network forgot three quarters of its tasks ([finding Q2](#q2)); and a method that learns shown questions in tens of exposures answered held-back questions no better ([finding Q5](#q5)). The qualities of deep learning do not rise together: the way of teaching that learned the rule best was the least durable ([finding Q7](#q7)) |
+| 4, deep learning over memorising | Where one weighted sum of the inputs can express the rule, a small network grown from one neuron learns much of it: about 0.7 of held-back sums right and 0.9 of held-back comparisons ([finding M2](#m2), [finding P6](#p6)). Learning that both learns the rule and lasts was reached in 60% of runs, on four of six tasks, when later tasks leave the earlier task's answer values alone and its neurons are locked ([finding R6](#r6)) | On the calculator and the bracket tasks every network memorised ([finding P6](#p6)); 33 of 51 complex tasks were memorised in the two-arm test ([finding Q1](#q1)); and with practice stopped a network forgot three quarters of its tasks ([finding Q2](#q2)); and a method that learns shown questions in tens of exposures answered held-back questions no better ([finding Q5](#q5)). The qualities of deep learning do not rise together: the way of teaching that learned the rule best was the least durable ([finding Q7](#q7)). Both of those are outside hands for now, and no rule the network follows by itself gave deep learning in more than 7% of runs ([finding R6](#r6)) |
 | 5, simple first, then complex | A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a small board first makes a larger board cost a tenth of the games ([finding O3](#o3)); on seven pairs of tasks the simpler one first cut exposures to between 0.33 and 0.68 times ([finding Q1](#q1)); when a later task may read earlier answers, the simpler task informs the complex one on 13 of 51 pairs, against 5 before ([finding R2](#r2)) | On most pairs the simpler task first gave nothing, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)). Three in a row does not help four in a row ([finding P7](#p7)). Easier tasks first did not help in seeing, three times ([finding I3](#i3), [finding K6](#k6)), with a first small gain in hearing ([finding M3](#m3)). True parts of four in a row taught first cut the positions needed for the game about fifteen times, but the parts cost three times more than they saved and the game lasted no better ([finding Q8](#q8)) |
 
 ### Working hypotheses
@@ -243,6 +243,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [P5](#p5) | Four kinds of neuron give the smallest known network on eight of nine tasks and a fifth covers the ninth, but a growth rule choosing among them did little better than ordinary neurons alone, a charge for each extra kind changed nothing, and no bundle of neurons helped. | 14 December 2026, about 01:00 UTC | Mixed |
 | [P6](#p6) | On tasks that need several hidden neurons, "grow from one neuron, then remove" still ended at the smallest known network, and it raised the held-back accuracy on sums to about 0.7, but on the calculator and the bracket tasks every network only memorised. | 14 December 2026, about 01:20 UTC | Supports on size; mixed on held-back questions |
 | [Q5](#q5) | A training method that uses curvature cut the showings of each question needed to learn a task from hundreds or thousands to tens, on all 30 tasks tried, but only for the questions the learner was shown; it answered held-back questions no better, so fewer exposures did not mean deeper learning. | 16 December 2026, about 01:28 UTC | Supports few exposures; against few exposures as a sign of deep learning |
+| [R6](#r6) | Over 27 rules of teaching, none that the network follows by itself gave learning that both learns the rule and lasts; it appeared, in 60% of runs, only when later tasks leave the earlier task's answer values alone and the earlier task's neurons are locked. | 16 December 2026, about 03:45 UTC | Supports conviction 4 as reachable, with two outside hands |
 | **[Part 4. Telling the network which task is being asked](#part-4)** | | | |
 | [D2](#d2) | Writing true and false as +1 and -1 let a network learn faster and with fewer neurons than writing them as 1 and 0. | 12 December 2026, about 00:58 UTC | Supports the hypothesis |
 | [D4](#d4) | A description of each task learned by the network placed similar tasks close together but did not let the network find the description of a new task, and one shared answer neuron with a task signal lost to one answer neuron per task. | 12 December 2026, about 03:40 UTC | Against the hypothesis |
@@ -293,6 +294,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [K7](#k7) | At 3,000 games no Connect Four design choice could be told apart from the spread between four runs of the same design. | 13 December 2026, 15:20 UTC | A fact about method |
 | [L7](#l7) | With four runs per design, drawing the move at random for only 4 moves looks a little better at 3,000 games but not beyond chance, and the edge is gone at 6,000. | 13 December 2026, 17:47 UTC | A fact about method |
 | [Q8](#q8) | Connect Four is not yet mastered by the owner's definition (with no thinking ahead the champion ties a perfect player looking 6 moves ahead and loses to one looking 8); true parts of four in a row taught first cut the games needed about fifteen times but cost more than they saved; one network choosing among four games was slower than four separate networks. | 16 December 2026, about 02:00 UTC | Not yet |
+| [R7](#r7) | Going back to learned games at growing intervals let one network hold four small games at once, but did not make learning them faster than four separate networks; among general rules for self-play, starting games from a few random moves helped, and two others hurt. | 16 December 2026, about 03:45 UTC | Mixed |
 | **[Part 11. How we work](#part-11)** | | | |
 | [H1](#h1) | Writing a rule in the formal language catches mistakes: an ordering slip made up about 84% of the damage from plain training reported in round one. | 12 December 2026, 03:06 UTC | A fact about method |
 | [H2](#h2) | Several early headline numbers were overstated and had to be corrected. | 12 December 2026, 03:06 to 11:16 UTC | A fact about method |
@@ -2272,6 +2274,49 @@ The agent found and fixed a fault in a routine it used, and reran the affected p
 
 **Records.** `ex01` to `ex05`, `ex03b`, `ex03c` (`ex03` and `ex03c` supported; `ex04` and `ex05` refuted; others in part); code in `growing_networks/work/exposures/` (`check_other_seeds.py` is a 75-second check); handoff `swarm/agents/exposures/handoff.md`, whose section 3 has all 30 tasks.
 
+<a id="r6"></a>
+### Finding R6. Over 27 rules of teaching, none that the network follows by itself gave learning that both learns the rule and lasts; it appeared, in 60% of runs, only when two things were added to growing from one neuron with weight decay: later tasks leave the earlier task's answer values alone, and the earlier task's neurons are locked.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 03:45 UTC; round thirteen |
+| **Outcome** | Supports conviction 4 as reachable, with two declared outside hands; not yet without them |
+| **How sure** | Good: 2,340 runs (27 rules on six tasks and ten random starts, then two further experiments on other random starts), and the coordinator's five other random starts agreed. The effect was found by reading the first results and then confirmed on random starts not used before. It fails on two of the six tasks, for stated reasons. |
+
+**Where the research stood.** The project owner's conviction 4 is that deep learning of a task is to be preferred over memorising it, where deep means learning that lasts and transfers. [Finding Q7](#q7) had shown that the qualities come apart: a network grown from one neuron with weight decay (a small pull of every weight toward zero) learned the rule best and was the least durable. **Held-back accuracy** is the share of questions kept out of training that are answered right. **Durability** is the share of a task's questions still right after later tasks are taught with no practice of it. Both are reported here as the amount above what always giving the commonest answer would score.
+
+**Hypothesis.** We expected some combination of known rules of teaching to give both a high held-back accuracy and a high durability, and a signal read early in learning to predict which kind of learning a run would end with. This rested on [finding Q7](#q7) and [finding Q2](#q2).
+
+**Experiment.** The agent `deepshallow` wrote down four kinds of learning with thresholds before any run. **Memorised**: training questions right, held-back accuracy at most 0.10 above the commonest answer. **Rule learned but fragile**: held-back accuracy high, durability low. **Lasting but memorised**. **Deep**: held-back accuracy at least 0.25 above the commonest answer and durability at least 0.25 above it. It ran 27 rules of teaching on six tasks of the task bank (three kinds of sums, counting six inputs, comparing two strips of a picture, bracket task 2), ten random starts each: 1,620 runs. The rules combined weight decay, growing from one neuron, removing neurons, noise, teaching related tasks together, spaced showings again, the curvature method of [finding Q5](#q5), and others. Durability was measured after two later tasks with no practice of the first. A second experiment on other random starts tested two additions, and a third confirmed them on new random starts.
+
+**Result.**
+
+| Rule of teaching | Share of runs that learned the rule (higher is good) | Durability above the commonest answer, with no practice (higher is good) | Share of runs that were deep |
+|---|---|---|---|
+| Large fixed network | lower | below zero (bad) | 0 |
+| Grown from one neuron with weight decay | 0.82 (good) | -0.14 (bad: nothing is kept) | 0 |
+| Any of the 27 rules without practice | | | at most 0.07 |
+| Grown with weight decay, later tasks trained only on the answer values they use | as above | +0.05 | near 0 |
+| Grown with weight decay, old neurons locked | as above | no gain | near 0 |
+| **Both additions together** | unchanged | high | **0.60 (good)** |
+| Both, with the related simpler tasks taught together with the target | | | 0.70 |
+
+- **The two additions.** First, **answer range**: when a later task is taught, its loss is counted only over the answer values that task uses, so it stops pushing down the answer neurons of values it never gives. Second, **lock**: the neurons the earlier task grew, and the bias of the outputs, are locked while later tasks are taught; only new neurons learn. Neither worked alone.
+- **Both are outside hands.** The teacher supplies each task's range of answers, and says when a later task begins.
+- **Where it fails.** On comparing two strips, 0 of 20 runs were deep: the later tasks answer yes or no, the same two values as the target, so the answer neurons still clash. On bracket task 2, 2 of 20, because the rule is only weakly learned there. On the three sums and on counting, 15 to 20 of 20 runs were deep.
+- **What did not raise durability without practice:** weight decay, removing neurons, noise, dropout, related tasks, a smaller step for later tasks, widening after growth. Spaced showings raised it by 0.08 to 0.13, and they are practice.
+- **The curvature method** learned in 17 showings of each question against 287, and memorised in 68% of runs.
+- **Cost.** With both additions the later tasks needed about 2.5 times the exposures and about 4.6 new neurons. Learning compute was 0.34 of the plain fixed network by formula, but about ten times slower by the clock.
+- **The early sign.** Small weights in the first layer, read when the task is first learned, went with held-back accuracy across all runs (rank correlation 0.51 on new random starts). A threshold on it predicted "rule learned" with accuracy 0.72 to 0.81, against 0.65 for always guessing the commoner kind. It separates rules of teaching, not runs of one rule.
+
+The coordinator's check on five other random starts, on two of the tasks: with both additions 10 of 10 runs were deep; with answer range alone 1 of 10; grown with weight decay alone 0 of 10; a large fixed network 0 of 10. Durability above the commonest answer was +0.60 against -0.18. That agrees.
+
+Every answer taught was true; no shuffled-answer control was used.
+
+**So what.** Deep learning in the owner's sense can be reached on these tasks, and the result says where forgetting comes from. It is not mainly that later tasks overwrite hidden neurons: locking them alone did nothing. It is that later tasks push down the answer neurons of values they never give, and so erase what the earlier task wrote there. Keeping each task to its own answers, together with locking, stopped it. This fits [finding R5](#r5): different meanings need their own output channels, and here even the same channel must not be trampled by tasks that do not use a value. The next step is to make both additions rules of the network itself: an output scheme in which a task cannot disturb answers it does not give, and a rule by which the learner protects neurons it relies on. The second matters because the owner dislikes locking as a method; here it is a diagnosis, not a recommendation.
+
+**Records.** `ds01`, `ds03`, `ds04` (recorded as refuted, refuted and inconclusive; the judge compares medians of yes-or-no lists, so the handoff gives the shares); code and tables in `growing_networks/work/deepshallow/`; handoff `swarm/agents/deepshallow/handoff.md`, whose section 7 is a 36-second check.
+
 <a id="part-4"></a>
 ## Part 4. Telling the network which task is being asked
 
@@ -3795,6 +3840,59 @@ On the rule of no outside hands: the program lists the legal moves and the exact
 **So what.** On mastery: the network alone is level with a perfect player looking 6 moves ahead, and behind one looking 8. Thinking ahead closes the gap, which the owner calls "kind of cheating"; the question for the next round is how far the network can see on its own, and what limits it. On conviction 5: a simple, true part of the game made the game itself fifteen times cheaper and quicker to relearn, which is the effect the owner predicted, but the parts were taught so expensively that the whole was dearer, and the game lasted no better. The obvious next step is to teach the parts far more cheaply, for example with the curvature method of [finding Q5](#q5). On several games: the same obstacle as on exact tasks; a shared network forgets earlier games unless it goes back to them, and the chooser tended to get stuck on a game that improves slowly. Going back to learned tasks at growing intervals ([finding Q2](#q2)) is the known remedy and has not been tried on games.
 
 **Records.** `exp-140` to `exp-144` (`exp-140` recorded as inconclusive because the games are fixed and there is one run; `exp-142` refuted); code in `growing_networks/work/gamesmix/` (on the `research` branch; 348 tests pass); tables and run files in `swarm/agents/games/runs12/`; handoff `swarm/agents/games/handoff-round12.md`, which holds a three-minute check and half a page on what checkers would take.
+
+<a id="r7"></a>
+### Finding R7. Going back to learned games at growing intervals let one network hold four small games at once, but did not make learning them faster than four separate networks; among general rules for self-play, starting games from a few random moves helped, and two others hurt.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 03:45 UTC; round thirteen |
+| **Outcome** | Mixed. Supports spaced revisits for keeping games; not yet for one network learning several games faster; one rule for adversarial learning supported |
+| **How sure** | Fair. Three to six runs for each arm, on small games; the runs shared a processor core, so times are rough. The coordinator's four other random starts agreed on the opening-moves rule. |
+
+**Where the research stood.** The project owner set two directions for games: to see whether rules found on small exact tasks hold in games, "like interleaving learning tasks makes overall learning faster", and to find general rules for learning adversarial games that learn fastest and give the strongest, most resilient players. [Finding Q8](#q8) had found that one network choosing among four small games was slower than four separate networks and forgot early games, and that true parts of four in a row taught first made the game itself 15 times cheaper but cost more than they saved. On exact tasks, showing learned tasks again at growing intervals had cut forgetting ([finding Q2](#q2)).
+
+**Hypothesis.** We expected spaced revisits to let one network learn four games in fewer games than separate networks, cheaper teaching of the parts to make "parts first" pay, and at least one general rule of self-play to speed learning.
+
+**Experiment.** The agent `adversarial` used tic-tac-toe, three in a row on boards of 3 by 4 and 4 by 4, and four in a row on 4 by 4. A game counts as learned at an **exact score** of 0.90: the share of all reachable positions in which the network's move keeps the best result that perfect play allows. It compared ways of ordering the four games on one network; cheaper ways of teaching the two true parts of four in a row; and four rules for self-play taken from this project and the literature: starting each training game from a few random moves; an exploration rate that falls over time; learning from the end of the game backward; and playing against a pool of older copies.
+
+**Result.**
+
+Four games on one network:
+
+| Way of ordering | Runs in which all four games were at 0.90 at once | Games played in all (fewer is good) |
+|---|---|---|
+| Four separate networks | by construction | 16,960 (best) |
+| Fixed order, small to large | 0 of 4 (bad: the three smaller games fell to 0.72 to 0.88) | never |
+| Small to large, with learned games revisited at growing intervals | 3 of 4 (good) | 32,480 |
+| One game in turn, round and round (interleaving) | 1 of 4 | |
+| The chooser of finding Q8 | | 33,600 |
+
+- **Spaced revisits keep the games.** They cut the largest fall of any game from 0.12 to 0.18 down to 0.04 to 0.07. They cost 1.7 to 2.2 times the learning compute of separate networks.
+- **Interleaving did not speed learning** on these games. The owner's guess is not supported here.
+
+Cheaper parts first: no variant taught both parts to 0.95 within 150,000 showings, and parts plus game cost 1.7 to 2.6 times the game from nothing. The curvature method of [finding Q5](#q5) was not tried, because its code was not in the games tree.
+
+Rules for self-play:
+
+| Rule | Result | Verdict |
+|---|---|---|
+| Start each training game from a few random moves | Three in a row on 3 by 4 reached 0.90 in 1,600 games against 2,400. Four in a row on 4 by 4 reached 0.90 on 6 of 6 runs against 3 of 6 | Helps |
+| An exploration rate that falls over time | Tic-tac-toe reached 0.90 on 0 of 4 runs | Hurts |
+| Learning from the end of the game backward | The same: 0 of 4 runs | Hurts |
+| A pool of older copies as opponents | No change in speed or strength | No effect |
+
+- **No rule changed how much a second game erases the first.**
+- **Exact score and strength are different things.** A network at an exact score of 0.90 on four in a row still took only 0.26 to 0.38 of the points against a perfect player.
+- **A lead, without a control.** After tic-tac-toe, three in a row on 3 by 4 reached 0.90 within the first 320 games, against 2,400 from nothing.
+
+The coordinator's check on four other random starts, three in a row on 3 by 4: with random opening moves 0.90 was reached in 1,280, 1,280, 1,920 and 1,280 games; without, in 1,600, 1,920, 2,240 and 1,920. Faster on 4 of 4. That agrees.
+
+Declared outside hands: the program supplies the legal moves and stops at 0.90 by the exact scorer. All answers were exact. The code is on the `research` branch.
+
+**So what.** Two things carry over from exact tasks to games: a shared network forgets unless it goes back, and going back at growing intervals is enough to keep what was learned. One thing does not: sharing is not yet faster, in games as in exact tasks. For adversarial learning there is one cheap rule to adopt, random opening moves, which widens the positions a learner meets; and one caution, that the score we train to is not the same as strength against a perfect player, so both must be reported. "Parts first" remains promising and unpaid for.
+
+**Records.** `exp-160` to `exp-163` (all recorded as refuted against the agent's predictions; the findings above are mixed); code in `growing_networks/work/adversarial/`; tables in `swarm/agents/adversarial/analysis_all.txt`; handoff `swarm/agents/adversarial/handoff.md`.
 
 <a id="part-11"></a>
 ## Part 11. How we work

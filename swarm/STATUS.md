@@ -331,7 +331,23 @@ Round thirteen, reported so far (times are UTC, 16 Dec):
   search, against perfect players looking 2/4/6/8/10 moves: 0.636,
   0.618, 0.524, 0.448, 0.427. To be resumed with `spawn_continue` once
   the round's other agents have reported; code is uncommitted in
-  `.worktrees/games/growing_networks/work/lookahead/`.
+  `.worktrees/games/growing_networks/work/lookahead/` (copied to
+  `growing_networks/work/lookahead/` on `research`, without the compiled
+  library).
+- `deepshallow` (26.3 credits; 03:44): 27 rules, 2,340 runs. No rule
+  the network follows by itself gives "deep" (held-back accuracy and
+  durability both 0.25 above the commonest answer) in more than 7% of
+  runs. Grown with weight decay: rule learned in 82%, durability -0.14.
+  Answer range plus lock: deep in 60% (70% with related tasks
+  together); fails on `lit_less` and `B2`. Coordinator's check on seeds
+  13193 to 13197: 10 of 10 deep against 1 of 10 and 0 of 10. Finding R6.
+- `adversarial` (20.4 credits; 03:43): spaced revisits hold four games
+  at 0.90 on 3 of 4 runs (fixed order 0 of 4) but need 32,480 games
+  against 16,960 for separate networks; interleaving 1 of 4; random
+  opening plies help (1,600 against 2,400 games; 6 of 6 against 3 of 6
+  on four in a row); falling exploration and end-backward hurt.
+  Coordinator's check on seeds 13693 to 13696: opening faster on 4 of
+  4. Code copied to `growing_networks/work/adversarial/`. Finding R7.
 
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to

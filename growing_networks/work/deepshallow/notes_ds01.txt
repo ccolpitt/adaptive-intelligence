@@ -1,0 +1,1 @@
+ds01: 1,620 runs, 27 rules x 6 tasks x 10 starts (13100-13109). Tables: growing_networks/work/deepshallow/tables_ds01.md. Kinds are classified with thresholds fixed in dp.py before the run. Rule counts of the table apply to learned runs and all runs alike.

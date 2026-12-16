@@ -1,0 +1,11 @@
+import sys; sys.path.insert(0,"/local/home/cmcol/projects/adaptive-intelligence")
+from swarm.protocol import register, component_versions
+print(register(dict(id="exp-162", agent="adversarial",
+ question="Which general rules of self-play learning (exploration that falls as the opponent gets stronger, learning from the end of the game backward, an opponent pool of older copies, random opening plies) reach 0.90 faster, play better against a perfect player, and stay strong on openings never trained and after a second game is learned, on two small games?",
+ hypothesis="In the plain learner half of all moves in self play are random (exploration rate 0.7). Literature on self-play curricula says weaker opponents first and then stronger ones helps (exploration rate falling 0.7 to 0.1 over 3000 games), and learning from positions near the end first lets exact results spread backward (end first). Opening variety should help on openings never trained; an opponent pool should help resilience, not speed. Not tuned before this record: settings 3000 games, pool of 6 copies refreshed every 640 games, 2 random opening plies.",
+ prediction={"all":[{"measure":"games_to_090","arm":"epsdown","is":"<","than_arm":"base","times":0.9},{"measure":"games_to_090","arm":"endfirst","is":"<","than_arm":"base","times":0.9},{"measure":"held_points","arm":"opening","is":">","than_arm":"base","times":1.0}]},
+ arms={"base":"plain self-play, exploration rate 0.7","epsdown":"exploration rate falls linearly 0.7 to 0.1 over 3000 games","endfirst":"games start from positions with few empty cells; allowed empties grow 3 to all over 3000 games","pool":"half the games one seat played by an older copy (pool of 6)","opening":"first two plies random in every game"},
+ tasks=["ttt","d43k3"], representation="board planes, board-size-independent convolution network (MixNet 16/32)",
+ seeds=[13610,13611,13612,13613], budget="part A cap 6000 games to 0.90; second game cap 6000; part B 3200 games",
+ command="cd .worktrees/games/growing_networks/work/adversarial && OMP_NUM_THREADS=1 taskset -c 7 .venv/bin/python run162.py SEED GAME RULE",
+ components=component_versions(), script=".worktrees/games/growing_networks/work/adversarial/run162.py")))

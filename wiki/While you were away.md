@@ -40,6 +40,78 @@ place.
 
 ---
 
+## 16 December 2026, 03:52 UTC: deep learning reached, with two outside hands (finding R6); and rules for games (finding R7)
+
+### Which rules of teaching give deep learning? (agent `deepshallow`, finding R6)
+
+**Your conviction 4.** Deep learning over memorising. Here a run counts
+as **deep** when it does two things: it answers questions it was never
+shown (held-back accuracy well above always giving the commonest
+answer), and it still answers the task after two other tasks are taught
+with no practice (durability well above the same mark).
+
+**What was done.** 27 rules of teaching, six tasks, ten random starts
+each, then two more experiments on other random starts: 2,340 runs.
+
+| Rule of teaching | Learns the rule | Keeps it with no practice | Share of runs that were deep |
+|---|---|---|---|
+| Large fixed network | Sometimes | No | 0 |
+| Grown from one neuron with weight decay | Yes, in 82% of runs | No: nothing is kept | 0 |
+| Any of the 27 rules the network follows by itself | | | At most 7% (bad) |
+| Grown with weight decay, plus the two additions below | Yes | Yes | 60% (good) |
+
+Weight decay is a small pull of every weight toward zero.
+
+**The two additions.**
+
+1. **Later tasks leave other answers alone.** When a later task is
+   taught, it is scored only on the answer values it uses. It stops
+   pushing down the answer neurons of values it never gives.
+2. **The earlier task's neurons are locked.** Only new neurons learn the
+   later tasks.
+
+Neither worked alone. The coordinator's check on five other random
+starts: 10 of 10 runs deep with both, 1 of 10 with the first alone, 0 of
+10 with neither. That agrees.
+
+**What it means.** Deep learning in your sense can be reached on these
+tasks. It also shows where forgetting comes from. Locking hidden neurons
+alone did nothing. The damage is done at the outputs: a later task
+pushes down answers it never gives, and so erases what the earlier task
+wrote there. This fits the channels result (finding R5).
+
+**Two cautions.** Both additions are outside hands for now: the teacher
+supplies each task's range of answers, and says when a later task
+starts. And you dislike locking as a method. Here it is a diagnosis: it
+shows what must be protected, and the next step is a rule by which the
+network protects it for itself. It failed on two of six tasks, where
+later tasks give the same answer values as the first.
+
+### Rules for learning games (agent `adversarial`, finding R7)
+
+**What you asked.** Do rules from small tasks hold in games, such as
+interleaving? And what general rules make adversarial learning fast and
+resilient?
+
+| Question | Result | Good or bad |
+|---|---|---|
+| Does going back to learned games at growing intervals keep all four games? | Yes: all four held at once on 3 of 4 runs, against 0 of 4 without | Good |
+| Does it make learning faster than four separate networks? | No: 32,480 games against 16,960 | Not yet |
+| Does interleaving (one game in turn) speed learning? | No: all four held on 1 of 4 runs | Your guess is not supported here |
+| Starting each training game from a few random moves | Reached the target in 1,600 games against 2,400 | Helps |
+| An exploration rate that falls over time; learning from the end of the game backward | Tic-tac-toe never reached the target | Hurt |
+| Playing against older copies of itself | No change | No effect |
+
+The coordinator's check on four other random starts: random opening
+moves were faster on 4 of 4 (1,280 to 1,920 games against 1,600 to
+2,240). That agrees.
+
+**One caution it found.** The score we train to is not the same as
+strength. A network that plays 90% of positions correctly still took
+only 0.26 to 0.38 of the points against a perfect player.
+
+---
+
 ## 16 December 2026, 03:40 UTC: a formal answer on output channels (finding R5), and a first report on how far Connect Four sees without search
 
 ### Output channels (agent `channels`, finding R5)
