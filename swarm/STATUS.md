@@ -357,11 +357,21 @@ Round thirteen, reported so far (times are UTC, 16 Dec):
   learned task every 25 steps. Coordinator's check on seeds 13940 to
   13949: 0.43 and 0.59; wins 9 of 10 and 10 of 10. Finding R8.
 
-**Round thirteen: nine of ten written up** (03:58 UTC 16 Dec), about
-265 credits. Findings R1 to R8. `lookahead` 926d4f40648e1fc1 was sent
-back with `spawn_continue` at 03:58 UTC to finish its check and write
-its handoff; when it reports, write finding R9, run pytest in
-`.worktrees/games`, and close the round.
+- `lookahead`, finished after `spawn_continue` (12.6 more credits;
+  04:19): champion with no search is level at about 6.6 single moves;
+  takes an immediate win on 47% of rarely met positions; copying every
+  preference of a 12-ply search made play worse; learning only proven
+  wins and losses gave 0.502 to 0.543 of points against the 8-ply
+  player (champion 0.448); a next-board head gave nothing. Coordinator's
+  check on the other half of the openings: champion 0.474, trained nets
+  0.493 to 0.522. Finding R9.
+
+**Round thirteen is closed** (04:25 UTC 16 Dec). Ten agents, none
+failed, about 290 credits. Findings R1 to R9. 348 game tests pass; the
+`adversarial` and `lookahead` code is on `research` and committed on
+`swarm/games`. **Round fourteen** is scheduled by a one-shot job
+(2780ce1d) for 06:00 UTC on 17 Dec (22:00 Pacific on 16 Dec); its plan
+is `swarm/ROUND14-plan.md`.
 
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to

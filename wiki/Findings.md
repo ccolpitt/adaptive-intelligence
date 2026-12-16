@@ -110,7 +110,7 @@ longer-lasting learning. Answering more cheaply than single-task networks
 is no longer a goal for now: "Let's stop trying to find solutions to
 this. I think it's impossible, or not worth doing now."
 
-### Where the convictions stand on 16 December 2026, part of the way through round thirteen
+### Where the convictions stand on 16 December 2026, after round thirteen
 
 | Conviction | What the evidence shows so far | What is still in the way |
 |---|---|---|
@@ -296,6 +296,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [L7](#l7) | With four runs per design, drawing the move at random for only 4 moves looks a little better at 3,000 games but not beyond chance, and the edge is gone at 6,000. | 13 December 2026, 17:47 UTC | A fact about method |
 | [Q8](#q8) | Connect Four is not yet mastered by the owner's definition (with no thinking ahead the champion ties a perfect player looking 6 moves ahead and loses to one looking 8); true parts of four in a row taught first cut the games needed about fifteen times but cost more than they saved; one network choosing among four games was slower than four separate networks. | 16 December 2026, about 02:00 UTC | Not yet |
 | [R7](#r7) | Going back to learned games at growing intervals let one network hold four small games at once, but did not make learning them faster than four separate networks; among general rules for self-play, starting games from a few random moves helped, and two others hurt. | 16 December 2026, about 03:45 UTC | Mixed |
+| [R9](#r9) | With one look and no search, the Connect Four champion plays like a perfect player that looks about 6 to 7 single moves ahead; teaching it only the wins and losses that a deeper search can prove brought it level with the player that looks 8 single moves ahead, and copying everything the deeper search prefers made it worse. | 16 December 2026, about 04:20 UTC | Not yet |
 | **[Part 11. How we work](#part-11)** | | | |
 | [H1](#h1) | Writing a rule in the formal language catches mistakes: an ordering slip made up about 84% of the damage from plain training reported in round one. | 12 December 2026, 03:06 UTC | A fact about method |
 | [H2](#h2) | Several early headline numbers were overstated and had to be corrected. | 12 December 2026, 03:06 to 11:16 UTC | A fact about method |
@@ -3933,6 +3934,55 @@ Declared outside hands: the program supplies the legal moves and stops at 0.90 b
 **So what.** Two things carry over from exact tasks to games: a shared network forgets unless it goes back, and going back at growing intervals is enough to keep what was learned. One thing does not: sharing is not yet faster, in games as in exact tasks. For adversarial learning there is one cheap rule to adopt, random opening moves, which widens the positions a learner meets; and one caution, that the score we train to is not the same as strength against a perfect player, so both must be reported. "Parts first" remains promising and unpaid for.
 
 **Records.** `exp-160` to `exp-163` (all recorded as refuted against the agent's predictions; the findings above are mixed); code in `growing_networks/work/adversarial/`; tables in `swarm/agents/adversarial/analysis_all.txt`; handoff `swarm/agents/adversarial/handoff.md`.
+
+<a id="r9"></a>
+### Finding R9. With one look and no search, the Connect Four champion plays like a perfect player that looks about 6 to 7 single moves ahead; teaching it only the wins and losses that a deeper search can prove brought it level with the player that looks 8 single moves ahead, and copying everything the deeper search prefers made it worse.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 04:20 UTC; round thirteen |
+| **Outcome** | Not yet (Connect Four mastery by the owner's definition), with the first training that moved the network toward it without search at play time |
+| **How sure** | Good on where the champion stands (268 fixed games against each player). Fair on the training gain: two random starts, the same direction on both, and a smaller gain on the coordinator's check than on the agent's. Thin on what limits the network. |
+
+**Where the research stood.** The project owner defined mastery of Connect Four as the network, choosing each move with no thinking ahead, beating a player that plays perfectly 6 or 8 moves ahead, and said that deep search at play time "is kind of cheating". [Finding Q8](#q8) found that the champion ties the player looking 6 ahead and loses to the one looking 8. The owner asked how far the network can see on its own, whether there is a limit, and how much a learned model of the world matters. A note on words: in this finding, as in [finding Q8](#q8), "looking 8 ahead" means 8 single moves, counting both players' moves in turn (game programmers call one such move a ply). If the owner means 8 of the network's own moves, that is 16 single moves, and it was not tested.
+
+**Hypothesis.** We expected the champion's strength to fall steadily as the opposing player looks further ahead, a test on positions with a forced win in k moves to show the depth at which it fails, and training on the judgments of a deeper search, or with a learned world model, to carry it past the player looking 8 ahead.
+
+**Experiment.** The agent `lookahead` played the champion `connect4-L5-pol-00190`, with one look and no search, against perfect players looking 2, 4, 6, 8 and 10 single moves ahead, 268 games each. The **share of points** counts a win as 1 and a draw as a half; 0.5 is level. It tested the champion on positions whose right move is known exactly. It trained networks of the champion's design from nothing on the moves a search of 12 single moves prefers. Then it tried three ways of training the champion further, all with one look at play time: copying every preference of the 12-move search; learning only where that search proves a forced win or loss, and keeping the champion's own preferences elsewhere; and adding a part that predicts the board after each move (a small world model).
+
+**Result.**
+
+| The champion, one look and no search, against a perfect player looking | Share of points (0.5 is level) |
+|---|---|
+| 2 single moves ahead | 0.636 |
+| 4 | 0.618 |
+| 6 | 0.524 |
+| 8 | 0.448 |
+| 10 | 0.427 |
+
+- **The champion is level at about 6.6 single moves.** It is also weaker against shallow players than expected (0.64 where the agent had predicted above 0.85), and less weak against deep ones.
+- **It misses simple tactics on positions it rarely meets.** It took a move that wins at once on only 47% of 194 such positions, and blocked a single immediate threat on 70% of 312.
+- **The test of "forced win in k moves" did not measure depth.** The champion kept a forced win equally often for k from 2 to 9.
+
+Training toward the player looking 8 ahead, with one look at play time (the champion alone scores 0.448 against that player):
+
+| Training | Share of points against the player looking 8 ahead | Verdict |
+|---|---|---|
+| Copy every preference of the 12-move search | fell (from 0.47 to about 0.38 against the agent's own fast version of that player) | Worse |
+| Learn only the proven wins and losses | 0.543 and 0.541 on one random start; 0.509 and 0.502 on the other | Level: better than the champion, not clearly above half |
+| Add a part that predicts the next board | no gain (0.138 against 0.157, in small networks trained from nothing) | No help |
+
+- **Why copying everything hurt** is the agent's guess, not shown: beyond its own horizon the search falls back on a crude estimate, which may be worse than the champion's own judgment.
+- **Networks trained from nothing** on the search's moves played far below the champion (0.03 to 0.22 against the 8-move player), and more data and more width both helped.
+- **How far it can get.** The agent's estimate, not a measurement: level with a player looking 8 to 10 single moves ahead by this method; a deeper teacher is the untested next step.
+
+The coordinator's check, on the half of the openings the agent's check did not use, against the agent's fast 8-move player: champion 0.474; the four trained networks 0.511, 0.519, 0.493 and 0.522. That agrees in direction; the gain here (0.02 to 0.05) is smaller than on the agent's half (0.11) and close to the noise of about 0.04.
+
+Declared outside hands: the 12-move search used as a teacher, the exact solver, the rules of the game, and the agent's choices of rounds and step size. All answers taught were exact results of the game. A first training run drew some game seeds outside the range the agent was given; they only chose which random games were played.
+
+**So what.** On mastery: not yet. The network alone is level with a perfect player looking 6 to 7 single moves ahead, and one cheap change brought it level with 8. The useful lesson is what to teach: only what is true. Teaching the network the proven results of a deeper search helped; teaching it the search's guesses beyond its horizon hurt. That is the owner's rule that tasks must be true, seen from another side. The gap that stands out is breadth, not depth: the champion fails on easy positions it rarely meets, which matches [finding R7](#r7), where starting games from random moves helped. The world model tried here was a small add-on and gave nothing; practising inside a learned model, as in the Dreamer work, was not tried and remains the real test of the owner's hypothesis.
+
+**Records.** `exp-150` to `exp-155` (`exp-155` supported; `exp-150`, `exp-151`, `exp-153`, `exp-154` refuted; `exp-151b` inconclusive; `exp-152` partly supported); code in `growing_networks/work/lookahead/` (a fast exact solver in C, checked against the project's solver on 270 moves); registry of predictions `swarm/agents/lookahead/registry.md`; handoff `swarm/agents/lookahead/handoff.md`. Trained weights are on the machine's disk, not in git.
 
 <a id="part-11"></a>
 ## Part 11. How we work

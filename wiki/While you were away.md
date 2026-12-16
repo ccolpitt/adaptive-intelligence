@@ -40,6 +40,68 @@ place.
 
 ---
 
+## 16 December 2026, 04:25 UTC: round thirteen is closed. Connect Four with no search (finding R9). The plan for round fourteen
+
+Round thirteen is closed: ten agents, none failed, about 290 credits.
+Nothing is running. The summary table of the round is in the entry just
+below this one. Round fourteen is scheduled for 22:00 Pacific time on
+16 December (06:00 UTC on 17 December). Its plan is
+`swarm/ROUND14-plan.md`; change anything in it before then.
+
+### How far Connect Four sees with no search (agent `lookahead`, finding R9)
+
+**What you asked.** "The NN can look ahead magically N moves... see how
+far that is, and report back. See whether there is a limit."
+
+A note on words first, so the numbers cannot be misread. "Looking 8
+ahead" below means 8 single moves, counting both players' moves in
+turn. If you meant 8 of the network's own moves, that is 16 single
+moves, and it has not been tested. Please say which you meant.
+
+The champion picks each move with one look and no search. Share of
+points: a win is 1, a draw a half; 0.5 is level. 268 games each.
+
+| Perfect player looks ahead by | Champion's share of points | Verdict |
+|---|---|---|
+| 2 single moves | 0.636 | Ahead, but less than expected |
+| 4 | 0.618 | Ahead |
+| 6 | 0.524 | Level |
+| 8 | 0.448 | Behind |
+| 10 | 0.427 | Behind |
+
+So the network alone plays like a perfect player looking 6 to 7 single
+moves ahead.
+
+**Training it to see further, still with no search when it plays.**
+
+| What the champion was taught | Share of points against the player looking 8 ahead (before: 0.448) | Good or bad |
+|---|---|---|
+| Every move a deeper search prefers | Fell | Bad |
+| Only the wins and losses the deeper search can prove | 0.50 to 0.54 | Good: now level |
+| With a small part that predicts the next board (a small world model) | No gain | No help |
+
+The coordinator's check on the other half of the openings: the champion
+0.474, the four trained networks 0.49 to 0.52. Same direction, a
+smaller gain than the agent saw, close to the noise.
+
+**What it means.**
+
+1. Not mastered yet by your definition. Level with 8 single moves is
+   the best so far, and it came from one cheap change.
+2. **Teach only what is true.** Proven results helped. The deeper
+   search's guesses beyond its own horizon hurt. That is your rule that
+   tasks must be true, in a game.
+3. The gap is breadth more than depth. On easy positions it rarely
+   meets, the champion took an immediate win only 47% of the time.
+4. The world model tried here was a small add-on. Practising inside a
+   learned model, as in the Dreamer work you named, was not tried. That
+   is still the real test of your hypothesis.
+
+All 348 tests of the games code pass. The new games code is on the
+`research` branch.
+
+---
+
 ## 16 December 2026, 03:58 UTC: round thirteen is in, except one write-up. Start here.
 
 All ten agents of round thirteen have reported. None failed. Nine are
