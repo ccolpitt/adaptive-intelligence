@@ -40,7 +40,7 @@ place.
 
 ---
 
-## 16 December 2026, 00:25 UTC: your rulings are recorded, and round twelve has started
+## 16 December 2026, 00:13 UTC: your rulings are recorded, and round twelve has started
 
 **Your rulings of 15 December, and where each is written down.**
 
@@ -68,8 +68,8 @@ place.
    coin flip, to show what mere training gives) is allowed only in a
    network that is thrown away, and is labelled as a control.
 
-**Round twelve: ten agents, started 00:20 UTC on 16 December, due by
-about 02:50 UTC.** Its rules are `swarm/ROUND12.md`.
+**Round twelve: ten agents, started 00:10 UTC on 16 December, due by
+about 02:40 UTC.** Its rules are `swarm/ROUND12.md`.
 
 | Agent | What it is asked |
 |---|---|
