@@ -1,0 +1,33 @@
+hw01-layer-operations-vs-dense refuted {"verdict": "refuted", "parts": [{"verdict": "refuted", "left": 0.9974430528343119, "right": 1.0, "seeds": 10}, {"verdict": "supported", "left": 0.10939380561419598, "right": 0.5, "seeds": 10}, {"verdict": "supported", "left": 0.6969574723146201, "right": 1.0, "seeds": 10}, {"verdict": "refuted", "left": 0.21076440504050728, "right": 0.5, "seeds": 10}]}
+hw02-real-network-answering-and-training supported {"verdict": "supported", "parts": [{"verdict": "supported", "left": 1.9194130226733095, "right": 1.0, "seeds": 5}, {"verdict": "supported", "left": 0.4625134185320036, "right": 1.0, "seeds": 5}, {"verdict": "supported", "left": 0.438851425797234, "right": 0.5, "seeds": 5}]}
+hw03-growth-many-small-nets-curvature refuted {"verdict": "refuted", "parts": [{"verdict": "refuted", "left": 1.0988977568119933, "right": 2.0, "seeds": 10}, {"verdict": "supported", "left": 6.571526233529645, "right": 3.0, "seeds": 10}, {"verdict": "supported", "left": 2746.4032312341888, "right": 100.0, "seeds": 10}]}
+
+hw02 medians:
+t_masked_16tasks_s 0.001129 [0.00109, 0.0011, 0.00113, 0.00115, 0.00116]
+t_gather_16tasks_s 0.002178 [0.00218, 0.00208, 0.00222, 0.00204, 0.00222]
+t_comp_16tasks_s 0.00052 [0.00052, 0.00051, 0.00052, 0.00051, 0.00053]
+t_masked_incl_gate_s 0.001597 [0.00159, 0.0016, 0.00155, 0.00168, 0.00165]
+t_bmm_16tasks_s 0.000976 [0.00176, 0.00076, 0.00098, 0.00294, 0.00096]
+t_one_masked_all_rows_s 0.001232 [0.00125, 0.0012, 0.00116, 0.00142, 0.00123]
+train_full_s 0.000783 [0.00078, 0.00077, 0.00078, 0.00079, 0.00079]
+train_skip_s 0.00087 [0.00086, 0.00087, 0.00088, 0.0009, 0.00087]
+train_compact_s 0.000694 [0.00069, 0.0007, 0.00069, 0.0007, 0.00069]
+bmm_vs_loop_compacted 1.87056 [3.37301, 1.50101, 1.87056, 5.73507, 1.81826]
+one_masked_vs_loop_gather 0.574112 [0.57411, 0.57801, 0.52357, 0.69661, 0.55464]
+open_mean 15.25 [15.25, 13.5625, 15.625, 17.375, 13.75]
+H 88 [88, 84, 82, 98, 90]
+answer ratios vs masked {'masked_dense': [1.0, 1.0, 1.0, 1.0, 1.0], 'gather_open': [2.0, 1.9, 1.97, 1.78, 1.92], 'compacted_per_task': [0.48, 0.46, 0.46, 0.45, 0.46]}
+bmm/gather [0.81, 0.37, 0.44, 1.44, 0.43]
+
+hw03 medians:
+grow_copy_400_s 0.009811977986828424
+grow_spare_400_s 0.008968173511675559
+grow_copy_4000_s 0.2395873350033071
+grow_spare_4000_s 0.08619775301485788
+loop16_s 0.000622710628764859
+bat16_s 9.463122010099564e-05
+adam_s 0.0007768817005853635
+curv_primal_s 2.1289588783304985
+curv_dual_s 0.07491139066405594
+jacobian_s 0.030023334499370925
+{'grow_time_ratio': 1.0988977568119933, 'grow_time_ratio_4000': 2.7900660241136324} {'step_time_ratio_vs_adam': 2746.4032312341888, 'dual_form_ratio_vs_adam': 95.95343334666381} 6.571526233529645

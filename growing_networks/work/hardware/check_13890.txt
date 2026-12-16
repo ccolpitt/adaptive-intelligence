@@ -1,0 +1,4 @@
+A gather/dense at width 128, 10% open: 1.01 OK
+B gather/dense at width 4096, 5% open: 0.11 OK
+learned all tasks: True hidden neurons: 92
+C compacted/masked: 0.46 OK | gather/masked: 1.94 OK

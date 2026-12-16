@@ -1,0 +1,150 @@
+{
+ "masked_dense": {
+  "answer_time_ratio": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "gather_open": {
+  "answer_time_ratio": [
+   2.002021588635169,
+   1.9008474545191794,
+   1.971416557069733,
+   1.7783458105793886,
+   1.9194130226733095
+  ]
+ },
+ "compacted_per_task": {
+  "answer_time_ratio": [
+   0.4783012464846817,
+   0.4637849391349533,
+   0.4625134185320036,
+   0.44670752476275766,
+   0.4567073969792235
+  ]
+ },
+ "batched_all_tasks": {
+  "all16_time_ratio": [
+   0.8058430663649738,
+   0.3662287587862684,
+   0.438851425797234,
+   1.4406087516072315,
+   0.43263900724790616
+  ]
+ },
+ "raw": [
+  {
+   "H": 88,
+   "open_mean": 15.25,
+   "t_masked_16tasks_s": 0.0010878678327167614,
+   "t_gather_16tasks_s": 0.002177934886680709,
+   "t_comp_16tasks_s": 0.0005203285403990161,
+   "t_masked_incl_gate_s": 0.0015910565828865704,
+   "t_bmm_16tasks_s": 0.0017550737274260346,
+   "t_one_masked_all_rows_s": 0.0012503787991590797,
+   "bmm_vs_loop_compacted": 3.373010686825191,
+   "one_masked_vs_loop_gather": 0.5741121127201029,
+   "train_full_s": 0.0007826792085931326,
+   "train_skip_s": 0.000862948591185903,
+   "train_compact_s": 0.0006884476066001558,
+   "train_open": 26,
+   "per_task_us": {
+    "masked": 67.99173954479758,
+    "gather": 136.12093041754432,
+    "compacted": 32.52053377493851
+   },
+   "rows_per_task": 92
+  },
+  {
+   "H": 84,
+   "open_mean": 13.5625,
+   "t_masked_16tasks_s": 0.0010966569996740231,
+   "t_gather_16tasks_s": 0.0020845776663110075,
+   "t_comp_16tasks_s": 0.0005086129998457373,
+   "t_masked_incl_gate_s": 0.0015974348328503158,
+   "t_bmm_16tasks_s": 0.0007634322913266564,
+   "t_one_masked_all_rows_s": 0.0012049160632159328,
+   "bmm_vs_loop_compacted": 1.5010082155945796,
+   "one_masked_vs_loop_gather": 0.5780144739573191,
+   "train_full_s": 0.0007715719204861671,
+   "train_skip_s": 0.0008703005455159159,
+   "train_compact_s": 0.0007046429995430767,
+   "train_open": 22,
+   "per_task_us": {
+    "masked": 68.54106247962645,
+    "gather": 130.28610414443796,
+    "compacted": 31.78831249035858
+   },
+   "rows_per_task": 92
+  },
+  {
+   "H": 82,
+   "open_mean": 15.625,
+   "t_masked_16tasks_s": 0.0011285925301147953,
+   "t_gather_16tasks_s": 0.0022249260000535287,
+   "t_comp_16tasks_s": 0.0005219891892330772,
+   "t_masked_incl_gate_s": 0.0015543720825614098,
+   "t_bmm_16tasks_s": 0.0009764119474168279,
+   "t_one_masked_all_rows_s": 0.0011649063534979872,
+   "bmm_vs_loop_compacted": 1.870559711881012,
+   "one_masked_vs_loop_gather": 0.5235708304320958,
+   "train_full_s": 0.0007798246399033815,
+   "train_skip_s": 0.0008839900454569778,
+   "train_compact_s": 0.0006936904812593841,
+   "train_open": 28,
+   "per_task_us": {
+    "masked": 70.5370331321747,
+    "gather": 139.05787500334554,
+    "compacted": 32.62432432706732
+   },
+   "rows_per_task": 92
+  },
+  {
+   "H": 98,
+   "open_mean": 17.375,
+   "t_masked_16tasks_s": 0.001148298175608301,
+   "t_gather_16tasks_s": 0.002042071249888977,
+   "t_comp_16tasks_s": 0.0005129534357155745,
+   "t_masked_incl_gate_s": 0.0016786619186556588,
+   "t_bmm_16tasks_s": 0.002941825713995578,
+   "t_one_masked_all_rows_s": 0.001422526643312137,
+   "bmm_vs_loop_compacted": 5.735073613244651,
+   "one_masked_vs_loop_gather": 0.696609701247925,
+   "train_full_s": 0.0007918269160048416,
+   "train_skip_s": 0.0008971851811193945,
+   "train_compact_s": 0.0006976052141648584,
+   "train_open": 32,
+   "per_task_us": {
+    "masked": 71.7686359755188,
+    "gather": 127.62945311806106,
+    "compacted": 32.05958973222341
+   },
+   "rows_per_task": 92
+  },
+  {
+   "H": 90,
+   "open_mean": 13.75,
+   "t_masked_16tasks_s": 0.001157731411855339,
+   "t_gather_16tasks_s": 0.0022221647486730944,
+   "t_comp_16tasks_s": 0.0005287444995095333,
+   "t_masked_incl_gate_s": 0.0016491265002211246,
+   "t_bmm_16tasks_s": 0.0009613951508072205,
+   "t_one_masked_all_rows_s": 0.0012324988128966652,
+   "bmm_vs_loop_compacted": 1.818260334999261,
+   "one_masked_vs_loop_gather": 0.5546388104809143,
+   "train_full_s": 0.0007870313747844193,
+   "train_skip_s": 0.0008691201295258235,
+   "train_compact_s": 0.0006876813921345663,
+   "train_open": 26,
+   "per_task_us": {
+    "masked": 72.35821324095869,
+    "gather": 138.8852967920684,
+    "compacted": 33.04653121934583
+   },
+   "rows_per_task": 92
+  }
+ ]
+}

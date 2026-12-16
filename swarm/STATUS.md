@@ -286,6 +286,14 @@ Round thirteen, reported so far (times are UTC, 16 Dec):
   sources read at abstract level; *A Thousand Brains* not opened.
   Coordinator opened four references (Kotte 2026, Wu 2020, Vafa 2024,
   Abbe 2023): all match.
+- `hardware` (13.8 credits; 02:31): on one core, gathering open neurons
+  ties dense at width 128 (0.99) and pays from about 256 (0.41 at 512,
+  0.11 at 4,096 with 5% open); the Q3 program answers 1.9 times slower
+  as coded than masked dense, 0.46 times when compacted per task; gate
+  matrix is 43% of stored numbers; curvature step 2,746 times an Adam
+  step (96 in sample form); batched shared network 6.6 times faster
+  than 16 small ones. Graphics-processor figures are estimates.
+  Coordinator's check on seed 13895: 0.99, 0.11, 0.49, 1.75. Finding R1.
 
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to

@@ -25,7 +25,7 @@ follow one.
 - **Every finding has a number** such as A2 or K1. The letter says roughly
   when it was found: A to I in the first four rounds of experiments (12
   December 2026), then J, K, L, M, N, O and P for rounds five to eleven (12 to 14
-  December), and Q for round twelve (16 December). The numbers are permanent, and other documents cite them.
+  December), and Q and R for rounds twelve and thirteen (16 December). The numbers are permanent, and other documents cite them.
   Links such as [finding K1](#k1) jump to the finding.
 - **Every finding has the same blocks**: a small table saying when it was
   found, how it came out and how sure we are; then *Where the research
@@ -295,6 +295,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [H2](#h2) | Several early headline numbers were overstated and had to be corrected. | 12 December 2026, 03:06 to 11:16 UTC | A fact about method |
 | [H3](#h3) | Much of the evidence is still thin. | 12 December 2026, round three | A fact about method |
 | [P4](#p4) | An audit against the rule of no outside hands found that 20 of 85 findings break it when the network answers, that no compute figure had ever been timed in running code, and that three of four main results did not carry over when rebuilt as one plain PyTorch program. | 14 December 2026, about 00:28 UTC | A fact about method; not yet for conviction 1 in strict form |
+| [R1](#r1) | On real hardware our way of switching neurons off costs about twice the time of not switching at all at our present sizes, and starts to pay only from a width of about 256 neurons; what is costly is how we coded it, not the idea. | 16 December 2026, about 02:30 UTC | A measurement, with a design |
 
 <a id="part-1"></a>
 ## Part 1. Sharing neurons between tasks
@@ -3792,3 +3793,50 @@ Three things must be read with this table.
 **So what.** The project's numbers on sharing so far are counts by formula, mostly with answer neurons picked by the program. From now on a result on sharing should state which parts of the rule it meets, give seconds as well as the formula count, and say whether the comparison networks were given the same rules. The agent wrote a ten-question check for this, now in section 0 of `wiki/Formal definitions.md`. The next step for conviction 1 is to put the pieces that worked in this round into the one program: the test of when to share ([finding P1](#p1)), the learner that runs its own practice ([finding P2](#p2)) and the gates of [finding P3](#p3). Nine grey areas need a ruling from the project owner; the first three decide whether 25 findings count as meeting the rule. They are listed in `swarm/agents/nohands/handoff.md`, section 4.
 
 **Records.** `nh001` to `nh004` (`nh001` and `nh004` are recorded as refuted, `nh002` and `nh003` as supported); the program is `growing_networks/work/nohands/onenet.py`; the audit, one row for each finding, is `swarm/agents/nohands/audit.md`; handoff `swarm/agents/nohands/handoff.md`.
+
+<a id="r1"></a>
+### Finding R1. On real hardware our way of switching neurons off costs about twice the time of not switching at all at our present sizes, and starts to pay only from a width of about 256 neurons; what is costly is how we coded it, not the idea.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 02:30 UTC; round thirteen |
+| **Outcome** | A measurement, with a design. It bears on how every compute figure in this document should be read |
+| **How sure** | Good on the timings on this machine: ten random starts for each layer timing, five trained networks, and the coordinator's check on another random start agreed. Thin on graphics processors: none was available, so those figures are estimates from these timings and from six papers read at the level of their summaries. |
+
+**Where the research stood.** The project owner asked on 16 December 2026: "GPUs are optimized for matrix multiplies. Everything we're doing deviates from matrix multiplies. What do we give up? What do we gain? How much less efficient are we in what we are proposing?" What we do that is not one plain multiplication of matrices: networks that grow a neuron at a time; **gates**, which switch a neuron on or off for a task, so that each task runs its own small set of neurons; training steps that use curvature ([finding Q5](#q5)); and many small networks in place of one large one. [Finding P4](#p4) had already found that on tiny networks skipping switched-off neurons was no faster than computing them. Compute in this project has mostly been counted by formula.
+
+**Hypothesis.** We expected skipping switched-off neurons to cost more than it saves at our sizes and to pay at large sizes, and wanted the size at which it turns.
+
+**Experiment.** The agent `hardware` timed, on one processor core of this machine, each kind of operation against one plain multiplication of the same layer, at widths from 16 to 4,096 neurons and with 5% to 25% of neurons switched on. It then took the one program that meets the rule of no outside hands ([finding Q3](#q3)), trained it on the 16-task ladder five times, and timed three ways of answering: as the program is coded (pick out the switched-on neurons for each question set); computing every neuron and multiplying the switched-off ones by zero; and a compact copy for each task holding only that task's neurons. It also timed growing a network, calling many small networks, and one step of the curvature method.
+
+**Result.**
+
+Time for one layer, as a share of one plain multiplication of the whole layer (below 1 is faster than not skipping at all):
+
+| Width of the layer, share of neurons on | Pick out the switched-on neurons, as we code it | Switched-on neurons stored side by side | Compute all, multiply the rest by zero |
+|---|---|---|---|
+| 64 neurons, 10% on | 1.52 (slower) | 1.08 | 1.40 |
+| 128 neurons, 10% on | 0.99 (no gain) | 0.69 (faster) | 1.25 |
+| 512 neurons, 10% on | 0.41 (faster) | 0.24 | 1.04 |
+| 4,096 neurons, 5% on | 0.11 (much faster) | 0.06 | 1.03 |
+
+On the trained network of about 90 hidden neurons, answering all 16 tasks:
+
+| Way of answering | Time | Against computing every neuron |
+|---|---|---|
+| As the program is coded | 2.18 thousandths of a second | 1.9 times slower (bad) |
+| Compute every neuron, multiply the switched-off ones by zero | 1.13 | 1 |
+| A compact copy for each task | 0.52 | 0.46 (good) |
+
+- **At our size the arithmetic is not the cost.** About three quarters of a compact answer is the time to call the code, not the multiplications.
+- **The gate itself is cheap; storing and re-reading it is not.** 43% of the numbers the trained network stores only say which neurons are on for which instruction, and working that out again for each set of questions adds 41% to the time. Kept as one bit for each neuron, it would cost almost nothing.
+- **The curvature step is very costly in seconds.** In the form used in [finding Q5](#q5) one step took about 2,700 times an ordinary step; written another way, about 96 times. It saves exposures, not time.
+- **One shared network beats many small ones when the questions are batched.** Sixteen small networks called one by one took 6.6 times as long as one batched multiplication.
+- **Growing is cheap if spare room is kept.** Copying the arrays at each new neuron cost 1.1 times as much at 400 neurons and 2.8 times at 4,000.
+- **Graphics processors (an estimate, not a measurement).** At our sizes nothing would be gained: the chip would sit idle between calls. For a wide network whose switched-on neurons sit in blocks, the agent expects a gain of 3 to 8 times over computing every neuron. Published work on routing inputs to "experts" reports that such block layouts run near the speed of plain multiplication.
+
+The coordinator's check on another random start: 0.99 at width 128 and 0.11 at width 4,096 for picking out switched-on neurons; a compact copy 0.49 times, and the program as coded 1.75 times, computing every neuron. These agree.
+
+**So what.** The answer to the owner's question has three parts. What we give up today: about a factor of two in answering time, and it comes from how the program is written, not from gating. What we gain, once networks are a few hundred neurons wide and a task's neurons are kept together: answering in a tenth to a quarter of the time. What to change: give neurons to tasks in blocks; keep spare room when growing; keep the gate as one bit for each neuron; batch tasks together; and make a compact copy of a task once it is learned. Until then, "a switched-off neuron costs nothing" is true on paper only, and every compute figure counted by formula should say which layout it assumes. Three of the changes would be outside hands as the agent sketched them (the compact copy, the kept gate, the grouping in blocks); each needs to become a written rule inside the learner.
+
+**Records.** `hw01` to `hw03` (`hw02` supported; `hw01` and `hw03` refuted in part, where the agent's guesses of the turning sizes were off); code and tables in `growing_networks/work/hardware/` (`check.py` is a two-minute check); handoff `swarm/agents/hardware/handoff.md`, whose section 5 is the design.

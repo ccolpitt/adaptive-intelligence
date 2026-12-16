@@ -40,6 +40,65 @@ place.
 
 ---
 
+## 16 December 2026, 02:36 UTC: what our methods cost on real hardware (finding R1)
+
+**What you asked.** "GPUs are optimized for matrix multiplies.
+Everything we're doing deviates from matrix multiplies. What do we give
+up? What do we gain? How much less efficient are we?"
+
+**What the agent named `hardware` did.** It timed each of our operations
+on one processor core of this machine against one plain multiplication
+of the same layer. A **gate** switches a neuron on or off for a task, so
+a task runs only its own small set of neurons. No graphics processor is
+on this machine, so its figures for one are estimates.
+
+| Width of the layer, with a tenth of the neurons on | Time for picking out the switched-on neurons, against computing them all (below 1 is faster) | Good or bad |
+|---|---|---|
+| 64 neurons | 1.52 | Bad: skipping is slower |
+| 128 neurons (our size) | 0.99 | No gain |
+| 512 neurons | 0.41 | Good |
+| 4,096 neurons, a twentieth on | 0.11 | Very good |
+
+On the trained network of finding Q3 (about 90 neurons, 16 tasks):
+
+| Way of answering | Against computing every neuron | Good or bad |
+|---|---|---|
+| As our program is coded | 1.9 times slower | Bad |
+| A compact copy for each task | 0.46 times | Good |
+
+The coordinator's check on another random start gave 0.99, 0.11, 1.75
+and 0.49 for these four figures. That agrees.
+
+**The answer to your three questions.**
+
+1. **What we give up today:** about a factor of two in answering time.
+   It comes from how the program is written, not from the idea of gates.
+   At our size most of the time goes on calling the code, not on
+   arithmetic.
+2. **What we gain later:** once a network is a few hundred neurons wide
+   and a task's neurons are kept together, answering takes a tenth to a
+   quarter of the time.
+3. **How to build it:** give neurons to tasks in blocks; keep spare room
+   when growing; keep each gate as one bit; batch tasks together; make a
+   compact copy of a task once it is learned.
+
+**Three other things it measured.**
+
+- The curvature method of finding Q5 saves exposures, not time. One of
+  its steps took about 2,700 times an ordinary step as coded, or about
+  96 times when written another way.
+- One shared network, with questions batched, was 6.6 times faster than
+  16 small networks called one by one. That favours your first
+  conviction on hardware grounds.
+- 43% of the numbers our trained network stores only say which neurons
+  are on for which instruction.
+
+**What it means for our own numbers.** "A switched-off neuron costs
+nothing" is true on paper only, at our sizes. From now on a compute
+figure counted by formula must say what layout it assumes.
+
+---
+
 ## 16 December 2026, 02:32 UTC: what published work says about your three new convictions
 
 The first agent of round thirteen has finished. It only reads and
