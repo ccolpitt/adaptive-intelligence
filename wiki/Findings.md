@@ -75,7 +75,7 @@ is the central hypothesis the project began with.
 | 1, fewer neurons | Shown. One network holds 16 tasks with about a third of the stored numbers of 16 separate networks ([finding L4](#l4)); four tasks fit in three hidden neurons ([finding A2](#a2)) | Nothing on this half |
 | 1, faster, counted in training steps | Shown for tasks that build on each other. On one shared network a later bracket task needs a fifth to a third of the steps it needs alone ([finding K1](#k1), [finding N4](#n4)) | Not shown for tasks that have little in common ([finding L6](#l6)) |
 | 1, faster, counted in the compute of teaching (the arithmetic actually done while learning) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)). Shown narrowly against the cheapest separate networks we know how to train, which start small and grow: when a task shares neurons only where a quick test says it will help, and skips its warm-up when it joins, teaching the four bracket tasks costs 0.85 to 0.88 times, below 1 on 30 of 30 runs ([finding O1](#o1), [finding P1](#p1)). On 16 unrelated tasks, a learner that runs its own practice and grows reached 0.58 times fixed-size separate networks, a comparison that favours it ([finding P2](#p2)) | One shared network for every task still costs 2.0 to 2.64 times the grown separate networks ([finding N4](#n4), [finding O1](#o1)). The narrow win of finding P1 uses a look-up by task name outside the network, and its separate networks were tuned a little less hard. Rebuilt as one plain PyTorch program that meets the rule of no outside hands, with no rule for when to share, the bracket tasks cost 2.1 times in measured seconds and 8.8 times by formula ([finding P4](#p4)). No compute figure before round eleven was timed in running code |
-| Not a conviction: the cost to answer. On 15 December 2026 the owner ruled that answering more cheaply than separate networks is not required, because a network made for one task will always be smaller but can do only that task. What is measured from now on is the expected cost to answer, averaged over how often each task is asked, and how that cost grows as skills are added (defined in `wiki/Formal definitions.md`, section 2) | Not shown yet. A network can switch itself down to 6% of its neurons for a task with nothing reaching in from outside, and related tasks then share neurons ([finding P3](#p3)) | Answering one question costs 1.02 times separate networks with sharing by a quick test ([finding P1](#p1)), 1.13 to 1.29 times with switches set by neurons ([finding P3](#p3)), 3.34 times on the 16-task ladder ([finding P2](#p2)) and 5.5 times in the one plain program ([finding P4](#p4)). The reason found so far: a task needs about as many neurons on a shared network as it needs alone ([finding P3](#p3)) |
+| Not a conviction: the cost to answer. On 15 December 2026 the owner ruled that answering more cheaply than separate networks is not required, because a network made for one task will always be smaller but can do only that task. What is measured from now on is the expected cost to answer, averaged over how often each task is asked, and how that cost grows as skills are added (defined in `wiki/Formal definitions.md`, section 2) | Not shown yet. A network can switch itself down to 6% of its neurons for a task with nothing reaching in from outside, and related tasks then share neurons ([finding P3](#p3)) | Answering one question costs 1.02 times separate networks with sharing by a quick test ([finding P1](#p1)), 1.13 to 1.29 times with gates set by neurons ([finding P3](#p3)), 3.34 times on the 16-task ladder ([finding P2](#p2)) and 5.5 times in the one plain program ([finding P4](#p4)). The reason found so far: a task needs about as many neurons on a shared network as it needs alone ([finding P3](#p3)) |
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)) |
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)); telling the network the line length or building in a count of run length did not change that, though four in a row does help three ([finding P7](#p7)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 
@@ -90,8 +90,8 @@ goes against it. The main ones so far, and where each stands:
 | A vector stored at every neuron, saying what the neuron is for, will guide growth and protection | Against, three times. Watching which neurons are active is simpler and better ([finding C9](#c9), [finding J2](#j2), [finding K4](#k4)) |
 | Easier tasks first makes harder tasks cheaper | Against in seeing, three times; a first small gain in hearing ([finding I3](#i3), [finding K6](#k6), [finding M3](#m3)) |
 | A network can work out the structure of an instruction for itself | Against, three times; it needed a person to write the instruction ([finding D4](#d4), [finding D7](#d7), [finding J6](#j6)) |
-| Making only a small part of the network active for each task will save work | Against so far. Activity fell to 4% to 6% of neurons, and in round eleven the switches were set by neurons and not by the program, but each task still needs about as many neurons as it would alone, so answering is not cheaper ([finding K4](#k4), [finding L5](#l5), [finding P3](#p3)) |
-| The smallest network that fits also answers the most unseen questions | Supported where one weighted sum of the inputs can express the rule: about 0.7 of unseen sums and 0.9 of unseen comparisons right. Against where an operator must choose the arithmetic: on the calculator and the bracket tasks every network memorised, however small ([finding M2](#m2), [finding P6](#p6)) |
+| Making only a small part of the network active for each task will save work | Against so far. Activity fell to 4% to 6% of neurons, and in round eleven the gates were set by neurons and not by the program, but each task still needs about as many neurons as it would alone, so answering is not cheaper ([finding K4](#k4), [finding L5](#l5), [finding P3](#p3)) |
+| The smallest network that fits also answers the most held-back questions | Supported where one weighted sum of the inputs can express the rule: about 0.7 of held-back sums and 0.9 of held-back comparisons right. Against where an operator must choose the arithmetic: on the calculator and the bracket tasks every network memorised, however small ([finding M2](#m2), [finding P6](#p6)) |
 | The network can choose for itself what to reuse | Three attempts that chose by trying things out cost more than they saved ([finding M6](#m6), [finding N2](#n2), [finding N4](#n4)). A fourth, which looks once at how well the new task is already answered, chose sensibly at almost no cost ([finding O1](#o1)), and with one more rule made sharing narrowly cheaper ([finding P1](#p1)) |
 | A cost on each extra kind of neuron will keep the number of kinds small | Against: charges of 0.5, 3 and 10 changed nothing. Offering a short menu of four kinds did ([finding P5](#p5)) |
 | Small bundles of neurons, added as one unit, will be reused across many tasks | Against for bundles of two neurons: they were chosen on several tasks but made networks larger ([finding P5](#p5)). One small circuit repeated with the same weights has not been tried |
@@ -115,7 +115,7 @@ so the meanings can be checked in one place.
 | Memory | The number of stored numbers needed to keep the network |
 | Work | Compute and memory together, weighted 60 to 40. A part of the network that is not active costs nothing |
 | Separate networks | One small network per task. This is what a shared network is compared with |
-| Learning compute ratio (in the findings often just "the ratio") | The compute spent teaching all the tasks to one shared network, divided by the compute spent teaching the same tasks to separate networks, one per task. Below 1 means the shared network was cheaper to teach. It is a ratio of two costs and has nothing to do with a game score |
+| Learning compute ratio (older findings often say just "the ratio") | The compute spent teaching all the tasks to one shared network, divided by the compute spent teaching the same tasks to separate networks, one per task. Below 1 means the shared network was cheaper to teach. It is a ratio of two costs and has nothing to do with a game score |
 | Answering compute ratio | The compute one shared network spends to answer one question after training, divided by the compute the separate network for that task spends on the same question. Below 1 means the shared network is cheaper to use |
 | Memory ratio | The numbers the shared network stores, divided by the numbers all the separate networks store together |
 | Score (Connect Four) | The share of points a game-playing network wins against programs that play perfectly a fixed number of moves ahead. It runs from 0 to 1. It is a measure of playing strength, not a ratio of costs |
@@ -151,14 +151,14 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [A5](#a5) | When the network may keep growing, locking weights is cheaper than leaving them open; when the size is fixed, leaving weights open kept all 32 tasks and locking did not. | 12 December 2026, about 21:58 UTC | Mixed |
 | [B7](#b7) | The task ladder still cost more compute than 16 separate networks, but about half of the earlier 5.6-times figure came from the way work was counted. | 12 December 2026, about 21:49 UTC | Mixed |
 | [B6](#b6) | Letting each new hidden neuron read all earlier hidden neurons halved the neurons the bracket tasks needed, but compute did not fall. | 12 December 2026, about 22:49 UTC | Supports the hypothesis |
-| [J4](#j4) | One shared answer neuron, taught one task after another with open weights and mixed lessons, kept every task but needed 10 to 40 times the compute of separate networks. | 13 December 2026, about 00:39 UTC | Mixed |
+| [J4](#j4) | One shared answer neuron, taught one task after another with open weights and lessons, kept every task but needed 10 to 40 times the compute of separate networks. | 13 December 2026, about 00:39 UTC | Mixed |
 | [J7](#j7) | On the task ladder, one network taught the tasks in turn cost at best 1.6 times the compute of separate networks, because the three large bracket tasks are 99% of the compute and reuse does not shorten their training. | 13 December 2026, about 01:22 UTC | Not yet |
 | [K1](#k1) | One network taught the four bracket tasks one after another used 0.71 times the compute of four separate networks, with every task learned, and the coordinator's check put the margin nearer 0.85. | 13 December 2026, about 02:55 UTC | Supports conviction 1 |
 | [K4](#k4) | When neurons can be exactly silent, each task fires about 8% of a shared network's hidden neurons and watching which neurons fire identifies a task's neurons, but compute stays above separate networks and the neurons a task uses do not group by skill. | 13 December 2026: the experiments ended about 03:15 UTC, before the machine restarted at 03:27, and the agent's report was written at about 14:40 UTC | Mixed: the sparse firing was reached, and the cost part of conviction 1 was not yet |
 | [L4](#l4) | One network taught all 16 tasks of the task ladder in turn used about 0.85 times the compute of 16 carefully tuned separate networks, with every task learned, a margin that was later corrected in findings M4 and N4. | 13 December 2026, about 17:33 UTC | Supports conviction 1, narrowly, against separate networks of fixed size |
 | [L5](#l5) | A task can switch off 96% of a shared network before anything is computed and tasks then group by skill, but each task keeps as many neurons as it would need alone, so compute per question stays at 1.2 times that of separate networks. | 13 December 2026, about 17:39 UTC | Mixed: not yet |
 | [L6](#l6) | One network taught tasks in turn was cheaper than separate networks only when each task contained the one before it; for tasks sharing inputs, an operation or nothing, it cost 2 to 49 times as much, and the cost rose as tasks were added. | 13 December 2026, about 17:46 UTC | Not yet |
-| [M4](#m4) | Correction to the milestone on the whole ladder: against separate networks made of the same kind of neuron, one network costs about 0.65 times as much, but when the separate networks may use product neurons the two are about even (0.95 to 1.01), and this was itself corrected in finding N4. | 13 December 2026, about 19:36 UTC | Mixed: a correction to [finding L4] |
+| [M4](#m4) | Correction to the milestone on the whole task ladder: against separate networks made of the same kind of neuron, one network costs about 0.65 times as much, but when the separate networks may use product neurons the two are about even (0.95 to 1.01), and this was itself corrected in finding N4. | 13 December 2026, about 19:36 UTC | Mixed: a correction to [finding L4] |
 | [M6](#m6) | Three ways of putting a new task on one network each win on one kind of task and no simple rule picks the right one; fresh, protected neurons keep unrelated tasks at about the cost of separate networks, however many tasks are added. | 13 December 2026, about 19:39 UTC | Mixed |
 | [M7](#m7) | With weights left open, the cost of keeping old tasks right grew faster than the number of tasks because old tasks slipped again and again; the best recipe cut the bill four times and it still rises. | 13 December 2026, about 19:40 UTC | Not yet |
 | [N2](#n2) | Letting a new task read old neurons through switches that cost something to leave on did not make the choice between reusing old neurons and using fresh ones, because no single cost worked for both nested and unrelated tasks. | 13 December 2026, about 20:51 UTC | Against the hypothesis that a cost on switches makes the choice |
@@ -193,7 +193,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [N3](#n3) | One growth rule, offered four kinds of part and told nothing about the task, picked the right part on the selection task and the calculator, and picked the wrong one on a task where a shortcut was available. | 13 December 2026, about 20:50 UTC | Mixed |
 | [O2](#o2) | The policy "add a neuron when learning stalls, then remove what is not needed" reached the smallest possible network on 360 of 360 new runs on small tasks, and we now know which of its choices matter. | 13 December 2026, about 22:55 UTC | Supports the hypothesis on small tasks |
 | [P5](#p5) | Four kinds of neuron give the smallest known network on eight of nine tasks and a fifth covers the ninth, but a growth rule choosing among them did little better than ordinary neurons alone, a charge for each extra kind changed nothing, and no bundle of neurons helped. | 14 December 2026, about 01:00 UTC | Mixed |
-| [P6](#p6) | On tasks that need several hidden neurons, "grow from one neuron, then remove" still ended at the smallest known network, and it raised the share of unseen sums answered to about 0.7, but on the calculator and the bracket tasks every network only memorised. | 14 December 2026, about 01:20 UTC | Supports on size; mixed on unseen questions |
+| [P6](#p6) | On tasks that need several hidden neurons, "grow from one neuron, then remove" still ended at the smallest known network, and it raised the held-back accuracy on sums to about 0.7, but on the calculator and the bracket tasks every network only memorised. | 14 December 2026, about 01:20 UTC | Supports on size; mixed on held-back questions |
 | **[Part 4. Telling the network which task is being asked](#part-4)** | | | |
 | [D2](#d2) | Writing true and false as +1 and -1 let a network learn faster and with fewer neurons than writing them as 1 and 0. | 12 December 2026, about 00:58 UTC | Supports the hypothesis |
 | [D4](#d4) | A description of each task learned by the network placed similar tasks close together but did not let the network find the description of a new task, and one shared answer neuron with a task signal lost to one answer neuron per task. | 12 December 2026, about 03:40 UTC | Against the hypothesis |
@@ -207,7 +207,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [E1](#e1) | Going back to practise only a task that has slipped learned as many tasks as practising everything, for about a fifth of the compute. | 12 December 2026, about 11:16 UTC | Supports the hypothesis |
 | [E2](#e2) | Testing old tasks costs compute and should be done rarely. | 12 December 2026, about 11:16 UTC | Supports the hypothesis |
 | [E3](#e3) | Ranking strategies on compute alone already favoured reuse of old neurons. | 12 December 2026, about 11:43 UTC | Supports the hypothesis |
-| [K3](#k3) | A learner that chose its own next task learned the 16 tasks of the ladder for less compute than a fixed order, and most of the saving came from skipping tasks already learned. | 13 December 2026, about 03:12 UTC | Mixed |
+| [K3](#k3) | A learner that chose its own next task learned the 16 tasks of the task ladder for less compute than a fixed order, and most of the saving came from skipping tasks already learned. | 13 December 2026, about 03:12 UTC | Mixed |
 | [P2](#p2) | One learner that runs all of its own practice by five written rules learned the 16-task ladder with about 0.7 times the work of learners whose practice is laid out, and 16 unrelated tasks with about 0.6 times the work of separate networks, but it was no better than the round-six chooser and does not make answering cheaper. | 13 December 2026, about 23:50 UTC | Supports the core ideas together; not yet for answering |
 | **[Part 6. Searching for rules](#part-6)** | | | |
 | [F1](#f1) | A blind search over teaching strategies found rules that worked on tasks it never saw and rediscovered the hand-written ideas. | 12 December 2026, about 02:37 UTC | Supports the hypothesis |
@@ -292,7 +292,7 @@ In `gr017`, freezing with the cap at three learned all four tasks on 0 of 20 run
 
 **Where the research stood.** Findings from the first two rounds, such as [finding A2](#a2), were all about tasks on three to five true-or-false inputs. We had never put the whole task ladder on one network. The task ladder is 16 tasks, easiest first: copy, not, and, or, same, different, a three-term expression, equal, less, one more, add, a calculator task, and four bracket tasks (tasks of working out expressions with brackets).
 
-**Hypothesis.** We expected one network to hold the whole ladder, and to need less work than 16 separate networks, because later tasks could use neurons built for earlier ones. This expectation is conviction 1 and conviction 2 applied to the ladder, and it rested on the protection that freezing gave in [finding A4](#a4).
+**Hypothesis.** We expected one network to hold the whole task ladder, and to need less work than 16 separate networks, because later tasks could use neurons built for earlier ones. This expectation is conviction 1 and conviction 2 applied to the task ladder, and it rested on the protection that freezing gave in [finding A4](#a4).
 
 **Experiment.** One network started with no hidden neurons and learned the tasks in order. A task's weights were trained by gradient descent (the standard method of adjusting weights to lower the loss). When a task stopped improving, a hidden neuron was added. When a task was learned (every one of its questions answered correctly), the weights leading into every hidden neuron were frozen. Each new task got its own answer neurons, connected to the inputs and to every hidden neuron so far. After each task, every earlier task was tested again. The run was repeated for three ways of showing numbers to the network (one neuron per value, one neuron holding the size, and binary digits), three runs each, and each was compared with 16 separate networks, one per task. Work is compute and memory together; here it was counted as the number of connections used by every question.
 
@@ -306,7 +306,7 @@ In `gr017`, freezing with the cap at three learned all four tasks on 0 of 20 run
 
 Carry-over showed on one task. The first bracket task asks the same questions as the calculator task with smaller numbers. It needed 0 new hidden neurons and 123 to 188 training steps in the climb, against 4 to 9 new neurons and 1,700 to 2,900 steps from nothing (one neuron per value and binary digits). With the size code it needed 0 new neurons but no fewer steps.
 
-**So what.** Holding many tasks on one network is shown. Getting cheaper with each task is not, and the cause was the cost of connecting every new task to every old neuron, as [finding B7](#b7) and [finding J7](#j7) then showed. This is "not yet" for conviction 1, not a failure of it. The whole ladder on one network was later taught for less compute than separate networks of a fixed size by [finding L4](#l4). The two corrections to that figure are in [finding M4](#m4) and [finding N4](#n4).
+**So what.** Holding many tasks on one network is shown. Getting cheaper with each task is not, and the cause was the cost of connecting every new task to every old neuron, as [finding B7](#b7) and [finding J7](#j7) then showed. This is "not yet" for conviction 1, not a failure of it. The whole task ladder on one network was later taught for less compute than separate networks of a fixed size by [finding L4](#l4). The two corrections to that figure are in [finding M4](#m4) and [finding N4](#n4).
 
 **Records.** `t014-one-network-ladder` (table in `growing_networks/work/tasks/t014_table.txt`; seeds 10 to 12); see also `wiki/The ladder climb.md`.
 
@@ -437,7 +437,7 @@ Every task was kept on every run. The squared-error control learned all tasks on
 
 **Hypothesis.** We expected that leaving weights open (any weight may change while a new task is learned, including those old tasks depend on) would let tasks share more tightly, and that it would win when the network could not grow. This is a working hypothesis, resting on [finding A4](#a4).
 
-**Experiment.** One network learned 32 tasks one after another (random tables of 32 questions each on five inputs, 10 runs). Old tasks were either frozen, or left open and kept right by review or by mixed lessons (the new task plus the two old tasks with the lowest accuracy at the last test). It was done twice: letting the network add hidden neurons whenever the count of wrong questions stopped falling for 50 steps, and with its size fixed at what teaching all tasks together had needed (11 hidden neurons).
+**Experiment.** One network learned 32 tasks one after another (random tables of 32 questions each on five inputs, 10 runs). Old tasks were either frozen, or left open and kept right by review or by lessons (the new task plus the two old tasks with the lowest accuracy at the last test). It was done twice: letting the network add hidden neurons whenever the count of wrong questions stopped falling for 50 steps, and with its size fixed at what teaching all tasks together had needed (11 hidden neurons).
 
 **Result.**
 
@@ -469,7 +469,7 @@ Freezing is cheapest while the network may grow. At a fixed size it runs out of 
 
 **Experiment.** The round-three climb was re-run on 10 new random starts (binary numbers), with each task also taught alone for the comparison. Compute was counted four ways: every connection and question, forward only; only connections whose source is not zero, with a backward pass in training; as that, but only the connections on the way to the asked task's own answer neurons; and that, with earlier neurons the task does not depend on also switched off. A fifth test saved the frozen neurons' outputs instead of recomputing them (`l004`).
 
-**Result.** The ratio of the climb's work to 16 separate networks was 5.6 under round three's count, 3.7 counting only non-zero connections, 2.7 (range 2.1 to 3.2) counting only the path of the asked task, and 1.6 when unneeded earlier neurons are also switched off. The climb uses 220 hidden neurons against 322, and stores 1.14 times as many numbers. Saving frozen outputs cut 2.67 to 2.35. No task on the ladder is a point after which the climb as a whole becomes cheaper.
+**Result.** The ratio of the climb's work to 16 separate networks was 5.6 under round three's count, 3.7 counting only non-zero connections, 2.7 (range 2.1 to 3.2) counting only the path of the asked task, and 1.6 when unneeded earlier neurons are also switched off. The climb uses 220 hidden neurons against 322, and stores 1.14 times as many numbers. Saving frozen outputs cut 2.67 to 2.35. No task on the task ladder is a point after which the climb as a whole becomes cheaper.
 
 **So what.** Reuse itself is working, as [finding B5](#b5) found, and the cost is each new task being connected to, and trained against, 150 or more old neurons at every step. This pointed to [finding B6](#b6) and [finding J7](#j7).
 
@@ -497,7 +497,7 @@ Freezing is cheapest while the network may grow. At a fixed size it runs out of 
 **Records.** `l005-read-all-earlier-nodes` (seeds 203 to 209); `l003-how-many-sources`; `swarm/agents/ladder/handoff.md`.
 
 <a id="j4"></a>
-### Finding J4. One shared answer neuron, taught one task after another with open weights and mixed lessons, kept every task but needed 10 to 40 times the compute of separate networks.
+### Finding J4. One shared answer neuron, taught one task after another with open weights and lessons, kept every task but needed 10 to 40 times the compute of separate networks.
 
 | | |
 |---|---|
@@ -509,7 +509,7 @@ Freezing is cheapest while the network may grow. At a fixed size it runs out of 
 
 **Hypothesis.** We expected the combined learner to keep every task and to use less memory than 32 separate networks. We did not expect it to be cheaper in compute on tasks this small. It rested on [finding A5](#a5).
 
-**Experiment.** The agent `combine` built a learner with one answer neuron shared by every task, a gate (a switch that multiplies a neuron's output by a number set by the task, here between -1 and +1), open weights, and mixed lessons (the new task plus the two weakest old tasks). The size was fixed at what teaching all tasks together needs. Tasks were truth tables on five true-or-false inputs, either random or related (each built from earlier ones by one logic step), with 8, 16, 32 and 64 tasks, ten runs per setting. The agent compared it with no mixed lessons, with freezing, and with 32 separate networks.
+**Experiment.** The agent `combine` built a learner with one answer neuron shared by every task, a gate (a switch that multiplies a neuron's output by a number set by the task, here between -1 and +1), open weights, and lessons (the new task plus the two weakest old tasks). The size was fixed at what teaching all tasks together needs. Tasks were truth tables on five true-or-false inputs, either random or related (each built from earlier ones by one logic step), with 8, 16, 32 and 64 tasks, ten runs per setting. The agent compared it with no lessons, with freezing, and with 32 separate networks.
 
 **Result.**
 
@@ -524,7 +524,7 @@ Freezing is cheapest while the network may grow. At a fixed size it runs out of 
 | Compute to answer one question later | 91 operations against 23 (random); 47 against 12 (related) |
 | Growing only after 300 steps of failed lessons | all tasks kept up to 64, with 33 hidden neurons against 51 for growing at the first stall |
 
-**So what.** Keeping every task on one shared answer neuron is now solid, and the memory half of conviction 1 shows (0.4 times the stored numbers). The one-network milestone is not reached: mixed lessons re-teach old tasks at every step, and these tasks are tiny, so a separate network for each is nearly free. A penalty on gates did not make firing sparser, and each task used most of the neurons (21.3 of 27 on random tasks). [Finding J7](#j7) put the same question to the real ladder.
+**So what.** Keeping every task on one shared answer neuron is now solid, and the memory half of conviction 1 shows (0.4 times the stored numbers). The one-network milestone is not reached: lessons re-teach old tasks at every step, and these tasks are tiny, so a separate network for each is nearly free. A penalty on gates did not make firing sparser, and each task used most of the neurons (21.3 of 27 on random tasks). [Finding J7](#j7) put the same question to the real ladder.
 
 **Records.** `cmb001` to `cmb005`; `growing_networks/work/combine/` (`verify.py` reproduces the saved numbers); `swarm/agents/combine/handoff.md`.
 
@@ -539,7 +539,7 @@ Freezing is cheapest while the network may grow. At a fixed size it runs out of 
 
 **Where the research stood.** [Finding B6](#b6) halved the neurons but not the compute, and [finding B7](#b7) put the cost in each task reading every old neuron. We asked the milestone question directly.
 
-**Hypothesis.** If each task touches only the neurons it needs, one network on the ladder will cost less compute than 16 separate networks. This rested on [finding B7](#b7).
+**Hypothesis.** If each task touches only the neurons it needs, one network on the task ladder will cost less compute than 16 separate networks. This rested on [finding B7](#b7).
 
 **Experiment.** The agent `ladder` taught the 16 tasks to one network, with cross-entropy loss (a standard loss that punishes confident wrong answers heavily; loss is the number that training tries to lower). Compute counted multiplications and additions only on neurons on a path to the asked task's answer. Ten runs per rule, from different random starts. A rule is how many earlier neurons a task may read: all, or only the 8 it relies on most (chosen after a 300-step trial). Another variant shared one output across tasks with a gate per task.
 
@@ -560,7 +560,7 @@ No run of any rule came in below the separate networks. The coordinator's repeat
 
 ### The one-network milestone
 
-The one-network milestone is the first test we can run of conviction 1 (that skills sharing one set of neurons are learned faster, and with fewer neurons, than skills that each have a network of their own): one network taught several tasks one after another must use less compute (the multiplications and additions done in training and in tests) than a separate small network for each task, with every task still answered correctly. It is measured by the ratio of the shared network's compute to the separate networks' compute, so a ratio below 1 means that the shared network was cheaper. The ten findings below follow the milestone in time: it was reached on four nested bracket tasks ([finding K1](#k1)) and on the whole 16-task ladder ([finding L4](#l4)) against separate networks of fixed size, it was found to hold only when each task contains the one before ([finding L6](#l6), [finding M7](#m7)), and it was then corrected twice, to "about even" once the separate networks may use product neurons ([finding M4](#m4)) and to "not reached" once the separate networks are grown from small with a short warm-up ([finding N4](#n4)).
+The one-network milestone is the first test we can run of conviction 1 (that skills sharing one set of neurons are learned faster, and with fewer neurons, than skills that each have a network of their own): one network taught several tasks one after another must use less compute (the multiplications and additions done in training and in tests) than a separate small network for each task, with every task still answered correctly. It is measured by the learning compute ratio of the shared network's compute to the separate networks' compute, so a ratio below 1 means that the shared network was cheaper. The ten findings below follow the milestone in time: it was reached on four nested bracket tasks ([finding K1](#k1)) and on the whole 16-task ladder ([finding L4](#l4)) against separate networks of fixed size, it was found to hold only when each task contains the one before ([finding L6](#l6), [finding M7](#m7)), and it was then corrected twice, to "about even" once the separate networks may use product neurons ([finding M4](#m4)) and to "not reached" once the separate networks are grown from small with a short warm-up ([finding N4](#n4)).
 
 <a id="k1"></a>
 ### Finding K1. One network taught the four bracket tasks one after another used 0.71 times the compute of four separate networks, with every task learned, and the coordinator's check put the margin nearer 0.85.
@@ -569,11 +569,11 @@ The one-network milestone is the first test we can run of conviction 1 (that ski
 |---|---|
 | **When** | 13 December 2026, about 02:55 UTC (the agent's report; the coordinator's check was in the record by 03:11 UTC); round six |
 | **Outcome** | Supports conviction 1 |
-| **How sure** | Fair: the ratio was below 1 in 20 of 20 runs on two sets of random starts, but the coordinator's check with each side at its own best learning rate gave 0.85 with 3 runs in 10 above 1, and [finding M4](#m4) and [finding N4](#n4) later showed that the answer depends on how cheaply the separate networks are trained. |
+| **How sure** | Fair: the learning compute ratio was below 1 in 20 of 20 runs on two sets of random starts, but the coordinator's check with each side at its own best learning rate gave 0.85 with 3 runs in 10 above 1, and [finding M4](#m4) and [finding N4](#n4) later showed that the answer depends on how cheaply the separate networks are trained. |
 
-**Where the research stood.** Until this point the whole 16-task ladder had cost more on one network than on separate networks. Round five's learner, which locked old neurons and added new ones, cost 1.6 to 2.2 times as much ([finding J7](#j7)), because reusing old neurons saved neurons but not training steps, and steps are what cost compute. A larger network that chose its own next task had come down to about 1.03 times ([finding K3](#k3)). [Finding J7](#j7) had named the next step: try the smallest slice of the ladder, the four bracket tasks, with weights left open.
+**Where the research stood.** Until this point the whole 16-task ladder had cost more on one network than on separate networks. Round five's learner, which locked old neurons and added new ones, cost 1.6 to 2.2 times as much ([finding J7](#j7)), because reusing old neurons saved neurons but not training steps, and steps are what cost compute. A larger network that chose its own next task had come down to about 1.03 times ([finding K3](#k3)). [Finding J7](#j7) had named the next step: try the smallest slice of the task ladder, the four bracket tasks, with weights left open.
 
-**Hypothesis.** If any weight may change while a new bracket task is learned (this is called leaving weights open), an earlier bracket task can shorten the training of a later one, and since the three large bracket tasks are 99% of the ladder's compute ([finding J7](#j7)), one network should cost less than four separate ones. This rested on the earlier measurement that bracket task 3 took 362 training steps after bracket tasks 1 and 2, against 1,300 alone ([finding J5](#j5)).
+**Hypothesis.** If any weight may change while a new bracket task is learned (this is called leaving weights open), an earlier bracket task can shorten the training of a later one, and since the three large bracket tasks are 99% of the task ladder's compute ([finding J7](#j7)), one network should cost less than four separate ones. This rested on the earlier measurement that bracket task 3 took 362 training steps after bracket tasks 1 and 2, against 1,300 alone ([finding J5](#j5)).
 
 **Experiment.** A bracket task is the work of evaluating an expression with brackets; bracket tasks 1 to 4 are nested, meaning each contains the one before. They have 27, 243, 486 and 432 questions (a question is one set of inputs with its right answer). A network is made of neurons, and a hidden neuron sits between the inputs and the answer; the network had two hidden layers of tanh neurons (tanh is the S-shaped curve each neuron applies to the sum of its inputs, called its activation function), was trained with cross-entropy (a loss that is small when the answers are right and confident) and Adam (a standard rule for changing the weights, the numbers on the connections), and had at most 8,000 training steps per stage. One network was taught bracket task 1, then 2, 3 and 4. Each step trained the new task together with the two earlier tasks that had done worst at the last test (these are called lessons), and every task was tested every 10 steps. The comparison was four separate networks, one fresh network per task. Compute counted every multiplication and addition in training, lessons, tests and failed attempts, on one count for both sides. The size of each side was chosen the same way: sizes from 4 to 96 hidden neurons were tried on ten runs (a run is one training from one random start, fixed by a number called the seed), and the size with the lowest median compute was kept. The cheapest separate networks had 12, 44, 56 and 64 hidden neurons, and the shared network had 44. The coordinator (the AI session that briefs the agents and repeats one main result of each from random starts the agent did not use) then re-ran the comparison and tried other learning rates (the size of each weight change per step).
 
@@ -587,15 +587,15 @@ The one-network milestone is the first test we can run of conviction 1 (that ski
 | Coordinator, each side at its own best learning rate | 0.85, below 1 on 7 of 10 runs |
 | The same, with lessons given only to tasks that have slipped | 0.78, below 1 on 8 of 10 runs |
 
-The agent had used one learning rate, 0.03, for both sides. The coordinator found that the separate networks are cheaper at 0.1 (2.61 thousand million operations, against 3.48 at 0.03) and the one network is cheapest at 0.05 (2.23 thousand million). That is why the ratio fell from 0.71 to 0.85. The one network stores 2,168 weights against 8,739 for the four separate networks (0.25 times).
+The agent had used one learning rate, 0.03, for both sides. The coordinator found that the separate networks are cheaper at 0.1 (2.61 thousand million operations, against 3.48 at 0.03) and the one network is cheapest at 0.05 (2.23 thousand million). That is why the learning compute ratio fell from 0.71 to 0.85. The one network stores 2,168 weights against 8,739 for the four separate networks (0.25 times).
 
 The agent (the AI session given this question) also ran controls, each on ten runs:
 
 - **Order.** Teaching in the reversed order (bracket task 4 first) cost 1.42 times the separate networks (range 1.13 to 1.87). Teaching all four together from the start cost 2.32 times.
-- **Size is not the reason.** Four fresh networks of the shared network's size cost 3.31 thousand million operations, the same as the cheapest separate networks (3.11).
+- **Size is not the reason.** Four separate networks, each of the shared network's size, cost 3.31 thousand million operations, the same as the cheapest separate networks (3.11).
 - **Room is needed.** A shared network of 24 hidden neurons cost 4.3 times the separate networks.
 - **It is reuse of real earlier tasks.** After bracket tasks 1 to 3 learned together with their real answers, bracket task 4 took 263 steps. After the same tasks learned with shuffled answers it took 1,013 steps, slower than a fresh network (500 steps).
-- **Lessons are 42% of the one network's bill.** Giving lessons only when a test shows that an old task has slipped (is no longer answered correctly) lowered the ratio from 0.71 to 0.58 (0.47 to 0.84).
+- **Lessons are 42% of the one network's bill.** Giving lessons only when a test shows that an old task has slipped (is no longer answered correctly) lowered the learning compute ratio from 0.71 to 0.58 (0.47 to 0.84).
 
 **So what.** For the first time, learning four tasks one after another on one network cost less than learning each alone, with nothing forgotten, and this supports conviction 1 on nested tasks. Leaving weights open let an earlier task shorten the training of a later one, which round five's locking of old neurons had not done. The margin was smaller than first reported, and it was corrected twice later: the comparison changes when the separate networks may use product neurons ([finding M4](#m4)) and when they are grown from small with a warm-up ([finding N4](#n4)). Whether the saving reaches tasks that are not nested was the next question ([finding L4](#l4) and [finding L6](#l6)).
 
@@ -626,7 +626,7 @@ The agent (the AI session given this question) also ran controls, each on ten ru
 | Hard gate per task, on tanh neurons | 90% | 16 |
 | ReLU, gate and activity penalty together | 8% (5% on random tables) | 24 (64 on random tables) |
 
-On random tables ReLU with the penalty alone learned all 32 tasks in only 7 of 10 runs. The coordinator's rerun of the last row on three other seeds gave 6.4%, 6.8% and 9.7%, with all 32 tasks learned. The second agent's two repeat runs gave 6.9% and 4.6%, but all tasks were learned in only 1 of 2 runs on random tables.
+On random tables ReLU with the penalty alone learned all 32 tasks in only 7 of 10 runs. The coordinator's rerun of the last row from three other random starts gave 6.4%, 6.8% and 9.7%, with all 32 tasks learned. The second agent's two repeat runs gave 6.9% and 4.6%, but all tasks were learned in only 1 of 2 runs on random tables.
 
 - **Watching works now.** Each neuron was ranked for each task by whether it fires, and the ranking was scored against switching the neuron off (it "matters" if switching it off makes 8 or more questions wrong). The score is the chance that a neuron that matters is ranked above one that does not: 0.5 is a coin toss and 1.0 is perfect. Watching scored 0.97, a stored vector at every neuron 0.88, and a recomputed gradient probe 0.87. On tanh networks watching had scored 0.51 to 0.60. The coordinator's rerun on five other seeds gave 0.97, 0.87 and 0.87.
 - **Compute per question is above separate networks.** Counting only neurons that fire, one shared network cost 1.76 times the separate networks on the three-skill set and 1.12 times on random tables. Counting also the sum that a ReLU neuron must compute to find that it is silent, the figures are 5.9 and 4.8 times. Training compute was about 32 times that of separate networks (7.7 times if the search for each separate network's size is counted), because each of these tasks needs less than one hidden neuron alone.
@@ -645,7 +645,7 @@ On random tables ReLU with the penalty alone learned all 32 tasks in only 7 of 1
 | **Outcome** | Supports conviction 1, narrowly, against separate networks of fixed size |
 | **How sure** | Fair: 33 of 40 runs were below 1 against a carefully tuned separate side, but the margin of about 15% is small, and the shared side was tuned on only three random starts. Later corrected by [finding M4](#m4) and [finding N4](#n4). |
 
-**Where the research stood.** [Finding K1](#k1) had reached the milestone on the four bracket tasks only. The task ladder is 16 tasks, easiest first: copy, not, and, or, same, different, a three-term expression, equal, less, one more, add, a calculator task, and the four bracket tasks. Its other twelve tasks are tiny, so the question was whether the bracket result carried over to the whole ladder. The coordinator had put the ladder near 1.03 with a larger network ([finding K3](#k3)).
+**Where the research stood.** [Finding K1](#k1) had reached the milestone on the four bracket tasks only. The task ladder is 16 tasks, easiest first: copy, not, and, or, same, different, a three-term expression, equal, less, one more, add, a calculator task, and the four bracket tasks. Its other twelve tasks are tiny, so the question was whether the bracket result carried over to the whole task ladder. The coordinator had put the task ladder near 1.03 with a larger network ([finding K3](#k3)).
 
 **Hypothesis.** The ladder's compute is almost all in bracket tasks 2 to 4 ([finding J7](#j7)), so the bracket saving of [finding K1](#k1) should carry over to all 16 tasks, giving a ratio below 1.
 
@@ -675,7 +675,7 @@ The one network stores 5,086 weights against 14,372 for the 16 separate networks
 - **Where the one network pulls ahead.** After bracket task 3, and it stays ahead. Bracket tasks 2 to 4 are 98% of the bill on both sides. The shared bill is 58% on the new task, 37% on lessons and 5% on tests.
 - **Product neurons did not help.** A product neuron multiplies two sums of its inputs where an ordinary neuron only adds. With half the hidden neurons as product neurons the one network cost 1.5 times more, and a network of product neurons alone did not learn the calculator task or bracket tasks 2 to 4 in one layer.
 
-**So what.** The milestone was reached on all 16 tasks: learning one task after another on one network cost less than learning each alone, with nothing forgotten and about a third of the memory. The ratio on this ladder has moved from 5.7 (round three, [finding B4](#b4)) to 2.2 (round five, [finding J7](#j7)), 1.03 (round six, [finding K3](#k3)) and 0.85. What moved it was leaving weights open, teaching in order, giving the network room, not retraining what is known, and sharing answer neurons. The saving comes almost wholly from the nested bracket tasks, and whether it holds for tasks that are not nested was the next question ([finding L6](#l6)). **Correction:** [finding M4](#m4) found that the like-for-like ratio is better (0.62 to 0.68) but that separate networks allowed product neurons come out about even, and [finding N4](#n4) found that separate networks grown from small with a warm-up are cheaper than the shared network.
+**So what.** The milestone was reached on all 16 tasks: learning one task after another on one network cost less than learning each alone, with nothing forgotten and about a third of the memory. The learning compute ratio on this task ladder has moved from 5.7 (round three, [finding B4](#b4)) to 2.2 (round five, [finding J7](#j7)), 1.03 (round six, [finding K3](#k3)) and 0.85. What moved it was leaving weights open, teaching in order, giving the network room, not retraining what is known, and sharing answer neurons. The saving comes almost wholly from the nested bracket tasks, and whether it holds for tasks that are not nested was the next question ([finding L6](#l6)). **Correction:** [finding M4](#m4) found that the like-for-like ratio is better (0.62 to 0.68) but that separate networks allowed product neurons come out about even, and [finding N4](#n4) found that separate networks grown from small with a warm-up are cheaper than the shared network.
 
 **Records.** `l16-001-separate-bill-tuned`, `l16-002-ladder-ratio`, `l16-003-which-part-matters`, `l16-004-product-neurons`; scripts under `growing_networks/work/ladder16/` (`final.py`, `sweep_sep.py`, `sweep_shared.py`, `verify.py`); handoff `swarm/agents/ladder16/handoff.md`.
 
@@ -688,7 +688,7 @@ The one network stores 5,086 weights against 14,372 for the 16 separate networks
 | **Outcome** | Mixed: not yet (conviction 1) for compute per question, supports the hypothesis for gating and for grouping by skill |
 | **How sure** | Solid that gates close to about 4% with every task right (13 runs). Fair that compute per question stays above separate networks (12 runs, none below 1). The training figure that counts the separate side's size search (0.60) depends on how wide that search was, and the best shared size, 256 hidden neurons, was the largest tried. |
 
-**Where the research stood.** [Finding K4](#k4) showed that sparse firing is easy to get, but a silent ReLU neuron still costs the sum that found it silent, so compute per question did not fall. [Finding L4](#l4) had reached the milestone on the whole ladder, but every hidden neuron still computed on every question. In [finding K4](#k4) the tasks were so small that separate networks cost almost nothing, so this round used larger tasks.
+**Where the research stood.** [Finding K4](#k4) showed that sparse firing is easy to get, but a silent ReLU neuron still costs the sum that found it silent, so compute per question did not fall. [Finding L4](#l4) had reached the milestone on the whole task ladder, but every hidden neuron still computed on every question. In [finding K4](#k4) the tasks were so small that separate networks cost almost nothing, so this round used larger tasks.
 
 **Hypothesis.** A hard gate decided before a neuron's sum is computed makes a closed neuron cost nothing, so compute per question could fall below that of separate networks ([finding K4](#k4)), and tasks that need different features should use different neurons.
 
@@ -700,7 +700,7 @@ The one network stores 5,086 weights against 14,372 for the 16 separate networks
 |---|---|
 | Share of the shared network that a task leaves open | about 4% (a median of 9.2 neurons) |
 | Multiplications per question, shared over separate | 1.23 (range 1.10 to 1.35), below 1 on 0 of 10 runs |
-| The same, the coordinator's two reruns on other seeds | 1.09 and 1.17 |
+| The same, the coordinator's two reruns from other random starts | 1.09 and 1.17 |
 | Training compute, final runs only | 7.2 times |
 | Training compute, if the search for each separate network's size is counted | 0.60 times |
 | Open neurons shared by two tasks of one skill, and of different skills | 3.9%, and 0.6% |
@@ -723,11 +723,11 @@ The one network stores 5,086 weights against 14,372 for the 16 separate networks
 | **Outcome** | Not yet (conviction 1): the milestone holds for nested tasks and for no other kind of relatedness tried |
 | **How sure** | Solid for the direction (10 of 10 runs in each family, and the coordinator's rerun). The size of the large ratios depends on this learner and on size searches with few runs. Product neurons, gates and freezing were not tried here. |
 
-**Where the research stood.** The milestone had been reached on four nested bracket tasks ([finding K1](#k1)) and on the whole ladder ([finding L4](#l4)), where almost all the saving comes from nested bracket tasks. Conviction 1 says that tasks sharing neurons should be cheaper on one network, with no mention of nesting, so the question was how much relatedness is needed.
+**Where the research stood.** The milestone had been reached on four nested bracket tasks ([finding K1](#k1)) and on the whole task ladder ([finding L4](#l4)), where almost all the saving comes from nested bracket tasks. Conviction 1 says that tasks sharing neurons should be cheaper on one network, with no mention of nesting, so the question was how much relatedness is needed.
 
-**Hypothesis.** This was a measurement, not a test of a hypothesis: it measured how the ratio changes as tasks share less and less. The expectation, from [finding K1](#k1) and [finding L4](#l4), was that the saving would shrink from nested tasks down to tasks that share only their inputs, and might still be below 1 when tasks share inputs and answer neurons.
+**Hypothesis.** This was a measurement, not a test of a hypothesis: it measured how the learning compute ratio changes as tasks share less and less. The expectation, from [finding K1](#k1) and [finding L4](#l4), was that the saving would shrink from nested tasks down to tasks that share only their inputs, and might still be below 1 when tasks share inputs and answer neurons.
 
-**Experiment.** The agent built families of tasks that share different amounts and measured the ratio for each: the compute of one network taught the tasks in turn, divided by the compute of one network per task, for the same random start. The one-network learner was that of [finding K1](#k1): weights left open, lessons on the two most recent earlier tasks for the first ten steps and afterwards only on earlier tasks that had slipped, up to 4,000 steps per task. Both sides were tuned on four runs (seeds 100 to 103) and measured on ten others. A separate network was given only the input columns of its own task, so that the comparison was not unfair to it. The shared network was given all the columns and a one-hot selector for the task. Every task was learned on every run on the shared side. In this finding the agent is the AI session given the question, and the coordinator is the session that repeated one main result on random starts the agent did not use.
+**Experiment.** The agent built families of tasks that share different amounts and measured the learning compute ratio for each: the compute of one network taught the tasks in turn, divided by the compute of one network per task, for the same random start. The one-network learner was that of [finding K1](#k1): weights left open, lessons on the two most recent earlier tasks for the first ten steps and afterwards only on earlier tasks that had slipped, up to 4,000 steps per task. Both sides were tuned on four runs (seeds 100 to 103) and measured on ten others. A separate network was given only the input columns of its own task, so that the comparison was not unfair to it. The shared network was given all the columns and a one-hot selector for the task. Every task was learned on every run on the shared side. In this finding the agent is the AI session given the question, and the coordinator is the session that repeated one main result on random starts the agent did not use.
 
 **Result.** Each cell is the median ratio over ten runs. A cell is empty where the family was not run at that number of tasks.
 
@@ -743,7 +743,7 @@ For the last row the ratio fell to 4.7 when the separate networks were also give
 
 - **Order matters for nested tasks.** Taught hardest first, they cost 1.28 (2 tasks) and 1.63 (4 tasks).
 - **A later task of a skill is not cheaper than the first.** Once other skills had come in between, a second task of a skill cost more, not less (5.6, 71 and 187 times its cost alone for the first, second and third task of one skill), because each stage also pays for tests and lessons on every earlier task.
-- **No cheap test predicted the cost.** How far a new task's loss fell in its first 20 steps did not predict the ratio (rank correlation -0.2, where 0 means no relation).
+- **No cheap test predicted the cost.** How far a new task's loss fell in its first 20 steps did not predict the learning compute ratio (rank correlation -0.2, where 0 means no relation).
 - **What the neurons show.** In the nested family each task relies on 6.5% of the hidden neurons (a task relies on a neuron if switching it off alone costs 0.05 or more of its fully right questions), and tasks overlap far more than chance (0.36 against 0.02). With different operations each task relies on 86% of the neurons, and everything is entangled with everything.
 
 **So what.** The savings of [finding K1](#k1) and [finding L4](#l4) are real and rest on nesting: the answer to each task is built on the answer to the one before. Where tasks only share inputs, an operation or nothing, the shared network pays for a larger size, for lessons on old tasks and for tests on every old task, and that bill grows faster than the number of tasks. This is against conviction 1 only for this learner. Set beside [finding L5](#l5) (gated neurons cost about the same as separate networks whatever the tasks, and freezing the neurons old tasks use kept them with no lessons), the next step is a learner that reuses neurons where a new task builds on old ones and takes fresh, protected neurons where it does not. [Finding M6](#m6) and [finding M7](#m7) took that step.
@@ -751,7 +751,7 @@ For the last row the ratio fell to 4.7 when the separate networks were also give
 **Records.** `ur001-relatedness-dial-four-tasks`, `ur002-more-tasks` (inconclusive: the 8-task runs for two families were not made), `ur003-mixed-curriculum`, `ur004-cheap-predictor`, `ur005-which-neurons`; scripts under `growing_networks/work/unrelated/` (`run_fam.py`, `ur_verify.py`); handoff `swarm/agents/unrelated/handoff.md`. Nested tasks at 8 and 16 could not be run, because the nested family has four members.
 
 <a id="m4"></a>
-### Finding M4. Correction to the milestone on the whole ladder: against separate networks made of the same kind of neuron, one network costs about 0.65 times as much, but when the separate networks may use product neurons the two are about even (0.95 to 1.01), and this was itself corrected in finding N4.
+### Finding M4. Correction to the milestone on the whole task ladder: against separate networks made of the same kind of neuron, one network costs about 0.65 times as much, but when the separate networks may use product neurons the two are about even (0.95 to 1.01), and this was itself corrected in finding N4.
 
 | | |
 |---|---|
@@ -759,9 +759,9 @@ For the last row the ratio fell to 4.7 when the separate networks were also give
 | **Outcome** | Mixed: a correction to [finding L4](#l4). |
 | **How sure** | Fair for both rows: fifty runs on five sets of random starts. Single runs range from 0.41 to 1.5, and the product-neuron network was tuned on a thin grid. |
 
-**Where the research stood.** [Finding L4](#l4) reported 0.85 for the whole ladder, against separate networks made of ordinary (adding) neurons. [Finding L2](#l2) had shown that two layers of product neurons learn the large bracket tasks with half the neurons, so the question was whether giving the shared network product neurons would push the ladder clearly below separate networks.
+**Where the research stood.** [Finding L4](#l4) reported 0.85 for the whole task ladder, against separate networks made of ordinary (adding) neurons. [Finding L2](#l2) had shown that two layers of product neurons learn the large bracket tasks with half the neurons, so the question was whether giving the shared network product neurons would push the task ladder clearly below separate networks.
 
-**Hypothesis.** If both sides may use product neurons in two layers and both are tuned, the shared network on the whole ladder will cost less than 0.8 times the separate networks, and be below 1 on at least 9 of 10 runs. This rested on [finding L2](#l2), and it was registered before the runs.
+**Hypothesis.** If both sides may use product neurons in two layers and both are tuned, the shared network on the whole task ladder will cost less than 0.8 times the separate networks, and be below 1 on at least 9 of 10 runs. This rested on [finding L2](#l2), and it was registered before the runs.
 
 **Experiment.** A product neuron multiplies two weighted sums of its inputs where an ordinary neuron only adds. The agent let both sides use adding or product neurons in one or two layers, and tuned both sides (three tuning runs, then a check on twenty validation runs for the separate settings). Only the three large bracket tasks of the separate networks were retuned with product neurons, since the other 13 tasks are under 1% of the bill. The shared network was taught the 16 tasks in easy-to-hard order, with weights left open and lessons only on slipped tasks. Results were measured on three sets of ten runs not used for tuning (30 runs), and the coordinator reran the comparison on twenty other runs. In this finding the agent is the AI session given the question, and the coordinator is the session that repeated one main result on random starts the agent did not use.
 
@@ -822,7 +822,7 @@ The learner grows a block of 16 neurons by half again whenever the loss stalls, 
 The coordinator's rerun on five other random starts gave 0.18 for reading old answers on the chain and 2.08 for fresh and protected, 0.69 for fresh and protected on 8 different operations, 1.44 to 3.08 for reading old answers, and 19 for sharing everything.
 
 - **Fresh and protected is flat as tasks are added:** 0.61, 0.68, 0.67 and 0.73 at 2, 4, 8 and 16 different operations. It needs no lessons.
-- **Read the 0.6 to 0.8 with care.** By construction, this learner is separate networks kept in one place, so it should cost about 1. About a third of its saving comes from the warm-up that the separate networks were not given (fresh networks with the warm-up cost 0.6 to 0.7 of the same without it). The fair reading is "about even", not "cheaper".
+- **Read the 0.6 to 0.8 with care.** By construction, this learner is separate networks kept in one place, so it should cost about 1. About a third of its saving comes from the warm-up that the separate networks were not given (separate networks with the warm-up cost 0.6 to 0.7 of the same without it). The fair reading is "about even", not "cheaper".
 - **Reading old answers is very cheap where each task builds on the last** (0.18 on the chain, and 10 of 10 runs below 1) and costly where it does not. After training, it stores 0.25 times the numbers of separate networks on the chain, but answering one question costs about 1.03 times.
 - **No rule chose well.** A short trial of each way reused old answers almost never on nested bracket tasks or on different operations. A later version that always tried the cheap way reused on the chain and about as readily on different operations, so it was not choosing by relatedness. The trial's cost also rose with the number of tasks, because each trial runs every old network.
 - **Freezing beat lessons** in this learner on every family: lessons with open weights cost 2.4 to 56 times on different operations, failed on 10 of 10 runs on four nested bracket tasks and failed on 5 of 5 runs on the chain.
@@ -868,7 +868,7 @@ Each cell is the compute of one network over the compute of separate networks. T
 **Records.** `sc001-bill-taken-apart`, `sc002-cheaper-tests-and-lessons`, `sc003-less-damage`, `sc004-wider-replay`, `sc005-best-recipe-curve`, `sc006-does-it-carry-over`, `sc007-grow-the-network`; scripts under `growing_networks/work/scaling/` (`verify.py`, `curve.py`); handoff `swarm/agents/scaling/handoff.md`.
 
 <a id="n2"></a>
-### Finding N2. Letting a new task read old neurons through switches that cost something to leave on did not make the choice between reusing old neurons and using fresh ones, because no single cost worked for both nested and unrelated tasks.
+### Finding N2. Letting a new task read old neurons through gates that cost something to leave on did not make the choice between reusing old neurons and using fresh ones, because no single cost worked for both nested and unrelated tasks.
 
 | | |
 |---|---|
@@ -934,7 +934,7 @@ The coordinator's rerun from five other random starts gave bracket task 3 in 70 
 - **On unrelated tasks** a copy does nothing or slight harm, and the cost of choosing what to copy grows with the number of tasks (2.5, 4.8 and 14.7 times at 4, 8 and 16 tasks), because every old task is probed.
 - **On the whole ladder** no copy arm got near the separate networks: the best was 2.5 times, and four arms did not finish the ladder.
 
-**The correction to the milestone.** Findings [K1](#k1), [L4](#l4) and [M4](#m4) reported one network at 0.62 to 0.85 times the compute of separate networks. Those separate networks had a fixed size, tuned per task. Measured in this round's count against the tuned fixed-size separate networks of one hidden layer, the open-weights recipe costs 1.23 times (and round eight's count gave 1.36 on the same tasks; the difference from the 0.83 of round eight is that round seven's separate networks, which used two hidden layers, cost 1.4 to 1.9 times the one-layer ones), and against the grown separate networks 2.0 to 2.55 times. On the whole ladder, round eight's own count still gives 0.81 (10 of 10 runs right, memory 0.40 times).
+**The correction to the milestone.** Findings [K1](#k1), [L4](#l4) and [M4](#m4) reported one network at 0.62 to 0.85 times the compute of separate networks. Those separate networks had a fixed size, tuned per task. Measured in this round's count against the tuned fixed-size separate networks of one hidden layer, the open-weights recipe costs 1.23 times (and round eight's count gave 1.36 on the same tasks; the difference from the 0.83 of round eight is that round seven's separate networks, which used two hidden layers, cost 1.4 to 1.9 times the one-layer ones), and against the grown separate networks 2.0 to 2.55 times. On the whole task ladder, round eight's own count still gives 0.81 (10 of 10 runs right, memory 0.40 times).
 
 | Separate networks used for the comparison | One shared network costs, in times the separate compute |
 |---|---|
@@ -1017,12 +1017,12 @@ The measure is the **learning compute ratio**: the multiplications and additions
 | The shared neurons are locked | 1.81 (bad) | 0 of 10 | 290 (bad) |
 
 - **The hypothesis was wrong, and something else worked.** Reading only part of the group made teaching dearer, because the task then needed two to four times as many steps, which cost more than the smaller steps saved. What helped was not on the list: a task that joins a group already answers almost every question, and ten warm-up steps on 32 questions pulled it away from that good start. Skipping the warm-up for joined tasks took bracket task 3 from about 115 steps to 70.
-- **On the 16-task ladder** (the list of 16 tasks from easy to hard) the ratio was 0.95, below 1 on 8 of 10 runs. That is slightly good and not clearly cheaper. Three or four tasks joined a group in each run.
+- **On the 16-task ladder** (the list of 16 tasks from easy to hard) the learning compute ratio was 0.95, below 1 on 8 of 10 runs. That is slightly good and not clearly cheaper. Three or four tasks joined a group in each run.
 - **On unrelated tasks** (4, 8 and 16 different operations on the same two numbers) no task joined any group on 30 of 30 runs, which is right, and the cost was 1.01, 1.03 and 1.06 times separate networks. The extra is the cost of the join tests.
 - **The other two ratios, on the bracket tasks.** The answering compute ratio (the arithmetic needed to answer one question after training, shared over separate) was 1.02, which is level. The memory ratio (stored numbers, shared over separate) was 0.83, which is good.
 - **Where the cost still is.** Bracket tasks 2 and 4 never pass the join test, so they cost what separate networks cost, and they are 61% of the bill. Only bracket task 3 is helped by sharing.
 
-Two cautions. First, the agent tuned the shared learner harder than the separate networks, and says this may favour the shared learner by a few percent; against round ten's separately tuned networks the ladder figure is 1.01, not 0.95. Second, the rule of no outside hands is not fully met: a question reaches its group because the program looks up the task's name in a table held outside the network. The learning decisions (join test, growth, practice) are all written rules that run by themselves and are charged.
+Two cautions. First, the agent tuned the shared learner harder than the separate networks, and says this may favour the shared learner by a few percent; against round ten's separately tuned networks the task ladder figure is 1.01, not 0.95. Second, the rule of no outside hands is not fully met: a question reaches its group because the program looks up the task's name in a table held outside the network. The learning decisions (join test, growth, practice) are all written rules that run by themselves and are charged.
 
 **So what.** This is the first result in which sharing neurons was cheaper to teach than the cheapest separate networks on every run, and it came from a rule about when to share and a rule about not disturbing what is already nearly right. It is a narrow win (about 14% cheaper) on four nested tasks. Three things would make it firm: tune the separate networks as hard as the shared learner; replace the look-up by task name with something inside the network; and make bracket tasks 2 and 4 cheaper, since sharing does not touch them. Answering is not yet cheaper at all, because bracket task 3 still runs every neuron of its group.
 
@@ -1037,9 +1037,9 @@ Two cautions. First, the agent tuned the shared learner harder than the separate
 | **Outcome** | Not yet (conviction 1, counted in the compute of answering); the rule of no outside hands is met, which the earlier attempt did not manage |
 | **How sure** | Fair. Three random starts per set-up, which is few, with every task right on all three. The coordinator's repeats on other random starts agreed. Only one hidden layer and at most 128 neurons were tried. |
 
-**Where the research stood.** The project owner asked for a mixture of experts that arises by itself, so that a task uses only the neurons it needs, in the way a person does not use the neurons for smell while typing. The number that matters is the **answering compute ratio**: the multiplications needed to answer one question on the shared network, divided by the same on separate networks, one per task. Below 1 is good. [Finding L5](#l5) had shown that a task can switch off 96% of a shared network, yet answering still cost 1.23 times separate networks. That experiment also broke the owner's rule of no outside hands, because the switches were a table for each task, held and applied by the program and not by neurons.
+**Where the research stood.** The project owner asked for a mixture of experts that arises by itself, so that a task uses only the neurons it needs, in the way a person does not use the neurons for smell while typing. The number that matters is the **answering compute ratio**: the multiplications needed to answer one question on the shared network, divided by the same on separate networks, one per task. Below 1 is good. [Finding L5](#l5) had shown that a task can switch off 96% of a shared network, yet answering still cost 1.23 times separate networks. That experiment also broke the owner's rule of no outside hands, because the gates were a table for each task, held and applied by the program and not by neurons.
 
-**Hypothesis.** We expected that if neurons inside the network compute the switches from a written instruction, parts would form by themselves, related tasks would share them, and answering would then cost less than on separate networks. This rested on [finding L5](#l5), where tasks did group by skill, and on [finding J6](#j6), where a written instruction built from shared pieces let a network answer tasks it was not trained on.
+**Hypothesis.** We expected that if neurons inside the network compute the gates from a written instruction, parts would form by themselves, related tasks would share them, and answering would then cost less than on separate networks. This rested on [finding L5](#l5), where tasks did group by skill, and on [finding J6](#j6), where a written instruction built from shared pieces let a network answer tasks it was not trained on.
 
 **Experiment.** The agent `experts` used 30 small true-or-false tasks in three skills of ten: "is (a times b), divided by m, left with a remainder of at least k?", the same for a sum, and "is the number of ones among chosen bits odd?". Twenty-four tasks were trained and six were held back. Each question is 8 bits. The task is told to the network by an instruction of 14 numbers on ordinary input neurons. A small controller, which is 16 neurons that read only the instruction, computes one **gate** for each hidden neuron. A gate is a switch: it is exactly 1 (the neuron runs) or exactly 0 (the neuron is skipped), and it is computed by neurons, so nothing outside the network switches anything. Training adds a small cost for every open gate once a task is right. To make the saving real and not only counted, the answering code picks out the open neurons first and multiplies only those. The separate networks were given every trick of earlier rounds: the smallest size that learns each task, found by search, with the search charged.
 
@@ -1055,12 +1055,12 @@ Two cautions. First, the agent tuned the shared learner harder than the separate
 - **Parts do form, and related tasks share them.** Two tasks of the same skill share 16% of their open neurons. Two tasks of different skills share 1.7%. Each used neuron serves 2.35 tasks, against 1.4 in finding L5.
 - **Why answering is still not cheaper.** A task opens about 8 neurons, and a separate network for the same task needs about 7. Sharing does not make a task need fewer neurons; it only lets some of them be the same neurons.
 - **The saving is real in code, but not enough.** Picking out the open neurons first made answering 16 times faster than computing every neuron and then multiplying by the gate. It was still 1.9 times slower per question than separate networks, measured by the clock on one core.
-- **If the switches are worked out afresh for every single question**, the ratio is about 39, which is very bad. The 1.29 assumes that many questions of one task arrive together.
+- **If the switches are worked out afresh for every single question**, the learning compute ratio is about 39, which is very bad. The 1.29 assumes that many questions of one task arrive together.
 - **Teaching.** The learning compute ratio (teaching work, shared over separate) was 0.15 when the separate networks are charged for their search over sizes, and 8.9 when only their final runs are charged. The 0.15 flatters the shared network, because its own tuning was not charged.
 - **Memory.** The shared network stores 3.0 times the numbers of the separate networks, which is bad.
 - **Held-back tasks.** The six tasks never trained were answered at 0.70 of questions right, and none was fully right. Copying the trained task with the nearest instruction would score 0.75. So the network has not learned a rule for new tasks.
 
-**The coordinator's repeats.** On one new random start, running the agent's whole experiment, the 128-neuron network got all 24 tasks right with 8.1 neurons open for a task, an answering compute ratio of 1.14 (1.29 with the switches), and a memory ratio of 3.1. By the clock it was 1.3 times slower per question than separate networks, where the agent measured 1.9. On that start the set-up with an extra cost on neurons ever used kept 82 neurons open, the same failure the agent saw on one of its starts. On two further random starts, a shorter check gave 24 tasks right and 8.6 neurons open both times. These agree with the agent.
+**The coordinator's repeats.** On one new random start, running the agent's whole experiment, the 128-neuron network got all 24 tasks right with 8.1 neurons open for a task, an answering compute ratio of 1.14 (1.29 with the gates), and a memory ratio of 3.1. By the clock it was 1.3 times slower per question than separate networks, where the agent measured 1.9. On that start the set-up with an extra cost on neurons ever used kept 82 neurons open, the same failure the agent saw on one of its starts. On two further random starts, a shorter check gave 24 tasks right and 8.6 neurons open both times. These agree with the agent.
 
 **So what.** This is the first design in the project where the network itself decides which of its parts run for a task, with every task right and the rule of no outside hands met. Parts form and are shared by skill without being asked for. But the answering compute ratio stays above 1, for a plain reason: each task still needs about as many neurons as it would need alone. Two directions follow. One is to make a shared neuron do more for each task than a private one does, for example by letting tasks that differ only in a threshold share one sum. The other is to train on many more tasks per skill, since the task bank is being doubled, and see whether new tasks then come nearly free.
 
@@ -1076,7 +1076,7 @@ This part tests the project's central hypothesis, conviction 2: a network that h
 
 | | |
 |---|---|
-| **When** | 12 December 2026, about 00:57 UTC (first result); the ladder result followed at 11:03 UTC; rounds one to three |
+| **When** | 12 December 2026, about 00:57 UTC (first result); the task ladder result followed at 11:03 UTC; rounds one to three |
 | **Outcome** | Supports the hypothesis (a narrow form of conviction 2) |
 | **How sure** | Solid on tiny tasks, because three agents found it with different tasks. It is a statement about reuse of a finished part, not about general learning. |
 
@@ -1084,7 +1084,7 @@ This part tests the project's central hypothesis, conviction 2: a network that h
 
 **Hypothesis.** A network that has learned a task has built hidden neurons, and a new task whose answer can be computed from one of those neurons should be learned with very few training steps and without adding a neuron. This expectation rests on conviction 2 and on the sharing seen in [finding A1](#a1).
 
-**Experiment.** A network learned one task on three true-or-false inputs a, b and c, for example "a equals b". It was then taught a second task, for example "a differs from b" or "a equals b and c is true", and the training steps were counted until the network answered every question of the second task correctly (a step is one pass over all questions). The comparison was a network of the same kind learning the second task from nothing. Twenty runs, each one training from a different random start, were made for each pair of tasks (`gr006`), and six pairs of related tasks were measured the same way (`gr014`). Two further tests used the ladder of 16 tasks, which runs from the easiest (copy, not, and, or, same, different, a three-term expression) through number tasks to a calculator task and four bracket tasks. In one test one network climbed the ladder with every earlier task kept (`t014`). In the other, a network learned "equal" on the numbers 0 to 7 after learning it on the numbers 0 to 5 (`t004`).
+**Experiment.** A network learned one task on three true-or-false inputs a, b and c, for example "a equals b". It was then taught a second task, for example "a differs from b" or "a equals b and c is true", and the training steps were counted until the network answered every question of the second task correctly (a step is one pass over all questions). The comparison was a network of the same kind learning the second task from nothing. Twenty runs, each one training from a different random start, were made for each pair of tasks (`gr006`), and six pairs of related tasks were measured the same way (`gr014`). Two further tests used the task ladder of 16 tasks, which runs from the easiest (copy, not, and, or, same, different, a three-term expression) through number tasks to a calculator task and four bracket tasks. In one test one network climbed the task ladder with every earlier task kept (`t014`). In the other, a network learned "equal" on the numbers 0 to 7 after learning it on the numbers 0 to 5 (`t004`).
 
 **Result.**
 
@@ -1107,7 +1107,7 @@ In each of the first three rows no new neuron was needed. The earlier task kept 
 
 | | |
 |---|---|
-| **When** | 12 December 2026, about 04:21 UTC (the first of these results; the ladder result followed at 11:03 UTC); rounds two and three |
+| **When** | 12 December 2026, about 04:21 UTC (the first of these results; the task ladder result followed at 11:03 UTC); rounds two and three |
 | **Outcome** | Not yet (conviction 2). The saving appears only when the answer is already in the network. |
 | **How sure** | Fair. The pattern held in five experiments from three agents, but each had few runs. |
 
@@ -1127,9 +1127,9 @@ In each of the first three rows no new neuron was needed. The earlier task kept 
 | Bracket task 4 after bracket task 3, plain network (`t009`) | 18,700 to 20,700 steps | about 5,200 steps |
 | Four-input search, saving from the earlier task (`s100`) | about 0.02 | |
 
-The sources differ on one point. The earlier written finding gave 0.8 to 1.1 times the steps for both the ladder and the plain network of `t009`, but the record of `t009` shows the plain network slower than that, as in the two rows below. The four-input saving of 0.02 is a rough figure: the form of the saving used there swings widely when the cost alone is small, and the search's own verdict was reached partly through noise.
+The sources differ on one point. The earlier written finding gave 0.8 to 1.1 times the steps for both the task ladder and the plain network of `t009`, but the record of `t009` shows the plain network slower than that, as in the two rows below. The four-input saving of 0.02 is a rough figure: the form of the saving used there swings widely when the cost alone is small, and the search's own verdict was reached partly through noise.
 
-**So what.** Up to this point every case of carry-over was reuse of a finished part. We had not seen a task get easier because the network had learned something general. A likely cause on the ladder is that with one layer of hidden neurons a new neuron can read only the inputs, so it cannot be built on top of an old neuron (note 3 of the Theory notes page). Two later findings moved this. Letting new hidden neurons read old hidden neurons halved what the bracket tasks need ([finding B6](#b6)), and teaching the four bracket tasks in turn on one network, with practice on old tasks, cost less in total than four separate networks ([finding K1](#k1)).
+**So what.** Up to this point every case of carry-over was reuse of a finished part. We had not seen a task get easier because the network had learned something general. A likely cause on the task ladder is that with one layer of hidden neurons a new neuron can read only the inputs, so it cannot be built on top of an old neuron (note 3 of the Theory notes page). Two later findings moved this. Letting new hidden neurons read old hidden neurons halved what the bracket tasks need ([finding B6](#b6)), and teaching the four bracket tasks in turn on one network, with practice on old tasks, cost less in total than four separate networks ([finding K1](#k1)).
 
 **Records.** `gr014-carry-over`, `t009-bridge-cost` (`growing_networks/work/tasks/t009_bridge_cost.py`), `t014-one-network-ladder`, `s100-search-with-carry-over` (`growing_networks/work/search/s100_register.py`).
 
@@ -1186,7 +1186,7 @@ The network that had learned tic-tac-toe was faster on 3 of 3 paired runs. In th
 | Run 2 | 600 | 2,200 |
 | Run 3 | 1,200 | 1,600 |
 
-The head start was also there at 0.10 (median 400 games against 800). By 2,400 Connect Four games the networks from random weights were level or ahead on all three runs (ladder scores 0.351, 0.295 and 0.399 against 0.312, 0.292 and 0.378). The 3,000 small-game games cost about as much compute as 1,400 to 1,800 Connect Four games, so counting them the saving to 0.20 is about zero. After Connect Four training the small game had fallen from 0.92 to 0.94 to about 0.80 (the exact score: the share of the 23,930 reachable positions where the move keeps the perfect-play result). In a single run (`exp-061`) both games were trained in turns: each round had 50 small-game games and then 200 Connect Four games. The small game was held at 0.833 and Connect Four was not slowed (0.259 against 0.244).
+The head start was also there at 0.10 (median 400 games against 800). By 2,400 Connect Four games the networks from random weights were level or ahead on all three runs (solver ladder scores 0.351, 0.295 and 0.399 against 0.312, 0.292 and 0.378). The 3,000 small-game games cost about as much compute as 1,400 to 1,800 Connect Four games, so counting them the saving to 0.20 is about zero. After Connect Four training the small game had fallen from 0.92 to 0.94 to about 0.80 (the exact score: the share of the 23,930 reachable positions where the move keeps the perfect-play result). In a single run (`exp-061`) both games were trained in turns: each round had 50 small-game games and then 200 Connect Four games. The small game was held at 0.833 and Connect Four was not slowed (0.259 against 0.244).
 
 **So what.** Carry-over between games is real early on, as [finding B3](#b3) found with a simpler learner, and it is not yet a saving. Training one network on two games in turns held part of the first game, which led to [finding J8](#j8).
 
@@ -1205,7 +1205,7 @@ The head start was also there at 0.10 (median 400 games against 800). By 2,400 C
 
 **Hypothesis.** If the network is given practice on the earlier game whenever it slips, it will keep the small game, and the head start will still show once all games are counted. This rests on [finding B8](#b8) and on the lessons idea (practice on old tasks while learning a new one).
 
-**Experiment.** The agent `games` used the small game (4 by 4, three in a row, pieces falling), whose score is exact: the share of all 23,930 reachable positions where the move keeps the perfect-play result. Three arms with three runs each used a search of 50 positions per move. (1) Connect Four alone from random weights. (2) Small game first, then a fixed share of small-game games: each round 50 small-game games and 200 Connect Four games. (3) Small game first, then lessons: every 200 Connect Four games the small game is tested, and if its score is below 0.93, the network trains on the positions it got wrong, alongside a normal Connect Four batch, until it reaches 0.95 or 6 blocks of 30 steps have passed. The score for Connect Four is the 168-game ladder with no search at move time. A finer yardstick was added: the win rate against the programs that look one and two moves ahead, 400 games each.
+**Experiment.** The agent `games` used the small game (4 by 4, three in a row, pieces falling), whose score is exact: the share of all 23,930 reachable positions where the move keeps the perfect-play result. Three arms with three runs each used a search of 50 positions per move. (1) Connect Four alone from random weights. (2) Small game first, then a fixed share of small-game games: each round 50 small-game games and 200 Connect Four games. (3) Small game first, then lessons: every 200 Connect Four games the small game is tested, and if its score is below 0.93, the network trains on the positions it got wrong, alongside a normal Connect Four batch, until it reaches 0.95 or 6 blocks of 30 steps have passed. The score for Connect Four is the 168-game solver ladder with no search at move time. A finer yardstick was added: the win rate against the programs that look one and two moves ahead, 400 games each.
 
 **Result.**
 
@@ -1217,8 +1217,8 @@ The head start was also there at 0.10 (median 400 games against 800). By 2,400 C
 
 - **Lessons held the small game.** It stayed at or above 0.93 on every test but one. The coordinator's rerun of three cycles from a different random start held it at 0.957 to 0.958.
 - **Lessons slowed Connect Four.** Connect Four was behind from random weights on all three runs at 4,000 games. The cause was not separated. The coordinator's short rerun could not check this, because it stops at 600 games.
-- **The head start was not a saving.** Counting the 3,000 small-game games played first, a ladder score of 0.20 was reached after 5,200 to 6,000 games, against 1,600 to 2,200 from random weights.
-- **Three games on one network** (tic-tac-toe, the small game, Connect Four; one run): scores of 0.8996 and 0.955 on the first two, and a Connect Four ladder score of 0.092 after 800 games. Tic-tac-toe is the easiest to overwrite.
+- **The head start was not a saving.** Counting the 3,000 small-game games played first, a solver ladder score of 0.20 was reached after 5,200 to 6,000 games, against 1,600 to 2,200 from random weights.
+- **Three games on one network** (tic-tac-toe, the small game, Connect Four; one run): scores of 0.8996 and 0.955 on the first two, and a Connect Four solver ladder score of 0.092 after 800 games. Tic-tac-toe is the easiest to overwrite.
 
 **So what.** The same pattern as on the task ladder ([finding J7](#j7)): earlier learning can be kept, but so far it does not make the next thing cheaper once its own cost is counted. The repair also uses a perfect solver for the small game, which Connect Four does not have. The next thing to try is a repair that uses only the network's own play, and a smaller repair that might keep the early head start.
 
@@ -1665,7 +1665,7 @@ The one run that failed in the last row was a random start that got stuck; on th
 |---|---|
 | **When** | 13 December 2026, about 00:48 UTC; round five |
 | **Outcome** | Against the hypothesis |
-| **How sure** | Fair, because the direction held on every task and on the coordinator's seeds, but differences of one size step are within the coarseness of the size grid and one learning rate was used. |
+| **How sure** | Fair, because the direction held on every task and on the coordinator's random starts, but differences of one size step are within the coarseness of the size grid and one learning rate was used. |
 
 **Where the research stood.** The ladder cost more than separate networks ([finding B4](#b4)), and most of that cost sat in the bracket tasks. The next idea was a multiplying connection: if the operator input could switch what a neuron does, one neuron could serve every operator. [Finding D5](#d5) had shown a gate helping a shared output.
 
@@ -1763,7 +1763,7 @@ The coordinator's rerun on ten random starts the agent did not use: 8 product ne
 - **A softmax group was chosen by a rule**, on 10 of 10 runs, when the rule's score included held-back pairings, and then scored 1.00 on test pairings. With training loss alone it was never chosen. The reuse of one circuit at every position was offered ready-made, not found; without it the group scored 0.16.
 - **Products do not help on held-back pairings** of operator and number on the calculator and bracket task 1. They were at or below the commonest-answer baseline (0.06 to 0.09 against 0.19).
 
-**So what.** Multiplication pays on the tasks that carry most of the ladder's cost, bracket tasks 2 to 4, which are 99% of it. It makes networks smaller and mostly cheaper to train. It does not by itself make them answer combinations they have not seen: that came only from shares that add up to one together with reuse at every position, and a rule chooses that only if it is scored on held-back questions ([finding N3](#n3)).
+**So what.** Multiplication pays on the tasks that carry most of the task ladder's cost, bracket tasks 2 to 4, which are 99% of it. It makes networks smaller and mostly cheaper to train. It does not by itself make them answer combinations they have not seen: that came only from shares that add up to one together with reuse at every position, and a rule chooses that only if it is scored on held-back questions ([finding N3](#n3)).
 
 **Records.** `pr001-two-layers-of-products` to `pr005-parity-degree` (`growing_networks/work/products/`, with `pnet2.py`). Handoff: `swarm/agents/products/handoff.md`.
 
@@ -1802,7 +1802,7 @@ The coordinator's rerun on ten random starts the agent did not use: 8 product ne
 
 A run that never fitted was scored as -1 in three of the agent's experiments, which distorts their medians; the figures above use only runs that fitted.
 
-**So what.** Where a task has a rule that a small network can hold, growing from nothing under a pull toward small weights finds a network that answers about ten times more unseen questions than one given room. That is an argument for building networks up, as this project does. One caution belongs here: on sums, the grown network's share of unseen questions right (0.35 to 0.46) is the same as the share a person would get by knowing only that "a + b equals b + a" (0.38 to 0.46), so this result does not show that the network found the rule of addition. It also only goes as far as the building blocks reach: on the calculator and the pointer task no size or pressure helped, and what answered unseen pointer questions was a different part, the softmax group ([finding K5](#k5)). Two things are needed for rules: the right parts, and the least of them. For the growth rules: grow with weight decay on, wait before adding, stop at the first size that fits, and shrink afterwards only to save work.
+**So what.** Where a task has a rule that a small network can hold, growing from nothing under a pull toward small weights finds a network that answers about ten times more held-back questions than one given room. That is an argument for building networks up, as this project does. One caution belongs here: on sums, the grown network's held-back accuracy (0.35 to 0.46) is the same as the share a person would get by knowing only that "a + b equals b + a" (0.38 to 0.46), so this result does not show that the network found the rule of addition. It also only goes as far as the building blocks reach: on the calculator and the pointer task no size or pressure helped, and what answered held-back pointer questions was a different part, the softmax group ([finding K5](#k5)). Two things are needed for rules: the right parts, and the least of them. For the growth rules: grow with weight decay on, wait before adding, stop at the first size that fits, and shrink afterwards only to save work.
 
 **Records.** `sq001-size-vs-held-back` to `sq009-how-patient-to-grow` (`growing_networks/work/squeeze/`, with `sq.py`). Handoff: `swarm/agents/squeeze/handoff.md`.
 
@@ -1821,9 +1821,9 @@ A run that never fitted was scored as -1 in three of the agent's experiments, wh
 
 **Experiment.** The agent `parts` wrote one rule. It starts with no part and trains by Adam with weight decay 0.01. When the loss has fallen less than 1% in 200 steps and a training question is still wrong, it copies the network, adds one part of each kind (adding neuron, product neuron, gated neuron, softmax group), trains each copy 150 steps, and keeps the copy whose training loss fell most per unit of work. It stops at the first network that gets every training question right, with at most 12 parts. It ran on five tasks with a third of each task's questions held back for testing only, 10 runs each. The softmax group was told which inputs are the items to choose among, which is a designed help. The tasks were sums and differences, comparisons, the calculator and the pointer task (all as in [finding M2](#m2)), and shape and colour: eight shapes and eight colours written as inputs of +1 and -1, with colour c shown only with four of the shapes, so that reading the colour inputs is a shortcut that fails on unseen pairs.
 
-**Result.** "Unseen" is the share of held-back questions answered right.
+**Result.** Held-back accuracy is the share of held-back questions answered right.
 
-| Task | Part the rule chose | Unseen, the rule's network | Unseen, adding neurons only | Unseen, always the commonest answer |
+| Task | Part the rule chose | Held-back accuracy, the rule's network | Held-back accuracy, adding neurons only | Held-back accuracy, always the commonest answer |
 |---|---|---|---|---|
 | Pointer | softmax group, 10 of 10 runs | 0.98 | 0.00 | 0.25 |
 | Calculator | product neurons, 10 of 10 | 0.21 | about the same | 0.24 |
@@ -1831,13 +1831,13 @@ A run that never fitted was scored as -1 in three of the agent's experiments, wh
 | Comparisons | product and gated neurons | 0.90 | 0.94 | |
 | Shape and colour | product neurons, 10 of 10 | 0.53 | 0.91 (a hard gate: 0.93) | |
 
-The coordinator's rerun from eight other random starts: pointer, softmax group on 8 of 8 with 1.00 unseen; calculator, product neurons with 0.23 unseen; shape and colour, product neurons on 8 of 8 with 0.56 unseen against 0.80 for adding neurons only.
+The coordinator's rerun from eight other random starts: pointer, softmax group on 8 of 8 with held-back accuracy 1.00; calculator, product neurons with held-back accuracy 0.23; shape and colour, product neurons on 8 of 8 with held-back accuracy 0.56 against 0.80 for adding neurons only.
 
 - **Why it failed on shape and colour.** The product neuron fits the training questions fastest, and it does so by using the shortcut (colour as a hint for shape). A rule scored only on how fast training loss falls cannot see that.
 - **Checking on questions set aside helps a little.** Scoring trials partly on a small slice of training questions not trained on raised shape and colour from 0.43 to 0.64, against 0.77 for a hard gate at the same training size. One question set aside out of 21 was enough.
 - **Two layers.** Allowed to place parts in a second layer, the rule learned bracket task 3 on 13 of 15 runs against 7 of 15, and nearly all the second-layer parts it chose were product neurons.
 
-**So what.** A rule can choose building blocks, which moves this from "a person tries parts" toward "the network grows what it needs". But "fits fastest" is the wrong test wherever the fastest fit is a shortcut. The rule needs to be judged on questions it has not trained on, and even then it only partly recovers. On the calculator no part answers unseen pairings, so the right part there is still unknown.
+**So what.** A rule can choose building blocks, which moves this from "a person tries parts" toward "the network grows what it needs". But "fits fastest" is the wrong test wherever the fastest fit is a shortcut. The rule needs to be judged on questions it has not trained on, and even then it only partly recovers. On the calculator no part answers held-back pairings, so the right part there is still unknown.
 
 **Records.** `parts001-one-rule-five-tasks` to `parts006-slice-control` (`growing_networks/work/parts/`, with `parts.py`, `run_main.py`, `run_layers.py`). Handoff: `swarm/agents/parts/handoff.md`.
 
@@ -1874,10 +1874,10 @@ On larger tasks:
 
 - **Four-input true-or-false tasks**: five of six were learned and ended at or below the smallest fixed-size network. The sixth, "is the number of true inputs odd?", was learned by nothing that was tried, growing or not. The cause was not found.
 - **The calculator task and bracket task 1** were not learned by any policy within 4,000 steps in this agent's set-up, so that test says nothing either way.
-- **Sums**: a third of the sums were held back from training. A network grown from one neuron answered 35% of them, and waiting 1,000 steps instead of 200 before adding a neuron raised that to 59%. This is the share of unseen sums answered right; higher is better, and 59% is the best figure so far for sums.
+- **Sums**: a third of the sums were held back from training. A network grown from one neuron answered 35% of them, and waiting 1,000 steps instead of 200 before adding a neuron raised that to 59%. This is the held-back accuracy on sums; higher is better, and 59% is the best figure so far for sums.
 - **Three tasks taught one after another**: when each removal was tested on every task taught so far, all three tasks were kept on 12 of 12 runs and the network ended with 17 connections instead of 30. When a removal was tested only on the newest task, all three were kept on 0 of 12 runs, which is as bad as it can be. The removal tests cost about 7 times the compute of training.
 
-**So what.** The method is reliable where it has been tried, and its important parts are now known: start a new neuron lined up with the remaining error, add one at a time, and keep a removal only if the network gets every question right again after a little training. A longer wait before adding does not change the size of the network but does raise the share of unseen questions answered, which agrees with [finding M2](#m2). Two gaps remain. The method has not been shown on a task that needs several hidden neurons, and removing costs several times as much compute as training. Both need closing before this becomes the standard way to size a network.
+**So what.** The method is reliable where it has been tried, and its important parts are now known: start a new neuron lined up with the remaining error, add one at a time, and keep a removal only if the network gets every question right again after a little training. A longer wait before adding does not change the size of the network but does raise the held-back accuracy, which agrees with [finding M2](#m2). Two gaps remain. The method has not been shown on a task that needs several hidden neurons, and removing costs several times as much compute as training. Both need closing before this becomes the standard way to size a network.
 
 **Records.** `gp01` to `gp11`; the exact policy is the first section of `swarm/agents/growprune/handoff.md`; code in `growing_networks/work/growprune/`; the check that repeats the result is `growing_networks/work/growprune/wrongcheck.sh`.
 
@@ -1894,7 +1894,7 @@ On larger tasks:
 
 **Hypothesis.** We expected a small set of kinds to cover all our tasks, a charge for each new kind to push a growth rule toward fewer kinds, and a few small bundles (two neurons added as one unit) to be reused across many tasks. This rested on [finding N3](#n3) and [finding L2](#l2).
 
-**Experiment.** The agent `kinds` defined nine kinds: the ordinary adding neuron, the product neuron, the softmax group, and six others. The six were a maximum neuron (passes on the largest of its inputs), a running-total neuron (the same small sum repeated over every item), two hard gates (switches that are exactly 0 or 1), an equality neuron and a division neuron. It used nine tasks, two of them new: "largest of four numbers" and "count how many of eight inputs are on". A third of each task's questions were held back, which means never trained on, and used only to test. Three numbers are reported. **Share right** is the fraction of held-back questions answered correctly; higher is better. **Connections per answer** is the count of multiplications and additions one answer costs after training; lower is better. **Hidden neurons** is the count of neurons between inputs and answers; lower is better. First each kind was tried alone at fixed sizes. Then a growth rule was given a menu of kinds: when learning stalls it tries each kind for 150 training steps and keeps the one that lowers the loss most for its cost.
+**Experiment.** The agent `kinds` defined nine kinds: the ordinary adding neuron, the product neuron, the softmax group, and six others. The six were a maximum neuron (passes on the largest of its inputs), a running-total neuron (the same small sum repeated over every item), two hard gates (switches that are exactly 0 or 1), an equality neuron and a division neuron. It used nine tasks, two of them new: "largest of four numbers" and "count how many of eight inputs are on". A third of each task's questions were held back, which means never trained on, and used only to test. Three numbers are reported. **Held-back accuracy** is the fraction of held-back questions answered correctly; higher is better. **Connections per answer** is the count of multiplications and additions one answer costs after training; lower is better. **Hidden neurons** is the count of neurons between inputs and answers; lower is better. First each kind was tried alone at fixed sizes. Then a growth rule was given a menu of kinds: when learning stalls it tries each kind for 150 training steps and keeps the one that lowers the loss most for its cost.
 
 **Result.**
 
@@ -1902,9 +1902,9 @@ What each kind is for, tried alone (5 random starts):
 
 | Kind | Where it wins | The figures |
 |---|---|---|
-| Softmax group | The pointer task (give the item that a pointer names) | Share right on held-back questions 1.00 with 1 neuron; every other kind scores 0.00 to 0.01 (as bad as it can be) |
+| Softmax group | The pointer task (give the item that a pointer names) | Held-back accuracy 1.00 with 1 neuron; every other kind scores 0.00 to 0.01 (as bad as it can be) |
 | Maximum neuron (new) | Largest of four numbers | 1 hidden neuron and 18 connections per answer; ordinary neurons need 8 neurons and 85 connections |
-| Product neuron | Sums and differences; bracket task 2 | Sums: 2 neurons against 6, share right 0.73 against 0.15. Bracket task 2: 5 neurons against 8 |
+| Product neuron | Sums and differences; bracket task 2 | Sums: 2 neurons against 6, held-back accuracy 0.73 against 0.15. Bracket task 2: 5 neurons against 8 |
 | Running-total neuron (new) | Counting | The same size of network, learned with about a third of the work |
 | A hard gate on each input | Comparing two numbers | 11 connections per answer against 19 |
 | Hard gate from a neuron, equality neuron, division neuron | Nowhere | None gave the smallest network on any task |
@@ -1913,7 +1913,7 @@ So the short list is four kinds: adding, product, softmax group and maximum. The
 
 When the growth rule had to choose (6 random starts, all nine tasks pooled):
 
-| Menu given to the growth rule | Connections per answer, median (lower is better) | Runs that learned every training question | Share right on held-back questions (higher is better) |
+| Menu given to the growth rule | Connections per answer, median (lower is better) | Runs that learned every training question | Held-back accuracy (higher is better) |
 |---|---|---|---|
 | Adding neurons only | 63 | 54 of 54 | 0.56 |
 | All nine kinds | 50 | 84 of 90 (worse) | 0.65 to 0.68 |
@@ -1934,19 +1934,19 @@ One caution on the rule of no outside hands. Every kind is computed from the neu
 **Records.** `kinds001` to `kinds006` (three recorded as supported, four as refuted, counting the two charge experiments apart); code in `growing_networks/work/kinds/` (`kinds.py` holds the kinds and the growth rule); the formula for each kind is in `swarm/agents/kinds/definitions.md`; handoff `swarm/agents/kinds/handoff.md`.
 
 <a id="p6"></a>
-### Finding P6. On tasks that need several hidden neurons, "grow from one neuron, then remove" still ended at the smallest known network, and it raised the share of unseen sums answered to about 0.7, but on the calculator and the bracket tasks every network only memorised.
+### Finding P6. On tasks that need several hidden neurons, "grow from one neuron, then remove" still ended at the smallest known network, and it raised the held-back accuracy on sums to about 0.7, but on the calculator and the bracket tasks every network only memorised.
 
 | | |
 |---|---|
 | **When** | 14 December 2026, about 01:20 UTC; round eleven |
-| **Outcome** | Supports the hypothesis on network size; on unseen questions, supports it for sums and comparisons and goes against it for the calculator and bracket tasks |
-| **How sure** | Good on sizes with product neurons (10 of 10 runs, and the coordinator's 3 of 3 on other random starts). Fair on unseen sums: the agent's best figure was the best of five settings tried on the same six random starts, and the coordinator's repeat on six others came out a little lower. |
+| **Outcome** | Supports the hypothesis on network size; on held-back questions, supports it for sums and comparisons and goes against it for the calculator and bracket tasks |
+| **How sure** | Good on sizes with product neurons (10 of 10 runs, and the coordinator's 3 of 3 on other random starts). Fair on held-back sums: the agent's best figure was the best of five settings tried on the same six random starts, and the coordinator's repeat on six others came out a little lower. |
 
 **Where the research stood.** The policy "start from one neuron, add a neuron when learning stalls, then remove what is not needed" reached the proven smallest network on 360 of 360 runs ([finding O2](#o2)), but only on tasks that need at most one hidden neuron. (A hidden neuron sits between the inputs and the answer.) The same policy with weight decay answered 35% to 59% of sums it had never been shown ([finding M2](#m2), [finding O2](#o2)). Weight decay is a small pull of every weight toward zero at each training step. Two questions were open: does the policy work on tasks that need several neurons, and can a small grown network be made to learn the rule and not only its training questions?
 
-**Hypothesis.** We expected the policy to end at the smallest known network on larger tasks too, and a longer wait before adding a neuron to raise the share of unseen sums answered well past half. This rested on [finding O2](#o2), where a longer wait raised that share from 35% to 59%.
+**Hypothesis.** We expected the policy to end at the smallest known network on larger tasks too, and a longer wait before adding a neuron to raise the held-back accuracy on sums well past half. This rested on [finding O2](#o2), where a longer wait raised that share from 35% to 59%.
 
-**Experiment.** The agent `growrules` ran the policy on the calculator task (a, an operator, b) and on bracket tasks 1 and 2 (small sums with brackets), with ordinary adding neurons and with product neurons. A product neuron multiplies two weighted sums of its inputs. Each case had 10 runs from different random starts, and the result was compared with the smallest fixed-size network known to learn the task. It also varied the choices that finding O2 had studied, and four ways of doing the removal. For unseen questions, a third of each task's questions were held back, which means kept out of training and used only for testing. The **held-back share** is the share of those questions answered right; higher is better. It is compared with the share one would get by always giving the commonest answer.
+**Experiment.** The agent `growrules` ran the policy on the calculator task (a, an operator, b) and on bracket tasks 1 and 2 (small sums with brackets), with ordinary adding neurons and with product neurons. A product neuron multiplies two weighted sums of its inputs. Each case had 10 runs from different random starts, and the result was compared with the smallest fixed-size network known to learn the task. It also varied the choices that finding O2 had studied, and four ways of doing the removal. For held-back questions, a third of each task's questions were held back, which means kept out of training and used only for testing. The **held-back share** is the share of those questions answered right; higher is better. It is compared with the share one would get by always giving the commonest answer.
 
 **Result.**
 
@@ -1965,7 +1965,7 @@ Size of the network at the end:
 - **Choices.** How a new neuron is started, and the order in which neurons are tried for removal, made no difference to the final size, as in finding O2. One thing differed from O2: adding three neurons at a time learned in about half the training steps (1,065 against 2,280 on the calculator), and removal then took the surplus away, so the final size was the same.
 - **Removal is where the cost is.** Testing every removal by retraining ended with the fewest connections (95 on the calculator) but cost 42 times the compute of growing. Retraining only when a neuron is removed, and removing connections with no retraining, cost 0.7 times the compute of growing and reached the same number of neurons, but left a third to a half more connections (143). Compute means multiplications and additions performed.
 
-Unseen questions (six runs for each setting):
+Held-back questions (six runs for each setting):
 
 | Task | Best held-back share (higher is better) | Share from always giving the commonest answer | What the network did |
 |---|---|---|---|
@@ -1978,11 +1978,11 @@ Unseen questions (six runs for each setting):
 - **A steady pull of every weight toward zero, with a weight deleted when it reaches zero, did nothing.** The steps of the training method were far larger than the pull.
 - **0.71 is above the shortcut noted in finding M2.** Knowing only that "a + b equals b + a" gives 0.38 to 0.46, so the network has more than that, though not the whole rule, which would give 1.00.
 
-The coordinator's repeats on other random starts: the calculator ended at 4 product neurons and bracket task 1 at 3, on 3 of 3 runs each, which agrees. On unseen sums, six new random starts gave a median held-back share of 0.67 with weight decay 0.03 (range 0.36 to 0.85) and also 0.67 with weight decay 0.01 (range 0.24 to 0.85). So about 0.7 holds, the spread between runs is wide, and the agent's preference for 0.03 over 0.01 was not seen.
+The coordinator's repeats on other random starts: the calculator ended at 4 product neurons and bracket task 1 at 3, on 3 of 3 runs each, which agrees. On held-back sums, six new random starts gave a median held-back share of 0.67 with weight decay 0.03 (range 0.36 to 0.85) and also 0.67 with weight decay 0.01 (range 0.24 to 0.85). So about 0.7 holds, the spread between runs is wide, and the agent's preference for 0.03 over 0.01 was not seen.
 
 On the rule of no outside hands: every decision is made by one program with fixed rules, and none reads the held-back questions. Set by hand: the largest number of neurons allowed, the cap on training steps, and which kind of neuron a run uses.
 
-**So what.** The growth policy now holds on tasks that need up to eight neurons, provided the right kind of neuron is on offer. For unseen questions the pattern is clear. Where one weighted sum of the inputs can express the rule (comparisons, sums), a small grown network with weight decay finds much of it. Where an operator must choose which arithmetic to apply, and the held-back questions are pairings of operator and number never shown, nothing we have learns the rule; the network memorises however small it is. That is the wall for "learning meaning and not memorising": it needs a part that can apply an operation it knows to a number it has not seen that operation with, which neither adding nor product neurons gave here. Removal should retrain only for neurons unless the smallest count of connections is worth 40 times the compute.
+**So what.** The growth policy now holds on tasks that need up to eight neurons, provided the right kind of neuron is on offer. For held-back questions the pattern is clear. Where one weighted sum of the inputs can express the rule (comparisons, sums), a small grown network with weight decay finds much of it. Where an operator must choose which arithmetic to apply, and the held-back questions are pairings of operator and number never shown, nothing we have learns the rule; the network memorises however small it is. That is the wall for "learning meaning and not memorising": it needs a part that can apply an operation it knows to a number it has not seen that operation with, which neither adding nor product neurons gave here. Removal should retrain only for neurons unless the smallest count of connections is worth 40 times the compute.
 
 **Records.** `gr01` to `gr05` (`gr01`, `gr02` and `gr03` are recorded as refuted because one part of each prediction failed; `gr04` and `gr05` as supported); code and tables in `growing_networks/work/growrules/` (`gr.py` is the policy); handoff `swarm/agents/growrules/handoff.md`, which holds the exact policy.
 
@@ -2014,7 +2014,7 @@ A network has a fixed set of inputs and a fixed set of answer neurons, yet the p
 | Training steps to learn the task "same" with one hidden neuron | 24 | 319 (31 after the step size was tuned for it) |
 | Hidden neurons needed for 32 five-input tasks sharing one network, old tasks frozen | 19 | 30 |
 
-The two-line form was 1.75 times slower than +1 and -1 and reached the smallest size less often than the 1-and-0 form. The size of the step in a training update has to be matched to how the answer is squashed, which is why tuning closed most of the gap in the second row.
+The two-line form was 1.75 times slower than +1 and -1 and reached the smallest size less often than the 1-and-0 form. The size of the step in a training update has to be matched to which activation function shapes the answer, which is why tuning closed most of the gap in the second row.
 
 **So what.** Use values centred on zero by default, so that every value carries signal. The representation did not change how big a network is needed for one task, only how hard it is to find the weights. This agrees with the pattern in [finding D1](#d1).
 
@@ -2045,8 +2045,8 @@ A separate experiment taught a network two tasks and compared a design with one 
 | Question | Result |
 |---|---|
 | Closeness | Descriptions of similar tasks ended close: the rank correlation between description distance and task distance was +0.33, against 0.00 when the pairing was shuffled. The nearest neighbour differed on 2.18 of 8 answers, against 4.10 for a random partner. |
-| Finding a new description | After fitting from 4 questions, 66% of the other questions were right, against 80% for a fresh network taught the same questions. |
-| More training tasks | The share right was 0.88, 0.79, 0.77, 0.69 and 0.77 with 8 to 36 training tasks, so it did not rise. |
+| Finding a new description | After fitting from 4 questions, 66% of the other questions were right, against 80% for a separate network taught the same questions. |
+| More training tasks | The accuracy was 0.88, 0.79, 0.77, 0.69 and 0.77 with 8 to 36 training tasks, so it did not rise. |
 | Training for findability | 0.69, against 0.80 for a fresh network. |
 | Two tasks, two designs | One answer neuron per task learned both tasks in 60 of 60 runs. One shared answer neuron with a task signal did so in 45 of 60 runs and needed a larger network. |
 
@@ -2083,7 +2083,7 @@ Closeness was not just a count of "true" answers: among pairs of tasks with equa
 
 Learned codes (a few free numbers per value) lined up in order only for a task that depends on order, such as "less than". For "equal" they stayed scrambled.
 
-**So what.** The size neuron is the only code that carried the idea of a number to numbers never shown, and it also made the ladder network more than twice as large and could not learn the stones game, whose answer depends on the remainder after dividing by three, which a single size does not show. The right code depends on the task. This is why every later experiment must name its representation, and why the instruction in [finding J6](#j6) depends so much on how it is written.
+**So what.** The size neuron is the only code that carried the idea of a number to numbers never shown, and it also made the task ladder network more than twice as large and could not learn the stones game, whose answer depends on the remainder after dividing by three, which a single size does not show. The right code depends on the task. This is why every later experiment must name its representation, and why the instruction in [finding J6](#j6) depends so much on how it is written.
 
 **Records.** `t004-carry-over-numbers`, `t006-carry-over-robustness`, `t010-long-training-equal`, `t014-one-network-ladder`, `t015-stones-state-and-action`, `t003-learned-number-codes` (scripts in `growing_networks/work/tasks/`); the wiki page Representations, section 2, has the tables.
 
@@ -2193,7 +2193,7 @@ At 16 tasks the signed gate cost 1.2 times the work of one answer neuron per tas
 
 With 12 combinations trained, the signed multiplier scored 80% against 70% for the same instruction as extra inputs. At 26 trained the multiplier did not beat the inputs, so the prediction that it would was refuted. On average 2.7 of the 6 held-back combinations were answered right on every question, so this is not complete mastery.
 
-**So what.** Mastery of an unseen task from a description is possible, and it rose with the number of tasks trained. The description was written by a person, and the network did not find it. [Finding J6](#j6) pushes this further and asks the same question about learning the description itself.
+**So what.** Mastery of a held-back task from a description is possible, and it rose with the number of tasks trained. The description was written by a person, and the network did not find it. [Finding J6](#j6) pushes this further and asks the same question about learning the description itself.
 
 **Records.** `s008-structured-instruction`, `s009-instruction-scale`, `s010-forty-tasks` and `s011-fewshot-instruction` (a correction from a few questions, which did not help); code `growing_networks/work/shared_io/e7_instruction.py`, `e8_scale.py`.
 
@@ -2330,19 +2330,19 @@ Looking every 25 steps gave 0.942 and was 0.050 worse than every 5 steps at four
 **Records.** `s200-search-work-reuse-strength-rules-local` (`growing_networks/work/search/`, handoff `swarm/agents/search/handoff-round3.md`).
 
 <a id="k3"></a>
-### Finding K3. A learner that chose its own next task learned the 16 tasks of the ladder for less compute than a fixed order, and most of the saving came from skipping tasks already learned.
+### Finding K3. A learner that chose its own next task learned the 16 tasks of the task ladder for less compute than a fixed order, and most of the saving came from skipping tasks already learned.
 
 | | |
 |---|---|
-| **When** | 13 December 2026, about 03:12 UTC (chooser's report); whole-ladder check by the coordinator about 14:22 UTC; round six |
+| **When** | 13 December 2026, about 03:12 UTC (chooser's report); whole-task-ladder check by the coordinator about 14:22 UTC; round six |
 | **Outcome** | Mixed |
-| **How sure** | Solid that choosing beats the fixed order, since the direction held on 30 of 30 runs over three sets of random starts; Fair for the whole-ladder ratio, with ten runs and sizes from a coarse list |
+| **How sure** | Solid that choosing beats the fixed order, since the direction held on 30 of 30 runs over three sets of random starts; Fair for the whole-task-ladder learning compute ratio, with ten runs and sizes from a coarse list |
 
 **Where the research stood.** Round six was working toward the one-network milestone: one shared network learning many tasks for no more compute than separate networks (conviction 1). The best results so far ([finding B4](#b4) and [finding J7](#j7)) cost more than separate networks. A learner that picks its own next task might close the gap by not wasting steps. [Finding E1](#e1) had already shown that skipping tasks that are right saves work.
 
 **Hypothesis.** The project owner asked for a rule that trains the task whose loss is falling fastest ("learning progress"). We expected it to beat a fixed easy-to-hard order and a random order, and possibly to find the hand-written order of the ladder by itself.
 
-**Experiment.** The agent `chooser` put all 16 tasks of the ladder (copy, not, and, or, same, different, a three-term expression, equal, less, one more, add, a calculator task, and four bracket tasks) on one network of 40 hidden neurons. A hidden neuron sits between the inputs and the answers, and each task has its own group of answer neurons. All weights were left open, so learning one task could change what another task used. A chooser decided which task's questions the next training step used. Compute counted multiplications and additions in training and in tests, with a check of all 16 tasks every 25 steps. A task was learned when every question was right. Ten runs each.
+**Experiment.** The agent `chooser` put all 16 tasks of the task ladder (copy, not, and, or, same, different, a three-term expression, equal, less, one more, add, a calculator task, and four bracket tasks) on one network of 40 hidden neurons. A hidden neuron sits between the inputs and the answers, and each task has its own group of answer neurons. All weights were left open, so learning one task could change what another task used. A chooser decided which task's questions the next training step used. Compute counted multiplications and additions in training and in tests, with a check of all 16 tasks every 25 steps. A task was learned when every question was right. Ten runs each.
 
 **Result.** Compute in billions of multiplications and additions, median of 10 runs; every way learned all 16 tasks on every run.
 
@@ -2374,7 +2374,7 @@ The coordinator repeated it on five other random starts: learning progress 3.01,
 
 **So what.** A task chooser is worth having, and the simplest version (do not train what is learned) gets most of the benefit. Curiosity does not find the right order at this scale. With a larger network and a learner that chooses its own task, one network now costs about the same as 16 separate networks (1.03 times). That is down from 2.2 times in round five and 5.7 times in round three. It is not yet below 1, so this is **Not yet (conviction 1)**, and the size of the network mattered a great deal. The cheapest separate networks for the three largest bracket tasks were the largest size tried (56), so they might be cheaper still. [Finding L4](#l4) later reported 0.85 times, and [finding M4](#m4) and [finding N4](#n4) corrected that comparison.
 
-**Records.** `ch001-choosers-fixed-size`, `ch002-stall-fixed-small`, `ch003-grow-on-stall`, `ch004-progress-vs-skipping-learned` (code `growing_networks/work/chooser/`, handoff `swarm/agents/chooser/handoff.md`, rule `proposal-rule.md`); whole-ladder check `growing_networks/work/coordinator/ladder_ratio.py` and `ladder_ratio.json`.
+**Records.** `ch001-choosers-fixed-size`, `ch002-stall-fixed-small`, `ch003-grow-on-stall`, `ch004-progress-vs-skipping-learned` (code `growing_networks/work/chooser/`, handoff `swarm/agents/chooser/handoff.md`, rule `proposal-rule.md`); whole-task-ladder check `growing_networks/work/coordinator/ladder_ratio.py` and `ladder_ratio.json`.
 
 ---
 
@@ -2622,13 +2622,13 @@ At 300 pictures the two-step route scored 0.705 against 0.018.
 
 **Hypothesis.** A reader whose first step finds the board in the picture will not be broken by shifts. Teaching four easy patch tasks to a high standard first will make board reading cheaper (conviction 2 for seeing). The second rests on [finding I3](#i3), which left the question open.
 
-**Experiment.** The agent `perception` gave the reader a first step, a locator, that finds the corner of the grid and the size of a cell from the whole picture of 76 by 88 pixels. The board is then cut out and read cell by cell. A second look re-measures the corner and cell size. Two other tasks were run: a movement task (which column was just played, from two pictures) and a digit task (digits drawn by code, with a reader placed in front of a part that knows "less" and "equal" on symbols). In the curriculum test, four patch tasks (edge, edge direction, disc or hole, bright or dim) were each taught until 99% right on unseen patches. The body then learned to read boards from 10 pictures, six runs per arm, with weights left open, with and without lessons (practice on the old patch tasks), and with the taught layers locked.
+**Experiment.** The agent `perception` gave the reader a first step, a locator, that finds the corner of the grid and the size of a cell from the whole picture of 76 by 88 pixels. The board is then cut out and read cell by cell. A second look re-measures the corner and cell size. Two other tasks were run: a movement task (which column was just played, from two pictures) and a digit task (digits drawn by code, with a reader placed in front of a part that knows "less" and "equal" on symbols). In the curriculum test, four patch tasks (edge, edge direction, disc or hole, bright or dim) were each taught until 99% right on held-back patches. The body then learned to read boards from 10 pictures, six runs per arm, with weights left open, with and without lessons (practice on the old patch tasks), and with the taught layers locked.
 
 **Result.**
 
 | Test | Result |
 |---|---|
-| Whole boards right, 500 unseen positions, 100 training pictures | 98.7% (three runs) |
+| Whole boards right, 500 held-back positions, 100 training pictures | 98.7% (three runs) |
 | The same with the board anywhere in the picture, 1,000 pictures | 96.5% |
 | The unchanged champion playing through the reader | 0.685, against 0.705 from symbols (one run) |
 | The champion with the board anywhere | 0.49: a 5% misread rate compounds over about 15 reads in a game |
@@ -2676,9 +2676,9 @@ The four patch tasks each reached 99% in 50 to 100 steps. The coordinator's reru
 
 | Test | Result |
 |---|---|
-| Exact count of lines on unseen pictures, from 100, 300, 1,000 and 3,000 training pictures | 44%, 63%, 82%, 92% (four runs). Guessing the commonest count scores 15%. |
+| Exact count of lines on held-back pictures, from 100, 300, 1,000 and 3,000 training pictures | 44%, 63%, 82%, 92% (four runs). Guessing the commonest count scores 15%. |
 | The same, coordinator's rerun on a random start the agents did not use | 49%, 66%, 84%, 93% |
-| "Which picture has more lines", with no labelled pairs | 93.5% of 2,000 unseen pairs (always answering "no" scores about 70%) |
+| "Which picture has more lines", with no labelled pairs | 93.5% of 2,000 held-back pairs (always answering "no" scores about 70%) |
 | The same learned from labelled pairs alone | 76.8% with 100 pairs, 90.4% with 1,000 |
 | "Equal", and the exact sum, with no labelled pairs | 88.6%, 81.3% |
 | A count never shown in training (6 held back) | 2.6% exact; 99.8% within one |
@@ -2760,7 +2760,7 @@ The four patch tasks each reached 99% in 50 to 100 steps. The coordinator's reru
 
 **Result.**
 
-| Task | Training clips needed for 99% on unseen clips |
+| Task | Training clips needed for 99% on held-back clips |
 |---|---|
 | High or low | 50 |
 | Rising or falling | 100 |
@@ -2934,7 +2934,7 @@ This part asks whether the same small networks can learn something like a langua
 The coordinator's rerun from five other random starts: the 4-symbol window learned on 5 of 5 at 1.00 times fixed positions; the two hidden memories at 5.0 and 7.2 times; no memory and the 3-symbol window on 0 of 5.
 
 - **Predicting every next symbol works.** The window networks reach the best possible loss at positions that cannot be known in advance, and get 0.999 to 1.000 of the positions that can be known.
-- **Reading as a stream does not change what is answered unseen.** With room: 0.03 of held-back sums. Squeezed to 4 hidden neurons: 0.28 for the window, 0.49 for hidden memory (weak: six of ten runs learned).
+- **Reading as a stream does not change what is answered on held-back questions.** With room: 0.03 of held-back sums. Squeezed to 4 hidden neurons: 0.28 for the window, 0.49 for hidden memory (weak: six of ten runs learned).
 - **Longer sentences are not answered.** After two-term sums, a stream can be shown `a + b + c = d` with no new inputs, but it answered none, and learned them no faster.
 - **A growth rule adds memory where it is needed.** Starting with no delayed connections, 81% of what it added when learning stalled were delays, and the first addition was a delay on 10 of 10 runs. But it built the costly hidden memory, not the cheap window, and cost about 84 times fixed positions.
 
@@ -2949,7 +2949,7 @@ The coordinator's rerun from five other random starts: the 4-symbol window learn
 |---|---|
 | **When** | 13 December 2026, about 20:31 UTC; round nine |
 | **Outcome** | Mixed |
-| **How sure** | Solid that no longer sums are answered unseen. Fair for the gain with a few examples (two sets of random starts and the coordinator's). Thin for anything about reuse. Everything is tiny: symbols are lists of four numbers and windows hold four to six symbols. |
+| **How sure** | Solid that no longer sums are answered on held-back questions. Fair for the gain with a few examples (two sets of random starts and the coordinator's). Thin for anything about reuse. Everything is tiny: symbols are lists of four numbers and windows hold four to six symbols. |
 
 **Where the research stood.** The project owner asked whether this road can lead to the attention used in language models. In [finding M1](#m1) a network trained on two-number sums such as `3 + 4 = 7` answered no three-number sums such as `3 + 4 + 2 = 9`.
 
@@ -3195,7 +3195,7 @@ The champion's own run averaged 0.620 over its last 60 cycles. On the 120 fresh 
 
 Every changed design lies inside the baseline range of 0.077 to 0.219. The whole-game draw saw fewer distinct positions (32,064 against 44,353 to 48,366). The 16-detector network of 11,325 weights used about two thirds of the processor time. About 0.2% of neurons were dead (1.0% at the highest learning rate).
 
-**So what.** One run per design cannot be read when two runs of the same design differ by 0.14. Connect Four comparisons need at least four runs per design, or a quieter yardstick, and the small-network work keeps to medians over many seeds. The random draw for 4 moves was repeated in [finding L7](#l7).
+**So what.** One run per design cannot be read when two runs of the same design differ by 0.14. Connect Four comparisons need at least four runs per design, or a quieter yardstick, and the small-network work keeps to medians over many random starts. The random draw for 4 moves was repeated in [finding L7](#l7).
 
 **Records.** `exp-066` to `exp-069`; `experiments/c4_curves.py`, `experiments/compare_runs.py` in the games working copy; `swarm/agents/games/handoff-round6.md`.
 
@@ -3334,7 +3334,7 @@ The four results rebuilt in the one program, ten runs each. A ratio is the share
 |---|---|---|---|
 | 32 unrelated true-or-false tasks kept on one network ([finding J4](#j4)) | All 32 tasks kept on 10 of 10 runs | All 32 kept on 7 of 10 runs (worse). Teaching cost 639 times separate networks by formula and 16 times in seconds (both bad) | No |
 | The four bracket tasks on one network ([findings K1](#k1), [N4](#n4), [O1](#o1)) | 0.71 to 0.85 (K1); 2.0 to 2.64 (N4, O1) | All four tasks right on 10 of 10 runs (good). Teaching cost 8.8 times by formula and 2.1 times in seconds (bad). Answering cost 5.5 times (bad). Stored numbers 1.19 times | The tasks are kept. The cheaper teaching of K1 is not seen |
-| A network grown from one neuron answers unseen sums ([finding M2](#m2)) | 35% to 46% of unseen sums right; a large network 3% to 5% | With each number given as one value: 93% right with 3 neurons, but a fixed 64-neuron network also got 90%. With each digit on its own input: 0% for both | In direction only. "A large network only memorises" was not seen here |
+| A network grown from one neuron answers held-back sums ([finding M2](#m2)) | 35% to 46% of held-back sums right; a large network 3% to 5% | With each number given as one value: 93% right with 3 neurons, but a fixed 64-neuron network also got 90%. With each digit on its own input: 0% for both | In direction only. "A large network only memorises" was not seen here |
 | Switched-off neurons as a real saving ([finding L5](#l5)) | 4% of neurons left on | With a cost on open gates, 0 of 10 runs learned every task (bad). With no cost, 39% of neurons stay on, and skipping them took 1.14 times the seconds of computing everything (no saving) | No, in this design |
 
 The coordinator ran the bracket test on three other random starts: all four tasks right each time, with teaching 5.9, 8.6 and 6.2 times separate networks by formula, which agrees.

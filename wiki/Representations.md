@@ -99,7 +99,7 @@ the task needs order (finding K2).
 | One shared output plus a task signal | An extra input says which task; one answer neuron for all | 45 of 60 runs, and a bigger network |
 | A learned description per task | Four learned numbers per task as extra inputs | Similar tasks end up close together, but a new task cannot be picked up from it: 66% of questions right against 80% for just teaching a fresh network (`l010` to `l014`) |
 | A gate per task | The task multiplies each hidden neuron by a number from -1 to +1 | 10 of 10 runs learned all 8 tasks on one shared answer neuron (finding D5) |
-| An instruction built from shared parts | A person writes the task as parts other tasks share | 83% to 86% of questions right on tasks never trained on (finding D6). Writing the offset of a number task as one signed number instead of six on-or-off neurons lifted the share right from 0.75 to 0.94 when the instruction was given as extra inputs (finding J6) |
+| An instruction built from shared parts | A person writes the task as parts other tasks share | 83% to 86% of questions right on tasks never trained on (finding D6). Writing the offset of a number task as one signed number instead of six on-or-off neurons lifted the accuracy from 0.75 to 0.94 when the instruction was given as extra inputs (finding J6) |
 
 More on this choice, and what it means for telling "talking" from "playing
 the piano": [[How a network is taught here]] and

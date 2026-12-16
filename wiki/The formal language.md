@@ -27,7 +27,7 @@ A network is two lists.
    {"from": 3, "to": 2, "weight":  2.2, "plasticity": 1.0}]}
 ```
 
-Each node has an id that never changes. Each connection has a strength
+Each neuron has an id that never changes. Each connection has a weight
 ("weight") and a plasticity from 0 (frozen) to 1 (free). That is the whole
 state of a network, and it can be saved and rebuilt exactly.
 
@@ -37,8 +37,8 @@ There are ten, and they are the only ways a network may change.
 
 | Operation | Written as |
 |---|---|
-| Add a node | `add_node` |
-| Remove a node | `remove_node` |
+| Add a neuron | `add_node` |
+| Remove a neuron | `remove_node` |
 | Add a connection | `add_connection` |
 | Remove a connection | `remove_connection` |
 | Strengthen or weaken a connection | `change_weight` |
@@ -57,18 +57,18 @@ amount of hand-built cleverness.
 
 | Observation | Meaning |
 |---|---|
-| `error`, `score`, `mastered` | How wrong the network is on a task; share of questions right; all right |
-| `stalled` | The error has stopped falling |
-| `slope` (the pull) | Which way a task wants a strength to move |
-| `dependence` | How far a task's score falls if a node is silenced |
-| `activity` | How active a node is |
-| `age`, `step`, `size` | How old a node is; how far the run has gone; how big the network is |
+| `error`, `score`, `mastered` | How wrong the network is on a task (the loss); share of questions right (the accuracy); all right (learned) |
+| `stalled` | The loss has stopped falling |
+| `slope` (the pull) | Which way a task wants a weight to move (the gradient) |
+| `dependence` | How far a task's accuracy falls if a neuron is silenced (the ablation effect) |
+| `activity` | How active a neuron is |
+| `age`, `step`, `size` | How old a neuron is; how far the run has gone; how big the network is |
 | `work` | Connection uses so far |
 
 ## 4. A rule
 
 A rule says: **when** something is observed, **do** an operation, **on**
-chosen nodes or connections, **by** some amount.
+chosen neurons or connections, **by** some amount.
 
 Gradient descent itself is one rule:
 
@@ -78,7 +78,7 @@ Gradient descent itself is one rule:
 ```
 
 In words: at every step, change every existing connection by minus one half
-times its pull.
+times its gradient.
 
 The growth rule is another:
 
@@ -89,9 +89,9 @@ The growth rule is another:
                       "strength": {"normal": 0.1}}}]}
 ```
 
-In words: when the error has fallen less than 1% over 200 steps and the task
-is not mastered, add a node connected from the inputs to the outputs with
-small random strengths.
+In words: when the loss has fallen less than 1% over 200 steps and the task
+is not learned, add a neuron connected from the inputs to the outputs with
+small random weights.
 
 ## 5. A strategy
 
@@ -99,27 +99,27 @@ A strategy is a starting network, a list of rules applied every step, a
 schedule saying which task to practise, and a stopping condition. The
 strategies written so far are in
 `growing_networks/work/language/strategies/`: gradient descent alone, grow
-when stuck, grow with a lined-up node, grow then remove what is idle, protect
+when stuck, grow with a lined-up neuron, grow then remove what is idle, protect
 by freezing, and eight schedules.
 
 ## 6. How tasks are represented
 
 A task is a named, complete list of questions and answers in plain values
 (true, false, small numbers). It says nothing about how those values become
-numbers on nodes. That translation is a separate, named **representation**
+numbers on neurons. That translation is a separate, named **representation**
 ([[Representations]]), recorded with every experiment. Keeping the two apart
 is what lets the same task be tried under several representations.
 
 Which task is being asked is not represented in the network's input at all,
-today: each task has its own output node. See "How the network knows which
+today: each task has its own output neuron. See "How the network knows which
 task" in [[How a network is taught here]].
 
 ## 7. What was added in round three
 
-- **Memory.** A strategy can keep a number per connection from one step to
+- **Rule state.** A strategy can keep a number per connection from one step to
   the next. This is what a per-connection step size needs, and the rule that
-  mastered the bracket tasks is now written as data.
-- **Local rules.** One small rule that looks only at one connection or node,
+  learned the bracket tasks is now written as data.
+- **Local rules.** One small rule that looks only at one connection or neuron,
   applied everywhere. The checker refuses a rule that reads anything outside
   its own neighbourhood.
 - **Work as the cost** of every run, tests included.
@@ -127,9 +127,9 @@ task" in [[How a network is taught here]].
 
 ## 8. What it cannot say yet
 
-- Growing or removing a node as a *local* rule.
+- Growing or removing a neuron as a *local* rule.
 - Choosing which questions to show.
-- Connections that loop back (memory inside the network).
+- Connections that loop back (state carried between steps inside the network).
 - Changing the representation during a run.
 
 ## 9. A hypothesis in this language
@@ -145,8 +145,8 @@ A hypothesis is an experiment record whose prediction a program can check:
    {"measure": "steps_to_mastery:same", "arm": "grow", "is": "<", "value": 5000}]}}
 ```
 
-In words: plain gradient descent never masters "same"; the growth rule
-masters it within 5,000 steps on the middle run of ten. A program computes
+In words: plain gradient descent never learns "same"; the growth rule
+learns it within 5,000 steps on the middle run of ten. A program computes
 the verdict.
 
 ## 10. Is there a better space than this? Embeddings
@@ -165,36 +165,36 @@ not rivals. They belong at different levels:
 | Level | Keep exact | Make learned |
 |---|---|---|
 | What is done to the network | The ten operations, applied exactly and logged | |
-| What a rule looks at | | A small list of numbers kept at every node and connection, updated every step: an embedding of "what this node is doing and has been doing" |
+| What a rule looks at | | A small list of numbers kept at every neuron and connection, updated every step: an embedding of "what this neuron is doing and has been doing" |
 | How the rule decides | | A small learned function from that list to a score for each operation; an operation fires when its score is high enough |
 | What a task is | Its exact questions and answers, for scoring | A learned description that is fed to the network, in which similar tasks sit close together |
 
-In this picture the **embedding lives at each node**, the **kernel** is the
+In this picture the **embedding lives at each neuron**, the **kernel** is the
 small function that reads it, and the **primitives stay exact** because the
 kernel's output is turned into a yes-or-no for each operation. That keeps the
 fidelity the person asked for, since nothing is ever done to the network
 except one of the ten operations, and it gives the rule a space in which to
-generalise. Round three made the two ingredients available: memory per node
+generalise. Round three made the two ingredients available: rule state per neuron
 and connection, and local rules. The step not yet taken is to *learn* the
-kernel and the per-node numbers instead of writing them by hand.
+kernel and the per-neuron numbers instead of writing them by hand.
 
 **What is known from published work (from memory, not checked).** Three
 lines of work are close to this: "learned optimizers", where a small network
-decides each strength's change from that strength's own history; "neural
+decides each weight's change from that weight's own history; "neural
 cellular automata", where one small learned rule applied at every cell grows
 a whole pattern; and "hypernetworks", where one network produces another
-network's strengths from a description. None of them, as far as the
-coordinator knows, also adds and removes nodes while protecting earlier
+network's weights from a description. None of them, as far as the
+coordinator knows, also adds and removes neurons while protecting earlier
 tasks.
 
 **What our own evidence says so far.**
 
-- A local rule found on networks of 8 nodes kept working at 16 (`s201`). That
-  supports the idea that a per-node rule generalises across network size.
+- A local rule found on networks of 8 neurons kept working at 16 (`s201`). That
+  supports the idea that a per-neuron rule generalises across network size.
 - A learned description of each task put similar tasks close together, but
   the network could not use it to pick up a new task (`l010` to `l014`). So a
   task embedding that is merely *fed in* is not enough. It probably has to
-  *steer* the network, for example by scaling which hidden nodes are active.
+  *steer* the network, for example by scaling which hidden neurons are active.
 
 These are filed in the idea log under the theme "Embeddings for the network,
 for tasks and for changes".

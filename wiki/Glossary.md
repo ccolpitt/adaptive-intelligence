@@ -8,6 +8,65 @@ Brought up to date on 13 December 2026, after round ten.*
 
 The page is grouped by subject. Back to [[Home]].
 
+## One name for each thing
+
+*Added 16 December 2026 by the agent `terms`, at the project owner's request
+of 15 December: "it has to match across documents". Every document in the wiki,
+the README files and the drafts uses the name in the first column for the thing
+in the second column, and does not use the names in the last column for it.
+Where the field of machine learning has its own name, it is in the fourth
+column, and a document gives it once, in brackets, where it first uses the
+term. Symbols are those of [[Formal definitions]]. The table does not replace
+the entries below; it settles which name is the right one when two entries or
+two documents differ.*
+
+| Term | What it means | Symbol in [[Formal definitions]] | The field's name | Names that must not be used for it |
+|---|---|---|---|---|
+| neuron | One unit of a network: it adds up the signals on its incoming connections, adds its bias, and applies its activation function. | $v$ (section 1) | unit, node | "node" (kept only inside file names, page names, code names and where a sentence says that older files use it) |
+| hidden neuron | A neuron between the inputs and the outputs. The size of a network is its number of hidden neurons. | $V_{hid}$ | hidden unit | "hidden node", "hidden unit" |
+| activation function | The curve a neuron applies to its total (tanh, sigmoid, ReLU). | $\varphi_v$ | activation function | "squashing function", "squash" (the code settings `hidden_squash` and `output_squash` keep their names) |
+| neuron vector | A short list of numbers kept at each neuron that says what the neuron is for: which tasks lean on it. | $e_v$ (section 1) | embedding | "node vector" (the page name [[Node vectors and steering]] keeps its name) |
+| gate | A connection that multiplies another neuron's output instead of adding to its weighted sum, so one neuron can switch another on, off or upside down. | section 8 | gating | "switch" as a noun, "steering" (the page name [[Node vectors and steering]] keeps its name). "Switch off" and "switched off" stay as plain verbs for what a closed gate does. |
+| task | One member of a skill, given as a complete list of questions and right answers. | $T$ (section 2) | task, dataset | "skill" for a task |
+| skill | A family of related tasks. | $S$ | task family | "task" for a family |
+| question | One set of inputs together with its right answer. | $(x, y)$ | example, sample | "example" in a count of questions (the word "example" is for a worked illustration in the text) |
+| learned | A task is learned when the network answers every one of its questions right. | $\mathrm{learned}(T)$ (section 3) | fit, solved | "mastered" |
+| accuracy | The share of a task's questions answered right, from 0 to 1. Higher is better. | $\mathrm{acc}_T$ | accuracy | "score", "share right" (a Connect Four result against the solver ladder is a "solver-ladder score", and is not an accuracy) |
+| held back | Kept out of training (or out of a search) and used only afterwards, to test honestly. A task, or some of a task's questions, can be held back. | $H$ (section 3) | held out, test set | "held out", "unseen" for held-back questions (say "never shown" only for something that was never in any training, such as an answer the network has no output for) |
+| held-back accuracy | The share of the held-back questions of a task that the network answers right, from 0 to 1. Higher is better. It is compared with the share one gets by always giving the commonest answer. | $\mathrm{Acc}_{\text{held}}(T)$ (section 2a) | test accuracy, generalisation | "unseen accuracy", "share of unseen questions right" |
+| mastery of a skill | The mean accuracy over the held-back tasks of a skill. It belongs to a skill and never to a task. | $\mathrm{mastery}(S)$ (section 3) | accuracy on held-out tasks | "mastered" for a task |
+| loss | A number saying how wrong the network's outputs are on a task. | $L_T$ | loss | "error" |
+| gradient | Which way, and how hard, a task wants one connection's weight to move. | $g_{uv}$ | gradient | "pull", "slope" |
+| ablation effect | How far a task's accuracy falls when one neuron is switched off, as a measurement made by the experimenter. | $D(v, T)$ | ablation | "dependence" |
+| run | One training of a network from one random start. | | run, trial | "seed" for a run; "run" for a whole experiment |
+| random start | The random choices that begin a run, such as the starting weights. | | initialisation | "seed" for the random start itself |
+| seed | The number that fixes a random start. A seed is quoted only to say which random starts were used ("seeds 12000 to 12099"). | | seed | "seed" for a run or for a random start; "20 of 20 seeds" (write "20 of 20 runs, from different random starts") |
+| experiment | A test written down before it ran: the question, the prediction, the arms, the runs and the exact command. | | experiment | "run" for an experiment |
+| exposure | One showing of one question, with its right answer, to the learner during learning. | (section 2) | training example seen, sample | "example" or "step" for an exposure; a step shows every question of the task once |
+| exposures to learn | The number of exposures before every question of a task is answered right. Reported beside compute in every experiment. | $N_{\text{exp}}(T)$ | sample complexity | "examples needed", "number of lessons" |
+| compute | The number of multiplications and additions actually performed, in training and in tests. A neuron that does not fire costs nothing. | $C$ (section 4) | operations (FLOPs, floating-point operations) | "cost" when a measured quantity is meant (say compute, memory or work) |
+| memory | The number of stored numbers needed to keep the network. This is its only meaning. | $M$ (section 4) | parameter count | "memory" for rule state or for state carried between steps |
+| rule state | Numbers a learning rule keeps for itself between steps, such as a running average of past gradients. | $s_{uv}$, $s_v$ (section 6) | optimiser state | "memory" |
+| work | Compute and memory together, weighted 60% compute and 40% memory, each against a reference arm. Lower is better. Before 12 December 2026 it meant questions times connections; the older reports say so. | Work (section 4) | | "compute" for work, "cost" for work |
+| separate networks | One small network for each task, given every trick the shared learner has. What a shared network is compared with. | | single-task baselines | "fresh networks", "bespoke networks", "separate nets" |
+| learning compute ratio | The compute spent teaching a set of tasks to one shared network, divided by the compute spent teaching the same tasks to separate networks. Below 1 is good. | section 2 | | "the ratio", "the one-network ratio", "work ratio" |
+| answering compute ratio | The compute the shared network spends on one question after training, divided by that of the separate network for the task. Below 1 is good; above 1 is bad but no longer a failure. | section 2 | | "the ratio" |
+| memory ratio | The numbers the shared network stores, divided by the numbers all the separate networks store together. Below 1 is good. | section 2 | | "the ratio" |
+| task ladder | The ordered list of 16 tasks, easiest first, on which one network is taught one task after another. Each task on it is a rung. | | curriculum | "ladder" alone |
+| solver ladder | The Connect Four yardstick: games against solvers that look 1 to 6 moves ahead. Its score runs from 0 to 1, higher is better. It is a measure of playing strength and not a ratio of costs. | | | "ladder" alone, "ladder score" |
+| lessons | Practice on old tasks while a new task is being learned: each step trains the new task together with a few old tasks. | | rehearsal, replay | "mixed lessons", "review" |
+| slipped | A task that was fully learned and is no longer fully learned after something else was taught. A yes-or-no state of one task. | | forgotten | |
+| forgetting | The process by which learned tasks slip, in general. The field's name; the word to use for the general phenomenon, and "slipped" for one task's state. | | catastrophic forgetting | "forgotten" for one slipped task in a table or a rule |
+| durability | The share of a task's questions still answered right after a fixed set of later tasks was taught with no practice of the task. Higher is better. | $\mathrm{Dur}(T \mid \mathcal{L})$ (section 2a) | retention, resistance to forgetting | "stability", "retention" |
+| relearning saving | After the later tasks, how much cheaper it is to teach the task again: one minus the exposures to relearn over the exposures to learn. | $\mathrm{Relearn}(T)$ | savings in relearning | "savings" |
+| forward help | How much cheaper a new task becomes to learn because of tasks taught first: one minus (exposures after the earlier tasks) over (exposures from nothing). | $\mathrm{Help}(B \mid \mathcal{A})$ | forward transfer | "transfer", "carry-over" for the measured number ("carry-over" stays as the plain name of the idea) |
+| head start | The share of a new task's questions answered right before it has been shown at all, minus the same share for a network taught nothing. | $\mathrm{Head}(B \mid \mathcal{A})$ | zero-shot transfer | |
+| breadth | The mean forward help over a stated set of new tasks, same skill and other skills reported apart. | section 2a | | |
+| world-model score | How well a true quantity of the world behind the questions (not the answer itself) can be read from the hidden neurons by a small reader, from 0 to 1. The owner's hypothesis is that a higher score goes with more forward help. | $\mathrm{WM}$ (section 2a) | probing accuracy | "world-model accuracy" |
+| task frequency | The share of all questions asked that belong to a task. | $f_T$ (section 2) | | "task probability" |
+| expected cost to answer | The compute the network spends to answer one question, averaged over the task frequencies. | $\bar{c}$ | expected inference cost | "answering cost" for the average; "answering compute ratio" is a different number |
+| the rule of no outside hands | The owner's rule of 13 December 2026: the network answers by itself, and every change while learning is made by a written rule that runs by itself and has its compute counted. | section 0 | | "no acts of god" outside quotation, "no interventions" |
+
 ## The network
 
 **Network.** A set of artificial neurons wired together. Numbers go in at one
@@ -178,7 +237,9 @@ ultimately care about. Most experiments so far measured only whether
 individual tasks were learned, not mastery of a skill in this sense.
 
 **Held back.** Kept out of training (or out of a search or a rule while it
-was being found) and used only afterwards, to test honestly.
+was being found) and used only afterwards, to test honestly. The share of
+held-back questions answered right is the **held-back accuracy**. Older
+reports say "unseen".
 
 **"Tasks learned 0.95".** An average over many runs: across all runs, 95% of
 the tasks were fully learned at the end. It does not mean a task was 95%
@@ -222,8 +283,10 @@ times with different random starts and worked every time. This wiki prefers
 **Step.** Showing the network every question of the current task once and
 then adjusting it.
 
-**Example.** One question shown to the network during training. An early
-measure of cost, replaced by work.
+**Example (older reports).** One question shown to the network during
+training: an early measure of cost, replaced by work. The term for one
+showing of one question is now **exposure** (see "One name for each thing"
+above).
 
 **Compute.** The number of multiplications and additions the computer
 actually performs, in training and in tests. A part of the network that does
@@ -340,7 +403,7 @@ needed for the bracket tasks.
 
 **Weight decay.** A small pull of every weight toward zero at each training
 step. Together with growing a network from one neuron, it led to networks
-that answer more unseen questions ([[Findings]]: finding M2).
+that answer more held-back questions ([[Findings]]: finding M2).
 
 **Ablation effect (older reports: "dependence").** How far a task's
 accuracy falls when one neuron is switched off, as a measurement made by the
@@ -353,7 +416,7 @@ training at no extra cost.
 keeps for itself between steps, such as a running average of past gradients.
 It is bookkeeping. It is not memory of experience.
 
-**Node vector (neuron vector).** A short list of numbers kept at each
+**Neuron vector (older reports: "node vector").** A short list of numbers kept at each
 neuron that says what the neuron is for: which tasks lean on it. See
 [[Node vectors and steering]].
 

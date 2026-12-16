@@ -258,7 +258,7 @@ any margin in training. Full account: `swarm/agents/vectors/handoff.md`.
 
 | # | Question | How it is answered | Outcome |
 |---|---|---|---|
-| 1 | Does the cheap record (version 1) say the same as the expensive test? | Compare $A(v,T)$ with the ablation effect $D(v,T)$ (how far the task's accuracy falls when the neuron is switched off) on the ladder network | Yes (finding C9) |
+| 1 | Does the cheap record (version 1) say the same as the expensive test? | Compare $A(v,T)$ with the ablation effect $D(v,T)$ (how far the task's accuracy falls when the neuron is switched off) on the task-ladder network | Yes (finding C9) |
 | 2 | Does wiring a new neuron by vector similarity beat wiring it to everything? | Same tasks, same rule, two ways of wiring. Compare tasks learned, then work | No (finding C9) |
 | 3 | Does protection by vector beat freezing? | Scale each neuron's plasticity (how easily its weights can change) by how little other tasks lean on it. Compare with freezing and with nothing frozen, at 8, 16 and 32 tasks | No (finding C9) |
 | 4 | Do gates (version 2) let one set of outputs serve many tasks? | See [[Channels and shared outputs]] | Yes, with signed gates (finding D5) |

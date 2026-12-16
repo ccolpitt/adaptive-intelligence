@@ -21,7 +21,7 @@ One network was taught the 16 tasks in order, from "copy" up to bracket task
 experiment `t014`, run by the agent named `tasks` in round three. (An agent
 is one AI session given one written question to investigate.)
 
-Until then every task had been learned by a fresh network of its own.
+Until then every task had been learned by a separate network of its own.
 Nobody had checked whether one network could hold the whole task ladder. The
 project's two convictions both bear on this: that skills sharing neurons are
 learned faster and with fewer neurons (conviction 1), and that a network
@@ -120,7 +120,7 @@ this limit (section 9).
 
 ## 5. Hidden neurons added, task by task (round three)
 
-One neuron per value. "Alone" is what a fresh network needed for that task
+One neuron per value. "Alone" is what a separate network needed for that task
 by itself. A step is one pass over a task's questions followed by one
 adjustment of the weights; fewer is better.
 

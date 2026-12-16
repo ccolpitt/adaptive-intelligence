@@ -30,7 +30,7 @@ This is a rule every experiment must meet. It has three parts.
    network switched it off.
 2. **When the network learns, every change is made by a rule that is part
    of the system.** Adding a neuron, removing one, locking weights,
-   closing a switch, choosing what to practise: each must be a rule that
+   closing a gate, choosing what to practise: each must be a rule that
    is written down, runs by itself, and has its compute counted. A person
    or an outside program deciding these things case by case is not
    allowed.
@@ -97,8 +97,13 @@ wrong."
 3. **A control with made-up answers** (for example, the winner of each
    game decided by a coin flip, used to show what mere training gives) is
    allowed only in a network that is thrown away after the comparison,
-   and it must be labelled as a control. This third point is the
-   coordinator's working default; the owner has not ruled on controls.
+   and it must be labelled as a control. The same holds for a task whose
+   answers are an arbitrary table drawn by chance (the random truth
+   tables of findings J4 and L6): such a table is not false, but it
+   describes nothing real, so it is used only as a stress test in a
+   network that is thrown away. This third point is the coordinator's
+   working default; the owner has not ruled on controls or on arbitrary
+   tables.
 4. Questions of taste or culture, where true and false are not clear, are
    out of scope for now.
 
@@ -110,39 +115,39 @@ later tasks (section 2a). A false task builds a false model.
 
 A network is a directed graph $G = (V, E)$.
 
-- $V = V_{in} \cup V_{hid} \cup V_{out}$: input, hidden and output nodes.
-  Every node has a permanent identifier.
+- $V = V_{in} \cup V_{hid} \cup V_{out}$: input, hidden and output neurons.
+  Every neuron has a permanent identifier.
 - Each connection $(u \to v) \in E$ carries
   - a **weight** $w_{uv} \in \mathbb{R}$,
   - a **plasticity** $p_{uv} \in [0, 1]$ (0 means frozen),
   - a **delay** $d_{uv} \in \{0, 1, 2, \dots\}$ (**new**; 0 means "arrives
     in the same step").
-- Each non-input node $v$ carries
+- Each non-input neuron $v$ carries
   - a **bias** $b_v$ with its own plasticity,
   - an **activation function** $\varphi_v \in \{\tanh, \mathrm{ReLU},
-    \mathrm{sigmoid}, \mathrm{identity}\}$ (**new** as a per-node choice;
+    \mathrm{sigmoid}, \mathrm{identity}\}$ (**new** as a per-neuron choice;
     until now one choice per network),
-  - a **node vector** $e_v \in \mathbb{R}^k$ (**new**; see
+  - a **neuron vector** $e_v \in \mathbb{R}^k$ (**new**; see
     [[Node vectors and steering]]).
 
-**Forward pass.** For an input $x$, input nodes take the encoded values of
-$x$, and every other node computes
+**Forward pass.** For an input $x$, input neurons take the encoded values of
+$x$, and every other neuron computes
 
 $$z_v = b_v + \sum_{(u \to v) \in E} w_{uv}\, a_u, \qquad a_v = \varphi_v(z_v).$$
 
-$z_v$ is the node's **pre-activation** and $a_v$ its **activation**.
+$z_v$ is the neuron's **pre-activation** and $a_v$ its **activation**.
 
-**Which connections are allowed.** Any node may connect to any node, with one
+**Which connections are allowed.** Any neuron may connect to any neuron, with one
 condition: the connections with delay 0 must contain no loop. A loop is
 allowed only if at least one connection in it has delay 1 or more. So a
-hidden node may read another hidden node (this is *not* recurrence; it is an
+hidden neuron may read another hidden neuron (this is *not* recurrence; it is an
 ordinary deeper network), and a recurrent connection is simply a connection
-with a delay. The network code has always allowed a hidden node to read
+with a delay. The network code has always allowed a hidden neuron to read
 another; until round three the strategies simply never did it.
 
-A pair of nodes carries at most one connection, with one weight and one
+A pair of neurons carries at most one connection, with one weight and one
 delay. To use a value both now and from a step ago, go through an extra
-node. A delay only means something for a task whose question is a
+neuron. A delay only means something for a task whose question is a
 **stream**: a sequence of inputs shown one step after another. Such a task
 is learned when every answered step of every stream is right.
 
@@ -154,9 +159,9 @@ is learned when every answered step of every stream is right.
 - A **skill** is a family of related tasks $S = \{T_1, T_2, \dots\}$.
 - A **representation** is a pair of maps $\rho = (\mathrm{enc},
   \mathrm{dec})$: $\mathrm{enc}$ turns plain values into numbers on input
-  nodes and target numbers for output nodes; $\mathrm{dec}$ turns output
+  neurons and target numbers for output neurons; $\mathrm{dec}$ turns output
   numbers back into a plain answer.
-- A **channel** (**new**) is a named, typed group of input or output nodes.
+- A **channel** (**new**) is a named, typed group of input or output neurons.
   See [[Channels and shared outputs]].
 
 The network's answer to $x$ is $\hat{y}(x) = \mathrm{dec}(a_{V_{out}}(x))$.
@@ -219,11 +224,11 @@ network made for one task will always be smaller, but it can do only that
 task. What we minimise is the cost to answer, averaged over how often
 each task is asked.
 
-- Let $p_T$ be the share of all questions that belong to task $T$
-  (the **task frequency**; $\sum_T p_T = 1$).
+- Let $f_T$ be the share of all questions that belong to task $T$
+  (the **task frequency**; $\sum_T f_T = 1$).
 - Let $c_T$ be the compute (multiplications and additions) the network
   spends to answer one question of task $T$.
-- The **expected cost to answer** is $\bar{c} = \sum_T p_T\, c_T$.
+- The **expected cost to answer** is $\bar{c} = \sum_T f_T\, c_T$.
 
 Two things are measured. First, $\bar{c}$ itself: a learner should make
 its most frequent tasks its cheapest, so $\bar{c}$ should fall as
@@ -236,7 +241,7 @@ answers; that chooser is part of their cost and is itself an outside hand
 
 **Exposures (added 15 December 2026).** An **exposure** is one showing of
 one question to the learner, with its right answer, during learning. The
-**exposures to learn** a task, $E(T)$, is the number of exposures before
+**exposures to learn** a task, $N_{\text{exp}}(T)$, is the number of exposures before
 every question of $T$ is answered right. It is counted beside compute in
 every experiment. The owner's aim is tens of exposures for an easy task.
 
@@ -253,30 +258,30 @@ taught nothing first.
 
 1. **Held-back accuracy** (the task's rule was learned, and not only its
    training questions). Keep a share of the questions of $T$ out of
-   training. $G(T)$ is the share of those held-back questions answered
+   training. $\mathrm{Acc}_{\text{held}}(T)$ is the share of those held-back questions answered
    right, from 0 to 1. Higher is better. It is compared with the share
    one would get by always giving the commonest answer.
    A task is **memorised** when every training question is right and
-   $G(T)$ is no more than 0.1 above the commonest-answer share.
+   $\mathrm{Acc}_{\text{held}}(T)$ is no more than 0.1 above the commonest-answer share.
 2. **Durability** (resistance to forgetting). Teach $T$. Then teach a
    fixed set of later tasks $\mathcal{L}$ with no practice of $T$.
-   $D(T \mid \mathcal{L})$ is the share of the questions of $T$ still
+   $\mathrm{Dur}(T \mid \mathcal{L})$ is the share of the questions of $T$ still
    answered right, from 0 to 1. Higher is better.
 3. **Relearning saving.** After the later tasks, teach $T$ again until
-   every question is right. $R(T) = 1 - E_{\text{again}}(T) / E(T)$,
-   where $E$ counts exposures. $R$ near 1 means the task came back almost
-   free; $R$ near 0 means it had to be learned again from nothing.
+   every question is right. $\mathrm{Relearn}(T) = 1 - N_{\text{exp}}^{\text{again}}(T) / N_{\text{exp}}(T)$,
+   where $N_{\text{exp}}$ counts exposures. A value near 1 means the task came back almost
+   free; a value near 0 means it had to be learned again from nothing.
 4. **Forward help** (learning that makes a later task cheaper). For a new
    task $B$ taught after the tasks $\mathcal{A}$:
-   $H(B \mid \mathcal{A}) = 1 - E(B \text{ after } \mathcal{A}) / E(B \text{ from nothing})$.
+   $\mathrm{Help}(B \mid \mathcal{A}) = 1 - N_{\text{exp}}(B \text{ after } \mathcal{A}) / N_{\text{exp}}(B \text{ from nothing})$.
    Above 0 means $\mathcal{A}$ helped; 0.9 means $B$ needed a tenth of
    the exposures. **Forward help pays for itself** when
-   $E(\mathcal{A}) + E(B \text{ after } \mathcal{A}) < E(B \text{ from nothing})$.
+   $N_{\text{exp}}(\mathcal{A}) + N_{\text{exp}}(B \text{ after } \mathcal{A}) < N_{\text{exp}}(B \text{ from nothing})$.
    The same two numbers are also reported in compute.
-5. **Head start.** $Z(B \mid \mathcal{A})$ is the share of the questions
+5. **Head start.** $\mathrm{Head}(B \mid \mathcal{A})$ is the share of the questions
    of $B$ answered right before $B$ has been shown at all, minus the same
    share for a network taught nothing. Higher is better.
-6. **Breadth.** The mean of forward help $H(B \mid \mathcal{A})$ over a
+6. **Breadth.** The mean of forward help $\mathrm{Help}(B \mid \mathcal{A})$ over a
    stated set of new tasks $\mathcal{B}$: tasks of the same skill, and
    tasks of other skills, reported apart.
 
@@ -290,7 +295,7 @@ exposures.
 **The two-arm test (the owner's design).** Arm A teaches the complex task
 $B$ from nothing. Arm B first teaches a simpler, related task $A$, then
 $B$. Report, for both arms: exposures to learn $B$; exposures in all;
-durability $D(B \mid \mathcal{L})$ after the same later tasks; relearning
+durability $\mathrm{Dur}(B \mid \mathcal{L})$ after the same later tasks; relearning
 saving; and held-back accuracy on $B$. A third arm, taught an unrelated
 task of equal exposures first, shows what mere training gives.
 
@@ -298,12 +303,12 @@ task of equal exposures first, shows what mere training gives.
 of a task there are true quantities of the world that are not themselves
 the answer: the number of lit cells, the sum $a + b$ inside a larger
 expression, where the ball will be at the next step. Let $w(q)$ be such a
-quantity for question $q$. The **world-model score** $M$ is how well
+quantity for question $q$. The **world-model score** $\mathrm{WM}$ is how well
 $w(q)$ can be read from the network's hidden neurons by a small reader
 (one layer, trained on some questions and scored on others), from 0 to 1.
 The owner's hypothesis is: *learning that builds a model of the world is
 the learning that helps with later tasks*. In these terms: across ways of
-teaching, a higher $M$ goes with higher forward help, breadth and
+teaching, a higher $\mathrm{WM}$ goes with higher forward help, breadth and
 durability. This is a working hypothesis and can be tested.
 
 ## 3. What can be measured (the observations)
@@ -319,10 +324,10 @@ These are the only quantities a rule may read. All are standard.
 | $g^T_{uv}$ | gradient (was "pull" or "slope") | $\partial L_T / \partial w_{uv}$, computed by backpropagation | 1 backward pass |
 | $\lVert g^T \rVert$ | gradient norm | $\sqrt{\sum_{uv} (g^T_{uv})^2}$ | free once $g$ is known |
 | $\mathrm{stalled}(T; W, \delta)$ | plateau test | $L_T(t) > (1 - \delta)\, L_T(t - W)$ and not learned | free |
-| $D(v, T)$ | ablation effect (was "dependence") | $\mathrm{acc}_T - \mathrm{acc}_T\rvert_{a_v := 0}$ | $n_T$ forward passes per node |
+| $D(v, T)$ | ablation effect (was "dependence") | $\mathrm{acc}_T - \mathrm{acc}_T\rvert_{a_v := 0}$ | $n_T$ forward passes per neuron |
 | $A(v, T)$ | attribution (**new**) | $\frac{1}{n_T} \sum_i \left\lvert a_v(x_i)\, \frac{\partial \ell_i}{\partial a_v} \right\rvert$, where $\ell_i$ is the loss of question $i$ alone | free during a backward pass |
 | $\bar{a}_v$ | mean activation, and the share of questions on which $v$ is saturated | | free during a forward pass |
-| $\mathrm{age}(v)$, $t$ | steps since the node was added; step count | | free |
+| $\mathrm{age}(v)$, $t$ | steps since the neuron was added; step count | | free |
 
 **Mastery of a skill** $S$ is the mean accuracy over tasks of the skill that
 were held back from training:
@@ -335,7 +340,7 @@ individual tasks were learned.
 **On "dependence".** It is the ablation effect, the oldest tool in
 neuroscience (remove a part, see what breaks). It is exact and expensive.
 Attribution $A(v, T)$ is the cheap stand-in: it comes for free from the
-backward pass. In round two the cheap version picked the same nodes as the
+backward pass. In round two the cheap version picked the same neurons as the
 expensive one in 97 of 97 cases.
 
 ## 4. Work: what we want to minimise (new definition)
@@ -346,14 +351,14 @@ Work is the cost of running and storing a network. It has two parts.
   actually performs, for training and for testing. It has three parts: the
   forward pass, the backward pass, and the **update** of the weights. The
   update matters: Adam does about ten operations per weight per step where
-  plain gradient descent does three. A connection whose source node is
+  plain gradient descent does three. A connection whose source neuron is
   inactive ($a_u = 0$, or gated off) performs no multiplication in the
   forward pass and is not counted; in the backward pass a multiplication is
   counted only where the error signal and the source activation are both
   non-zero. So a large network of which only a part fires is charged only
   for the part that fires.
 - **Memory** $M$: the number of stored numbers needed to keep the network:
-  weights, biases, node vectors, and any rule state. Plasticities and delays
+  weights, biases, neuron vectors, and any rule state. Plasticities and delays
   are stored numbers too; they are reported beside $M$, not yet inside it.
 
 They are different kinds of quantity (one accumulates, one is a size), so
@@ -373,15 +378,15 @@ ignored memory. Older results keep the old measure and are labelled so.
 
 | # | Operation | Effect |
 |---|---|---|
-| 1 | add a node | $V \leftarrow V \cup \{v\}$ |
-| 2 | remove a node | removes $v$ and its connections |
+| 1 | add a neuron | $V \leftarrow V \cup \{v\}$ |
+| 2 | remove a neuron | removes $v$ and its connections |
 | 3 | add a connection | $E \leftarrow E \cup \{(u \to v)\}$ with a weight and a delay |
 | 4 | remove a connection | |
 | 5, 6 | change a weight | $w_{uv} \leftarrow w_{uv} + p_{uv}\, \Delta$ |
 | 7, 8 | change a bias | $b_v \leftarrow b_v + p_v\, \Delta$ |
 | 9, 10 | change a plasticity | $p_{uv} \leftarrow \mathrm{clip}(p_{uv} + \Delta, 0, 1)$ |
-| 11 | set a node's activation function (**new**) | $\varphi_v \leftarrow$ one of the menu |
-| 12 | change a node vector (**new**) | $e_v \leftarrow e_v + \Delta$ |
+| 11 | set a neuron's activation function (**new**) | $\varphi_v \leftarrow$ one of the menu |
+| 12 | change a neuron vector (**new**) | $e_v \leftarrow e_v + \Delta$ |
 
 Nothing else may alter a network.
 
@@ -392,14 +397,14 @@ A **rule** is a triple (condition, action, where):
 - a **condition** is a formula over the observations of section 3;
 - an **action** is one basic operation with an amount, which may be an
   expression over observations;
-- **where** is a set of nodes or connections, given by an address or a
+- **where** is a set of neurons or connections, given by an address or a
   region (section 8).
 
 **Rule state** (**renamed**; the round-three documents called this
 "memory"). A rule may keep numbers of its own between steps: per connection
-$s_{uv}$, per node $s_v$, or global. This is bookkeeping for the learning
+$s_{uv}$, per neuron $s_v$, or global. This is bookkeeping for the learning
 rule, such as a running average of past gradients. It is *not* memory of
-experience, and it is not the node vector. Rule state counts toward $M$.
+experience, and it is not the neuron vector. Rule state counts toward $M$.
 
 A **strategy** is $\Sigma = (G_0, R, \pi, \mathrm{stop})$: a starting network,
 an ordered list of rules, a schedule $\pi$ that chooses which task is trained
@@ -424,7 +429,7 @@ operations 5 to 8. $\eta$ is the learning rate.
 | Sign descent | none | $\Delta = -\eta\, \mathrm{sign}(g)$ |
 
 **Checked in round four** (experiment `l020`, and again by the coordinator
-on fresh seeds). Each of these is written as data in the formal language.
+from other random starts). Each of these is written as data in the formal language.
 After 100 steps from the same starting weights, the interpreter and
 PyTorch's own optimisers differ by less than $10^{-14}$, which is rounding.
 Momentum is PyTorch's form ($m \leftarrow \beta m + g$, not an average), and
@@ -435,26 +440,26 @@ PyTorch version and was checked against a hand-written step.
 
 A network is a graph, so a place in it is described in graph terms.
 
-**Address of one node.** Its permanent identifier, plus quantities that can
+**Address of one neuron.** Its permanent identifier, plus quantities that can
 be computed from the graph:
 
 | Quantity | Definition | Use |
 |---|---|---|
-| $\mathrm{depth}(v)$ | length of the longest delay-0 path to $v$ from a node that has no delay-0 connection arriving (the inputs, and any node fed only through delays) | "which layer" in a network without fixed layers |
-| $\mathrm{anc}(v)$ | all nodes with a path to $v$ (its input cone), not counting $v$ itself | everything $v$ can be influenced by |
-| $\mathrm{desc}(v)$ | all nodes $v$ has a path to (its output cone), not counting $v$ itself | everything a change to $v$ can affect |
-| $N_k(v)$ | nodes within $k$ connections of $v$, in either direction, including $v$ | "the neighbourhood" for a local rule |
-| $\mathrm{dist}(u, v)$ | number of connections on the shortest path | how far apart two nodes are |
-| $e_v$ | the node vector | where the node sits in meaning, as opposed to wiring |
+| $\mathrm{depth}(v)$ | length of the longest delay-0 path to $v$ from a neuron that has no delay-0 connection arriving (the inputs, and any neuron fed only through delays) | "which layer" in a network without fixed layers |
+| $\mathrm{anc}(v)$ | all neurons with a path to $v$ (its input cone), not counting $v$ itself | everything $v$ can be influenced by |
+| $\mathrm{desc}(v)$ | all neurons $v$ has a path to (its output cone), not counting $v$ itself | everything a change to $v$ can affect |
+| $N_k(v)$ | neurons within $k$ connections of $v$, in either direction, including $v$ | "the neighbourhood" for a local rule |
+| $\mathrm{dist}(u, v)$ | number of connections on the shortest path | how far apart two neurons are |
+| $e_v$ | the neuron vector | where the neuron sits in meaning, as opposed to wiring |
 
-**Regions** are sets of nodes or connections, written as a set expression:
+**Regions** are sets of neurons or connections, written as a set expression:
 
-- a predicate: $\{v : A(v, T) > \theta\}$ ("the nodes task $T$ leans on");
+- a predicate: $\{v : A(v, T) > \theta\}$ ("the neurons task $T$ leans on");
 - a cone: $\mathrm{anc}(v_{out})$ ("everything that feeds this output");
 - a ball: $N_k(v)$;
-- a channel: the nodes of one input or output channel;
+- a channel: the neurons of one input or output channel;
 - a cluster (**filed**): a group found by a standard graph-clustering method
-  (for example maximising modularity), or by grouping node vectors;
+  (for example maximising modularity), or by grouping neuron vectors;
 - a module (**filed**): a named sub-network with declared ports, which can be
   copied as a unit;
 - unions, intersections and differences of the above.
@@ -512,8 +517,8 @@ The full definition is in `docs/formal-language.md` section 5.9. See
 
 Still missing:
 
-- Attention, where one node scales the signal on a connection between two
-  other nodes. The gate scales a whole neuron; attention needs the finer
+- Attention, where one neuron scales the signal on a connection between two
+  other neurons. The gate scales a whole neuron; attention needs the finer
   form. See the section on attention in [[From skills to language]].
 - A formal definition of an episode, a state, an action and a reward, for
   tasks that are games. The stones game and the board games use their own

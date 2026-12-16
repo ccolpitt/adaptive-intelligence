@@ -50,7 +50,7 @@ in front: `CORE=3 demos/run.sh share`.
 | `experts` | A network switches off most of itself for each task, with nothing reaching in from outside. | 30 seconds | P3 |
 | `kinds` | Two kinds of neuron each do a job that ordinary neurons cannot do, or do poorly. | 25 seconds | P5 |
 | `grow` | Growing from one neuron and then removing ends at the smallest network known. | 80 seconds | P6, O2 |
-| `unseen` | A network of two neurons answers most sums it was never shown. | 50 seconds | P6, M2 |
+| `unseen` | A network of two neurons answers most held-back sums (sums kept out of its training). | 50 seconds | P6, M2 |
 | `transfer` | What a network learned on a small board carries over to a larger board it has never played. | 15 seconds | O3 |
 | `linelength` | What a network learned about three in a row does not carry over to four in a row. | 90 seconds | P7 |
 | `onenet` | The bracket tasks taught to one plain PyTorch program that meets the rule of no outside hands: every task is kept, but it is not cheaper. | 30 seconds | P4 |
@@ -112,7 +112,7 @@ HELD  every learner leaves every task right
 Line 3: on 16 unrelated tasks it cost 0.67 times separate networks, which
 is good. Line 4: the same network with practice laid out by hand cost
 1.62 times, which is bad. Line 2 is the weak spot: against separate
-networks that are grown from small, the ladder is only level (1.03).
+networks that are grown from small, the task ladder is only level (1.03).
 
 ### `experts`
 
@@ -123,7 +123,7 @@ networks that are grown from small, the ladder is only level (1.03).
 
 `kept: 24` means all 24 trained tasks have every question right.
 `open_mean: 8.08` means a task leaves about 8 of the network's 128 hidden
-neurons switched on (6%). The switches are set by neurons that read a
+neurons switched on (6%). The gates are set by neurons that read a
 written instruction, not by the program. `ov_same` against `ov_diff`:
 two tasks of the same skill share 14% of their neurons, two tasks of
 different skills share 1%. The second line is the weak spot: on six

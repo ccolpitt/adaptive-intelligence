@@ -40,6 +40,66 @@ place.
 
 ---
 
+## 16 December 2026, 00:25 UTC: one set of terms, and your report draft corrected
+
+Round twelve has ten agents. The two that only write have finished. The
+other eight are running experiments.
+
+**The agent `terms`: one name for each thing.** You asked that terms
+match across documents. This agent found 556 places where two names were
+used for one thing, and fixed 547 of them in 17 documents. The most
+common fixes:
+
+| Was written as | Is now always |
+|---|---|
+| "node" | "neuron" |
+| "unseen", "share right on unseen questions" | "held-back", "held-back accuracy" |
+| "the ratio" | "learning compute ratio" |
+| "switches" | "gates" |
+| "ladder" alone | "task ladder" or "solver ladder" |
+| "seeds" | "random starts" |
+
+The source is a new table of 43 terms at the top of `wiki/Glossary.md`,
+headed "One name for each thing". Each row gives the term, its meaning,
+its symbol, the name the field uses, and names not to use.
+
+How the coordinator checked it: every word swap in `wiki/Findings.md` was
+listed and read (63 swaps of 33 kinds, none changing a number or a
+result); the page still has 92 findings and no broken links. The agent
+also found five letters used for two things each in
+`wiki/Formal definitions.md`. Those were the coordinator's own, from the
+sections added on 15 December, and are fixed. The program that writes the
+task bank page was changed to say "neuron" too.
+
+Not fixed, for you to decide: about 400 places use the plain words
+"cost", "score" and "practice" in more than one sense. The agent's list
+is `swarm/agents/terms/divergences.md`.
+
+**The agent `report`: your report draft, corrected.** You said the
+coordinator may correct agents' findings, and asked that "the agent was
+wrong" be kept apart from "the agent made a false assumption and we need
+more investigation". `docs/findings-report-draft.md` now carries 22
+corrections, each marked in italics as one of those two kinds.
+
+| Kind of correction | How many | Main examples |
+|---|---|---|
+| The agent was wrong (a fairer comparison or a repeat gave a different result) | 8 | "One network costs about a third less compute than separate networks." It costs 2.0 to 2.64 times as much against the cheapest separate networks, and 0.85 to 0.88 times only with a rule for when to share, on four bracket tasks |
+| The agent made an assumption that does not hold, and more investigation is needed | 14 | Every compute figure was added up by a formula and never timed. Answer neurons were picked by the program. "A task switches off 96% of the network" rested on a table outside the network |
+
+Your title and structure are kept. Two sections were added at the end:
+what is new since 13 December, and what is already published by others.
+The full list, one row for each correction, is
+`swarm/agents/report/changes.md`. The coordinator read all 22 and
+reworded one: the draft had called random truth tables "false answers".
+They are arbitrary, not false.
+
+**A third default for you to overrule.** A task whose answers are an
+arbitrary table drawn by chance is not false, but it describes nothing
+real. Until you rule, such tasks are used only as a stress test in a
+network that is thrown away.
+
+---
+
 ## 16 December 2026, 00:13 UTC: your rulings are recorded, and round twelve has started
 
 **Your rulings of 15 December, and where each is written down.**

@@ -91,24 +91,24 @@ def inputs_text(sp):
             while j < len(f) and (f[j][1], f[j][2]) == (0, 1):
                 j += 1
             k = j - i
-            parts.append(f"{k} yes-or-no input{'s' if k > 1 else ''} ({', '.join(x[0] for x in f[i:j])}; 1 node each)" if k <= 4
-                         else f"{k} yes-or-no inputs (1 node each)")
+            parts.append(f"{k} yes-or-no input{'s' if k > 1 else ''} ({', '.join(x[0] for x in f[i:j])}; 1 neuron each)" if k <= 4
+                         else f"{k} yes-or-no inputs (1 neuron each)")
             i = j
         else:
             j = i
             while j < len(f) and (f[j][1], f[j][2]) == (lo, hi):
                 j += 1
             names = ", ".join(x[0] for x in f[i:j])
-            parts.append(f"{names}: whole number{'s' if j - i > 1 else ''} {lo} to {hi} ({hi - lo} node{'s' if hi - lo > 1 else ''} each)")
+            parts.append(f"{names}: whole number{'s' if j - i > 1 else ''} {lo} to {hi} ({hi - lo} neuron{'s' if hi - lo > 1 else ''} each)")
             i = j
     return "; ".join(parts)
 
 
 def answer_text(sp):
     if sp.boolean:
-        return "yes or no (1 node)"
+        return "yes or no (1 neuron)"
     v = sp.answer_values
-    return f"whole number {v[0]} to {v[-1]} ({len(v)} nodes, one per answer that occurs)"
+    return f"whole number {v[0]} to {v[-1]} ({len(v)} neurons, one per answer that occurs)"
 
 
 def how_text(sp, counted_only=False):
@@ -361,10 +361,10 @@ this project are explained in [[Glossary]]; the ones this page needs are explain
 - Some tasks build on **two or more tasks at once**, for example `lit_less`: count the lit cells in each strip (twice `count3`), then compare the two counts (`n_less`). These are marked **(join)** when a seeing or hearing task feeds a number task, which is the joining of senses to symbols the project owner asked for.
 - A **starting task** builds on nothing; it is where a chain of tasks begins.
 - **Not tested:** the definition also asks that g be simpler than B ("could be learned by a smaller network than B needs from nothing"). The code checks that the relation holds; it does not test that g is simpler. By construction each g is one small step, but this is judged, not measured.
-- **How questions are shown to a network.** A yes-or-no value is one node, +1 for yes and -1 for no. A whole number from lo to hi is shown in the
-  **ordered code** of findings L3 and N5: hi - lo nodes, node i is +1 when the number is above lo + i, otherwise -1 (so 3 out of 0 to 7 is
-  +1, +1, +1, -1, -1, -1, -1). The other option, `input_code="onehot"`, has one node per value. A whole-number answer has one
-  answer node per answer that occurs, +1 on the right one; a question is right when every answer node has the right sign (the project's scorer).
+- **How questions are shown to a network.** A yes-or-no value is one neuron, +1 for yes and -1 for no. A whole number from lo to hi is shown in the
+  **ordered code** of findings L3 and N5: hi - lo neurons, neuron i is +1 when the number is above lo + i, otherwise -1 (so 3 out of 0 to 7 is
+  +1, +1, +1, -1, -1, -1, -1). The other option, `input_code="onehot"`, has one neuron per value. A whole-number answer has one
+  answer neuron per answer that occurs, +1 on the right one; a question is right when every answer neuron has the right sign (the project's scorer).
 
 ## 2. The bank before round eleven: {n_total_stock} tasks
 
@@ -437,7 +437,7 @@ import bank
 bank.names()                 # all task names ({len(bank.names())}); bank.names("new") gives the {n_total_new} new ones
 sp = bank.get("add3")        # a Spec: sp.questions is a list of (inputs, answer); sp.edges says what it builds on
 bank.builds_on("add3")       # ['n_add']
-x, y = bank.arrays("add3")   # numpy arrays: coded inputs, and answers as +1/-1 on one node per answer value
+x, y = bank.arrays("add3")   # numpy arrays: coded inputs, and answers as +1/-1 on one neuron per answer value
 task, rep = bank.to_core_task("add3")   # a core Task and a representation for growing_networks/core/evaluator.score(net, task, rep)
 ```
 

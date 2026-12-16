@@ -261,9 +261,9 @@ as a token (`3`), and checked whether the three inputs set the same hidden
 neurons going. A meaning was partly shared across channels, and counting from
 pictures joined the number tasks with no new labels (finding K6).
 
-**Ladders for the senses.** Each channel gets its own ordered list of tasks,
+**Task lists for the senses.** Each channel gets its own ordered list of tasks,
 from trivial upward, and the lists are joined where they meet. These lists
-are the proposal. "Ladder" here means any ordered list of tasks. It is not
+are the proposal. A "task list" here is any ordered list of tasks. It is not
 the task ladder of 16 tasks, and it is not the Connect Four solver ladder.
 
 | Channel | Tasks, easiest first |

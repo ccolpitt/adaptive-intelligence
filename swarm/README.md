@@ -28,14 +28,14 @@ experiment's conditions).
 1. **Say what you are about to do, then do it.** Post a `claim` on the board
    before starting a piece of work, so two agents never do the same thing.
 2. **Write an experiment down before it runs.** Hypothesis, checkable
-   prediction, arms, seeds, budget, exact command. Write the outcome once,
+   prediction, arms, random starts, budget, exact command. Write the outcome once,
    after. The verdict is computed from the prediction. A failed idea gets the
    same care as a successful one.
    - Growing-networks stream: `swarm/protocol.py` (`register`, `report`).
      Template: `growing_networks/experiments/g000_grow_when_stuck.py`.
    - Connect Four stream: the existing registry (`docs/using-the-harness.md`,
      `docs/learning-rules.md`). Those rules still bind you.
-3. **One change at a time, with a plain control arm, on at least three seeds.**
+3. **One change at a time, with a plain control arm, on at least three random starts.**
 4. **As simple as possible.** Add a part only when a measurement shows it
    wins. If something improves with scale, say so loudly. If it does not, do
    not scale it.
@@ -92,8 +92,8 @@ in a worktree. Kinds: `claim`, `status`, `finding`, `question`, `proposal`,
 `blocker`, `handoff`, `decision`.
 
 A good finding states what it means first, then the number, then how it was
-measured and on how many seeds. "Adding a node when stalled masters 'same' in
-a median of 393 steps on 10 of 10 seeds, but uses up to 3 hidden nodes where 1
+measured and on how many runs. "Adding a neuron when stalled learns 'same' in
+a median of 393 steps on 10 of 10 runs, but uses up to 3 hidden neurons where 1
 is enough" is a finding. "Ran experiment, looks promising" is not.
 
 ## Your folder

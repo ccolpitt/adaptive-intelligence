@@ -89,7 +89,7 @@ system must adapt or become irrelevant.
 
 For a designed intelligence this means the environment will move. A problem
 that matters today is trivial tomorrow. Adapting may require changing not
-only the strengths of a network's connections but the shape of the network
+only the weights of a network's connections but the shape of the network
 itself.
 
 The most adaptive intelligence we know is the human brain. Its large-scale
@@ -101,7 +101,7 @@ change with use. Three speeds of change appear in biology and culture.
 |---|---|---|
 | Slowest, across generations | The design of the network | Changing the network's shape |
 | Middle, across a culture | What is taught, and in what order | The schedule of tasks |
-| Fastest, within a lifetime | Connection strengths; connections growing and being pruned | Learning rules |
+| Fastest, within a lifetime | Connection weights; connections growing and being pruned | Learning rules |
 
 ---
 
@@ -109,7 +109,7 @@ change with use. Three speeds of change appear in biology and culture.
 
 The work is split into two streams that run at the same time.
 
-**Stream A: learn faster each time.** *Can one network master task after
+**Stream A: learn faster each time.** *Can one network learn task after
 task, needing less training for each new one?* This stream trains real
 policies (a policy is a trained network that chooses actions) on real
 tasks, starting with the game Connect Four.
@@ -118,11 +118,11 @@ tasks, starting with the game Connect Four.
 changing its own shape and connections, without forgetting what it already
 knows? How few rules does that take, and how far do those rules stretch as
 tasks get harder?* This stream starts from almost nothing: networks of two
-or three nodes (a node is one artificial neuron; a hidden node is one
+or three neurons (a neuron is one artificial unit; a hidden neuron is one
 between the inputs and the answer) and tasks such as "is this the same as
 that?". It looks for a **teaching strategy**: a small set of rules for when
-to add a node, when to add or remove a connection, when to change a
-strength, and what to practise next.
+to add a neuron, when to add or remove a connection, when to change a
+weight, and what to practise next.
 
 Revision 3 gave the streams three and four agents each. Stream B's
 experiments finish in seconds and Stream A's take hours, so the work has
@@ -153,7 +153,7 @@ made (the small game first, then Connect Four; section 7).
 4. **Skills must compound, and we measure that directly.** Protecting old
    skills by making new ones harder to learn is not a solution. We want
    each skill to make the next one cheaper. The measure is now the
-   **one-network ratio** (section 5.5).
+   **learning compute ratio** (section 5.5).
 5. **Find a way of training that works for every skill.** Language models
    succeeded first because language came with a perfect exercise: predict
    the next word. We need an exercise that works across skills, keeps
@@ -178,18 +178,18 @@ Each part gives the aim first, then what has been found.
 and skips with one pair of legs. A new skill should not come with a new
 limb, nor with a new sense. So the network should have a fixed set of input
 channels and a fixed set of output channels, shared by every skill. A
-**channel** is a named group of input or output nodes that carries one kind
+**channel** is a named group of input or output neurons that carries one kind
 of information, such as symbols, a picture or a yes-or-no answer.
 
-[Reading] One set of answer nodes can serve many tasks, but only if the
-task can flip the sign of a hidden node. With eight tasks and four hidden
-nodes, one shared answer node learned all eight on 10 of 10 runs when the
-task multiplies each hidden node by a number from -1 to +1. A separate
-answer node per task did it on 9 of 10, the task given as extra inputs on
+[Reading] One set of answer neurons can serve many tasks, but only if the
+task can flip the sign of a hidden neuron. With eight tasks and four hidden
+neurons, one shared answer neuron learned all eight on 10 of 10 runs when the
+task multiplies each hidden neuron by a number from -1 to +1. A separate
+answer neuron per task did it on 9 of 10, the task given as extra inputs on
 4 of 10, and a multiplier limited to 0 to 1 on none (D5; the coordinator's
 repeat gave 10, 8, 4 and 0). On the whole 16-task ladder, one yes-or-no
 output and one number output kept all 16 tasks on 10 of 10 runs (J7), and
-sharing answer nodes between the four bracket tasks lowered the compute of
+sharing answer neurons between the four bracket tasks lowered the compute of
 the one network from 0.94 to 0.79 times separate networks (L4).
 
 [Reading] How the task is named matters as much as the shared outputs.
@@ -202,7 +202,7 @@ has failed in three rounds to learn such a description for itself (D4,
 J6). Naming the task without a person is therefore the first open
 problem of this line.
 
-### 5.2 A ladder of tasks for each sense, joined through shared codes
+### 5.2 An ordered list of tasks for each sense, joined through shared codes
 
 [Aim] Each sense has its own ordered list of tasks, from trivial upward,
 as the symbolic channel had copy, not, and, or. The lists are joined
@@ -218,18 +218,18 @@ mean the same thing to the network.
 [Reading] The join has worked each time it was tried. A reader that outputs
 a number can be placed in front of tasks that already know "less", "equal"
 and "add" on numbers, with no labelled examples for the pair. For seeing:
-93.5% of 2,000 unseen pairs for "which picture has more lines" (K6). For
+93.5% of 2,000 held-back pairs for "which picture has more lines" (K6). For
 hearing: 97.9% for "which clip is faster" (M3). A reader of digit pictures
 gave 98.4% on "equal" and "less" pairs (J9). Labelled pairs alone needed
 about 1,000 examples to catch up (K6).
 
-[Reading] The ordered ladders themselves have given a mixed result. Easier
+[Reading] The ordered lists of tasks themselves have given a mixed result. Easier
 seeing tasks first did not make board reading or counting cheaper in three
 attempts (I3, J9, K6). In hearing they did, once: counting reached 85% in
 200 steps after five easier rungs, against 550 from nothing, but teaching
 the rungs cost about 800 steps to save about 350 (M3). The hope that a
 meaning is shared across senses is only weakly supported: the same number
-in three channels set partly the same hidden nodes going, 49% of the time
+in three channels set partly the same hidden neurons going, 49% of the time
 against 14% by chance in the first test (K6), and 36 to 39% against 30 to
 31% in hearing, which is inside the spread between runs (M3).
 
@@ -246,9 +246,9 @@ part of a network that does not fire costs nothing.
 
 [Reading] Counting work this way changed what we learned. An early count
 charged for every connection whether or not it did anything, and about
-half of one early cost figure (the ladder at 5.6 times separate networks)
+half of one early cost figure (the task ladder at 5.6 times separate networks)
 was the way work was counted (finding B7). Under the new count, a network whose
-nodes are never silent, as with the tanh activation function, cannot be credited for using only part of itself (J2, J3).
+neurons are never silent, as with the tanh activation function, cannot be credited for using only part of itself (J2, J3).
 
 ### 5.4 Sparse firing, and regions
 
@@ -257,24 +257,24 @@ regions of the network should come to belong to skills, as areas of a brain
 do.
 
 [Reading] No separate reward for sparse firing is needed, but a cost on
-activity is. With ReLU nodes (which output zero for a negative total), a
+activity is. With ReLU neurons (which output zero for a negative total), a
 gate per task and a small penalty on activity, each task fired about 8% of
 a shared network, against 99% for tanh and 48% for ReLU alone (K4). With a
-hard gate (exactly 0 or 1) per task and node, a task could switch off
-about 96% of a network of 256 nodes before anything was computed, and
+hard gate (exactly 0 or 1) per task and neuron, a task could switch off
+about 96% of a network of 256 neurons before anything was computed, and
 regions then followed skills: two tasks of one skill shared 3.9% of their
-open nodes, two tasks of different skills 0.6% (L5).
+open neurons, two tasks of different skills 0.6% (L5).
 
 [Reading] Sparse is not the same as shared. Each task kept about as many
-nodes (9.2) as it needs alone (7.5), so multiplications per question
+neurons (9.2) as it needs alone (7.5), so multiplications per question
 stayed at 1.23 times separate networks and none of ten runs was below 1
 (L5). A wide network with closed gates behaves like separate networks
-stored in one place. To do less work than separate networks, one node's
+stored in one place. To do less work than separate networks, one neuron's
 sum has to serve several tasks.
 
 [Reading] The Connect Four champion fires sparsely without being asked: 12.6%
-of its 8,320 units on a given position (J3). Watching which nodes fire
-identifies the nodes a task uses well once nodes can be silent (0.97
+of its 8,320 units on a given position (J3). Watching which neurons fire
+identifies the neurons a task uses well once neurons can be silent (0.97
 against 0.5 for chance in K4), and not at all in tanh networks (0.51 to
 0.60, J2).
 
@@ -290,21 +290,21 @@ that we should name exactly. Tasks nested inside one another, in
 easy-to-hard order, with weights left open and no training of a task
 already learned: one network cost 0.85 times separate networks on the four
 bracket tasks (K1; 0.71 before the coordinator's audit of the learning
-rate) and about 0.85 on all 16 tasks of the ladder, below 1 on 33 of 40
+rate) and about 0.85 on all 16 tasks of the task ladder, below 1 on 33 of 40
 runs, with 0.35 times the stored weights (L4). Against separate networks
-built from the same kind of node, a wider tuning gave 0.68 and 0.62 on two
-sets of runs (M4). But when the separate networks may use product nodes
-(a node whose output is the product of two weighted sums), they become as
+built from the same kind of neuron, a wider tuning gave 0.68 and 0.62 on two
+sets of runs (M4). But when the separate networks may use product neurons
+(a neuron whose output is the product of two weighted sums), they become as
 cheap as the one network: 0.95 and 1.01 (M4).
 
-[Reading] For tasks that do not contain one another, the ratio is far above
+[Reading] For tasks that do not contain one another, the learning compute ratio is far above
 1 and rises as tasks are added: 2.3, 4.7, 13 and 49 for 2, 4, 8 and 16
 different operations on the same two numbers (L6). The cause is that old
 tasks slip and have to be taught again, about 8 times in the fourth stage
-and 100 times in the sixteenth (M7). Fresh, frozen nodes for each new task
-keep the ratio level at about 0.7 as tasks are added, but that is
+and 100 times in the sixteenth (M7). Fresh, frozen neurons for each new task
+keep the learning compute ratio level at about 0.7 as tasks are added, but that is
 separate networks stored in one place (M6). The wanted learner reuses
-where a new task builds on old ones and takes fresh nodes where it does
+where a new task builds on old ones and takes fresh neurons where it does
 not, and chooses between them itself. A short trial could not make the
 choice (M6).
 
@@ -318,19 +318,19 @@ the task whose loss has been falling fastest, so that a task already learned and
 alone.
 
 [Reading] Choosing beats a fixed order, but mostly because it stops
-training tasks already learned. On the ladder, learning progress cost 3.06
+training tasks already learned. On the task ladder, learning progress cost 3.06
 thousand million operations (median), a random task among those not yet
 learned 3.10, and the fixed easy-to-hard order 4.21 (K3). The rule did not
 rediscover the hand-written order, and the order barely mattered once
 learned tasks were skipped. The stall signal does point at the right
-tasks: with only 12 hidden nodes, the first task to stall was the
-calculator or a bracket task on 10 of 10 runs, and a network that started from 4 hidden nodes and added a node at each stall learned all 16 tasks at 22 hidden nodes, against a fixed 40, at about four times the work (K3).
+tasks: with only 12 hidden neurons, the first task to stall was the
+calculator or a bracket task on 10 of 10 runs, and a network that started from 4 hidden neurons and added a neuron at each stall learned all 16 tasks at 22 hidden neurons, against a fixed 40, at about four times the work (K3).
 
 ### 5.7 A world model as prediction
 
 [Aim] Predicting what comes next (the next picture, the next symbol, the
 next position of a ball) is one more skill with an answer available for
-free. A network that has learned it has nodes that stand for how the world
+free. A network that has learned it has neurons that stand for how the world
 changes, and a new skill can reuse them, which is the route to needing
 less trial and error. This is the claim in section 6 of revision 3 (Stream
 A), now stated for the small networks as well.
@@ -349,14 +349,14 @@ the system is built around.
 [Reading] On a small language of 235 arithmetic sentences, one network
 learned to give the last symbol of every sentence one symbol at a time, on
 10 of 10 runs, when it was given the inputs of the last 4 symbols (1.14
-times the compute of fixed positions). Memory kept inside hidden nodes
-cost 5.4 to 6.5 times as much. A window of 3 symbols and no memory both
+times the compute of fixed positions). State carried between steps inside hidden neurons
+cost 5.4 to 6.5 times as much. A window of 3 symbols and no state carried between steps both
 failed (M1). This is the form a language model's context takes, and it
 bears out the owner's caution about recurrent memory.
 
 [Reading] What the network learned does not reach far. With room to spare it
 memorised the training sentences and answered 0.03 of held-back sums. Grown
-from one node with weight decay, it answered 0.35 to 0.46 (M2). Sentences
+from one neuron with weight decay, it answered 0.35 to 0.46 (M2). Sentences
 longer than those it was trained on were not answered (M1). The learned
 vectors of the digit symbols lined up in order of value where the task
 needs order (rank correlation 0.97 for "less", 0.81 for "add", and no
@@ -375,12 +375,12 @@ when a task needs it.
 [Reading] Attention needs three things: a score made by multiplying two
 quantities, shares that add up to one, and the same small circuit reused at
 every position. The first two now exist and the third does not arise by
-itself. A product node halved the networks for the calculator task (8 to 4
-nodes) and for bracket task B1 (6 to 3) in one layer, and two layers of them halved B2 (16 to
+itself. A product neuron halved the networks for the calculator task (8 to 4
+neurons) and for bracket task B1 (6 to 3) in one layer, and two layers of them halved B2 (16 to
 8) and B4 (16 to 6) (K5, L2). A softmax group (an activation function
-over a group of nodes whose outputs add up to one) answered held-back
+over a group of neurons whose outputs add up to one) answered held-back
 pointer-and-item pairings at 1.00 on 10 of 10 runs, where networks of adding
-nodes, gated nodes and product nodes scored about 0.00 (K5). A growth rule
+neurons, gated neurons and product neurons scored about 0.00 (K5). A growth rule
 chose a softmax group by itself, but only when it was scored on held-back
 pairings, and the reuse of one circuit at every position was given to
 it and not found (L2). A hard gate with a cost on open gates found for
@@ -397,12 +397,12 @@ answer longer sentences.
 supported. In each case the evidence is about small networks, and is
 stated as it stands.
 
-1. **A vector at every node saying what the node is for.** The simplest form
+1. **A vector at every neuron saying what the neuron is for.** The simplest form
    did not improve growth or protection (C9), recomputing the vector when
    needed is as good as storing it (J2), a vector used as a key to a gate
    did no better than a plain gate and cost 1.4 to 1.7 times the stored
-   numbers (J6), and watching which nodes fire beat every vector once nodes
-   could be silent (K4). The record a node vector keeps is accurate; it is
+   numbers (J6), and watching which neurons fire beat every vector once neurons
+   could be silent (K4). The record a neuron vector keeps is accurate; it is
    just not worth storing.
 2. **Easier tasks first, in general.** For seeing it gave no gain in three
    attempts (I3, J9, K6), and for hearing it gave one gain that cost more than
@@ -412,7 +412,7 @@ stated as it stands.
 3. **Open weights for unrelated tasks.** Leaving every weight free works for
    nested tasks (K1, L4) and costs 49 to 69 times separate networks at 16
    unrelated tasks, rising with each task added (L6, M6, M7). Freezing the
-   nodes that old tasks use, with fresh nodes for the new task, held the cost
+   neurons that old tasks use, with fresh neurons for the new task, held the cost
    flat for unrelated tasks (M6, L5). The owner is undecided between
    freezing and open weights and asked for evidence. The evidence is that
    each wins on one kind of task, and the choice between them is the main
@@ -424,13 +424,13 @@ stated as it stands.
 
 *The claim and the reasoning are kept from revision 3.*
 
-> If one network masters task A and then learns a related task B, it
-> reaches mastery on B in far fewer examples than a fresh network would.
+> If one network learns task A and then learns a related task B, it
+> learns B in far fewer exposures than a network taught nothing first would.
 > The saving grows as more tasks are learned.
 
 [Reading] On Stream B's small tasks this holds in the cases described in
-5.5. A new task that can be read off an existing node is learned about
-twenty times faster and needs no new node (5 to 7 steps against 106 to 131
+5.5. A new task that can be read off an existing neuron is learned about
+twenty times faster and needs no new neuron (5 to 7 steps against 106 to 131
 from nothing, finding B1). A new task that needs something the network
 does not have gets no help (105 against 106 steps, finding B2).
 
@@ -441,7 +441,7 @@ network trained on three in a row on a 4 by 4 board and then on Connect
 Four reached a score of 0.20 in 600 to 1,200 games against 1,600 to 2,200
 from random weights, but the runs from random weights were level or ahead by
 2,400 games (finding B8), and counting the small game's own games the head start
-was not a saving (J8). Mixed lessons held the small game at 0.972 to 0.977
+was not a saving (J8). Lessons held the small game at 0.972 to 0.977
 and slowed Connect Four on all three runs (J8).
 
 ### Where Stream A stands
@@ -471,9 +471,9 @@ them either (L7). Connect Four sweeps are paused until a specific question
 needs them.
 
 Mastery on this yardstick is defined as 0.90 against every opponent on the
-ladder. We are not there.
+solver ladder. We are not there.
 
-### The skill ladder for Stream A
+### The skill list for Stream A
 
 *Kept from revision 3.*
 
@@ -488,7 +488,7 @@ ladder. We are not there.
 8. Virtual worlds, then real robots. Simulated conversations, then real
    ones.
 
-[Reading] The ladder has not moved past rung 1. The channel work in 5.2 is
+[Reading] The skill list has not moved past its first skill (rung 1). The channel work in 5.2 is
 the beginning of "one set of eyes": a reader that first finds the board
 reads it anywhere in the picture, 96.5% of boards right (J9), and the
 unchanged champion plays at 0.685 behind it against 0.705 from symbols
@@ -520,33 +520,33 @@ revision 3. Updates are marked.*
 5. Is any part idle?
 6. Does a very small network break on inputs it was never taught?
 
-[Reading] Question 2 is answered by a stall signal: a node is added when
+[Reading] Question 2 is answered by a stall signal: a neuron is added when
 the count of wrong answers has stopped falling. Growth from a stall, then
 removal of what is idle, reached the smallest known network on 180 of 180
 runs on small logic tasks (C2). Question 3 is now answered by watching
-which nodes fire where nodes can be silent, and by switching a node off
+which neurons fire where neurons can be silent, and by switching a neuron off
 where they cannot (K4, J2). Question 6 has an answer that surprised us: a
-small network grown from one node with weight decay answered ten times
-more unseen sums than a large one (0.35 to 0.46 against 0.03 to 0.05), and
+small network grown from one neuron with weight decay answered ten times
+more held-back sums than a large one (0.35 to 0.46 against 0.03 to 0.05), and
 the largest gain comes from growing and not from squeezing (M2).
 
 ### The basic operations
 
-Revision 3 listed ten ways to change a network: add or remove a node, add
+Revision 3 listed ten ways to change a network: add or remove a neuron, add
 or remove a connection, strengthen or weaken a connection, raise or lower a
 bias, raise or lower plasticity. Two operations have since been added,
-setting a node's activation function and changing a node's vector. The
+setting a neuron's activation function and changing a neuron's vector. The
 second is of doubtful use after section 6.
 
 The standard training method, gradient descent, uses only the operations
-that change strengths and biases, and cannot change a network's shape.
+that change weights and biases, and cannot change a network's shape.
 Growth rules supply the other operations.
 
 ### How a problem is posed is part of the problem
 
 [Reading] This has been the strongest single lever. How a task was shown
 changed results every time it was varied, often several-fold (D1): 19
-against 30 hidden nodes for 32 tasks; 5 of 5 runs against 0 of 5 on the
+against 30 hidden neurons for 32 tasks; 5 of 5 runs against 0 of 5 on the
 stones game. Codes centred on zero beat 1 and 0 (D2). No single way of
 showing numbers is best (D3). The form of an answer decides what can be
 answered unseen: one output per count named a never-shown count 2.2% of the
@@ -554,7 +554,7 @@ time, and one number named it 75.7% (L3). In every case a person chose the
 form, so the question of how a network could find a good representation
 for itself remains open.
 
-### The ladder for Stream B
+### The task list for Stream B
 
 The task ladder now has 16 rungs: copy, not, and, or, same, different, a
 three-term expression, equal, less, one more, add, a calculator task, and
@@ -565,9 +565,9 @@ Stream A.
 
 [Reading] The bracket tasks are far harder than everything below them.
 Plain training never learns them. A per-connection step size (Adam)
-got all 486 questions of B3 right with 128 hidden nodes on 5 of 5 runs
-(C6), and later experiments needed 24 nodes with cross-entropy loss (J5).
-Product nodes needed 6 to 10 (L2).
+got all 486 questions of B3 right with 128 hidden neurons on 5 of 5 runs
+(C6), and later experiments needed 24 neurons with cross-entropy loss (J5).
+Product neurons needed 6 to 10 (L2).
 
 ### A teaching strategy is rules plus a schedule
 
@@ -580,13 +580,13 @@ tasks, written in a formal language that a program runs.
 use today be compared fairly with new rules (C7). Writing rules as data
 caught an ordering slip that accounted for about 84% of an early damage
 figure (H1). A blind search over strategies tied the best hand-written rule
-and did not beat it: 81% against 82% on unseen three-input tasks (F2). A
+and did not beat it: 81% against 82% on held-back three-input tasks (F2). A
 search finds whatever the score rewards, and a ranking made from one run is
 mostly luck (F3).
 
 ### Brute force is allowed at the bottom
 
-*Kept from revision 3.* On a network of five nodes a trial takes a
+*Kept from revision 3.* On a network of five neurons a trial takes a
 thousandth of a second, so we can try millions of candidate rules and see
 what emerges. A rule counts only if it works on tasks it was never selected
 on, and a rule found at the bottom must still earn its place at real size.
@@ -639,14 +639,14 @@ library.
 [Reading] The repeat by the coordinator has changed headline results
 several times. The cost of one network on the four bracket tasks fell from
 0.71 to 0.85 when each side was given its own best learning rate (K1). The
-whole-ladder ratio was corrected from 0.85 to about 1 when separate networks
-were allowed product nodes (M4). The Connect Four champion's score of 0.705
+whole-task-ladder learning compute ratio was corrected from 0.85 to about 1 when separate networks
+were allowed product neurons (M4). The Connect Four champion's score of 0.705
 became 0.600 on openings it was not chosen on (G1). A day's work on
 Connect Four designs could not be told from the spread between two runs of
 one design (K7, L7).
 
 [Reading] New rules adopted from these corrections: give the separate
-networks every trick the shared learner gets; report the ratio as tasks are
+networks every trick the shared learner gets; report the learning compute ratio as tasks are
 added and not at one number; report accuracy on held-back questions beside
 the commonest-answer baseline; use at least four runs per design on
 Connect Four; and charge a choosing rule for its own trials.
@@ -663,7 +663,7 @@ shown to do it at least as well:
 
 [Reading] Job 1 has a first small version in the learning-progress rule
 (K3). Job 2 has a first small version in the growth rule that chooses
-between adding nodes and product nodes by the fall in loss per unit of
+between adding neurons and product neurons by the fall in loss per unit of
 work (L2). Jobs 3 and 4 have not started, apart from the arithmetic
 language in 5.8.
 
@@ -692,7 +692,7 @@ language in 5.8.
 - **Measuring against yourself goes nowhere.**
 - **The plain version usually wins.** [Reading] Again: cross-entropy loss
   (C1), "do not train what is already learned" (K3), and a window of recent
-  symbols against memory inside nodes (M1).
+  symbols against state carried between steps inside neurons (M1).
 - **Read a score against a scale, and against what it was selected on.**
   [Reading] The champion's 0.705 was 0.600 on fresh openings (G1).
 - **A network takes any shortcut the data offers.** [Reading] A shape
@@ -702,7 +702,7 @@ language in 5.8.
 - **Single runs mislead.** [Reading] Four runs of one Connect Four design
   differed by 0.14 (K7), and a lead of 0.12 on one run was 0.065 on four
   (L7).
-- **A saving needs a fair opponent.** [Reading] The one-network ratio fell
+- **A saving needs a fair opponent.** [Reading] The learning compute ratio fell
   from 5.7 to 0.85 over four versions of the learner, and fell to about 1
   when the separate networks were allowed the best parts (M4).
 - **Be careful what a score rewards.** A search finds whatever the score
@@ -717,7 +717,7 @@ language in 5.8.
 | A simulated ecology, where policies compete for limited resources | A large building project with a known way of failing: evolution learns the quirks of the simulation | Variety among policies collapsing in a way a league cannot fix |
 | Robots, self-repair, physical self-sufficiency | The far end of the vision | Not on the present plan |
 | Connect Four design sweeps | Twice returned "cannot tell" at 3,000 games with four runs per design (K7, L7) | A specific question that four or more runs per design can answer |
-| A stored vector at every node | Section 6 | A task whose questions are no longer available, so the vector cannot be recomputed (J2) |
+| A stored vector at every neuron | Section 6 | A task whose questions are no longer available, so the vector cannot be recomputed (J2) |
 | A network that learns to rewrite other networks | Stream B starts with rules by hand and by search | Simple rules stop improving |
 
 ---
