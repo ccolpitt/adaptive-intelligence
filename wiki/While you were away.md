@@ -40,6 +40,94 @@ place.
 
 ---
 
+## 16 December 2026, 00:58 UTC: a network that picks its own form of answer (finding Q4), and one program that meets your rule (finding Q3)
+
+### The network chooses how to give its answer (agent `outputs`, finding Q4)
+
+**What you asked for.** "The network itself recommends which output
+should be used... The evaluator will need to know the set of semantic
+forms an acceptable answer can take."
+
+**What was built.** A network with four **channels**. A channel is a
+group of output neurons with one way of being read.
+
+| Channel | How it is read |
+|---|---|
+| Number | One neuron; its value is the answer |
+| Fingers | Ten neurons; the answer is how many are on |
+| Yes-or-no | One neuron |
+| Action | Two neurons: left or right |
+
+Beside each channel is one "answering here" neuron. The network's answer
+is whatever is on the channel whose "answering here" neuron is highest.
+The **evaluator** knows, for each task, which channels are acceptable. It
+marks an answer right only if the channel is acceptable and the value is
+true. It never says which channel to use. The task is told to the network
+by a written instruction.
+
+| Measure | The network chooses | The program fixes the channel (a control) |
+|---|---|---|
+| Runs with all 11 taught tasks learned | 4 of 6 (the other 2 learned 10 of 11) | 6 of 6 |
+| Showings of each question to learn a task (fewer is good) | 46.5 | 60.5 |
+| Tasks never taught: share of questions answered on an acceptable channel | 0.80 | |
+| The same, with the instruction's words blanked out | 0.42 | |
+| Tasks never taught: share of questions with the right value | about 0.3 (bad) | |
+
+The coordinator's repeat on three other random starts: 11, 11 and 10 of
+11 tasks learned, and an acceptable channel on every question of the
+untaught tasks. That agrees.
+
+**What it means.** Your goal can be met in a first, small form, at no
+extra cost in exposures. Three things are open. The choice of channel
+follows the words of the instruction, so it is not yet shown that the
+network understands what kind of answer a question calls for. A task with
+only one acceptable channel ("a minus b", which can be negative) stuck in
+2 of 6 runs. And where a number or fingers would both do, the network
+chose one for all such tasks, and which one varied from run to run.
+
+**Decided by the coordinator.** The agent's exact definitions of channel,
+acceptable form and evaluator are now section 2b of
+`wiki/Formal definitions.md`.
+
+### One program that meets your rule of no outside hands (agent `oneprogram`, finding Q3)
+
+**What was asked.** Last round, three pieces each worked in their own
+code: a quick test of when to share neurons, a learner that runs its own
+practice, and gates set by neurons (a gate switches a neuron on or off).
+Each still looked something up by task name. Do they work together in
+one plain PyTorch program that meets your rule?
+
+**What was built.** One program. The task reaches the network only as
+its own sentence, on input neurons. All tasks answer on the same answer
+neurons. Nothing is looked up by task name. Every decision is a rule
+inside the loop. The network is saved, loaded, and gives identical
+answers.
+
+A ratio is the one program's figure divided by the figure for separate
+networks, one for each task. Below 1 is good.
+
+| Measure | Four bracket tasks | Task ladder, 16 tasks | Six counting tasks |
+|---|---|---|---|
+| Runs with every task learned | 10 of 10 (good) | 10 of 10 (good) | 10 of 10 (good) |
+| Learning compute ratio, in measured seconds | 1.4 (bad) | 2.5 (bad) | 2.0 (bad) |
+| Memory ratio | 2.4 (bad) | 6.1 (bad) | 2.3 (bad) |
+| Exposures to learn, as a ratio | 1.00 | 0.95 | 1.11 |
+| Durability of an old task with no practice | | 0.47 (bad) | |
+
+It meets nine of the ten questions of your rule. The coordinator's
+repeat on three other random starts: every task learned, identical after
+loading, 2.3 to 3.2 times in seconds. That agrees.
+
+**What it means.** There is now a base that meets your rule, and later
+work on sharing should start from it. It is not yet cheap. It also shows
+two problems the earlier code hid. With shared answer neurons, tasks
+disturb each other, so shared tasks are half forgotten once practice
+stops. And the quick test that made sharing cheaper last round did not
+fire here for the bracket tasks. Taking practice out was the one change
+that stopped the program learning all tasks.
+
+---
+
 ## 16 December 2026, 00:47 UTC: does showing learned tasks again stop forgetting? Yes (finding Q2)
 
 **What you asked.** "See whether exposing the network to already-mastered

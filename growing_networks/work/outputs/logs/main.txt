@@ -1,0 +1,21 @@
+chosen seed 12700 done 28s learned=11/11
+chosen seed 12701 done 56s learned=10/11
+chosen seed 12702 done 94s learned=10/11
+chosen seed 12703 done 131s learned=11/11
+chosen seed 12704 done 168s learned=11/11
+chosen seed 12705 done 206s learned=11/11
+fixed_number seed 12700 done 233s learned=11/11
+fixed_number seed 12701 done 260s learned=11/11
+fixed_number seed 12702 done 287s learned=11/11
+fixed_number seed 12703 done 314s learned=11/11
+fixed_number seed 12704 done 342s learned=11/11
+fixed_number seed 12705 done 369s learned=11/11
+fixed_fingers seed 12700 done 397s learned=11/11
+fixed_fingers seed 12701 done 425s learned=11/11
+fixed_fingers seed 12702 done 453s learned=11/11
+fixed_fingers seed 12703 done 481s learned=11/11
+fixed_fingers seed 12704 done 509s learned=11/11
+fixed_fingers seed 12705 done 537s learned=11/11
+o1-choose-own-channel refuted
+o2-number-or-fingers refuted
+o3-untaught-tasks supported

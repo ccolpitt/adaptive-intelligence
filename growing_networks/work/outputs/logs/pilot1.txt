@@ -1,0 +1,40 @@
+  round 50 learned=5/11
+  round 100 learned=7/11
+  round 150 learned=7/11
+  round 200 learned=9/11
+secs 5.7025744915008545
+learned_round {'n_add': 48, 'count4': 39, 'n_sub': 168, 'add3': 60, 'n_max': 96, 'n_less': 31, 'n_equal': 188, 'parity3': None, 'majority3': None, 'go_to_target': 21, 'stay_inside': 12}
+n_add train 1.0 hold 1.0 [12, 0, 0, 0]
+count4 train 1.0 hold 1.0 [12, 0, 0, 0]
+n_sub train 1.0 hold 1.0 [12, 0, 0, 0]
+add3 train 1.0 hold 0.938 [48, 0, 0, 0]
+n_max train 1.0 hold 1.0 [48, 0, 0, 0]
+n_less train 1.0 hold 1.0 [0, 0, 48, 0]
+n_equal train 1.0 hold 0.938 [0, 0, 48, 0]
+parity3 train 0.625 hold None [0, 0, 8, 0]
+majority3 train 0.875 hold None [0, 0, 8, 0]
+go_to_target train 1.0 hold 1.0 [0, 0, 0, 42]
+stay_inside train 1.0 hold None [0, 0, 0, 8]
+HELDOUT n_mul 0.188 [16, 0, 0, 0]
+HELDOUT n_plus_one_check 0.672 [0, 0, 64, 0]
+HELDOUT go_away 0.0 [0, 0, 0, 56]
+  round 50 learned=6/11
+  round 100 learned=6/11
+  round 150 learned=7/11
+  round 200 learned=8/11
+secs 7.300113916397095
+learned_round {'n_add': 46, 'count4': 50, 'n_sub': 111, 'add3': 49, 'n_max': None, 'n_less': 19, 'n_equal': 155, 'parity3': None, 'majority3': None, 'go_to_target': 19, 'stay_inside': 5}
+n_add train 1.0 hold 1.0 [12, 0, 0, 0]
+count4 train 0.417 hold 0.25 [12, 0, 0, 0]
+n_sub train 1.0 hold 1.0 [12, 0, 0, 0]
+add3 train 1.0 hold 0.938 [48, 0, 0, 0]
+n_max train 0.0 hold 0.0 [0, 0, 48, 0]
+n_less train 1.0 hold 1.0 [0, 0, 48, 0]
+n_equal train 1.0 hold 1.0 [0, 0, 48, 0]
+parity3 train 0.625 hold None [0, 0, 8, 0]
+majority3 train 0.875 hold None [0, 0, 8, 0]
+go_to_target train 1.0 hold 1.0 [0, 0, 0, 42]
+stay_inside train 1.0 hold None [0, 0, 0, 8]
+HELDOUT n_mul 0.188 [16, 0, 0, 0]
+HELDOUT n_plus_one_check 0.672 [0, 0, 64, 0]
+HELDOUT go_away 0.0 [0, 0, 0, 56]

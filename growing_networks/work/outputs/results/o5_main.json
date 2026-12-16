@@ -1,0 +1,1662 @@
+{
+ "summary": {
+  "arms": {
+   "chosen": {
+    "nsub_learned_by_1500": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "nsub_rounds": [
+     120,
+     121,
+     32,
+     121,
+     153,
+     38
+    ],
+    "nsub_fingers_share_final": [
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "all_learned_1500": [
+     11,
+     11,
+     11,
+     11,
+     11,
+     11
+    ]
+   }
+  }
+ },
+ "raw": {
+  "12720": {
+   "seed": 12720,
+   "arm": "chosen",
+   "fixed_dual": "number",
+   "learned_round": {
+    "n_add": 45,
+    "count4": 44,
+    "n_sub": 120,
+    "add3": 51,
+    "n_max": 87,
+    "n_less": 12,
+    "n_equal": 126,
+    "parity3": 214,
+    "majority3": 192,
+    "go_to_target": 15,
+    "stay_inside": 6
+   },
+   "final": {
+    "n_add": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "count4": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_sub": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "add3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       48,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_max": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       48,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_less": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "n_equal": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "parity3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "majority3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_to_target": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       42
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       14
+      ]
+     }
+    },
+    "stay_inside": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       8
+      ]
+     },
+     "hold": null
+    }
+   },
+   "heldout_tasks": {
+    "n_mul": {
+     "train": {
+      "acc": 0.125,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "n_plus_one_check": {
+     "train": {
+      "acc": 0.671875,
+      "channels": [
+       0,
+       0,
+       64,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_away": {
+     "train": {
+      "acc": 0.0,
+      "channels": [
+       0,
+       0,
+       0,
+       56
+      ]
+     },
+     "hold": null
+    }
+   },
+   "n_params": 26770,
+   "train_examples_per_round": 294,
+   "compute": 70833420000,
+   "assigned": {
+    "n_add": "number",
+    "count4": "number",
+    "n_sub": "number",
+    "add3": "number",
+    "n_max": "number",
+    "n_less": "yesno",
+    "n_equal": "yesno",
+    "parity3": "yesno",
+    "majority3": "yesno",
+    "go_to_target": "action",
+    "stay_inside": "action"
+   }
+  },
+  "12721": {
+   "seed": 12721,
+   "arm": "chosen",
+   "fixed_dual": "number",
+   "learned_round": {
+    "n_add": 41,
+    "count4": 41,
+    "n_sub": 121,
+    "add3": 59,
+    "n_max": 51,
+    "n_less": 28,
+    "n_equal": 146,
+    "parity3": 257,
+    "majority3": 210,
+    "go_to_target": 26,
+    "stay_inside": 16
+   },
+   "final": {
+    "n_add": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "count4": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_sub": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "add3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       48,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.9375,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_max": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       48,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_less": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "n_equal": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "parity3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "majority3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_to_target": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       42
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       14
+      ]
+     }
+    },
+    "stay_inside": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       8
+      ]
+     },
+     "hold": null
+    }
+   },
+   "heldout_tasks": {
+    "n_mul": {
+     "train": {
+      "acc": 0.125,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "n_plus_one_check": {
+     "train": {
+      "acc": 0.671875,
+      "channels": [
+       0,
+       0,
+       64,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_away": {
+     "train": {
+      "acc": 0.0,
+      "channels": [
+       0,
+       0,
+       0,
+       56
+      ]
+     },
+     "hold": null
+    }
+   },
+   "n_params": 26770,
+   "train_examples_per_round": 294,
+   "compute": 70833420000,
+   "assigned": {
+    "n_add": "number",
+    "count4": "number",
+    "n_sub": "number",
+    "add3": "number",
+    "n_max": "number",
+    "n_less": "yesno",
+    "n_equal": "yesno",
+    "parity3": "yesno",
+    "majority3": "yesno",
+    "go_to_target": "action",
+    "stay_inside": "action"
+   }
+  },
+  "12722": {
+   "seed": 12722,
+   "arm": "chosen",
+   "fixed_dual": "number",
+   "learned_round": {
+    "n_add": 36,
+    "count4": 40,
+    "n_sub": 32,
+    "add3": 59,
+    "n_max": 130,
+    "n_less": 22,
+    "n_equal": 147,
+    "parity3": 311,
+    "majority3": 74,
+    "go_to_target": 19,
+    "stay_inside": 8
+   },
+   "final": {
+    "n_add": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       12,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       4,
+       0,
+       0
+      ]
+     }
+    },
+    "count4": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       12,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       4,
+       0,
+       0
+      ]
+     }
+    },
+    "n_sub": {
+     "train": {
+      "acc": 0.0,
+      "channels": [
+       0,
+       12,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.0,
+      "channels": [
+       0,
+       4,
+       0,
+       0
+      ]
+     }
+    },
+    "add3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       48,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.9375,
+      "channels": [
+       0,
+       16,
+       0,
+       0
+      ]
+     }
+    },
+    "n_max": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       48,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.8125,
+      "channels": [
+       0,
+       16,
+       0,
+       0
+      ]
+     }
+    },
+    "n_less": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "n_equal": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "parity3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "majority3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_to_target": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       42
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       14
+      ]
+     }
+    },
+    "stay_inside": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       8
+      ]
+     },
+     "hold": null
+    }
+   },
+   "heldout_tasks": {
+    "n_mul": {
+     "train": {
+      "acc": 0.3125,
+      "channels": [
+       0,
+       16,
+       0,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "n_plus_one_check": {
+     "train": {
+      "acc": 0.671875,
+      "channels": [
+       0,
+       0,
+       64,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_away": {
+     "train": {
+      "acc": 0.0,
+      "channels": [
+       0,
+       0,
+       0,
+       56
+      ]
+     },
+     "hold": null
+    }
+   },
+   "n_params": 26770,
+   "train_examples_per_round": 294,
+   "compute": 70833420000,
+   "assigned": {
+    "n_add": "number",
+    "count4": "number",
+    "n_sub": "number",
+    "add3": "number",
+    "n_max": "number",
+    "n_less": "yesno",
+    "n_equal": "yesno",
+    "parity3": "yesno",
+    "majority3": "yesno",
+    "go_to_target": "action",
+    "stay_inside": "action"
+   }
+  },
+  "12723": {
+   "seed": 12723,
+   "arm": "chosen",
+   "fixed_dual": "number",
+   "learned_round": {
+    "n_add": 53,
+    "count4": 38,
+    "n_sub": 121,
+    "add3": 63,
+    "n_max": 84,
+    "n_less": 24,
+    "n_equal": 131,
+    "parity3": 229,
+    "majority3": 201,
+    "go_to_target": 26,
+    "stay_inside": 12
+   },
+   "final": {
+    "n_add": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "count4": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_sub": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.75,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "add3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       48,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_max": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       48,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_less": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "n_equal": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "parity3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "majority3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_to_target": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       42
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       14
+      ]
+     }
+    },
+    "stay_inside": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       8
+      ]
+     },
+     "hold": null
+    }
+   },
+   "heldout_tasks": {
+    "n_mul": {
+     "train": {
+      "acc": 0.375,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "n_plus_one_check": {
+     "train": {
+      "acc": 0.65625,
+      "channels": [
+       0,
+       0,
+       64,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_away": {
+     "train": {
+      "acc": 0.0,
+      "channels": [
+       0,
+       0,
+       0,
+       56
+      ]
+     },
+     "hold": null
+    }
+   },
+   "n_params": 26770,
+   "train_examples_per_round": 294,
+   "compute": 70833420000,
+   "assigned": {
+    "n_add": "number",
+    "count4": "number",
+    "n_sub": "number",
+    "add3": "number",
+    "n_max": "number",
+    "n_less": "yesno",
+    "n_equal": "yesno",
+    "parity3": "yesno",
+    "majority3": "yesno",
+    "go_to_target": "action",
+    "stay_inside": "action"
+   }
+  },
+  "12724": {
+   "seed": 12724,
+   "arm": "chosen",
+   "fixed_dual": "number",
+   "learned_round": {
+    "n_add": 60,
+    "count4": 35,
+    "n_sub": 153,
+    "add3": 70,
+    "n_max": 65,
+    "n_less": 21,
+    "n_equal": 160,
+    "parity3": 261,
+    "majority3": 178,
+    "go_to_target": 21,
+    "stay_inside": 9
+   },
+   "final": {
+    "n_add": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "count4": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_sub": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "add3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       48,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_max": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       48,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "n_less": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "n_equal": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.9375,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "parity3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "majority3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_to_target": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       42
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       14
+      ]
+     }
+    },
+    "stay_inside": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       8
+      ]
+     },
+     "hold": null
+    }
+   },
+   "heldout_tasks": {
+    "n_mul": {
+     "train": {
+      "acc": 0.1875,
+      "channels": [
+       16,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "n_plus_one_check": {
+     "train": {
+      "acc": 0.671875,
+      "channels": [
+       0,
+       0,
+       64,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_away": {
+     "train": {
+      "acc": 0.0,
+      "channels": [
+       0,
+       0,
+       0,
+       56
+      ]
+     },
+     "hold": null
+    }
+   },
+   "n_params": 26770,
+   "train_examples_per_round": 294,
+   "compute": 70833420000,
+   "assigned": {
+    "n_add": "number",
+    "count4": "number",
+    "n_sub": "number",
+    "add3": "number",
+    "n_max": "number",
+    "n_less": "yesno",
+    "n_equal": "yesno",
+    "parity3": "yesno",
+    "majority3": "yesno",
+    "go_to_target": "action",
+    "stay_inside": "action"
+   }
+  },
+  "12725": {
+   "seed": 12725,
+   "arm": "chosen",
+   "fixed_dual": "number",
+   "learned_round": {
+    "n_add": 25,
+    "count4": 39,
+    "n_sub": 38,
+    "add3": 67,
+    "n_max": 85,
+    "n_less": 19,
+    "n_equal": 222,
+    "parity3": 260,
+    "majority3": 92,
+    "go_to_target": 9,
+    "stay_inside": 9
+   },
+   "final": {
+    "n_add": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       12,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.75,
+      "channels": [
+       0,
+       4,
+       0,
+       0
+      ]
+     }
+    },
+    "count4": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       12,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.75,
+      "channels": [
+       0,
+       4,
+       0,
+       0
+      ]
+     }
+    },
+    "n_sub": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.75,
+      "channels": [
+       4,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "add3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       48,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.875,
+      "channels": [
+       0,
+       16,
+       0,
+       0
+      ]
+     }
+    },
+    "n_max": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       48,
+       0,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 0.75,
+      "channels": [
+       0,
+       16,
+       0,
+       0
+      ]
+     }
+    },
+    "n_less": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "n_equal": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       48,
+       0
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    "parity3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "majority3": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       8,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_to_target": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       42
+      ]
+     },
+     "hold": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       14
+      ]
+     }
+    },
+    "stay_inside": {
+     "train": {
+      "acc": 1.0,
+      "channels": [
+       0,
+       0,
+       0,
+       8
+      ]
+     },
+     "hold": null
+    }
+   },
+   "heldout_tasks": {
+    "n_mul": {
+     "train": {
+      "acc": 0.1875,
+      "channels": [
+       0,
+       16,
+       0,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "n_plus_one_check": {
+     "train": {
+      "acc": 0.671875,
+      "channels": [
+       0,
+       0,
+       64,
+       0
+      ]
+     },
+     "hold": null
+    },
+    "go_away": {
+     "train": {
+      "acc": 0.0,
+      "channels": [
+       0,
+       0,
+       0,
+       56
+      ]
+     },
+     "hold": null
+    }
+   },
+   "n_params": 26770,
+   "train_examples_per_round": 294,
+   "compute": 70833420000,
+   "assigned": {
+    "n_add": "number",
+    "count4": "number",
+    "n_sub": "number",
+    "add3": "number",
+    "n_max": "number",
+    "n_less": "yesno",
+    "n_equal": "yesno",
+    "parity3": "yesno",
+    "majority3": "yesno",
+    "go_to_target": "action",
+    "stay_inside": "action"
+   }
+  }
+ }
+}

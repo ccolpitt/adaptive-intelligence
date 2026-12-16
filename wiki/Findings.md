@@ -74,7 +74,7 @@ is the central hypothesis the project began with.
 |---|---|---|
 | 1, fewer neurons | Shown. One network holds 16 tasks with about a third of the stored numbers of 16 separate networks ([finding L4](#l4)); four tasks fit in three hidden neurons ([finding A2](#a2)) | Nothing on this half |
 | 1, faster, counted in training steps | Shown for tasks that build on each other. On one shared network a later bracket task needs a fifth to a third of the steps it needs alone ([finding K1](#k1), [finding N4](#n4)) | Not shown for tasks that have little in common ([finding L6](#l6)) |
-| 1, faster, counted in the compute of teaching (the arithmetic actually done while learning) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)). Shown narrowly against the cheapest separate networks we know how to train, which start small and grow: when a task shares neurons only where a quick test says it will help, and skips its warm-up when it joins, teaching the four bracket tasks costs 0.85 to 0.88 times, below 1 on 30 of 30 runs ([finding O1](#o1), [finding P1](#p1)). On 16 unrelated tasks, a learner that runs its own practice and grows reached 0.58 times fixed-size separate networks, a comparison that favours it ([finding P2](#p2)) | One shared network for every task still costs 2.0 to 2.64 times the grown separate networks ([finding N4](#n4), [finding O1](#o1)). The narrow win of finding P1 uses a look-up by task name outside the network, and its separate networks were tuned a little less hard. Rebuilt as one plain PyTorch program that meets the rule of no outside hands, with no rule for when to share, the bracket tasks cost 2.1 times in measured seconds and 8.8 times by formula ([finding P4](#p4)). No compute figure before round eleven was timed in running code |
+| 1, faster, counted in the compute of teaching (the arithmetic actually done while learning) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)). Shown narrowly against the cheapest separate networks we know how to train, which start small and grow: when a task shares neurons only where a quick test says it will help, and skips its warm-up when it joins, teaching the four bracket tasks costs 0.85 to 0.88 times, below 1 on 30 of 30 runs ([finding O1](#o1), [finding P1](#p1)). On 16 unrelated tasks, a learner that runs its own practice and grows reached 0.58 times fixed-size separate networks, a comparison that favours it ([finding P2](#p2)) | One shared network for every task still costs 2.0 to 2.64 times the grown separate networks ([finding N4](#n4), [finding O1](#o1)). The narrow win of finding P1 uses a look-up by task name outside the network, and its separate networks were tuned a little less hard. Rebuilt as one plain PyTorch program that meets the rule of no outside hands, with no rule for when to share, the bracket tasks cost 2.1 times in measured seconds and 8.8 times by formula ([finding P4](#p4)). No compute figure before round eleven was timed in running code. With the quick test, the self-paced rules and gates set by neurons all in one program that meets the rule, every task is learned but teaching costs 1.4 to 2.5 times in seconds ([finding Q3](#q3)) |
 | Not a conviction: the cost to answer. On 15 December 2026 the owner ruled that answering more cheaply than separate networks is not required, because a network made for one task will always be smaller but can do only that task. What is measured from now on is the expected cost to answer, averaged over how often each task is asked, and how that cost grows as skills are added (defined in `wiki/Formal definitions.md`, section 2) | Not shown yet. A network can switch itself down to 6% of its neurons for a task with nothing reaching in from outside, and related tasks then share neurons ([finding P3](#p3)) | Answering one question costs 1.02 times separate networks with sharing by a quick test ([finding P1](#p1)), 1.13 to 1.29 times with gates set by neurons ([finding P3](#p3)), 3.34 times on the 16-task ladder ([finding P2](#p2)) and 5.5 times in the one plain program ([finding P4](#p4)). The reason found so far: a task needs about as many neurons on a shared network as it needs alone ([finding P3](#p3)) |
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)). On 51 links of the task bank, a simpler task first helped on about one in five and gave no general gain in durability, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)) |
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)); telling the network the line length or building in a count of run length did not change that, though four in a row does help three ([finding P7](#p7)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
@@ -166,6 +166,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [O1](#o1) | A shared network that starts small and grows still costs about two and a half times as much to teach as the best separate networks, but a nearly free test of whether to reuse brought sharing level with them on the bracket tasks. | 13 December 2026, about 22:55 UTC | Not yet |
 | [P1](#p1) | Sharing neurons only where a quick test says to, and skipping the warm-up for a task that joins, made teaching the four bracket tasks cost about 0.86 times what separate grown networks cost: the first time sharing has been cheaper than the cheapest separate networks, though only narrowly. | 13 December 2026, about 23:45 UTC | Supports conviction 1, narrowly |
 | [P3](#p3) | With nothing reaching in from outside, a network learned to switch itself down to about 6% of its neurons for each task, and related tasks came to use the same neurons, but answering a question still took 1.13 to 1.29 times the multiplications of separate networks. | 13 December 2026, about 23:53 UTC | Not yet |
+| [Q3](#q3) | The three pieces that worked in round eleven now run together as one ordinary PyTorch program that meets the rule of no outside hands on nine of its ten questions and learns every task on every run, but it costs 1.4 to 2.5 times separate networks to teach in measured seconds, and the tasks it shares are half forgotten when practice stops. | 16 December 2026, about 00:50 UTC | Not yet |
 | **[Part 2. Transfer: learning one task helps with a related one](#part-2)** | | | |
 | [B1](#b1) | A new task that can be answered by a neuron the network already has is learned about twenty times faster and needs no new neuron. | 12 December 2026, about 00:57 UTC | Supports the hypothesis |
 | [B2](#b2) | A new task that needs something the network does not have gets no help from earlier tasks, because with one layer of hidden neurons a new neuron cannot be built on top of an old one. | 12 December 2026, about 04:21 UTC | Not yet |
@@ -204,6 +205,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [D7](#d7) | A free label for each task, learned from experience, gave the network no way to answer a task it had not been trained on. | 12 December 2026, about 21:21 UTC | Against the hypothesis |
 | [D6](#d6) | A network answered 83 to 86% of the questions of tasks it had never been trained on, when each task was named by an instruction built from shared parts. | 12 December 2026, about 21:31 UTC | Supports the hypothesis |
 | [J6](#j6) | A network answered tasks it was never trained on at 0.99 accuracy when the instruction was written for it, but it could not learn that instruction itself, and writing the offset of a number task as one signed number instead of six on-or-off neurons lifted accuracy from 0.75 to 0.94 when the instruction was given as extra inputs. | 13 December 2026, about 00:56 UTC | Mixed |
+| [Q4](#q4) | A network chose for itself which form of output to answer on, with an evaluator that knew only which forms were acceptable: it learned all 11 taught tasks on 6 of 9 runs and picked an acceptable form for tasks it was never taught, but that choice followed the words of the instruction and the values for untaught tasks were mostly wrong. | 16 December 2026, about 00:48 UTC | Supports, at small scale |
 | **[Part 5. What to practise, and when](#part-5)** | | | |
 | [E1](#e1) | Going back to practise only a task that has slipped learned as many tasks as practising everything, for about a fifth of the compute. | 12 December 2026, about 11:16 UTC | Supports the hypothesis |
 | [E2](#e2) | Testing old tasks costs compute and should be done rarely. | 12 December 2026, about 11:16 UTC | Supports the hypothesis |
@@ -1067,6 +1069,56 @@ Two cautions. First, the agent tuned the shared learner harder than the separate
 **So what.** This is the first design in the project where the network itself decides which of its parts run for a task, with every task right and the rule of no outside hands met. Parts form and are shared by skill without being asked for. But the answering compute ratio stays above 1, for a plain reason: each task still needs about as many neurons as it would need alone. Two directions follow. One is to make a shared neuron do more for each task than a private one does, for example by letting tasks that differ only in a threshold share one sum. The other is to train on many more tasks per skill, since the task bank is being doubled, and see whether new tasks then come nearly free.
 
 **Records.** `e001-switches-from-instruction`; code in `growing_networks/work/experts/` (`exlib.py` is the network, `pilot1.py` a one-minute check); handoff `swarm/agents/experts/handoff.md`.
+
+<a id="q3"></a>
+### Finding Q3. The three pieces that worked in round eleven now run together as one ordinary PyTorch program that meets the rule of no outside hands on nine of its ten questions and learns every task on every run, but it costs 1.4 to 2.5 times separate networks to teach in measured seconds, and the tasks it shares are half forgotten when practice stops.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 00:50 UTC; round twelve |
+| **Outcome** | Not yet (conviction 1, in compute), with a working base that meets the owner's rule |
+| **How sure** | Good that the program learns every task, loads back identically and meets the rule as described: 10 runs on each of three sets of tasks, and the coordinator's three others agreed. Fair on the ratios, because at these sizes the formula overstates the program's cost and the seconds are dominated by the time to call the code. |
+
+**Where the research stood.** The audit of [finding P4](#p4) found that most earlier results on sharing broke the owner's rule of no outside hands, usually because the program picked each task's answer neurons by the task's name, and that no compute figure had been timed. A plain program that met the rule kept every bracket task but cost 2.1 times separate networks in seconds; it had no rule for when to share. Three pieces had each worked in their own code in round eleven: a quick test of when to share ([finding P1](#p1)), a learner that runs its own practice ([finding P2](#p2)), and gates set by neurons from a written instruction ([finding P3](#p3)). A **gate** is a connection from one neuron that multiplies another neuron's output by exactly 0 or 1.
+
+**Hypothesis.** We expected the three pieces, put into one program that meets the rule, to bring the cost of teaching near that of separate networks, as the quick test had done alone in [finding P1](#p1).
+
+**Experiment.** The agent `oneprogram` wrote one PyTorch module and one loop.
+
+- **The task reaches the network only as an instruction**: the task's own sentence from the task bank (for example "True if either input is true."), given as a count of each word on input neurons. No task number and no task name reaches the network.
+- **All tasks answer on the same answer neurons**: one for "no", one for "yes", and one for each whole number that any task can answer. Nothing picks answer neurons by task.
+- **Gates are set by the instruction neurons**, and a neuron that is switched off is really skipped when the network answers.
+- **Every decision is a rule in the loop**: the quick test, the choice of the next task, tests, practice on slipped tasks, adding neurons, giving up and removing neurons.
+- The trained network is saved and loaded with the standard tools, and its answers are checked to be identical.
+
+It was run on the four bracket tasks (small sums with brackets, each containing the one before), the task ladder of 16 tasks, and a chain of six counting tasks from the task bank. Separate networks, one for each task, were given the same rules. Ten random starts each. Cost was measured by formula and in seconds.
+
+**Result.** A ratio is the one program's figure divided by the figure for separate networks. Below 1 is good.
+
+| Measure | Four bracket tasks | Task ladder, 16 tasks | Six counting tasks |
+|---|---|---|---|
+| Runs, of 10, with every task learned | 10 (good) | 10 (good) | 10 (good) |
+| Learning compute ratio, in measured seconds | 1.4 (bad) | 2.5 (bad) | 2.0 (bad) |
+| Learning compute ratio, by formula | 3.9 | 20 | 6.4 |
+| Memory ratio (stored numbers) | 2.4 (bad) | 6.1 (bad) | 2.3 (bad) |
+| Exposures to learn, as a ratio | 1.00 (level) | 0.95 (level) | 1.11 |
+| Expected cost to answer one question, all tasks asked equally often, in multiplications and additions: one program / separate networks | 343 / 247 | 1,649 / 105 | 159 / 56 |
+| Seconds to answer one question, as a ratio | 1.9 | 1.95 | 1.9 |
+
+- **The rule of no outside hands is met on nine of the ten questions** of section 0 of `wiki/Formal definitions.md`. The one "no", narrowly: the arithmetic of the rule that sets the gates, and of removing neurons, is not counted in the bill.
+- **Durability is poor where tasks share.** After the task ladder, an old task that got no practice kept 0.47 of its questions right. When no task shared neurons, durability was 1.0, because later tasks never touch a neuron that is switched off for them.
+- **Sharing did not happen where it should.** The bracket tasks did not pass the quick test, even when it was given 128 questions. On the counting chain, teaching in the chain's order needed 1.8 times the exposures of a shuffled order, which is the opposite of what was hoped.
+- **Forward help was small and mixed.** On the task ladder the calculator needed 0.24 fewer exposures and bracket task 1 needed 0.18 fewer than alone. The smallest logic tasks were hurt: "not" needed 90 showings of each question against 10 alone.
+- **The pieces, taken out one at a time on the task ladder.** Without practice, no run learned all 16 tasks. Without the quick test, teaching cost 1.3 times as much. Without gates, answering cost 2.5 times as much. Without the learner's own choice of the next task, teaching cost 1.13 times as much. With no sharing at all, teaching cost 1.3 times as much and memory rose, but answering was cheaper.
+- **Where the cost is.** In teaching, every training step still computes every neuron on every input. In answering, working out the gates for a question costs instruction neurons times hidden neurons, and every open neuron reads all 49 inputs.
+
+The coordinator's repeat on three other random starts, task ladder: every task learned, identical after loading, learning compute ratio 2.3 to 3.2 in seconds and 17 to 23 by formula, memory ratio 6.1 to 6.6, exposures 0.94 to 1.08 times. These agree with the agent.
+
+One point for the separate networks: something must choose which of them answers a question, and that chooser was not counted. It would itself be an outside hand.
+
+**So what.** There is now a base that meets the owner's rule: one program, no look-up by task name, shared answer neurons, saved and loaded as a whole. Every later experiment on sharing should start from it. It is not yet cheap, and it shows two real problems that the earlier code hid. First, with shared answer neurons and a described task, tasks disturb each other, so shared tasks are half forgotten without practice; showing learned tasks again at growing intervals ([finding Q2](#q2)) is the known remedy and belongs in this program. Second, the quick test that worked on its own does not fire here for the bracket tasks, so the saving of [finding P1](#p1) did not carry over. Both are "not yet" for conviction 1, with the obstacles named.
+
+**Records.** `op001` to `op008` (four recorded as supported, four as refuted); code in `growing_networks/work/oneprogram/` (`op.py` is the program); handoff `swarm/agents/oneprogram/handoff.md`. The agent added options and logging to `op.py` after the first five experiments ran; with default settings the task-ladder total moved by under 0.1%.
 
 <a id="part-2"></a>
 ## Part 2. Transfer: learning one task helps with a related one
@@ -2307,6 +2359,45 @@ On four-input logic with 114 trained, the share of held-back tasks answered righ
 **Records.** `i002-keys-vs-direct`, `i003-bigger-skills`, `i004-learn-the-structure`, `i005-two-skills`, `i006-new-base`, `i007-instruction-coding-numbers`, `i008-number-scalar-scale`, `i009-two-skills-scalar`, `i010-gate-and-inputs`; code in `growing_networks/work/instructions/` (`inst.py`, `e2_keys.py` to `e10_both.py`); handoff `swarm/agents/instructions/handoff.md`.
 
 ---
+
+<a id="q4"></a>
+### Finding Q4. A network chose for itself which form of output to answer on, with an evaluator that knew only which forms were acceptable: it learned all 11 taught tasks on 6 of 9 runs and 10 of 11 on the rest, and picked an acceptable form for tasks it was never taught, but that choice followed the words of the instruction and the values it gave for untaught tasks were mostly wrong.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 00:48 UTC; round twelve |
+| **Outcome** | Supports the working hypothesis that a network can choose its own form of answer, at small scale; not yet shown that it understands what form an answer should take |
+| **How sure** | Fair. Six random starts by the agent and three more by the coordinator, one size of network, eleven small tasks. The agent did not test whether the network reads meaning or only matches words. |
+
+**Where the research stood.** In almost every experiment so far the program read a task's answer from neurons that it picked by the task's name. The audit of [finding P4](#p4) found this to be the commonest break of the rule of no outside hands: 20 of 85 findings. On 15 December 2026 the project owner set a new goal: "the network itself recommends which output should be used... I (the agent) decide what the output looks like... the evaluator will need to know the set of semantic forms an acceptable answer can take." One earlier result pointed the same way: a network that gave its answer as a single number could give a count it had never been shown ([finding L3](#l3)).
+
+**Hypothesis.** We expected that a network could learn to choose an acceptable form of answer when it is told only whether its answer was right, at some extra cost in exposures compared with a network whose form is fixed by the program. This rested on [finding L3](#l3) and on [finding J6](#j6), where a written instruction let a network answer tasks it was not trained on.
+
+**Experiment.** The agent `outputs` built a network with four **channels**. A channel is a named group of output neurons with one way of being read: one **number** neuron; ten **finger** neurons, where the answer is how many are on; one **yes-or-no** neuron; and a **left-or-right** pair for an action. Beside them sit four "answering here" neurons, one for each channel. The network's answer is whatever is on the channel whose "answering here" neuron is highest, so the choice is the network's own. The network has two layers of 128 hidden neurons. Its inputs are the question's numbers and the words of a written instruction.
+
+The **evaluator** holds, for each task, the set of acceptable forms: for a sum, a number or fingers; for "a minus b", which can be negative, a number only; for "is a less than b", yes-or-no; for a push, an action. It marks a question right only when the answer is on an acceptable channel and the value is true. It never names a channel. While learning, the network picks a channel for each question, is told right or wrong, and is given the true value in the form of the channel it picked, when that channel can carry it. Eleven tasks were taught, and others were held back entirely. Two control arms had the program fix the channel; they break the rule of no outside hands and are labelled as controls. Every task's answers were true.
+
+**Result.**
+
+| Measure | The network chooses its channel | Control: the program fixes the number channel | Control: the program fixes fingers |
+|---|---|---|---|
+| Runs, of 6, with all 11 taught tasks learned within 600 rounds (a round shows every training question once) | 4 (the other 2 learned 10 of 11) | 6 | 6 |
+| Showings of each question to learn a task, middle task (fewer is good) | 46.5 | 60.5 | not recorded |
+| Held-back accuracy on the four tasks where a number or fingers would both do (1.00 is best) | 0.92 | 1.00 | 0.94 |
+
+- **The network did learn to choose.** On taught tasks every answer came on an acceptable channel in the runs that learned, and choosing cost no more exposures than having the channel fixed.
+- **The weak spot is a task with only one acceptable form.** "a minus b" may only be answered as a number. The choosing network failed to learn it within 600 rounds in 2 of 6 runs.
+- **Number or fingers: the choice is all or nothing, and varies with the random start.** In the agent's runs the network put all four such tasks on fingers in 5 of 6 runs. In the coordinator's three runs it put them all on the number neuron in 2 and on fingers in 1. Fingers answered held-back questions a little worse than the number neuron (0.92 to 0.94 against 1.00).
+- **Tasks never taught.** For three untaught tasks the network answered on an acceptable form in all 6 runs, and in all 3 of the coordinator's. The values were mostly wrong: about 0.3 of questions right. For ten untaught tasks it chose an acceptable form for 0.80 of questions, and for 0.42 when the instruction's words were blanked out. So the choice of form rides mostly on words shared with taught tasks.
+- **One hopeful case.** A sum of four numbers was never taught. In the 3 runs that answered it on the number neuron, 70%, 87% and 94% of its questions were right.
+
+The coordinator's repeat on three other random starts: 11, 11 and 10 of the 11 tasks learned; 51 to 73 showings of each question for the middle task; an acceptable form on every untaught question. These agree with the agent, except for which of number and fingers is preferred.
+
+Under the rule of no outside hands, in the choosing arm the task is named only by inputs and the answer neurons are chosen by the network, which is what the owner asked for. Not met: the program runs a fixed number of rounds and records when a task was learned; no network was saved and loaded; compute was counted by formula.
+
+**So what.** The owner's goal can be met in a first, small form: an evaluator that knows only the acceptable forms is enough for a network to learn where to put its answers, at no extra cost in exposures. The definitions of channel, acceptable form and evaluator that the agent proposed are now section 2b of `wiki/Formal definitions.md`. Three things are open. The choice of form follows the instruction's words, so it is not yet shown that the network understands what kind of answer a question calls for. A task with a single acceptable form sometimes sticks, perhaps because several tasks crowd one neuron. And the single number neuron answered held-back questions better than fingers, as [finding L3](#l3) suggested, yet the network often chose fingers, so "which form generalises" is not something it learns to prefer by itself.
+
+**Records.** `o1` to `o5` (`o3` recorded as supported; `o1`, `o2`, `o4` and `o5` as refuted on a part of their predictions); code in `growing_networks/work/outputs/` (`chan.py` is the network and evaluator); handoff `swarm/agents/outputs/handoff.md`. The agent changed two files slightly after the first experiment ran.
 
 <a id="part-5"></a>
 ## Part 5. What to practise, and when

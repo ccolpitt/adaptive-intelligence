@@ -311,6 +311,42 @@ the learning that helps with later tasks*. In these terms: across ways of
 teaching, a higher $\mathrm{WM}$ goes with higher forward help, breadth and
 durability. This is a working hypothesis and can be tested.
 
+## 2b. Output channels and the evaluator (added 16 December 2026, from finding Q4 of [[Findings]])
+
+The project owner's goal of 15 December 2026: the network, and not the
+task, decides how it gives its answer.
+
+**Channel.** A **channel** is a named group of output neurons with one
+fixed way of being read (the **reading rule**), which turns the
+activations of the group into a plain value: a whole or decimal number
+(one neuron, read as the value), a count (a row of $m$ neurons, read as
+how many are above one half), yes or no (one neuron), or one of a fixed
+set of actions (one neuron for each action, read as the largest). Every
+network has a fixed list of channels and one **answering neuron** for
+each channel. The network's **answer** to a question is the value read by
+the reading rule of the channel whose answering neuron is highest. Which
+channel that is belongs to the network: no program may name it from the
+task.
+
+**Acceptable form.** For a task $T$, the **acceptable forms**
+$\mathcal{F}(T)$ are a set of channels, fixed by the kind of true answer
+the task has: the channels whose reading rule can write that answer
+without loss. A count of 7 can be written on ten fingers and not on
+yes-or-no; a count of 12 cannot be written on ten fingers; a negative
+number cannot be written on fingers. $\mathcal{F}(T)$ may hold more than
+one channel.
+
+**Evaluator.** The **evaluator** holds $\mathcal{F}(T)$ and the true
+answer $y$ of each question. It marks an answer **right** if and only if
+the channel answered on is in $\mathcal{F}(T)$ and the value read equals
+$y$. It never says which channel to use. During learning it gives the
+network only (a) whether the answer on the channel the network itself
+picked was right, and (b) the true value written in the form of that
+channel, when the channel can carry it. Accuracy, exposures to learn and
+the qualities of section 2a are all computed with this marking. An answer
+on a channel outside $\mathcal{F}(T)$ is wrong even when its number is
+the true one.
+
 ## 3. What can be measured (the observations)
 
 These are the only quantities a rule may read. All are standard.

@@ -211,6 +211,23 @@ b467b774c344e522 (8), `terms` 308f141acc0dce58 (none), `report`
   every 12 steps halves slips. Coordinator's repeat on seeds 12190 to
   12194: slips 91, 21, 58, 34, 79; control 3 of 16 right; compute of the
   re-showing arms 0.86 to 1.00 times (agent: 1.08 to 1.15). Finding Q2.
+- `oneprogram` (32.2 credits; 00:49): one PyTorch module and loop with
+  the quick test, the self-paced rules and gates from an instruction
+  (the task's sentence), shared answer neurons, save and load identical;
+  nine of ten rule questions met. Every task learned on 10 of 10 runs
+  (brackets, ladder, counting chain). Learning compute ratio in seconds
+  1.4 / 2.5 / 2.0; by formula 3.9 / 20 / 6.4; memory 2.4 / 6.1 / 2.3;
+  durability 0.47 after the ladder. Coordinator's repeat on seeds 12460
+  to 12462 (ladder): all learned, reload identical, 2.3 to 3.2 in
+  seconds. Finding Q3.
+- `outputs` (14.8 credits; 00:47): four output channels with "answering
+  here" neurons and an evaluator that knows only acceptable forms. All
+  11 taught tasks learned on 4 of 6 runs (10 of 11 on the others); 46.5
+  showings per question against 60.5 with the channel fixed; untaught
+  tasks get an acceptable form on 0.80 of questions (0.42 with the words
+  blanked), values about 0.3 right. Coordinator's repeat on seeds 12780
+  to 12782: 11, 11, 10 learned. Finding Q4; definitions added as section
+  2b of `wiki/Formal definitions.md`.
 
 ## Round nine findings
 
