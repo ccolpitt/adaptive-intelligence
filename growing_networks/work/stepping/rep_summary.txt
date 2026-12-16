@@ -1,0 +1,53 @@
+classes: {'helps a little': 10, 'no change': 7, 'too easy to measure': 3, 'helps a lot': 1, 'hurts': 1}; links 22, starts per link [40]
+median ratio B/A 0.75; C/A 1.05 over 19 measurable links
+median durability A 0.63, B 0.64, C 0.61
+median relearning saving A 0.59, B 0.56
+links where B beats C by >20% of A's exposures: 8 of 19
+
+By kind of link:
+  builds                                                       links 10  median ratio B/A 0.80  median ratio C/A 1.06  helps (ratio<0.8) 5  hurts (>1.25) 1  median durability gain B-A +0.00
+  compose (parent is an input of the finishing task)           links  4  median ratio B/A 0.75  median ratio C/A 0.98  helps (ratio<0.8) 3  hurts (>1.25) 0  median durability gain B-A +0.01
+  compose (parent is the finishing task)                       links  5  median ratio B/A 0.78  median ratio C/A 0.98  helps (ratio<0.8) 3  hurts (>1.25) 0  median durability gain B-A -0.02
+
+By how inputs line up:
+  inputs shown differently                                     links  3  median ratio B/A 0.98  median ratio C/A 1.12  helps (ratio<0.8) 0  hurts (>1.25) 1  median durability gain B-A +0.00
+  parent's inputs are the first inputs of the child            links 10  median ratio B/A 0.75  median ratio C/A 1.04  helps (ratio<0.8) 6  hurts (>1.25) 0  median durability gain B-A -0.00
+  same inputs                                                  links  6  median ratio B/A 0.69  median ratio C/A 1.02  helps (ratio<0.8) 5  hurts (>1.25) 0  median durability gain B-A +0.02
+
+By size of child (questions):
+  17-64                                                        links  5  median ratio B/A 0.88  median ratio C/A 1.08  helps (ratio<0.8) 1  hurts (>1.25) 0  median durability gain B-A +0.00
+  65-256                                                       links  6  median ratio B/A 0.65  median ratio C/A 0.91  helps (ratio<0.8) 6  hurts (>1.25) 0  median durability gain B-A -0.02
+  <=16                                                         links  4  median ratio B/A 0.83  median ratio C/A 1.02  helps (ratio<0.8) 1  hurts (>1.25) 0  median durability gain B-A +0.00
+  >256                                                         links  4  median ratio B/A 0.73  median ratio C/A 1.07  helps (ratio<0.8) 3  hurts (>1.25) 1  median durability gain B-A +0.01
+
+By exposures of child alone, A:
+  100-1000                                                     links  5  median ratio B/A 0.86  median ratio C/A 1.00  helps (ratio<0.8) 1  hurts (>1.25) 0  median durability gain B-A +0.00
+  1000-10000                                                   links  7  median ratio B/A 0.78  median ratio C/A 1.12  helps (ratio<0.8) 4  hurts (>1.25) 0  median durability gain B-A +0.00
+  >=10000                                                      links  7  median ratio B/A 0.71  median ratio C/A 0.84  helps (ratio<0.8) 6  hurts (>1.25) 1  median durability gain B-A +0.00
+
+By skill of child:
+  Clips of beeps                                               links  2  median ratio B/A 0.53  median ratio C/A 0.67  helps (ratio<0.8) 2  hurts (>1.25) 0  median durability gain B-A -0.01
+  Comparing small numbers                                      links  1  median ratio B/A 0.62  median ratio C/A 1.08  helps (ratio<0.8) 1  hurts (>1.25) 0  median durability gain B-A +0.05
+  Counting switches                                            links  5  median ratio B/A 0.86  median ratio C/A 1.07  helps (ratio<0.8) 1  hurts (>1.25) 0  median durability gain B-A +0.00
+  Grid pictures                                                links  3  median ratio B/A 0.71  median ratio C/A 1.05  helps (ratio<0.8) 3  hurts (>1.25) 0  median durability gain B-A +0.01
+  Longer arithmetic                                            links  2  median ratio B/A 0.82  median ratio C/A 0.90  helps (ratio<0.8) 1  hurts (>1.25) 0  median durability gain B-A +0.04
+  Ordering several numbers                                     links  3  median ratio B/A 0.81  median ratio C/A 1.12  helps (ratio<0.8) 1  hurts (>1.25) 0  median durability gain B-A -0.02
+  Other bracket shapes                                         links  1  median ratio B/A 1.28  median ratio C/A 1.48  helps (ratio<0.8) 0  hurts (>1.25) 1  median durability gain B-A +0.02
+  Rules of motion                                              links  2  median ratio B/A 0.77  median ratio C/A 1.09  helps (ratio<0.8) 2  hurts (>1.25) 0  median durability gain B-A +0.05
+
+By parent's exposures alone vs child's (parent smaller):
+  parent <= 0.5 x child                                        links 12  median ratio B/A 0.77  median ratio C/A 1.08  helps (ratio<0.8) 6  hurts (>1.25) 1  median durability gain B-A -0.00
+  parent > 0.5 x child                                         links  7  median ratio B/A 0.75  median ratio C/A 0.98  helps (ratio<0.8) 5  hurts (>1.25) 0  median durability gain B-A +0.00
+
+Chains (whole chain first):
+  count3 -> count4 -> count5: E child A 504, B 441, whole chain 388; exposures of each earlier task given the ones before: [96.0, 272.0]; durability A/B/chain 0.24/0.24/0.24
+  count3 -> count4 -> count5 -> count6: E child A 1849, B 2300, whole chain 2107; exposures of each earlier task given the ones before: [96.0, 272.0, 1360.0]; durability A/B/chain 0.19/0.23/0.24
+  n_add -> add3 -> add4: E child A 41724, B 31208, whole chain 31464; exposures of each earlier task given the ones before: [384.0, 7968.0]; durability A/B/chain 0.49/0.48/0.45
+  n_max -> max3 -> max4: E child A 6926, B 3164, whole chain 3420; exposures of each earlier task given the ones before: [2688.0, 2112.0]; durability A/B/chain 0.32/0.28/0.36
+  B1 -> right3 -> right4: E child A 53856, B 69120, whole chain 69984; exposures of each earlier task given the ones before: [999.0, 46413.0]; durability A/B/chain 0.63/0.64/0.63
+  P1 -> two_steps -> three_steps: E child A 9180, B 6910, whole chain 3748; exposures of each earlier task given the ones before: [25050.0, 19052.0]; durability A/B/chain 0.25/0.37/0.39
+  and3 -> full_rows -> any_row_full: E child A 12788, B 7332, whole chain 5115; exposures of each earlier task given the ones before: [24.0, 96256.0]; durability A/B/chain 0.83/0.83/0.83
+Quick test (probe loss under 0.8 x that of an untaught network; alarm if on half the starts or more): hits 8, false alarms 5, misses 3, correct quiet 3
+Quick test (copy or probe loss under 0.2 ln 2 (finding P1 threshold); alarm if on half the starts or more): hits 0, false alarms 0, misses 11, correct quiet 8
+Bank map (every link builds on its parent): predicts help on all 19 measurable links; hits 11, false alarms 8, misses 0
+Spearman correlation across links between (probe loss untaught minus probe loss after parent) and measured saving (1 - ratio B/A): 0.40 (p=nan)

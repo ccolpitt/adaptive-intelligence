@@ -40,6 +40,82 @@ place.
 
 ---
 
+## 16 December 2026, 00:44 UTC: your two-arm test on 51 pairs of tasks (finding Q1)
+
+**What you asked for.** "In test A we single-shot train the complex
+task, and in test B, first train on a simple but related task, then the
+more complex task later. See if the tests to get the more complex task
+reduce. Also see whether the durability of learning of the complex task
+improves."
+
+**What the agent named `stepping` did.** The task bank records which task
+builds on which. The agent took 70 such pairs. For each pair it ran three
+arms on one small network that grows when stuck:
+
+| Arm | What is taught |
+|---|---|
+| A | The complex task, from nothing |
+| B | The simpler task first, then the complex task |
+| C | An unrelated task of about the same length first, then the complex task (to show what mere earlier training gives) |
+
+It counted **exposures**: one exposure is one showing of one question.
+It also measured **durability**: the share of the complex task's
+questions still right after three other tasks are taught with no practice
+of it. Nineteen pairs were too easy to measure, which left 51. Each had
+12 random starts, and the best 17 had 40 more.
+
+**The result over all 51 pairs.** The ratio is exposures for the complex
+task after the simpler one, divided by exposures from nothing. Below 1
+means the simpler task helped.
+
+| Measure | Figure | Good or bad |
+|---|---|---|
+| Middle ratio, simpler task first | 1.11 | Slightly bad |
+| Middle ratio, unrelated task first | 1.07 | About the same, so most "help" is not from relatedness |
+| Pairs with a clear saving (ratio below 0.8) | 10 of 51 | Good on those |
+| Pairs made clearly dearer (ratio above 1.25) | 17 of 51 | Bad |
+| Durability, arm A / arm B / arm C | 0.41 / 0.42 / 0.42 | Poor in all: more than half is lost |
+| Complex tasks that were memorised, not learned as a rule | 33 of 51 | Bad |
+
+**Where the simpler task did help** (40 new random starts each):
+
+| Simpler task, then complex task | Exposures: A / B | Ratio |
+|---|---|---|
+| "Is any of three inputs on?", then of four | 44 / 11 | 0.33 (good) |
+| Largest of three numbers, then of four | 6,925 / 3,163 | 0.52 (good) |
+| Count four inputs, then "is the count odd?" | 110 / 55 | 0.52 (good) |
+| Which number is bigger, then "are they equal?" | 1,075 / 666 | 0.57 (good) |
+| Where a ball is after two steps, then after three | 9,180 / 6,910 | 0.68 (good) |
+
+**Where it did not:** adding two numbers before adding three (ratio
+1.00), and bracket task 1 before bracket task 2 (1.01). The
+coordinator's repeat on ten other random starts gave 0.25, 0.42 and 0.69
+on three helpful pairs and 1.00 and 1.01 on these two, which agrees.
+
+**What the helpful pairs share.** The complex task is the simpler task
+again with more items, or asks about the same inputs. A small easy task
+followed by a long new calculation gave nothing.
+
+**Durability.** It rose on two pairs only (by 0.14). Your picture of
+piano theory making the piece held "at a deeper level" is not seen with
+this learner.
+
+**What it means: not yet, and here is what is in the way.** A complex
+task builds on a simpler one when its answer can be made from the simpler
+task's answer plus one small rule. This learner never gets to use the
+simpler task's answer. It learns the complex task as a fresh job on the
+same neurons. Earlier results show the other way works: a new task that
+could read an old task's answer was learned about twenty times faster
+(finding B1), and reading old answers cost 0.18 times separate networks
+on a chain (finding M6). Also, most tasks here were memorised, and a
+memorised list has nothing in it for a later task to use.
+
+**What should be tried next (not started).** Give the complex task a way
+to call on the simpler task's answer. Use a learner that learns rules.
+Work on durability directly; the agent `durable` is doing that now.
+
+---
+
 ## 16 December 2026, 00:25 UTC: one set of terms, and your report draft corrected
 
 Round twelve has ten agents. The two that only write have finished. The

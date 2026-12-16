@@ -25,7 +25,7 @@ follow one.
 - **Every finding has a number** such as A2 or K1. The letter says roughly
   when it was found: A to I in the first four rounds of experiments (12
   December 2026), then J, K, L, M, N, O and P for rounds five to eleven (12 to 14
-  December). The numbers are permanent, and other documents cite them.
+  December), and Q for round twelve (16 December). The numbers are permanent, and other documents cite them.
   Links such as [finding K1](#k1) jump to the finding.
 - **Every finding has the same blocks**: a small table saying when it was
   found, how it came out and how sure we are; then *Where the research
@@ -76,7 +76,7 @@ is the central hypothesis the project began with.
 | 1, faster, counted in training steps | Shown for tasks that build on each other. On one shared network a later bracket task needs a fifth to a third of the steps it needs alone ([finding K1](#k1), [finding N4](#n4)) | Not shown for tasks that have little in common ([finding L6](#l6)) |
 | 1, faster, counted in the compute of teaching (the arithmetic actually done while learning) | Shown against separate networks of a fixed, tuned size: 0.62 to 0.85 times ([finding L4](#l4), [finding M4](#m4)). Shown narrowly against the cheapest separate networks we know how to train, which start small and grow: when a task shares neurons only where a quick test says it will help, and skips its warm-up when it joins, teaching the four bracket tasks costs 0.85 to 0.88 times, below 1 on 30 of 30 runs ([finding O1](#o1), [finding P1](#p1)). On 16 unrelated tasks, a learner that runs its own practice and grows reached 0.58 times fixed-size separate networks, a comparison that favours it ([finding P2](#p2)) | One shared network for every task still costs 2.0 to 2.64 times the grown separate networks ([finding N4](#n4), [finding O1](#o1)). The narrow win of finding P1 uses a look-up by task name outside the network, and its separate networks were tuned a little less hard. Rebuilt as one plain PyTorch program that meets the rule of no outside hands, with no rule for when to share, the bracket tasks cost 2.1 times in measured seconds and 8.8 times by formula ([finding P4](#p4)). No compute figure before round eleven was timed in running code |
 | Not a conviction: the cost to answer. On 15 December 2026 the owner ruled that answering more cheaply than separate networks is not required, because a network made for one task will always be smaller but can do only that task. What is measured from now on is the expected cost to answer, averaged over how often each task is asked, and how that cost grows as skills are added (defined in `wiki/Formal definitions.md`, section 2) | Not shown yet. A network can switch itself down to 6% of its neurons for a task with nothing reaching in from outside, and related tasks then share neurons ([finding P3](#p3)) | Answering one question costs 1.02 times separate networks with sharing by a quick test ([finding P1](#p1)), 1.13 to 1.29 times with gates set by neurons ([finding P3](#p3)), 3.34 times on the 16-task ladder ([finding P2](#p2)) and 5.5 times in the one plain program ([finding P4](#p4)). The reason found so far: a task needs about as many neurons on a shared network as it needs alone ([finding P3](#p3)) |
-| 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)) |
+| 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)). On 51 links of the task bank, a simpler task first helped on about one in five and gave no general gain in durability, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)) |
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)); telling the network the line length or building in a count of run length did not change that, though four in a row does help three ([finding P7](#p7)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 
 ### Working hypotheses
@@ -174,6 +174,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [J8](#j8) | One network can hold a small game while learning Connect Four, but holding it slowed Connect Four, and the head start is not a saving. | 13 December 2026, about 01:30 UTC | Mixed |
 | [O3](#o3) | A network that has learned one small game plays a second game well before playing it at all, and learns it in about a tenth of the games, when the two games share the rule for winning; when the winning rule changes, nothing carries over. | 13 December 2026, about 23:10 UTC | Supports conviction 2, within a stated limit |
 | [P7](#p7) | Nothing we tried made three in a row carry over to four in a row: telling the network the line length, repeating its detectors and giving it a layer that counts runs all left it barely above random play on the new game. | 14 December 2026, about 01:20 UTC | Not yet |
+| [Q1](#q1) | Across 51 links of the task bank, teaching the simpler task first cut the exposures needed for the complex task on about one link in five and raised them on one in three, and made it more durable on only two links; the help came where the complex task is the simpler task with more items. | 16 December 2026, about 00:35 UTC | Not yet |
 | **[Part 3. How the network learns: loss, growing, removing, kinds of neuron](#part-3)** | | | |
 | [C2](#c2) | A network that adds a hidden neuron when learning stalls learns tasks that plain training cannot, and deleting the neurons and connections it did not need afterwards gave the smallest known network on 180 of 180 runs. | 12 December 2026, about 01:00 UTC | Supports the hypothesis |
 | [C6](#c6) | Plain training never learned the expressions with brackets, but a per-connection step size learned all 486 questions of the hardest one with 128 hidden neurons on 5 of 5 runs. | 12 December 2026, about 04:04 UTC | Mixed |
@@ -1308,6 +1309,60 @@ On the rule of no outside hands: the length reaches the network only as an input
 **So what.** Putting a count of run length inside the network was not enough, and neither was telling it the length. What the network learns on three in a row is "three is enough", and that is wrong on four in a row, so it has to be unlearned. The other direction works because a network that can see a line of four can already see the three inside it. This matches the definition of "builds on" in this project: three in a row is contained in four in a row, so four helps three. For conviction 2 the lesson is to teach the task that contains the others first, or to find a way of learning a line so that its length is truly a separate input, which has not been found.
 
 **Records.** `exp-130` to `exp-134` (the first four recorded as refuted, the fifth as supported); code in `growing_networks/work/linelength/` (`llib.py` holds the networks, `show_wrong.py` a three-minute check); tables in `swarm/agents/linelength/out/analysis.txt`; handoff `swarm/agents/linelength/handoff.md`.
+
+<a id="q1"></a>
+### Finding Q1. Across 51 links of the task bank, teaching the simpler task first cut the exposures needed for the complex task on about one link in five and raised them on one in three, and it made the complex task more durable on only two links; the help came where the complex task is the simpler task with more items.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 00:35 UTC; round twelve |
+| **Outcome** | Not yet (conviction 2), with the first map of where a simpler task helps |
+| **How sure** | Good on the links that help: 12 random starts on every link, 40 new random starts on the 17 best, and the coordinator's ten others agreed. Fair on the general picture, because it comes from one learner that has no instruction, reads each task's answer from neurons the program looks up, and memorises most of its tasks. |
+
+**Where the research stood.** The project owner holds that a network which has learned related tasks learns the next related task with less work (conviction 2), and asked for a plain test of it: teach the complex task alone, or teach a simpler related task first, and count the questions needed for the complex task and how well it lasts. Until this round the evidence rested on a few cases: a task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)), a later bracket task needs fewer training steps on a shared network ([finding K1](#k1)), and one game helps another when the rule for winning is shared ([finding O3](#o3)). The task bank now records 77 links of the form "task B builds on task A", each checked on every question, so the test could be run widely for the first time.
+
+**Hypothesis.** We expected the simpler task first to reduce the exposures for the complex task on most links, and to make the complex task more durable. This rested on [finding B1](#b1) and [finding K1](#k1).
+
+**Experiment.** The agent `stepping` took 70 links from the bank, in 12 skills. An **exposure** is one showing of one question, with its right answer, during learning. For each link it ran three arms on one learner. Arm A taught the complex task from nothing. Arm B taught the simpler task first, then the complex task. Arm C taught an unrelated task of about the same length first, to show what mere earlier training gives. The learner was one network with one layer of hidden neurons (a hidden neuron sits between the inputs and the answer), starting with 16 and adding neurons when learning stalled, with every weight free to change. A third of the complex task's questions were held back, which means kept out of training, to measure **held-back accuracy**. **Durability** is the share of the complex task's questions still answered right after three other tasks are then taught with no practice of it. Nineteen links were too easy to measure, because the complex task alone needed fewer than 10 training steps. That left 51 links, with 12 random starts each. The 17 complex tasks that looked best were then run again on 40 new random starts.
+
+**Result.** The ratio in this finding is the exposures to learn the complex task after the simpler task, divided by the exposures to learn it from nothing. Below 1 means the simpler task helped.
+
+| Over the 51 links | Figure | Good or bad |
+|---|---|---|
+| Middle ratio with the simpler task first | 1.11 | Slightly bad: on the middle link the simpler task first cost more |
+| Middle ratio with an unrelated task first | 1.07 | Slightly bad, and about the same |
+| Links with a clear saving (ratio below 0.8) | 10 | Good, on those links |
+| Links made clearly dearer (ratio above 1.25) | 17 | Bad |
+| Links where the simpler task plus the complex task cost fewer exposures in all than the complex task alone | 7 | Good, on those links |
+| Durability of the complex task, nothing first / simpler task first / unrelated first | 0.41 / 0.42 / 0.42 | Poor in every arm: three later tasks wipe out more than half |
+| Links where the complex task was memorised (held-back accuracy no better than always giving the commonest answer) | 33 | Bad: most tasks were learned as lists |
+
+The links that held up on 40 new random starts:
+
+| Simpler task, then complex task | What the two tasks are | Exposures for the complex task: nothing first / simpler first / unrelated first | Ratio (below 1 is good) |
+|---|---|---|---|
+| `or3`, then `or4` | "is any of three inputs on?", then the same for four | 44 / 11 / 22 | 0.33 |
+| `and3`, then `and4` | "are all three inputs on?", then the same for four | 44 / 11 / 22 | 0.37 |
+| `max3`, then `max4` | the largest of three numbers, then of four | 6,925 / 3,163 / 7,866 | 0.52 |
+| `count4`, then `parity4` | how many of four inputs are on, then whether that count is odd | 110 / 55 / 77 | 0.52 |
+| `full_rows`, then `any_row_full` | how many rows of a grid are fully lit, then whether any is | 12,787 / 7,331 / 13,469 | 0.55 |
+| `n_compare`, then `n_equal` | which of two numbers is bigger, then whether they are equal | 1,075 / 666 / 1,161 | 0.57 |
+| `two_steps`, then `three_steps` | where a ball is after two steps, then after three | 9,180 / 6,910 / 10,965 | 0.68 |
+
+- **What the helpful links share.** The complex task asks about the same inputs as the simpler one, or is the simpler task with more items, and the simpler task is not much easier than the complex one. Where the simpler task needed more than half the complex task's exposures, the middle ratio was 0.79; where it was much smaller, 1.12.
+- **Where it did not help.** A small, easy task followed by a long new calculation: adding two numbers before adding three (ratio 1.00), bracket task 1 before bracket task 2 (1.01). The coordinator's repeat gave the same two figures.
+- **The bank's map does not predict help.** By the map, every one of the 51 links is a "builds on" link. The kind of link made no difference either.
+- **Durability rose on two links only**: by 0.14 for "after two steps, then after three" and for subtraction before absolute difference. On the first of these the complex task was memorised (held-back accuracy 0.0), so what lasted was a list and not a rule.
+- **The quick test of [finding O1](#o1) is a weak guide here.** Asked before teaching whether the simpler task would help, it was right 7 times and raised 24 false alarms.
+- **The best case does not pay for itself.** The two-step task cost 16,544 exposures to learn, to save about 2,270 on the three-step task.
+
+The coordinator ran the agent's check on ten other random starts: ratios 0.25 for `or4`, 0.42 for `max4` and 0.69 for `three_steps`, which agree.
+
+**So what.** The conviction is not met by this learner on most links, and the reason is visible in how the learner is built. A complex task "builds on" a simpler one when its answer can be made from the simpler task's answer plus one small rule. This learner never gets to use the simpler task's answer: it learns the complex task as a fresh job on the same hidden neurons. Help appeared only where the complex task is nearly the same job again. Two earlier results show the other way: when a new task could read the old task's answer directly, it was learned about twenty times faster ([finding B1](#b1)), and reading old answers cost 0.18 times separate networks on a chain ([finding M6](#m6)). The next test should give the complex task a way to call on the simpler task's answer, and should use a learner that learns rules and does not memorise ([finding P6](#p6)), since a memorised list has nothing in it for a later task to use. Durability needs its own work: nothing here protects a task once practice stops.
+
+Under the rule of no outside hands this experiment falls short on three of the ten questions: there is no instruction, the program looks up each task's answer neurons, and compute was counted by formula. Every task came from the bank, so nothing false was taught.
+
+**Records.** `st001` (recorded as refuted: the agent expected more help than it found), `st002`, `st003` and `st004`; code and every run in `growing_networks/work/stepping/` (`st.py` is the learner, `main_table.md` has all 70 links); handoff `swarm/agents/stepping/handoff.md`, whose section 12 is a one-minute check on new random starts.
 
 <a id="part-3"></a>
 ## Part 3. How the network learns: loss, growing, removing, kinds of neuron

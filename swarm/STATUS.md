@@ -194,6 +194,14 @@ b467b774c344e522 (8), `terms` 308f141acc0dce58 (none), `report`
   `docs/findings-report-draft.md` (8 "the agent was wrong", 14 "an
   assumption does not hold"); list in `swarm/agents/report/changes.md`.
   Coordinator reworded one (random tables are arbitrary, not false).
+- `stepping` (25.9 credits; 00:34): two-arm test on 70 links of the task
+  bank, 51 measurable, 12 starts each, 17 children re-run on 40 new
+  starts. Median ratio of exposures, parent first over nothing first:
+  1.11 (unrelated first: 1.07); 10 links below 0.8, 17 above 1.25;
+  durability 0.41 / 0.42 / 0.42. Best: `or3`->`or4` 0.33, `max3`->`max4`
+  0.52, `two_steps`->`three_steps` 0.68. 33 of 51 children memorised.
+  Coordinator's repeat on seeds 12270 to 12279: 0.25, 0.42, 0.69; `add3`
+  1.00, `B2` 1.01. Finding Q1.
 
 ## Round nine findings
 
