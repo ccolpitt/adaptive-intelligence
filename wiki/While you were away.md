@@ -40,6 +40,36 @@ place.
 
 ---
 
+## 16 December 2026, 02:15 UTC: round thirteen has started
+
+Ten agents started at 02:14 UTC on 16 December. They are due by about
+04:45 UTC. The rules are `swarm/ROUND13.md`; every brief carries your
+rulings of 16 December and the five convictions.
+
+| Agent | What it is asked |
+|---|---|
+| `searchrules` | Can a search over the learner's rules beat the hand-written ones on compute, exposures and durability? |
+| `deepshallow` | Which rules of teaching give learning that both learns the rule and lasts? Can we tell early? |
+| `callon` | If a later task can call on what an earlier task learned, does simple-first then work on most pairs of the task bank? |
+| `embeddings` | Can an embedding space emerge and grow, and does its shape predict which tasks inform which? |
+| `channels` | The fewest output channels, different meanings kept apart, with a formal rule for which is in use |
+| `lookahead` | How far ahead does the Connect Four network see with no search? Can it reach depth 8 without search at play time? |
+| `adversarial` | Do spaced revisits and cheap parts first make one network learn several games? General rules for adversarial games |
+| `recheck` | Do older headline findings hold when rebuilt in the one program that meets your rule? |
+| `hardware` | How much do our methods give up against plain matrix multiplies, and how would one build them to run fast? |
+| `sources` | What the literature says on your new convictions, world models (Dreamer, *A Thousand Brains*) and our new methods |
+
+**One thing for you to do.** The branch `research` is pushed to GitHub.
+Pushing to `main` is blocked for the coordinator by a safety rule. To
+update `main` on GitHub, run this yourself:
+
+```
+cd /local/home/cmcol/projects/adaptive-intelligence
+git push origin research:main
+```
+
+---
+
 ## 16 December 2026, 02:10 UTC: round twelve is closed. Start here.
 
 All ten agents of round twelve have reported. None failed. The round

@@ -266,6 +266,17 @@ b467b774c344e522 (8), `terms` 308f141acc0dce58 (none), `report`
 **Round twelve is closed** (02:10 UTC 16 Dec). Ten agents, none failed,
 about 269 credits. Findings Q1 to Q8.
 
+**Round thirteen** started 02:14 UTC 16 Dec, due about 04:45 UTC; rules
+in `swarm/ROUND13.md`. `searchrules` d61b163fb2431d56 (core 0),
+`deepshallow` f5f3c4ee65b69ebf (1), `callon` 15e23b0c6feac5be (2),
+`embeddings` 3fbddbd0f0140093 (3), `channels` 60c4e0c85126ab98 (4),
+`lookahead` 926d4f40648e1fc1 (5, 6; `.worktrees/games`, exp-150+),
+`adversarial` 60ff569d46457ae1 (7; `.worktrees/games`, exp-160+),
+`hardware` 6e4587e00e4f0b7d (8), `recheck` 5cf4799bc28f9de2 (9),
+`sources` 9c15ae9db4b6b22c (none). Pushing to `main` is blocked for the
+coordinator by the policy rule `git-publish-push-protected-branch-name`;
+local `main` follows `research`, and the owner pushes it.
+
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to
 optimise, ideas i360 to i371. Round thirteen starts when `qualities` and
