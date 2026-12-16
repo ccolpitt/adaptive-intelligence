@@ -1,5 +1,7 @@
 # 20261213 What is already published: our main results set beside the literature (draft)
 
+*Extended 16 December 2026 by the agent `sources` in round thirteen: topics 12 to 17, a block of new references, and additions to "Not checked". Details for each round-thirteen source are in `swarm/agents/sources/round13.md`.*
+
 *Written 13 December 2026, evening UTC, by the agent `sources` in round eleven. Every reference below was opened in this session unless it is in the final list "Not checked". Sources were read on 13 December 2026 between about 23:20 and 00:30 UTC. Where a source was only partly read, the text says so.*
 
 ## What this document is for
@@ -144,6 +146,90 @@ Terms used throughout: a *hidden neuron* sits between inputs and answer; *weight
 
 **Read next.** [Zhang 2022]; [Csordás 2021]; [Kirsch 2018].
 
+
+---
+
+## Topic 12. Simple first, then complex; whether the order of teaching helps (findings Q1, Q8, B1, O3, P7; convictions 2 and 5)
+
+*Added 16 December 2026, about 02:25 UTC, round thirteen. References marked (r13) are in the list "Added in round thirteen".*
+
+**What is known.** The idea is *curriculum learning*: show easier examples or tasks first [Bengio 2009 (r13); Soviany 2022; Narvekar 2020]. Early support came from a recurrent network that learned sentences with embedded clauses only when it started with simple sentences or limited memory ("starting small") [Elman 1993 (r13)], and was then contradicted for a more natural language, where simplified input or limited memory delayed learning [Rohde and Plaut 1999 (r13)]. For programs and adding, a "naive" order from simplest to hardest sometimes did worse than no curriculum, while a *combined* order in which every case comes from either the naive order or a mix of all difficulties always did at least as well as no curriculum, reaching 99% on adding two 9-digit numbers [Zaremba and Sutskever 2014 (r13)]. Across thousands of orderings on image benchmarks, curricula had marginal benefit and random orderings matched them, except under a short time budget or noisy labels [Wu, Dyer and Neyshabur 2020 (r13)]. For ordered skills, training a prerequisite skill first let a later skill be learned with less data [Chen et al. 2023, Skill-it (r13), abstract only]. A 2026 preprint reports that sorting data by difficulty can block the sudden late generalisation called grokking, and that replaying examples from the whole training set restores it [Kotte 2026 (r13), abstract only]. Humans trained on one task at a time did better afterwards when they already represented the stimuli in an organised way; plain networks did worse under that order [Flesch et al. 2018 (r13)].
+
+**How our results relate: known in another form.** Q1 (teaching the simpler task first helped on about one link in five of 51, raised exposures on one in three, and helped where the complex task is the simple task with more items) is what these papers predict: the effect appears when the later task uses the earlier one and is absent or negative otherwise. Q8 (true parts of four in a row cut the games needed about fifteen times, but the parts cost more than they saved) is the accounting of the cost of a curriculum that Narvekar et al. already treat as part of the cost. Finding B1 (a task read off what the network already has is learned about twenty times faster) is the case where the later task reuses an earlier answer, which is the best-supported case. What is ours is the measured table of 51 links with a control, and the "informs" test with an unrelated true task as control; I did not find that control in the papers I read, but I read only abstracts of most.
+
+**What we should call it.** "Curriculum learning", "prerequisite skills", "forward transfer", "replay of the whole training set".
+
+**Read next.** [Zaremba and Sutskever 2014]; [Wu 2020]; [Chen 2023].
+
+---
+
+## Topic 13. World models and emergent embeddings (findings K2, N5, Q7; conviction 3)
+
+*Added 16 December 2026, about 02:26 UTC, round thirteen.*
+
+**What is known.** A *world model* learns what happens next in an environment. A vision model and a memory model trained without rewards can feed a controller of 867 parameters that is found by an evolution strategy, and the agent can be trained inside the model's own predictions [Ha and Schmidhuber 2018]. Dreamer learns behaviour only from sequences imagined in a compact learned state [Hafner 2020; Hafner 2021; Hafner 2023 (r13)], and its third version uses a signed-log transform of targets and categorical outputs so that one setting works on more than 150 tasks. Embeddings that emerge from prediction carry structure: word vectors [Mikolov 2013], a board state inside a network trained only to predict legal Othello moves [Li et al. 2023 (r13)], linear readouts of board state, space and time [Nanda, Lee and Wattenberg 2023; Gurnee and Tegmark 2023 (r13)], grid-like units in recurrent networks that track position [Cueva and Wei 2018 (r13)], and Fourier features for modular addition [Nanda 2023; Zhong 2023]. The *Platonic representation* hypothesis argues that large networks converge on a shared model of the world [Huh et al. 2024 (r13)]. Against: generative models that pass the usual probes can have incoherent implied world models that fail on slightly changed tasks [Vafa et al. 2024 (r13)]; the same data can yield different internal algorithms [Zhong 2023]; single neurons stand for several features in superposition [Elhage et al. 2022 (r13)]. In brains: grid-like codes for non-spatial concepts [Constantinescu et al. 2016 (r13), search excerpt]; a model that keeps structure and remaps sensory content [Whittington et al. 2020 (r13)]. *A Thousand Brains*: the proposal that every cortical column learns complete object models in reference frames made of grid-cell-like locations [Hawkins et al. 2019 (r13)] is argued; a simulation shows hundreds of objects learned by moving a sensor [Lewis et al. 2019 (r13)]; the Monty system is an early implementation [Leadholm et al. 2024 (r13)] and I found no head-to-head result against deep networks. In networks, first learning an embedding with an unsupervised generative model reduced forgetting under one-task-at-a-time training [Flesch et al. 2018 (r13)].
+
+**How our results relate.** K2 (digit vectors in order of value) is a small-scale confirmation of known emergent structure; it is one sign, not a world model, by Vafa's standard. N5 is model-based reinforcement learning at small scale (topic 9). Q7 (networks holding a hand-picked true quantity did not help later tasks more) is not a test of an emergent embedding space, and I found no published small-network test of one either: **possibly new as a gap**, not as a result. I found no published method for growing an embedding space as tasks are added (about four searches).
+
+**What we should call it.** "Learned world model", "latent space", "linear representation", "probing", "superposition".
+
+**Read next.** [Ha and Schmidhuber 2018]; [Flesch 2018]; [Vafa 2024].
+
+---
+
+## Topic 14. Second-order training of small networks (finding Q5)
+
+*Added 16 December 2026, about 02:27 UTC, round thirteen.*
+
+**What is known.** The Marquardt algorithm (Levenberg-Marquardt) was put into backpropagation in 1994 and reported much more efficient than conjugate gradient or a variable learning rate for networks with no more than a few hundred weights [Hagan and Menhaj 1994 (r13), abstract seen in a search excerpt]. For large networks the cost of curvature forces approximations: a Hessian-free method [Martens 2010 (r13)], Kronecker-factored curvature [Martens and Grosse 2015 (r13)], Shampoo and its scalable form [Gupta 2018; Anil 2020 (r13)], SOAP [Vyas 2024 (r13)]; a 2026 preprint says Levenberg-Marquardt beats Adam on small networks and is blocked on large ones by Jacobian cost [Wang et al. 2026 (r13)]. Different optimisers reach different solutions with equal training loss [Wilson et al. 2017 (r13)], and large-batch training tends toward sharper minima that generalise worse [Keskar et al. 2017 (r13)]. For Boolean functions, the function learned on unseen inputs is the one with least high-order content [Abbe et al. 2023 (r13)].
+
+**How our result relates: known in another form.** Q5 (tens of showings of each question on 30 of 30 tasks, but no better held-back accuracy) is what these papers predict for a fast second-order method on a small network. The *hypothesis*, not a finding, that Levenberg-Marquardt works on the whole training set at each step and so lands in a minimum that fits shown questions but not held-back ones is cheap to test with Q5's held-back arms. Keep the split between "showings of each question" and "different questions shown" with held-back accuracy: I did not find it in the papers I read.
+
+**What we should call it.** "Levenberg-Marquardt (Gauss-Newton with damping)", "second-order optimiser", "full-batch training".
+
+**Read next.** [Hagan and Menhaj 1994]; [Wilson 2017]; [Abbe 2023].
+
+---
+
+## Topic 15. Showing learned tasks again at growing intervals (finding Q2)
+
+*Added 16 December 2026, about 02:28 UTC, round thirteen.*
+
+**What is known.** People remember more with spaced practice, and best when gaps grow (the lag effect) [Settles and Meeder 2016 (r13); Murre and Dros 2015 (r13)]. A "half-life regression" model of how long an item stays in memory cut prediction error by more than 45% on Duolingo data and raised daily engagement 12% in a live test [Settles and Meeder 2016]. Scheduling training *instances* with growing intervals used 34% to 50% of the data per epoch and was 2.9 to 4.8 times faster than standard training [Amiri et al. 2017 (r13)]. Replaying stored experience reduces forgetting, even without task labels [Rolnick et al. 2019; Buzzega et al. 2020 (r13)]; replaying a generative model or learned representations does so when data are not kept [Shin et al. 2017; van de Ven and Tolias 2019]. The brain account is complementary learning systems: a fast store reinstates memories so that the slow store learns them interleaved with others [McClelland, McNaughton and O'Reilly 1995 (r13)]. Two 2026 preprints do forgetting-curve and recall-probe scheduling for networks [Kline; Bamnodkar (r13), abstracts only].
+
+**How our result relates: known in another form.** Q2 (slips cut from 88 to about 20 by showing tasks every 25 steps, with most of the effect from spacing the showings out) is the spacing and lag effects at the level of tasks in one shared network. The part I did not find in published work is charging for the tests that decide when to show a task again.
+
+**What we should call it.** "Spaced repetition", "expanding rehearsal", "replay".
+
+**Read next.** [Settles and Meeder 2016]; [Amiri 2017]; [McClelland 1995].
+
+---
+
+## Topic 16. A network that chooses the form of its answer (finding Q4)
+
+*Added 16 December 2026, about 02:29 UTC, round thirteen.*
+
+**What is known.** In continual learning it matters whether the task identity is given or must be inferred at test time; when inferred, regularisation methods fail and replay seems needed [van de Ven and Tolias 2019]. Distributed output codes, including error-correcting codes, are a published alternative to one output per class [Dietterich and Bakiri 1995 (r13)]; ordered categories have a neural method of their own [Cheng 2007 (r13)]; classification-style outputs scale better than regression for deep value learning [Farebrother et al. 2024 (r13)]; DreamerV3 reads numbers through a signed-log transform and categories.
+
+**How our result relates: known in another form, with one possibly new part.** Choosing a channel by inferred task is head selection under inferred task identity. The part I did not find is a network that chooses among *meanings* of output, with an evaluator that holds only the set of acceptable forms.
+
+**What we should call it.** "Head selection", "output code", "ordinal output".
+
+**Read next.** [van de Ven and Tolias 2019]; [Dietterich and Bakiri 1995].
+
+---
+
+## Topic 17. Searching for the rules of learning (the owner's decision of 16 December)
+
+*Added 16 December 2026, about 02:30 UTC, round thirteen.*
+
+**What is known.** Optimisers can be learned [Andrychowicz et al. 2016 (r13); Metz et al. 2022 (r13)]; whole update rules can be discovered [Oh et al. 2020 (r13)]; losses evolved [Houthooft et al. 2018 (r13)]; plasticity rules searched [Najarro and Risi 2020; Miconi et al. 2018 (r13)]; learning algorithms evolved from basic operations [Real et al. 2020]; a weight-sharing network of tiny units can express backpropagation and new rules [Kirsch and Schmidhuber 2020 (r13)]; a learned optimiser reduced plasticity loss in reinforcement learning [Goldie et al. 2024 (r13)]. Loss of plasticity in continual learning is real and eased by weight decay and by re-initialising a small share of the least-used units [Dohare et al. 2023 (r13)].
+
+**How our plan relates.** A search over rules fits this line of work. The abstracts I read agree on one condition: the rule is good on the tasks it was searched on, so it must be checked on tasks held out of the search.
+
+**What we should call it.** "Learned optimiser", "meta-learning of update rules", "neuroevolution of plasticity".
+
+**Read next.** [Metz 2022]; [Oh 2020]; [Real 2020].
 
 ---
 
@@ -300,6 +386,19 @@ Terms used throughout: a *hidden neuron* sits between inputs and answer; *weight
 
 **Also opened, not cited above (abstract read):** Chen, Goodfellow, Shlens 2015, Net2Net, https://arxiv.org/abs/1511.05641; Cortes et al. 2016, AdaNet, https://arxiv.org/abs/1607.01097; Frankle and Carbin 2019, The Lottery Ticket Hypothesis, https://arxiv.org/abs/1803.03635; Lyu et al. 2023, Dichotomy of Early and Late Phase Implicit Biases Can Provably Induce Grokking, https://arxiv.org/abs/2311.18817; Li and Hoiem 2016, Learning without Forgetting, https://arxiv.org/abs/1606.09282; Misra et al. 2016, Cross-stitch Networks, https://arxiv.org/abs/1604.03539; Mohamadi et al. 2024, Why Do You Grok?, https://arxiv.org/abs/2407.12332; Chen et al. 2022, Towards Understanding Mixture of Experts in Deep Learning, https://arxiv.org/abs/2208.02813; Fan et al. 2021, On Expressivity and Trainability of Quadratic Networks, https://arxiv.org/abs/2110.06081; Peri et al. 2026, Spectral Higher-Order Neural Networks, https://arxiv.org/abs/2603.28420.
 
+**Added in round thirteen (16 December 2026, 02:12 to 02:22 UTC; the full list with the marks "full text", "abstract page" and "search excerpt" is in `swarm/agents/sources/round13.md`)**
+- [Ha and Schmidhuber 2018] D. Ha, J. Schmidhuber. World Models. arXiv:1803.10122 (already listed as [Ha 2018]; the project page https://worldmodels.github.io/ was also read, which states the 867-parameter controller found by an evolution strategy).
+- [Hafner 2021] D. Hafner et al. Mastering Atari with Discrete World Models. arXiv:2010.02193. [Hafner 2023] D. Hafner et al. Mastering Diverse Domains through World Models. arXiv:2301.04104 (abstract and parts of the text).
+- [Hawkins et al. 2019] J. Hawkins, M. Lewis, M. Klukas, S. Purdy, S. Ahmad. A Framework for Intelligence and Cortical Function Based on Grid Cells in the Neocortex. Front. Neural Circuits 12:121. https://www.frontiersin.org/articles/10.3389/fncir.2018.00121/full. [Lewis et al. 2019] Locations in the Neocortex. Front. Neural Circuits 13:22. https://www.frontiersin.org/articles/10.3389/fncir.2019.00022/full. [Hawkins and Ahmad 2016] Why Neurons Have Thousands of Synapses. Front. Neural Circuits 10:23. https://www.frontiersin.org/articles/10.3389/fncir.2016.00023/full. [Leadholm et al. 2024] The Thousand Brains Project. arXiv:2412.18354. (each: abstract and start of the text.)
+- [Vafa et al. 2024] Evaluating the World Model Implicit in a Generative Model. arXiv:2406.03689. [Li et al. 2023] Emergent World Representations. arXiv:2210.13382. [Nanda, Lee and Wattenberg 2023] arXiv:2309.00941. [Gurnee and Tegmark 2023] Language Models Represent Space and Time. arXiv:2310.02207. [Huh et al. 2024] The Platonic Representation Hypothesis. arXiv:2405.07987. [Elhage et al. 2022] Toy Models of Superposition. arXiv:2209.10652. [Cueva and Wei 2018] arXiv:1803.07770. [Whittington et al. 2020] The Tolman-Eichenbaum Machine, bioRxiv 10.1101/770495 (abstract and introduction). (abstracts)
+- [Constantinescu et al. 2016] Organizing conceptual knowledge in humans with a gridlike code. Science 352:1464 (search excerpt only).
+- [Bengio 2009] Y. Bengio, J. Louradour, R. Collobert, J. Weston. Curriculum Learning. ICML 2009. https://ronan.collobert.com/pub/matos/2009_curriculum_icml.pdf (full text). [Elman 1993] Learning and development in neural networks: the importance of starting small. Cognition 48:71-99 (full text, opening). [Rohde and Plaut 1999] Cognition 72:67-109 (abstract and introduction). [Zaremba and Sutskever 2014] Learning to Execute. arXiv:1410.4615 (curriculum sections). [Wu, Dyer, Neyshabur 2020] When Do Curricula Work? arXiv:2012.03107. [Abbe et al. 2023] Generalization on the Unseen, Logic Reasoning and Degree Curriculum. arXiv:2301.13105. [Chen et al. 2023] Skill-it! arXiv:2307.14430. [Flesch et al. 2018] Comparing continual task learning in minds and machines. PNAS 115:E10313. https://pmc.ncbi.nlm.nih.gov/articles/PMC6217400/ (abstract and opening).
+- [Hagan and Menhaj 1994] Training feedforward networks with the Marquardt algorithm. IEEE Trans. Neural Networks 5(6) (search excerpt only). [Martens 2010] Deep learning via Hessian-free optimization. ICML 2010 (abstract and introduction). [Martens and Grosse 2015] arXiv:1503.05671. [Gupta et al. 2018] Shampoo. arXiv:1802.09568. [Anil et al. 2020] arXiv:2002.09018. [Vyas et al. 2024] SOAP. arXiv:2409.11321. [Wilson et al. 2017] arXiv:1705.08292. [Keskar et al. 2017] arXiv:1609.04836. [Dauphin et al. 2014] arXiv:1406.2572. Preprints, 2026 and 2023, abstract only: [Wang et al. 2026] arXiv:2610.22925; [Rane et al. 2023] arXiv:2303.17732.
+- [Settles and Meeder 2016] A Trainable Spaced Repetition Model for Language Learning. ACL 2016 (full text). [Amiri et al. 2017] Repeat before Forgetting. EMNLP 2017. https://aclanthology.org/D17-1255/. [Murre and Dros 2015] PLoS ONE 10(7):e0120644. [McClelland, McNaughton, O'Reilly 1995] Psychological Review 102:419 (section on interleaved learning). [Rolnick et al. 2019] arXiv:1811.11682. [Buzzega et al. 2020] arXiv:2004.07211. [Shin et al. 2017] arXiv:1705.08690. [Dohare et al. 2023] arXiv:2306.13812. [Tabibian et al.] arXiv:1712.01856. Preprints, 2025 and 2026, abstract only: [Kline] arXiv:2506.12034; [Bamnodkar] arXiv:2507.21109; [Kotte 2026] arXiv:2612.13412.
+- [Dietterich and Bakiri 1995] arXiv:cs/9501101. [Cheng 2007] arXiv:0704.1028. [Farebrother et al. 2024] arXiv:2403.03950.
+- [Andrychowicz et al. 2016] arXiv:1606.04474. [Metz et al. 2022] VeLO. arXiv:2211.09760. [Oh et al. 2020] arXiv:2007.08794. [Houthooft et al. 2018] arXiv:1802.04821. [Najarro and Risi 2020] arXiv:2007.02686. [Miconi et al. 2018] arXiv:1804.02464. [Kirsch and Schmidhuber 2020] arXiv:2012.14905. [Goldie et al. 2024] arXiv:2407.07082. (abstracts)
+- [Feldman 2019] arXiv:1906.05271; [Arpit et al. 2017] arXiv:1706.05394; [Nakkiran et al. 2019] arXiv:1912.02292; [Michaud et al. 2023] arXiv:2303.13506; [Park et al. 2023] arXiv:2311.03658; [Park et al. 2024] arXiv:2406.01506; [Liu et al. 2019] arXiv:1910.02366; [Wu et al. 2020] arXiv:2102.08574; [Crawshaw 2020] arXiv:2009.09796. (abstracts)
+
 ---
 
 ## Not checked
@@ -328,3 +427,5 @@ I believe each of these exists, but I could not open it in this session. Nothing
 - R. S. Sutton (1991). Dyna, an integrated architecture for learning, planning, and reacting. ACM SIGART Bulletin 2(4) (from memory).
 - M. E. Taylor, P. Stone (2009). Transfer Learning for Reinforcement Learning Domains: A Survey. JMLR 10 (from memory).
 - A paper on attribute-object composition benchmarks (topic 7), which I did not search for.
+
+- (round 13) R. Caruana (1997), Multitask Learning; N. Cepeda et al. (2006), Distributed practice in verbal recall tasks; H. Ebbinghaus (1885); J. Hawkins (2021), A Thousand Brains (book); Y. LeCun (2022), A Path Towards Autonomous Machine Intelligence; O. Levy, Y. Goldberg (2014), Neural word embedding as implicit matrix factorization; the Cell version of Whittington et al. 2020; the journal pages of Behrens et al. 2018, Constantinescu et al. 2016 and Hagan and Menhaj 1994 (blocked); the results sections of the 2026 preprints named above.

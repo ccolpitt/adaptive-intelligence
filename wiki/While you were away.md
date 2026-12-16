@@ -40,6 +40,51 @@ place.
 
 ---
 
+## 16 December 2026, 02:32 UTC: what published work says about your three new convictions
+
+The first agent of round thirteen has finished. It only reads and
+writes. Nine agents are still running experiments.
+
+**What the agent named `sources` did.** It set your three new
+convictions, and the methods we began using in round twelve, beside
+published work. Its note is `swarm/agents/sources/round13.md` (about
+9,900 words), and `docs/related-work-draft.md` has six new topics. It
+read most papers at the level of their summary only, and marks each one.
+It could not open *A Thousand Brains* itself. The coordinator opened
+four of its references, among them the newest, and all four say what the
+note says they say.
+
+| Your conviction | What published work shows for it | What it shows against it, or as a condition |
+|---|---|---|
+| 5, simple first, then complex | Teaching a skill that the next one needs lets the next one be learned from less data. Ordering from simple to complex helps when training time is short | A plain easy-to-hard order sometimes did worse than no order at all, and a random order did as well on standard tests. It helps only when the later task really uses the earlier one, when some hard cases stay mixed in, and when earlier tasks keep being practised |
+| 3, embedding spaces that emerge are a world model | A network that first learned an embedding by predicting its inputs forgot less afterwards. A small model of the world, learned first, lets each task be handled by a tiny extra part | A model can pass the usual tests for "having a world model" while its picture of the world is incoherent. So the claim needs a test that can fail; one hand-picked number, as in finding Q7, is too weak |
+| 4, deep learning over memorising | Small networks under weight decay move from memorising to the rule, within a narrow range of settings | A network can fit everything it is shown and have learned nothing general. Fast fitting, as in finding Q5, is known to bring no gain on unseen questions |
+
+**What this means for our own results.** The conditions under "simple
+first" are the ones we met by experiment last night: the simpler task
+helped where the complex task used it (findings Q1 and Q8), and tasks
+faded without practice (findings Q2 and Q3). Showing learned tasks again
+at growing intervals is known in people and in networks as the spacing
+effect. The agent's verdict on findings Q1 to Q8: each is known in some
+form; what is ours is the measurement on exact small tasks and the
+accounting of compute.
+
+**Ten things to try**, each with its source and a control, are in
+section 6 of the note. The three the coordinator would take first:
+
+1. Learn a small model of true hidden quantities first, with no task
+   answers, then give each new task only a tiny extra part. This is the
+   nearest published design to your snowball.
+2. Stages that are mixed, not sorted: keep some complex questions in
+   every stage.
+3. A test for a world model that can fail.
+
+**Decided by the coordinator.** Nothing in your convictions was
+reworded. The conditions for conviction 5 will go into the next round's
+briefs as things to test, not as limits on the conviction.
+
+---
+
 ## 16 December 2026, 02:15 UTC: round thirteen has started
 
 Ten agents started at 02:14 UTC on 16 December. They are due by about

@@ -277,6 +277,16 @@ in `swarm/ROUND13.md`. `searchrules` d61b163fb2431d56 (core 0),
 coordinator by the policy rule `git-publish-push-protected-branch-name`;
 local `main` follows `research`, and the owner pushes it.
 
+Round thirteen, reported so far (times are UTC, 16 Dec):
+
+- `sources` (23.7 credits; 02:25): `swarm/agents/sources/round13.md`
+  (convictions 3, 4, 5 for and against; world models; verdicts on Q1 to
+  Q8, all "known in some form"; ten things to try; six claims to
+  reword) and topics 12 to 17 in `docs/related-work-draft.md`. Most
+  sources read at abstract level; *A Thousand Brains* not opened.
+  Coordinator opened four references (Kotte 2026, Wu 2020, Vafa 2024,
+  Abbe 2023): all match.
+
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to
 optimise, ideas i360 to i371. Round thirteen starts when `qualities` and
