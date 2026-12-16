@@ -266,6 +266,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [F1](#f1) | A blind search over teaching strategies found rules that worked on tasks it never saw and rediscovered the hand-written ideas. | 12 December 2026, about 02:37 UTC | Supports the hypothesis |
 | [F2](#f2) | Search tied the best hand-written rule on tasks learned, and did not beat it. | 12 December 2026, about 04:44 UTC | Against the hypothesis |
 | [F3](#f3) | A search finds whatever the score rewards, and a ranking made from one run is mostly luck. | 12 December 2026, about 11:43 UTC | A fact about method |
+| [R8](#r8) | A search over the learner's rules found rules that learn a set of tasks in 0.40 to 0.52 times the exposures of the best hand-written rules and keep more of what was learned, at 1.24 times the compute and about twice the neurons; the found rules replaced "go back only to what slipped" with regular showings again. | 16 December 2026, about 03:50 UTC | Supports finding rules by search |
 | **[Part 7. Senses: seeing and hearing](#part-7)** | | | |
 | [I1](#i1) | The Connect Four policy plays as well from a picture of the board as from symbols. | 12 December 2026, about 21:45 UTC | Supports the hypothesis |
 | [I2](#i2) | The reader breaks when the board moves by half a cell, and learning to play straight from pictures is far worse. | 12 December 2026, about 22:45 UTC for the reading tests | Supports the hypothesis |
@@ -2978,6 +2979,45 @@ The single best strategy by the found-on score learned 0.65 on three-input seque
 **So what.** Score the thing you want, rank on more than one run, and never add the quantities into one number. [Finding E3](#e3) used the constrained ranking.
 
 **Records.** `s000-search-over-strategies`, `s100-search-with-carry-over`, `s200-search-work-reuse-strength-rules-local`; `swarm/agents/search/handoff.md`, `handoff-round2.md`, `handoff-round3.md`.
+
+<a id="r8"></a>
+### Finding R8. A search over the learner's rules found rules that learn a set of tasks in 0.40 to 0.52 times the exposures of the best hand-written rules and keep more of what was learned, at 1.24 times the compute and about twice the neurons; the found rules replaced "go back only to what slipped" with regular showings again.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 03:50 UTC; round thirteen |
+| **Outcome** | Supports the owner's direction that rules should be found by search; changes one of the three core ideas |
+| **How sure** | Good on the main comparison: the search used 50 random starts, the test used 20 it never saw, and the coordinator's 10 others agreed. Fair on why the found rules win: the one-change-at-a-time study was not registered. Nothing here measures held-back accuracy, so it does not say whether the learning is deep. |
+
+**Where the research stood.** The project owner asked on 16 December 2026 for rules found by search and not only written by hand: "I want this to be an evolved rule... heat seek on what we empirically see works. We need to balance following a gradient vs. coming up with refutable hypotheses." The owner also said the three core ideas may be replaced if a search finds better rules. The best hand-written learner so far was the self-paced learner of [finding P2](#p2) with the improvements of [finding Q2](#q2): show learned tasks again at intervals that double, test every 12 steps, and add as many neurons as there are unfinished tasks. An early search over teaching strategies had found whatever its score rewarded ([finding F3](#f3)), so the score has to be chosen with care.
+
+**Hypothesis.** We expected a search to find rules that beat the hand-written rules on a score that counts compute, exposures and durability together, on random starts the search never saw.
+
+**Experiment.** The agent `searchrules` wrote the learner's rules as 20 parts that can each be swapped: how the next task is chosen, when to test, what to show again and how often, when and how much to grow, when to give up, the size of the training step. The hand-written learner is one point in that space. The score, fixed before the search, was lower for less compute and fewer exposures, with large penalties for questions and tasks no longer right after a second set of tasks was taught, and for any task not learned. (An **exposure** is one showing of one question.) An evolutionary search, which changes a rule a little and keeps the best, ran on 50 random starts. The best rules were then tested against the hand-written rule on 20 random starts the search had never seen, on the task ladder of 16 tasks and on 24 tasks of the task bank. A second search added a charge for neurons. One refutable hypothesis was then stated and tested on new random starts.
+
+**Result.**
+
+| Measure, on random starts the search never saw | Task ladder: found rule | Task ladder: hand-written rule | 24 bank tasks: found rule | 24 bank tasks: hand-written rule |
+|---|---|---|---|---|
+| Exposures, in thousands (fewer is good) | 99 (good: 0.40 times) | 245 | 139 (good: 0.52 times) | 268 |
+| Share of first-phase questions still right after a second set of tasks (higher is good) | 0.96 | 0.90 | 0.86 | 0.78 |
+| Hidden neurons at the end (fewer is good) | 165 (bad) | 61 | 167 (bad) | 92 |
+
+The found rule beat the hand-written rule's score on 20 of 20 random starts on both sets, and learned every task on every run. It used 1.24 times the compute.
+
+- **What the three best found rules share.** A random choice of the next task 40% of the time (the hand-written rule: 10%). Every learned task shown again every 25 steps. Neurons added in number twice the unfinished tasks. Only 10 steps without progress before adding neurons (hand-written: 30). A training step two and a half times larger.
+- **What happened to the three core ideas.** Choosing the next task by progress survived, diluted by the larger random share. Adding neurons when stuck survived, but sooner and in larger lots. Going back only to a task that slipped was replaced by showing every learned task again at regular intervals.
+- **With a charge for neurons** the gain shrank: 0.83 to 0.92 times the hand-written rule's exposures, with under half the neurons of the first found rule.
+- **The refutable hypothesis was refuted.** The agent predicted that the gain came mainly from spare room. Capping the found rule at about 90 neurons kept most of the gain, and on the task ladder it scored better than uncapped.
+- **The search cost** about 54 minutes on one core.
+
+The coordinator's check on ten other random starts: exposures 0.43 times the hand-written rule on the task ladder and 0.59 times on the bank tasks; a better score on 9 of 10 and 10 of 10 random starts; compute 1.31 and 1.25 times; 162 neurons against 60. That agrees.
+
+Not measured: held-back accuracy, and the ratios against separate networks. The curvature method of [finding Q5](#q5) was not in the space searched. A first launch of the search ran for about a minute before its experiment was registered; the agent stopped it and deleted its state.
+
+**So what.** Search works as the owner hoped: a simple evolutionary search over the learner's own rules more than halved the exposures and kept more of what was learned, on tasks and random starts it never saw. Two things should be taken from it now. First, the default for practice changes: regular showings again of everything learned, which [finding Q2](#q2) had pointed to, beat waiting for a slip. Second, what a search finds depends on what its score charges for: with neurons free it spent them, and with neurons charged most of the gain went. The owner's order of priorities (learning first, memory second) should be written into the score. The next search should include the curvature method, should score held-back accuracy so that it seeks deep learning and not fast fitting, and should run inside the one program that meets the rule of no outside hands ([finding Q3](#q3)).
+
+**Records.** `sr001` (supported), `sr002`, `sr003`, `sr004` (each refuted on one part of its prediction); code in `growing_networks/work/searchrules/` (`sr.py` holds the rule space and the score; `found.json` the found rules); handoff `swarm/agents/searchrules/handoff.md`.
 
 <a id="part-7"></a>
 ## Part 7. Senses: seeing and hearing

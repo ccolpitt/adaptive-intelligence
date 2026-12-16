@@ -40,6 +40,94 @@ place.
 
 ---
 
+## 16 December 2026, 03:58 UTC: round thirteen is in, except one write-up. Start here.
+
+All ten agents of round thirteen have reported. None failed. Nine are
+written up as findings R1 to R8 and a literature note. The tenth,
+`lookahead` (Connect Four with no search), stopped with a progress
+report; the coordinator has sent it back to finish its last check and
+write up. The round cost about 265 credits so far. Every main result
+was repeated by the coordinator on random starts the agent did not use,
+and every repeat agreed.
+
+### The last result: a search over the learner's rules (agent `searchrules`, finding R8)
+
+**What you asked.** "I want this to be an evolved rule... heat seek on
+what we empirically see works."
+
+**What was done.** The learner's rules were written as 20 parts that can
+each be swapped: how to pick the next task, when to test, what to show
+again, when to add neurons, and so on. A search changed a rule a little,
+kept the best, and repeated, on 50 random starts. The best rule it found
+was then tested against the best hand-written rule on 20 random starts
+the search never saw. An **exposure** is one showing of one question.
+
+| Measure | Rule found by the search | Best hand-written rule | Good or bad |
+|---|---|---|---|
+| Exposures to learn the 16-task ladder, in thousands | 99 | 245 | Good: 0.40 times |
+| Exposures to learn 24 tasks of the task bank, in thousands | 139 | 268 | Good: 0.52 times |
+| Share of early questions still right after more tasks | 0.96 and 0.86 | 0.90 and 0.78 | Good: more is kept |
+| Compute | 1.24 times | 1 | A little worse |
+| Hidden neurons at the end | about 165 | 61 to 92 | Bad: about twice as many |
+
+It won on 20 of 20 random starts on both sets of tasks. The
+coordinator's check on ten others: 0.43 and 0.59 times the exposures,
+and a win on 19 of 20. That agrees.
+
+**What the search did to your three core ideas.**
+
+| Core idea | What the search kept |
+|---|---|
+| Pick the next task by progress | Kept, but with a random pick 40% of the time |
+| Add neurons when stuck | Kept, but sooner and more at a time |
+| Go back only to a task that slipped | Replaced: show every learned task again at regular intervals |
+
+**Two cautions.** When the search was charged for neurons, most of the
+gain went (0.83 to 0.92 times the exposures). So what it finds depends
+on what the score charges for. And it did not measure accuracy on
+held-back questions, so it does not say the learning is deep.
+
+### Round thirteen in one table
+
+| Agent | What it found | For your aims | Finding |
+|---|---|---|---|
+| `hardware` | Our way of switching neurons off costs about twice the time at our sizes, and pays from about 256 neurons wide | A design to build | R1 |
+| `callon` | When a later task can read earlier answers, the simpler task informs the complex one on 13 of 51 pairs, against 5 | Good where the simple answer is a step of the complex one | R2 |
+| `embeddings` | Number vectors line up by value when tasks need order; but the space did not speed learning | Half of conviction 3 | R3 |
+| `recheck` | Six old findings rebuilt under your rule: "one network is cheaper" does not hold; four others hold in part | The milestone is corrected | R4 |
+| `channels` | Three output channels, 14 answer neurons, serve 37 tasks and a game | A formal proposal for you | R5 |
+| `deepshallow` | Learning that both learns the rule and lasts: reached in 60% of runs with two outside hands | Conviction 4 is reachable | R6 |
+| `adversarial` | Spaced revisits keep four games on one network; random opening moves help | Mixed | R7 |
+| `searchrules` | A search halved the exposures and kept more | Search works | R8 |
+| `sources` | The literature on your new convictions | Three conditions for "simple first" | |
+| `lookahead` | Connect Four with no search plays like a perfect player looking 6 to 7 moves ahead | Not finished | pending |
+
+**The four things most worth your attention.**
+
+1. **Forgetting happens at the outputs** (R6). A later task erases the
+   answers an earlier task wrote. Protect those, and the rule that was
+   learned also lasts. This joins up with the output channels (R5).
+2. **"Simple first" works when the simple answer is a step of the
+   complex one, and the complex task can read it** (R2). That more than
+   doubled the pairs of tasks that are informed.
+3. **Under your rule of no outside hands, one network is not yet
+   cheaper than separate networks** on any comparison (R4). The
+   milestone table is corrected.
+4. **Search finds better rules than we write** (R8), if the score
+   charges for the right things.
+
+**Waiting for you.**
+
+1. Whether the channels proposal (`swarm/agents/channels/proposed_2b.md`)
+   replaces the present text of section 2b.
+2. To update `main` on GitHub, run `git push origin research:main`
+   yourself; the coordinator is blocked from pushing to `main`.
+
+**Reminder, as you asked.** The demonstrations are in `demos/README.md`
+and the pitch is idea i369.
+
+---
+
 ## 16 December 2026, 03:52 UTC: deep learning reached, with two outside hands (finding R6); and rules for games (finding R7)
 
 ### Which rules of teaching give deep learning? (agent `deepshallow`, finding R6)

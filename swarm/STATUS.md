@@ -348,6 +348,20 @@ Round thirteen, reported so far (times are UTC, 16 Dec):
   on four in a row); falling exploration and end-backward hurt.
   Coordinator's check on seeds 13693 to 13696: opening faster on 4 of
   4. Code copied to `growing_networks/work/adversarial/`. Finding R7.
+- `searchrules` (19.8 credits; 03:49): evolutionary search over 20 rule
+  parts on 50 starts; on 20 unseen starts the best found rule uses 0.40
+  (ladder) and 0.52 (bank) times the hand rule's exposures, keeps 0.96
+  and 0.86 of first-phase questions against 0.90 and 0.78, at 1.24
+  times the compute and about 165 neurons against 61 to 92; wins 20 of
+  20. With neurons charged: 0.83 to 0.92. Found rules rehearse every
+  learned task every 25 steps. Coordinator's check on seeds 13940 to
+  13949: 0.43 and 0.59; wins 9 of 10 and 10 of 10. Finding R8.
+
+**Round thirteen: nine of ten written up** (03:58 UTC 16 Dec), about
+265 credits. Findings R1 to R8. `lookahead` 926d4f40648e1fc1 was sent
+back with `spawn_continue` at 03:58 UTC to finish its check and write
+its handoff; when it reports, write finding R9, run pytest in
+`.worktrees/games`, and close the round.
 
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to
