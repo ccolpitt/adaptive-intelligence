@@ -420,6 +420,32 @@ the qualities of section 2a are all computed with this marking. An answer
 on a channel outside $\mathcal{F}(T)$ is wrong even when its number is
 the true one.
 
+**Amendments (16 December 2026, from finding R5 of [[Findings]]; the
+full proposal is `swarm/agents/channels/proposed_2b.md`, and it waits for
+the owner's word before it replaces the text above).**
+
+- **Kind of answer.** Every true answer has exactly one kind, fixed by
+  what it means and not by how it is written: a **quantity** (a whole
+  number that counts, measures or compares), a **verdict** (yes or no),
+  or a **choice** (one option of the actor's own doing; the true answer
+  is the set of acceptable options).
+- **One channel for each kind, and no other.** A number channel of one
+  neuron; a yes-or-no channel of one neuron; a choice channel with one
+  slot for each option, as many slots as the largest set of options.
+  Outputs that mean different things use different channels even when
+  both are whole numbers. A choice of a slot that is not an option of
+  the task is wrong; no program masks it.
+- **Which channel is in use.** The channel whose answering neuron is
+  highest. The answering neurons are ordinary outputs of the network.
+  The evaluator reads only that channel.
+- **Acceptable form.** $\mathcal{F}(T)$ holds exactly one channel, the
+  channel of the task's kind. (Two acceptable forms for one task, as
+  first allowed above, gave no gain.)
+- **What the learner is told while learning.** The true value, written
+  on the channel the network itself chose, and a reward. Rewarding an
+  acceptable form settles the choice of channel more reliably than
+  rewarding only a right answer; it is a declared outside hand.
+
 ## 3. What can be measured (the observations)
 
 These are the only quantities a rule may read. All are standard.

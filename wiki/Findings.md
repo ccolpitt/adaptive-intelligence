@@ -253,6 +253,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [D6](#d6) | A network answered 83 to 86% of the questions of tasks it had never been trained on, when each task was named by an instruction built from shared parts. | 12 December 2026, about 21:31 UTC | Supports the hypothesis |
 | [J6](#j6) | A network answered tasks it was never trained on at 0.99 accuracy when the instruction was written for it, but it could not learn that instruction itself, and writing the offset of a number task as one signed number instead of six on-or-off neurons lifted accuracy from 0.75 to 0.94 when the instruction was given as extra inputs. | 13 December 2026, about 00:56 UTC | Mixed |
 | [Q4](#q4) | A network chose for itself which form of output to answer on, with an evaluator that knew only which forms were acceptable: it learned all 11 taught tasks on 6 of 9 runs and picked an acceptable form for tasks it was never taught, but that choice followed the words of the instruction and the values for untaught tasks were mostly wrong. | 16 December 2026, about 00:48 UTC | Supports, at small scale |
+| [R5](#r5) | Three output channels, one for each kind of answer (a quantity, a yes or no, a choice), with 14 answer neurons in all, served 37 tasks and a board game on one network, and in every run the network itself put every taught question on the right channel. | 16 December 2026, about 03:30 UTC | Supports, with a formal scheme proposed |
 | **[Part 5. What to practise, and when](#part-5)** | | | |
 | [E1](#e1) | Going back to practise only a task that has slipped learned as many tasks as practising everything, for about a fifth of the compute. | 12 December 2026, about 11:16 UTC | Supports the hypothesis |
 | [E2](#e2) | Testing old tasks costs compute and should be done rarely. | 12 December 2026, about 11:16 UTC | Supports the hypothesis |
@@ -2575,6 +2576,42 @@ Under the rule of no outside hands, in the choosing arm the task is named only b
 **So what.** The owner's goal can be met in a first, small form: an evaluator that knows only the acceptable forms is enough for a network to learn where to put its answers, at no extra cost in exposures. The definitions of channel, acceptable form and evaluator that the agent proposed are now section 2b of `wiki/Formal definitions.md`. Three things are open. The choice of form follows the instruction's words, so it is not yet shown that the network understands what kind of answer a question calls for. A task with a single acceptable form sometimes sticks, perhaps because several tasks crowd one neuron. And the single number neuron answered held-back questions better than fingers, as [finding L3](#l3) suggested, yet the network often chose fingers, so "which form generalises" is not something it learns to prefer by itself.
 
 **Records.** `o1` to `o5` (`o3` recorded as supported; `o1`, `o2`, `o4` and `o5` as refuted on a part of their predictions); code in `growing_networks/work/outputs/` (`chan.py` is the network and evaluator); handoff `swarm/agents/outputs/handoff.md`. The agent changed two files slightly after the first experiment ran.
+
+<a id="r5"></a>
+### Finding R5. Three output channels, one for each kind of answer (a quantity, a yes or no, a choice), with 14 answer neurons in all, served 37 tasks and a board game on one network, and in every run the network itself put every taught question on the right channel.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 03:30 UTC; round thirteen |
+| **Outcome** | Supports the owner's goal that the network chooses its own output, with a formal scheme proposed; not yet for tasks never taught, and not cheap |
+| **How sure** | Good on the main result (10 runs on 37 tasks; 44 runs on the smaller set; the coordinator's 10 other random starts agreed). Fair on which training signal is best. Compute was counted by formula and nothing was timed. |
+
+**Where the research stood.** The project owner ruled on 16 December 2026 that answer neurons should be as few as possible ("I don't have a million hands or legs or voice boxes"), that outputs which mean different things need different channels even when both are whole numbers, and that the evaluator needs a formal way to know which output is in use. A **channel** is a named group of output neurons with one way of being read. [Finding Q4](#q4) had shown that a network with four channels and one "answering here" neuron for each could choose an acceptable channel, with an evaluator that knows only what is acceptable; but a task with a single acceptable channel sometimes stuck on a wrong one.
+
+**Hypothesis.** We expected a small fixed set of channels to cover the task bank and a game, and the sticking of finding Q4 to come from offering two acceptable forms (a number neuron and "fingers") for the same task.
+
+**Experiment.** The agent `channels` read the literature on how networks choose where to output, then proposed a scheme and tested it. Every answer has one **kind**: a **quantity** (a whole number that counts or measures), a **verdict** (yes or no), or a **choice** (one option of the actor's own doing, such as a push to the left or a cell to play). There is one channel for each kind: one number neuron; one yes-or-no neuron; nine option slots (nine because three in a row has nine cells). Three **answering neurons**, one for each channel, are ordinary outputs of the network; the channel in use is the one whose answering neuron is highest. The evaluator marks an answer right only if the channel in use is the channel of the task's kind and the value read is true. It never names a channel. That makes 14 output neurons in all. The network was taught 34 tasks of the task bank, two push tasks and the game three in a row (37 tasks), each told by a written instruction, on 10 random starts. Compared: adding the "fingers" channel of finding Q4; one number neuron for every kind of answer; and two training signals. Under the signal `right`, the network is rewarded when its answer is right. Under `form`, it is rewarded when the channel it chose is of an acceptable kind, whether or not the value was right; this is a declared outside hand, since it tells the network one bit about form.
+
+**Result.**
+
+| Measure | Three channels | Good or bad |
+|---|---|---|
+| Runs, of 10, in which every taught question was answered on an acceptable channel | 10 | Good |
+| Runs, of 10, in which all 37 tasks were fully right at once | 9 (the tenth missed two number tasks) | Good |
+| Held-back positions of three in a row given a perfect-play move, with a separate choice channel | 84% | Good |
+| The same, with one number neuron used for every kind of answer | 24% | Bad: different meanings need different channels |
+
+- **The owner's tenet is borne out.** Squeezing a board move and a sum onto the same number neuron wrecked play on positions not seen in training (24% against 84%).
+- **Fingers were not the cause of sticking.** With or without the fingers channel, a task was sometimes answered wholly on a wrong channel (2 of 12 runs and 3 of 12).
+- **The training signal was the cause.** On the 11 tasks of finding Q4, rewarding an acceptable form left no task on a wrong channel in 44 runs; rewarding only right answers left one in 8 of 44. The coordinator's repeat on ten other random starts: 0 of 10 against 2 of 10, with all 11 tasks right on 10 of 10 against 8 of 10. That agrees.
+- **Tasks never taught are routed by the words of the instruction, and sometimes wrongly.** Untaught number tasks and an untaught push went to the right channel every time. Untaught yes-or-no tests about arithmetic ("is a minus b equal to c?") went to the number neuron every time; teaching three more such tests raised the share on an acceptable channel only from 0.04 to 0.39.
+- **It is not cheap.** By formula, teaching the one network cost 9 to 56 times the compute of 37 separate networks, depending on how wide those are. It stored 0.045 times the numbers of 37 networks of 128 neurons, and about as many as 37 networks of 16 neurons.
+
+Declared outside hands: the evaluator writes the true value on the channel the network chose; the `form` signal adds one bit; the program stops the run; game answers come from an exact solver. Every task taught was true.
+
+**So what.** There is now a concrete answer to the owner's request: three kinds of answer, one channel for each, three answering neurons that say which channel is in use, and an evaluator that reads only that channel. It is written as a proposal in `swarm/agents/channels/proposed_2b.md`, and its rules are added to section 2b of `wiki/Formal definitions.md`. The number of answer neurons will grow only with the largest set of options (nine here); the agent suggests a pointer over the options to stop even that. Two things remain open. The network does not yet understand what kind of answer a question calls for; it matches words, so a new kind of question can go to the wrong channel. And the `form` signal is an outside hand that should be removed in time.
+
+**Records.** `ch001` to `ch007` (`ch001`, `ch005`, `ch006`, `ch007` supported; `ch002`, `ch003`, `ch004` refuted); code in `growing_networks/work/channels/`; handoff `swarm/agents/channels/handoff.md`; the proposed definitions `swarm/agents/channels/proposed_2b.md`; reading notes `swarm/agents/channels/reading.md`.
 
 <a id="part-5"></a>
 ## Part 5. What to practise, and when

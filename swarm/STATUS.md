@@ -318,6 +318,20 @@ Round thirteen, reported so far (times are UTC, 16 Dec):
   does not hold". Coordinator's repeat on seeds 13795 to 13799: 6.8 to
   10.7 by formula, 1.23 to 1.63 in seconds, memory 1.5 to 1.85. Finding
   R4; convictions table and Home milestone table corrected.
+- `channels` (28.3 credits; 03:31): three channels (number, yes-or-no,
+  nine option slots) plus three answering neurons, 14 output neurons;
+  37 tasks: every taught question on an acceptable channel in 10 of 10
+  runs, all tasks right in 9 of 10; one number neuron for everything
+  gives 24% against 84% on held-back three-in-a-row positions; reward
+  on form leaves no task on a wrong channel in 44 runs (reward on right:
+  8 of 44). Coordinator's repeat on seeds 13480 to 13489: 0 of 10
+  against 2 of 10. Finding R5; amendments added to section 2b.
+- `lookahead` (38.2 credits; 03:32): ENDED WITH A PROGRESS REPORT, no
+  handoff; its run `run155.py` was still going on core 6. Champion, no
+  search, against perfect players looking 2/4/6/8/10 moves: 0.636,
+  0.618, 0.524, 0.448, 0.427. To be resumed with `spawn_continue` once
+  the round's other agents have reported; code is uncommitted in
+  `.worktrees/games/growing_networks/work/lookahead/`.
 
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to

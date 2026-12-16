@@ -40,6 +40,74 @@ place.
 
 ---
 
+## 16 December 2026, 03:40 UTC: a formal answer on output channels (finding R5), and a first report on how far Connect Four sees without search
+
+### Output channels (agent `channels`, finding R5)
+
+**What you asked.** Answer neurons as few as possible. Different
+meanings of output on different outputs, even when both are whole
+numbers. A formal way for the evaluator to know which output is in use.
+"Please experiment with this and propose a good answer."
+
+**The proposal.** Every answer is of one **kind**, and each kind has
+one **channel** (a group of output neurons with one way of being read):
+
+| Kind of answer | Example | Channel |
+|---|---|---|
+| A quantity | A sum, a count, a remainder | One number neuron |
+| A verdict | "Is a less than b?" | One yes-or-no neuron |
+| A choice | Push left or right; which cell to play | Nine option slots (nine cells in three in a row) |
+
+Three more neurons, one for each channel, say "I am answering here".
+The channel in use is the one whose neuron is highest. The evaluator
+reads only that channel, and marks the answer right only if it is the
+channel of the task's kind and the value is true. That is 14 answer
+neurons for everything.
+
+| What was measured, on 37 tasks and one game taught to one network | Result | Good or bad |
+|---|---|---|
+| Runs in which every taught question went to the right channel, with no program naming it | 10 of 10 | Good |
+| Runs in which all 37 tasks were fully right at once | 9 of 10 | Good |
+| Unseen game positions played perfectly, with a separate choice channel | 84% | Good |
+| The same, when a board move and a sum share one number neuron | 24% | Bad: your tenet holds |
+
+The coordinator's check on ten other random starts agreed on the one
+thing it tested: which training signal keeps a task off the wrong
+channel (0 of 10 runs with a wrong channel against 2 of 10).
+
+**Open.** For a kind of question never taught, the network matches the
+words of the instruction, and can pick the wrong channel: untaught
+yes-or-no questions about arithmetic went to the number neuron. And one
+network cost 9 to 56 times the compute of 37 separate networks to teach,
+counted by formula.
+
+**Waiting for you.** The agent's full text is
+`swarm/agents/channels/proposed_2b.md`. Its rules are added to section
+2b of `wiki/Formal definitions.md` as amendments. Say if you want it to
+replace the earlier text.
+
+### How far Connect Four sees with no search (agent `lookahead`, not finished)
+
+The agent stopped to report while two of its training runs were still
+going. Its figures so far, which the coordinator has not yet repeated:
+
+| The champion, one look and no thinking ahead, against a perfect player that looks | Share of points (0.5 is level) |
+|---|---|
+| 2 moves ahead | 0.636 |
+| 4 moves ahead | 0.618 |
+| 6 moves ahead | 0.524 |
+| 8 moves ahead | 0.448 |
+| 10 moves ahead | 0.427 |
+
+So the network on its own plays like a perfect player looking about 6
+to 7 moves ahead. It is also weaker than expected against shallow
+players: it takes an immediate win only 47% of the time on positions it
+rarely meets. Two ways of training it toward depth 8 made it worse, and
+a third was still running. The coordinator will have the agent finish
+and write up once the rest of the round has reported.
+
+---
+
 ## 16 December 2026, 03:35 UTC: six old findings re-tested under your rule (finding R4). Please read this one: the milestone is corrected again
 
 **What you asked.** "Please continue to be paranoid and revisit what we
