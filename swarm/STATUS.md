@@ -182,9 +182,18 @@ was merged into `main` on 16 Dec.
 13c089f81eb1321b (5), `games` be446a02a038891a (6, 7; working copy
 `.worktrees/games`, experiments from exp-140), `outputs`
 b467b774c344e522 (8), `terms` 308f141acc0dce58 (none), `report`
-0a70c38dc52e04d0 (none). The coordinator does not write to
-`wiki/Findings.md`, `wiki/Glossary.md` or `wiki/Formal definitions.md`
-until `terms` has reported.
+0a70c38dc52e04d0 (none). Round twelve, reported so far (times are UTC, 16 Dec):
+
+- `terms` (25.3 credits; 00:19): 556 divergences found, 547 fixed in 17
+  documents; table "One name for each thing" (43 terms) at the top of
+  `wiki/Glossary.md`. Coordinator read every word swap in
+  `wiki/Findings.md` (63 swaps, no number changed; 92 findings, links
+  whole), fixed five clashing symbols in `wiki/Formal definitions.md`
+  (its own, from 15 Dec) and the task bank page generator.
+- `report` (16.0 credits; 00:17): 22 marked corrections to
+  `docs/findings-report-draft.md` (8 "the agent was wrong", 14 "an
+  assumption does not hold"); list in `swarm/agents/report/changes.md`.
+  Coordinator reworded one (random tables are arbitrary, not false).
 
 ## Round nine findings
 
