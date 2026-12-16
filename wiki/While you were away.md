@@ -40,6 +40,53 @@ place.
 
 ---
 
+## 16 December 2026, 01:10 UTC: your second set of directions, and where each went
+
+You read the recap and sent twelve points. Nothing new was started yet:
+round twelve still has four agents running (`exposures`, `qualities`,
+`frequency`, `games`), and new agents are not started until a round is
+fully reported. Round thirteen is planned for when it is.
+
+| Your point | What was done |
+|---|---|
+| Convictions: keep track; you agree with them | The convictions section of `wiki/Findings.md` now lists five. Your new ones: 3, emergent embedding spaces are a world model; 4, deep learning over memorising; 5, simple first, then complex. Each has a row in the table of where it stands |
+| "Teach four in a row first" is wrong | Struck as a method. Finding P7 (four helped three, not the reverse) is now read as "not yet" for conviction 5, not as advice |
+| The three core ideas may be replaced by a search | Written down as not a conviction. Idea i361: search over the learner's rules |
+| Tens of exposures is not realistic for adding | Withdrawn in `wiki/Formal definitions.md` section 2. The aim is the fewest we can reach, compared from learner to learner |
+| What to optimise | Learning compute ratio and exposures first, memory ratio second, expected cost to answer later (section 2). Answering cheaper than single-task networks: dropped for now |
+| "A informs B" if B takes fewer exposures after A | Your definition is in section 2, made exact, and kept apart from "builds on". "Builds on" is how tasks are written. "Informs" is measured. Finding Q1: of 51 pairs where B builds on A, A informed B on about ten |
+| A task is not a hand of god; the system needs the task's description to build a picture of the world | The ruling table now says an instruction must describe the task. A bare number is not an instruction |
+| Answer neurons: as few as possible, one for each different meaning of output; a formal way to know which is in use | In the ruling table. Idea i371. Section 2b (finding Q4) is the first proposal |
+| Outside hands may be used at first, then removed | In the ruling table: allowed if declared, with what would remove it named |
+| Randomness neurons (a repeatable random subset; true noise) | Idea i364, with the parked kinds of neuron |
+| Separate areas for unrelated skills, found by search | Idea i365, medium priority, after learning efficiency |
+| A hardware agent (what do we give up against matrix multiplies?) | Idea i366. An agent in round thirteen |
+| Connect Four: how far from depth 6 or 8 with no search? | See the table below. Ideas i367 and i368 |
+| The pitch: 30 minutes, idea first, then proof | Idea i369. I will remind you. Every learning is being kept for it |
+| Be paranoid; revisit what we thought was true | Idea i370: each round re-tests older findings in the one program that meets your rule |
+
+**Connect Four with no search, today.** The agent `games` played the
+champion, thinking one look only, against a perfect player that looks 6
+or 8 moves ahead. Each opening was played from both seats. Share of
+points: a win is 1 and a draw is a half. By your definition, "beats"
+means more than half.
+
+| Perfect player looks | Standard openings (28 games) | Fresh openings (240 games) | All 268 games | Verdict |
+|---|---|---|---|---|
+| 6 moves ahead | 0.482 | 0.529 | 0.524 | Just over half: level, not clearly mastered |
+| 8 moves ahead | 0.571 | 0.433 | 0.448 | Below half. Ahead on the openings it was chosen on, behind on fresh ones |
+
+This is the agent's own number. The coordinator has not repeated it. The
+agent is still running; its other tests (two-arm test, several games at
+once) are not in yet.
+
+**Decided by the coordinator.** Round thirteen will be spawned as soon as
+round twelve has fully reported, which should be tonight. A second round
+follows at 22:00 Pacific time tomorrow, which is 06:00 UTC on 17
+December, as you asked.
+
+---
+
 ## 16 December 2026, 00:58 UTC: a network that picks its own form of answer (finding Q4), and one program that meets your rule (finding Q3)
 
 ### The network chooses how to give its answer (agent `outputs`, finding Q4)

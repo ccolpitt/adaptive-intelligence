@@ -78,7 +78,9 @@ breaks part 1 or part 2. A "no" to any of 7 to 10 breaks part 3.
 |---|---|---|
 | The program says when a task begins and when it ends | Allowed, for now. It is the teacher, and not a hand inside the network | The owner |
 | Which output gives the answer | The network must choose how it gives its answer. The program may not pick answer neurons from the task's name. The evaluator holds, for each task, the set of forms an acceptable answer may take (section 2) | The owner, as a new goal |
-| A bare task number as the instruction | Not accepted as meeting the rule. An instruction must describe the task | The coordinator's working default; the owner has not ruled |
+| A bare task number as the instruction | Not accepted as meeting the rule. An instruction must describe the task | Decided by the coordinator on 16 December 2026, at the owner's request, from the owner's tenet: "Tasks need to be able to be used to build the semantic picture of the world." A number describes nothing |
+| How many answer neurons, and which are in use | Answer neurons are allowed, but as few as possible. They are the network's output channels: "I don't have a million hands or legs or voice boxes." Outputs that mean different things need different channels, even when both are whole numbers (the answer to a sum, and the column to play in Connect Four). There must be a formal way for the evaluator to know which output is in use. Section 2b is the first proposal | The owner, 16 December 2026 |
+| Outside hands while a method is young | "We can start with external hands to facilitate learning, but over time, our goal is to remove the hands of god." A new experiment may use an outside hand if it says so plainly and names what would remove it | The owner, 16 December 2026 |
 
 The other six grey areas are in `swarm/agents/nohands/handoff.md`,
 section 4, and still wait for a ruling.
@@ -206,6 +208,25 @@ so that the network trained equally long and learned nothing true. $B$
 has been helped by $A$ when it needs clearly fewer steps after the true
 $A$ than after the shuffled one. Findings K1 and N4 use this test.
 
+**Informs (the owner's definition, 16 December 2026).** The owner's
+words: A informs B "if once A is mastered, skill B takes fewer exposures
+to learn. It's a verifiable A/B test." Made exact: task $A$ **informs**
+task $B$, for a given learner, when the exposures to learn $B$ after $A$
+are clearly fewer than the exposures to learn $B$ from nothing, and also
+fewer than after an unrelated task of about the same length. In the
+symbols of section 2a: $\mathrm{Help}(B \mid A) > 0$, and larger than
+the same figure for the unrelated task. It is measured by the two-arm
+test of section 2a.
+
+"Builds on" and "informs" are two different things and must not be used
+for each other. **Builds on** is a fact about how two tasks are written,
+checked on paper: the answer of $B$ can be made from the answer of $A$.
+**Informs** is a fact about a learner, checked by experiment. Finding Q1
+of [[Findings]] shows that the first does not give the second: of 51
+pairs where $B$ builds on $A$, $A$ informed $B$ on about ten. Since a
+shuffled task teaches false answers, the control from now on is the
+unrelated true task, not the shuffled one (section 0a).
+
 **Three ratios.** For a set of tasks put on one shared network and
 compared with one separate network per task:
 
@@ -243,7 +264,19 @@ answers; that chooser is part of their cost and is itself an outside hand
 one question to the learner, with its right answer, during learning. The
 **exposures to learn** a task, $N_{\text{exp}}(T)$, is the number of exposures before
 every question of $T$ is answered right. It is counted beside compute in
-every experiment. The owner's aim is tens of exposures for an easy task.
+every experiment. The owner first set an aim of tens of exposures, and
+withdrew it on 16 December 2026 for tasks such as adding: "with adding, a
+human needs to practice a lot to get it. Tens of tasks is not a realistic
+goal." The aim now is the fewest exposures we can reach, compared from
+learner to learner. Tens stays a fair aim only for the easiest tasks.
+
+**What to optimise, in order (the owner, 16 December 2026).** "One of the
+whole points of the network is to learn, so we need to learn
+efficiently." First: the efficiency of learning, measured by the learning
+compute ratio and by exposures to learn. Second: the memory ratio. Third,
+and later if there is not time for everything: the expected cost to
+answer. The owner has no view yet on how to trade learning against
+answering.
 
 ## 2a. Qualities of learning (added 15 December 2026)
 

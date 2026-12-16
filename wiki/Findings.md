@@ -68,7 +68,49 @@ should continue to poke."
 related task with less work than a network starting from nothing.** This
 is the central hypothesis the project began with.
 
-### Where the convictions stand on 15 December 2026, after round eleven and the owner's rulings
+The project owner read the convictions on 16 December 2026, agreed with
+both ("I agree with the convictions!! Please keep track of our
+convictions"), and added three more.
+
+**Conviction 3. An embedding space that emerges by itself is a form of
+world model, and we must encourage such spaces to emerge.** An embedding
+is a list of numbers that stands for a thing, such that things with
+similar meanings get similar lists. The owner's words: "Embeddings were
+one key that unlocked LLMs. They are a form of a world model, that is my
+conviction. Emergent embedding spaces are a form of world model, and we
+need to encourage these spaces to emerge organically." The owner wants
+this built up slowly, and is open to ideas from the literature on large
+language models and from neuroscience (the connections between columns
+of the cortex; the book *A Thousand Brains*).
+
+**Conviction 4. Deep learning of a task is to be preferred over
+memorising it.** Here "deep" means learning that lasts and that helps
+later tasks, as measured by the qualities of learning in section 2a of
+`wiki/Formal definitions.md`; it does not mean a network with many
+layers. The owner's words: "We prefer the deep type of learning over
+memorization, because we believe this is the path to being able to
+rapidly master new skills, vs. having to myopically start from scratch
+for each new skill."
+
+**Conviction 5. Teach simple things first, then more complex ones.** The
+owner's words: "Learn to read 'see spot run', then Plato. Not the other
+way around. This is a conviction: that increasing complexity is the way
+forward to transfer learning, and learning a model of the world, and that
+learning a model of the world is the way to sample-efficient learning...
+the snowball." So a result in which the complex task had to come first
+(as in [finding P7](#p7), where four in a row helped three in a row and
+not the reverse) is a "not yet" for this conviction, and is not a reason
+to teach the complex task first.
+
+**What is not a conviction.** The owner said on 16 December 2026 that the
+three core ideas (a learner that picks its own next task, going back only
+to a task that has slipped, adding a neuron when learning stalls) may be
+replaced if a search over rules finds rules that give better, faster or
+longer-lasting learning. Answering more cheaply than single-task networks
+is no longer a goal for now: "Let's stop trying to find solutions to
+this. I think it's impossible, or not worth doing now."
+
+### Where the convictions stand on 16 December 2026, part of the way through round twelve
 
 | Conviction | What the evidence shows so far | What is still in the way |
 |---|---|---|
@@ -78,6 +120,9 @@ is the central hypothesis the project began with.
 | Not a conviction: the cost to answer. On 15 December 2026 the owner ruled that answering more cheaply than separate networks is not required, because a network made for one task will always be smaller but can do only that task. What is measured from now on is the expected cost to answer, averaged over how often each task is asked, and how that cost grows as skills are added (defined in `wiki/Formal definitions.md`, section 2) | Not shown yet. A network can switch itself down to 6% of its neurons for a task with nothing reaching in from outside, and related tasks then share neurons ([finding P3](#p3)) | Answering one question costs 1.02 times separate networks with sharing by a quick test ([finding P1](#p1)), 1.13 to 1.29 times with gates set by neurons ([finding P3](#p3)), 3.34 times on the 16-task ladder ([finding P2](#p2)) and 5.5 times in the one plain program ([finding P4](#p4)). The reason found so far: a task needs about as many neurons on a shared network as it needs alone ([finding P3](#p3)) |
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)). On 51 links of the task bank, a simpler task first helped on about one in five and gave no general gain in durability, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)) |
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)); telling the network the line length or building in a count of run length did not change that, though four in a row does help three ([finding P7](#p7)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
+| 3, embedding spaces that emerge are a world model | One sign so far: when numbers were shown as symbols, the vectors the network gave the digits came out in order of value ([finding K2](#k2)) | Not yet tested as a goal. A vector stored at every neuron did not help growth or protection in three attempts ([finding C9](#c9), [finding J2](#j2), [finding K4](#k4)); that was a different thing from an embedding that emerges |
+| 4, deep learning over memorising | Where one weighted sum of the inputs can express the rule, a small network grown from one neuron learns much of it: about 0.7 of held-back sums right and 0.9 of held-back comparisons ([finding M2](#m2), [finding P6](#p6)) | On the calculator and the bracket tasks every network memorised ([finding P6](#p6)); 33 of 51 complex tasks were memorised in the two-arm test ([finding Q1](#q1)); and with practice stopped a network forgot three quarters of its tasks ([finding Q2](#q2)) |
+| 5, simple first, then complex | A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a small board first makes a larger board cost a tenth of the games ([finding O3](#o3)); on seven pairs of tasks the simpler one first cut exposures to between 0.33 and 0.68 times ([finding Q1](#q1)) | On most pairs the simpler task first gave nothing, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)). Three in a row does not help four in a row ([finding P7](#p7)). Easier tasks first did not help in seeing, three times ([finding I3](#i3), [finding K6](#k6)), with a first small gain in hearing ([finding M3](#m3)) |
 
 ### Working hypotheses
 
@@ -88,7 +133,6 @@ goes against it. The main ones so far, and where each stands:
 |---|---|
 | Freezing old weights is the way to keep old tasks | Depends on the tasks. Leaving weights open wins where a new task builds on old ones; protection wins where it does not ([finding A5](#a5), [finding M6](#m6), [finding M7](#m7)) |
 | A vector stored at every neuron, saying what the neuron is for, will guide growth and protection | Against, three times. Watching which neurons are active is simpler and better ([finding C9](#c9), [finding J2](#j2), [finding K4](#k4)) |
-| Easier tasks first makes harder tasks cheaper | Against in seeing, three times; a first small gain in hearing ([finding I3](#i3), [finding K6](#k6), [finding M3](#m3)) |
 | A network can work out the structure of an instruction for itself | Against, three times; it needed a person to write the instruction ([finding D4](#d4), [finding D7](#d7), [finding J6](#j6)) |
 | Making only a small part of the network active for each task will save work | Against so far. Activity fell to 4% to 6% of neurons, and in round eleven the gates were set by neurons and not by the program, but each task still needs about as many neurons as it would alone, so answering is not cheaper ([finding K4](#k4), [finding L5](#l5), [finding P3](#p3)) |
 | The smallest network that fits also answers the most held-back questions | Supported where one weighted sum of the inputs can express the rule: about 0.7 of held-back sums and 0.9 of held-back comparisons right. Against where an operator must choose the arithmetic: on the calculator and the bracket tasks every network memorised, however small ([finding M2](#m2), [finding P6](#p6)) |
