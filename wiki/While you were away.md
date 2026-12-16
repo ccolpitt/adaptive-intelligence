@@ -40,6 +40,51 @@ place.
 
 ---
 
+## 16 December 2026, 09:30 UTC: your rulings of 09:10 UTC are recorded. Round fourteen needs nothing more from you
+
+Nothing is running. No experiment was run for this entry; it records
+what you ruled and what the coordinator changed in the documents.
+
+| Your point | What is now written | Where |
+|---|---|---|
+| Connect Four: parity with a program that plays perfectly looking 8 moves ahead | That is the definition of Connect Four mastery: a share of points of 0.5 (a win counts 1, a draw a half), with one look and no search, against the perfect player looking 8 single moves ahead. "8 of the network's own" is dropped | `wiki/Glossary.md`; note in finding R9 |
+| Separate channels for different meanings are allowed, not required | Rewritten so. One whole-number output for every whole-number answer is the preferred end if it works | `wiki/Formal definitions.md`, section 2b and the rulings table |
+| A float; more answer neurons later | Output types are an open list. Today: whole number, yes or no, one of n. A decimal number is added when a true task needs it (estimating pi) | Section 2b, the table of output types |
+| The task must not tell the network which output neuron to use | Written as not allowed | Section 2b, the table on outside hands |
+| The evaluator expects a type or set of types, never a neuron | Acceptable forms are now a set of output types. Your Connect Four example (one whole number, or seven booleans) is the example | Section 2b |
+| The network says which channel is its output; explore the protocol and whether it can be learned | The protocol as it stands today is written down. The open question goes to a round fourteen agent, `protocol` | Section 2b; `swarm/ROUND14-plan.md` |
+| Right channel with a wrong answer is better than a wrong channel | Written as the reward's ranking. Finding R5 already tested a reward of this kind: no task ended on a wrong channel in 44 runs, against 8 of 44 runs without it | Section 2b |
+| A new output type may be added by an outside hand | Written as an allowed outside hand, with the aim that the network adds it by a rule | Rulings table, section 0 |
+| Locking: you do not like it | Locking is a comparison arm only in round fourteen, and every arm reports network size | Rulings table; agent `protect` |
+
+**One correction the coordinator made to finding R5** (labelled "the
+agent made an assumption that does not hold, and more investigation is
+needed"). Finding R5 said its result showed that different meanings need
+different channels. It does not show that. The experiment compared a
+game move written on the same whole-number neuron as sums (24% of
+held-back positions given a perfect-play move; higher is better) with a
+move written on one of nine booleans (84%). A move on a whole-number
+neuron of its own was never tried. So we do not know whether sharing the
+neuron did the harm, or writing a move as a number did. Your ruling does
+not depend on it, and the missing arms are in the brief of `protocol`.
+
+**Where Connect Four stands against your target.** The champion alone
+scores 0.448 against the perfect player looking 8 single moves ahead
+(0.5 is level; below is losing). Networks taught only the wins and
+losses a deeper search can prove score 0.50 to 0.54 on the agent's
+games and 0.49 to 0.52 on the coordinator's check, with noise of about
+0.04 and two random starts. That is level within noise, not yet
+confirmed. The agent `breadth` is to confirm it and go further.
+
+**Decisions waiting for you.** None. Round fourteen starts by itself at
+22:00 Pacific time on 16 December (06:00 UTC on 17 December).
+
+**The push to `main`.** Only you can do it:
+`git push origin research:main` from
+`/local/home/cmcol/projects/adaptive-intelligence`.
+
+---
+
 ## 16 December 2026, 04:25 UTC: round thirteen is closed. Connect Four with no search (finding R9). The plan for round fourteen
 
 Round thirteen is closed: ten agents, none failed, about 290 credits.

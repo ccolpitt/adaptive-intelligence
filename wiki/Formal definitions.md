@@ -79,7 +79,9 @@ breaks part 1 or part 2. A "no" to any of 7 to 10 breaks part 3.
 | The program says when a task begins and when it ends | Allowed, for now. It is the teacher, and not a hand inside the network | The owner |
 | Which output gives the answer | The network must choose how it gives its answer. The program may not pick answer neurons from the task's name. The evaluator holds, for each task, the set of forms an acceptable answer may take (section 2) | The owner, as a new goal |
 | A bare task number as the instruction | Not accepted as meeting the rule. An instruction must describe the task | Decided by the coordinator on 16 December 2026, at the owner's request, from the owner's tenet: "Tasks need to be able to be used to build the semantic picture of the world." A number describes nothing |
-| How many answer neurons, and which are in use | Answer neurons are allowed, but as few as possible. They are the network's output channels: "I don't have a million hands or legs or voice boxes." Outputs that mean different things need different channels, even when both are whole numbers (the answer to a sum, and the column to play in Connect Four). There must be a formal way for the evaluator to know which output is in use. Section 2b is the first proposal | The owner, 16 December 2026 |
+| How many answer neurons, and which are in use | Answer neurons are allowed, but as few as possible. They are the network's output channels: "I don't have a million hands or legs or voice boxes." Outputs of the same type that mean different things (the answer to a sum, and the column to play in Connect Four) are **allowed** separate channels, and do not need them: "If we are able to make do with a single output that answers all questions that are integers, then that's great." The evaluator expects an output type or a set of types, and never a specific neuron. The network says which channel carries its answer. Section 2b | The owner, 16 December 2026 (01:00 UTC), amended by the owner at 09:10 UTC |
+| Adding a new type of output neuron | An allowed outside hand: "One area where a hand of god is acceptable is when a new output neuron type is necessary, add that type of neuron." The aim is that the network adds it itself when a skill needs a form it does not have | The owner, 16 December 2026 (09:10 UTC) |
+| Locking neurons to protect an earlier task | May be tried, and is not the aim. "It essentially removes those neurons from the pool that can learn new things... You can try it, but my hunch is it will fail the 'make the smallest possible network' goal." Any experiment that locks must report the size of the network against the smallest network known for the same tasks | The owner, 16 December 2026 (09:10 UTC) |
 | Outside hands while a method is young | "We can start with external hands to facilitate learning, but over time, our goal is to remove the hands of god." A new experiment may use an outside hand if it says so plainly and names what would remove it | The owner, 16 December 2026 |
 
 The other six grey areas are in `swarm/agents/nohands/handoff.md`,
@@ -384,67 +386,119 @@ the learning that helps with later tasks*. In these terms: across ways of
 teaching, a higher $\mathrm{WM}$ goes with higher forward help, breadth and
 durability. This is a working hypothesis and can be tested.
 
-## 2b. Output channels and the evaluator (added 16 December 2026, from finding Q4 of [[Findings]])
+## 2b. Output channels and the evaluator (added 16 December 2026 from finding Q4 of [[Findings]]; rewritten 16 December 2026, 09:30 UTC, to follow the owner's rulings of 09:10 UTC)
 
 The project owner's goal of 15 December 2026: the network, and not the
-task, decides how it gives its answer.
+task, decides how it gives its answer. The owner's rulings of
+16 December 2026 are quoted where they apply. Parts marked **proposal**
+are the coordinator's and have not been tested.
 
-**Channel.** A **channel** is a named group of output neurons with one
-fixed way of being read (the **reading rule**), which turns the
-activations of the group into a plain value: a whole or decimal number
-(one neuron, read as the value), a count (a row of $m$ neurons, read as
-how many are above one half), yes or no (one neuron), or one of a fixed
-set of actions (one neuron for each action, read as the largest). Every
-network has a fixed list of channels and one **answering neuron** for
-each channel. The network's **answer** to a question is the value read by
-the reading rule of the channel whose answering neuron is highest. Which
-channel that is belongs to the network: no program may name it from the
-task.
+**Output type.** An **output type** is the kind of data an answer is
+written in. It says nothing about what the answer means.
 
-**Acceptable form.** For a task $T$, the **acceptable forms**
-$\mathcal{F}(T)$ are a set of channels, fixed by the kind of true answer
-the task has: the channels whose reading rule can write that answer
-without loss. A count of 7 can be written on ten fingers and not on
-yes-or-no; a count of 12 cannot be written on ten fingers; a negative
-number cannot be written on fingers. $\mathcal{F}(T)$ may hold more than
-one channel.
+| Output type | Neurons | How it is read (the **reading rule**) | In use today |
+|---|---|---|---|
+| Whole number (integer) | One | The activation times 5, rounded to the nearest whole number | Yes |
+| Yes or no (boolean) | One | Read as yes or as no | Yes |
+| One of $n$ ($n$ booleans) | $n$ | The highest neuron names the choice. The owner: "seven booleans, where the single true denotes the move" | Yes, with $n = 9$ |
+| Decimal number (float) | One | **Proposal:** the activation as it stands; right when it is within a tolerance that the task states | No. To be added when a true task needs it, such as estimating $\pi$ |
+
+The list is open. The owner: "as of right now there are only 3 answer
+neurons. But in the future based on tasks there could be more."
+
+**Channel.** A **channel** is a named group of output neurons of one
+output type. Each channel has one **answering neuron**, an ordinary
+output of the network. A network may hold more than one channel of the
+same output type, for outputs that mean different things (the answer to a
+sum; the column to play). This is **allowed, not required**. The owner:
+"I would say they are ALLOWED. If we are able to make do with a single
+output that answers all questions that are integers, then that's great."
+Separate channels of one type are "ok for now". One shared whole-number
+output for every whole-number answer is the preferred end, if it works.
+
+Today (finding R5): three channels, one of each type in use, which is
+11 output neurons and 3 answering neurons, 14 in all.
+
+**The output protocol.** The **output protocol** is the rule by which
+the network says where its answer is and the evaluator reads it.
+
+1. The network names the channel that carries its answer. Today that is
+   the channel whose answering neuron is highest.
+2. The evaluator reads the value on that channel by the reading rule of
+   the channel's output type.
+3. The evaluator reads no other channel.
+
+Whether the protocol itself can be learned by the network is open. The
+owner asked for it to be explored (agent `protocol`, round fourteen).
+
+**Acceptable forms.** For a task $T$, the **acceptable forms**
+$\mathcal{F}(T)$ are a **set of output types**, and never a neuron or a
+named channel. The owner: "the evaluator shouldn't assume a specific
+output neuron. The network can choose, but the evaluator should expect an
+output neuron type, or set of types." Example, the owner's: a move in
+Connect Four may be given as one whole number, or as seven booleans of
+which one is true. If the network holds two channels of an acceptable
+type, an answer on either is acceptable. The acceptable forms belong to
+the skill: "Maybe skills include the expected form, or set of acceptable
+forms that an answer can take."
 
 **Evaluator.** The **evaluator** holds $\mathcal{F}(T)$ and the true
 answer $y$ of each question. It marks an answer **right** if and only if
-the channel answered on is in $\mathcal{F}(T)$ and the value read equals
-$y$. It never says which channel to use. During learning it gives the
-network only (a) whether the answer on the channel the network itself
-picked was right, and (b) the true value written in the form of that
-channel, when the channel can carry it. Accuracy, exposures to learn and
-the qualities of section 2a are all computed with this marking. An answer
-on a channel outside $\mathcal{F}(T)$ is wrong even when its number is
-the true one.
+the output type of the channel the network named is in $\mathcal{F}(T)$
+and the value read equals $y$ (for a decimal number: is within the task's
+tolerance). It never says which neuron or channel to use. Accuracy,
+exposures to learn and the qualities of section 2a are all computed with
+this marking.
 
-**Amendments (16 December 2026, from finding R5 of [[Findings]]; the
-full proposal is `swarm/agents/channels/proposed_2b.md`, and it waits for
-the owner's word before it replaces the text above).**
+**What the learner is told while learning.**
 
-- **Kind of answer.** Every true answer has exactly one kind, fixed by
-  what it means and not by how it is written: a **quantity** (a whole
-  number that counts, measures or compares), a **verdict** (yes or no),
-  or a **choice** (one option of the actor's own doing; the true answer
-  is the set of acceptable options).
-- **One channel for each kind, and no other.** A number channel of one
-  neuron; a yes-or-no channel of one neuron; a choice channel with one
-  slot for each option, as many slots as the largest set of options.
-  Outputs that mean different things use different channels even when
-  both are whole numbers. A choice of a slot that is not an option of
-  the task is wrong; no program masks it.
-- **Which channel is in use.** The channel whose answering neuron is
-  highest. The answering neurons are ordinary outputs of the network.
-  The evaluator reads only that channel.
-- **Acceptable form.** $\mathcal{F}(T)$ holds exactly one channel, the
-  channel of the task's kind. (Two acceptable forms for one task, as
-  first allowed above, gave no gain.)
-- **What the learner is told while learning.** The true value, written
-  on the channel the network itself chose, and a reward. Rewarding an
-  acceptable form settles the choice of channel more reliably than
-  rewarding only a right answer; it is a declared outside hand.
+- The true value, written in the form of the channel the network itself
+  named, when that form can carry it.
+- A reward that ranks three cases. Best: an acceptable form and the right
+  value. Next: an acceptable form and a wrong value. Worst: a form that
+  is not acceptable. The owner: "Selecting the right channel, but wrong
+  answer, is better than wrong channel." In finding R5 this reward left
+  no task on a wrong channel in 44 runs, against 8 of 44 runs when only
+  right answers were rewarded (fewer is better).
+
+**Is "acceptable form" an outside hand?** The owner asked this on
+16 December 2026 and holds the answer with low confidence. The position
+for now:
+
+| Act | Status under the rule of no outside hands (section 0) |
+|---|---|
+| The task or the program tells the network which output neuron or channel to use | Not allowed. "The task should not tell the system what output neuron to use" |
+| The evaluator marks an answer wrong because its output type is not acceptable | Allowed. It is part of knowing the right answer, like the true value |
+| The reward ranks an acceptable form with a wrong value above a form that is not acceptable | Allowed, and declared in each experiment until the owner is sure |
+| A new output type is added to the network because a skill needs one it does not have | Allowed. "One area where a hand of god is acceptable is when a new output neuron type is necessary, add that type of neuron." The aim: the network adds it itself, by a written rule, when none of a skill's acceptable forms exists in it |
+
+**Why the form of an answer matters.** The owner: "I think the way we
+answer questions informs a world model... we think of 'the middle'
+column". The form an answer is given in is part of what the network
+knows about the task (conviction 3 in [[Findings]]).
+
+**What has been measured, and what has not** (finding R5).
+
+- A move in the game three in a row, written on the one whole-number
+  neuron that also carries sums: 24% of held-back positions were given a
+  perfect-play move. Written on one of nine booleans: 84%. These are
+  accuracies; higher is better.
+- Not measured: a move written on a whole-number neuron of its own. So
+  the 24% does not say whether the harm came from sharing the neuron
+  with sums or from writing a move as a number.
+- Not measured: a task with two acceptable output types where the
+  network picks between them; a decimal answer; a network adding an
+  output type.
+
+**History of this section.** The first text (finding Q4) made
+$\mathcal{F}(T)$ a set of channels. A proposal from finding R5
+(`swarm/agents/channels/proposed_2b.md`) gave every answer one **kind**
+by its meaning (a quantity, a verdict, a choice), one channel for each
+kind, and exactly one acceptable channel for each task. The owner's
+rulings above replace both: forms are output types, more than one may be
+acceptable, and separate channels by meaning are allowed and not
+required. Two rules of the R5 proposal stand: a choice that is not an
+option of the task is wrong, and no program masks it.
 
 ## 3. What can be measured (the observations)
 

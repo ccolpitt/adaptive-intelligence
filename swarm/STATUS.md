@@ -373,6 +373,15 @@ failed, about 290 credits. Findings R1 to R9. 348 game tests pass; the
 (2780ce1d) for 06:00 UTC on 17 Dec (22:00 Pacific on 16 Dec); its plan
 is `swarm/ROUND14-plan.md`.
 
+The owner's rulings of 16 Dec (09:10 UTC) are recorded (catch-up page,
+09:30 UTC entry): Connect Four mastery is parity with the perfect
+player looking 8 single moves ahead; separate output channels by
+meaning are allowed, not required; the evaluator expects an output
+type or set of types, never a neuron; locking is a comparison arm
+only. Section 2b of `wiki/Formal definitions.md` is rewritten; in the
+round fourteen plan `kindsense` became `protocol`. Nothing waits for
+the owner.
+
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to
 optimise, ideas i360 to i371. Round thirteen starts when `qualities` and

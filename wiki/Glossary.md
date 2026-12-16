@@ -66,6 +66,10 @@ two documents differ.*
 | task frequency | The share of all questions asked that belong to a task. | $f_T$ (section 2) | | "task probability" |
 | expected cost to answer | The compute the network spends to answer one question, averaged over the task frequencies. | $\bar{c}$ | expected inference cost | "answering cost" for the average; "answering compute ratio" is a different number |
 | the rule of no outside hands | The owner's rule of 13 December 2026: the network answers by itself, and every change while learning is made by a written rule that runs by itself and has its compute counted. | section 0 | | "no acts of god" outside quotation, "no interventions" |
+| output type | The kind of data an answer is written in: a whole number, a yes or no, one of n (n booleans of which one is true), and later a decimal number. It says nothing about what the answer means. | section 2b | datatype | "kind of answer" (that was the meaning: quantity, verdict, choice) |
+| output protocol | The rule by which the network says which channel carries its answer and the evaluator reads it. Today: the channel whose answering neuron is highest. | section 2b | | |
+| acceptable forms | The set of output types in which the evaluator will accept an answer to a task. Never a specific neuron or a named channel. | $\mathcal{F}(T)$ (section 2b) | | "acceptable channel" |
+| Connect Four mastery | The network, choosing each move with one look and no search, scores level (a share of points of 0.5) against a program that plays perfectly as far as 8 single moves ahead. A single move is one move by one player. The owner's definition, settled 16 December 2026. | | parity at depth 8; 8 plies | "8 moves" without "single" |
 
 ## The network
 
