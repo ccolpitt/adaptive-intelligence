@@ -270,6 +270,22 @@ human needs to practice a lot to get it. Tens of tasks is not a realistic
 goal." The aim now is the fewest exposures we can reach, compared from
 learner to learner. Tens stays a fair aim only for the easiest tasks.
 
+**How exposures are counted (added 16 December 2026, from finding Q5 of
+[[Findings]]).** Every pass that computes a loss, a gradient or any other
+quantity from a question's answer counts one exposure for each question
+in it. That includes the trial steps of a method that tries a step before
+taking it, and any pass used to choose which questions to show. The
+evaluator's own check that every question is right is not counted. A
+network that is right before any showing counts as one showing. Always
+report two numbers: **showings of each question** (exposures divided by
+the number of questions; a median over at least five random starts) and
+**total exposures**. For a learner that is shown only part of a task,
+report also **different questions shown** (how many of the task's
+questions were shown at all) and the held-back accuracy on the rest.
+Showings of each question says how fast a learner fits what it is shown.
+Different questions shown, with held-back accuracy, says whether it
+learned the rule or memorised.
+
 **What to optimise, in order (the owner, 16 December 2026).** "One of the
 whole points of the network is to learn, so we need to learn
 efficiently." First: the efficiency of learning, measured by the learning

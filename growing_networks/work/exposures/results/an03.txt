@@ -1,0 +1,42 @@
+median showings of each question by group; learned = tasks with >=6 of 10 starts learned
+control            easy    20 middle   417 hard  1683  learned 27/30  hidden-sum 87
+lm_hinge           easy   3.0 middle    24 hard    33  learned 30/30  hidden-sum 87
+lm_hinge_small     easy   3.0 middle    25 hard    44  learned 30/30  hidden-sum 87
+lm_hinge_lined     easy   3.0 middle   156 hard   278  learned 30/30  hidden-sum 87
+lm_hinge_x2        easy   2.5 middle    17 hard    24  learned 30/30  hidden-sum 184
+adam_wrong_lr0.1   easy   1.6 middle    23 hard   178  learned 29/30  hidden-sum 87
+adam_wrong_lr0.3   easy   1.0 middle    15 hard   inf  learned 22/30  hidden-sum 87
+adam_wrong_hinge   easy   4.4 middle    40 hard   135  learned 29/30  hidden-sum 87
+elm_hidden_N       easy   inf middle   inf hard   inf  learned  6/30  hidden-sum 2238
+
+per task: control | lm_hinge | lm_hinge_small | lined | x2 | wrong0.1 | wrong0.3 | wrong_hinge | elm  (median showings; learned of 10 for control, lm_hinge)
+copy         easy   h= 0 N=  2      2.0     2.0     2.0     2.0     2.0     1.0     1.0     2.0     1.0  L: 10 10
+not          easy   h= 0 N=  2      1.0     1.0     1.0     1.0     1.0     1.0     1.0     1.0     1.0  L: 10 10
+and          easy   h= 0 N=  4      9.0     2.0     2.0     2.0     2.0     1.6     1.0     4.4     inf  L: 10 10
+or           easy   h= 0 N=  4      9.0     2.0     2.0     2.0     2.0     1.6     1.0     4.4     inf  L: 10 10
+same         easy   h= 1 N=  4       20     8.0      16      44     7.0      20     7.9      45     inf  L: 10 10
+different    easy   h= 1 N=  4       20     8.0      16      44     7.0      20     7.9      45     inf  L: 10 10
+and3         easy   h= 0 N=  8       27     4.0     4.0     4.0     3.0     1.6     0.8     3.9     inf  L: 10 10
+or3          easy   h= 0 N=  8       27     4.0     4.0     4.0     3.0     1.6     0.8     3.9     inf  L: 10 10
+and4         easy   h= 0 N= 16       26     4.0     4.0     4.0     4.0     1.4     0.9     3.2     inf  L: 10 10
+majority3    easy   h= 0 N=  8       13     2.0     2.0     2.0     2.0     1.8     1.0     5.2     1.0  L: 10 10
+same_ab      easy   h= 1 N=  8       30     8.5      14      44     6.0      14      10      29     inf  L: 10 10
+plus_four    easy   h= 0 N=  4       18     2.0     2.0     2.0     2.0     4.5     2.9      11     inf  L: 10 10
+mul_check    middle h= 4 N=160      532      34      35     185      23      11      30      16     inf  L: 8 10
+will_leave   middle h= 1 N=112      327      22      17      48      18     6.8     6.6     9.3     inf  L: 10 10
+equal3       middle h= 3 N= 64      433      21      26     134      13     7.8     6.5     8.9     inf  L: 6 10
+count3       middle h= 1 N=  8      296      14      17      46      12      41     inf      72     inf  L: 9 10
+n_add_check  middle h= 4 N=112      inf      36      30     174      26      39      16      38     inf  L: 4 10
+mirror_lr    middle h= 4 N=512      300      23      22     175      20      16     7.6      64     inf  L: 7 10
+sub_check    middle h= 3 N=112      472      44      38     134      24      22      12     inf     inf  L: 6 8
+echo         middle h= 6 N=256      338      24      24     254      18     7.6     4.6      27     inf  L: 8 10
+count5       middle h= 4 N= 32      593      26      30     182      16      37     inf      52     1.0  L: 10 10
+n_max        middle h= 0 N= 64      402     7.0     6.0     7.0      12      25      14      34     1.0  L: 10 10
+mul3         middle h= 6 N= 64      464      22      25     260      16      24      19      42     inf  L: 9 10
+abs_diff     middle h= 3 N= 16      130      24      28     138      14      55      27      91     inf  L: 10 10
+n_add        hard   h= 2 N= 16      900      30      36     104      24     inf     inf     127     inf  L: 7 10
+add3         hard   h= 6 N= 64      inf      35      51     279      24     231     inf     147     inf  L: 3 10
+c_all_ops    hard   h= 6 N= 48      882      32      37     276      20     201     inf     116     1.0  L: 8 10
+B1           hard   h= 3 N= 27      inf      30      34     150      19     155     inf      83     inf  L: 5 10
+B2           hard   h=16 N=243     1290      53      50     701      28     122     inf     149     inf  L: 10 10
+add4         hard   h=12 N=256     2076      49      69     528      34      87     inf     143     inf  L: 8 10

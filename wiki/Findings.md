@@ -121,7 +121,7 @@ this. I think it's impossible, or not worth doing now."
 | 2, between exact tasks | Shown. A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a reader for a new sense gets "which is more" for free from the number tasks ([finding K6](#k6), [finding M3](#m3)); a Connect Four network trained on symbols plays almost as well from pictures, unchanged, once a picture reader is put in front of it ([finding J9](#j9)) | A new task that needs something the network does not have gets no help ([finding B2](#b2)). On 51 links of the task bank, a simpler task first helped on about one in five and gave no general gain in durability, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)) |
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)); telling the network the line length or building in a count of run length did not change that, though four in a row does help three ([finding P7](#p7)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 | 3, embedding spaces that emerge are a world model | One sign so far: when numbers were shown as symbols, the vectors the network gave the digits came out in order of value ([finding K2](#k2)) | Not yet tested as a goal. A vector stored at every neuron did not help growth or protection in three attempts ([finding C9](#c9), [finding J2](#j2), [finding K4](#k4)); that was a different thing from an embedding that emerges |
-| 4, deep learning over memorising | Where one weighted sum of the inputs can express the rule, a small network grown from one neuron learns much of it: about 0.7 of held-back sums right and 0.9 of held-back comparisons ([finding M2](#m2), [finding P6](#p6)) | On the calculator and the bracket tasks every network memorised ([finding P6](#p6)); 33 of 51 complex tasks were memorised in the two-arm test ([finding Q1](#q1)); and with practice stopped a network forgot three quarters of its tasks ([finding Q2](#q2)) |
+| 4, deep learning over memorising | Where one weighted sum of the inputs can express the rule, a small network grown from one neuron learns much of it: about 0.7 of held-back sums right and 0.9 of held-back comparisons ([finding M2](#m2), [finding P6](#p6)) | On the calculator and the bracket tasks every network memorised ([finding P6](#p6)); 33 of 51 complex tasks were memorised in the two-arm test ([finding Q1](#q1)); and with practice stopped a network forgot three quarters of its tasks ([finding Q2](#q2)); and a method that learns shown questions in tens of exposures answered held-back questions no better ([finding Q5](#q5)) |
 | 5, simple first, then complex | A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a small board first makes a larger board cost a tenth of the games ([finding O3](#o3)); on seven pairs of tasks the simpler one first cut exposures to between 0.33 and 0.68 times ([finding Q1](#q1)) | On most pairs the simpler task first gave nothing, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)). Three in a row does not help four in a row ([finding P7](#p7)). Easier tasks first did not help in seeing, three times ([finding I3](#i3), [finding K6](#k6)), with a first small gain in hearing ([finding M3](#m3)) |
 
 ### Working hypotheses
@@ -211,6 +211,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [P1](#p1) | Sharing neurons only where a quick test says to, and skipping the warm-up for a task that joins, made teaching the four bracket tasks cost about 0.86 times what separate grown networks cost: the first time sharing has been cheaper than the cheapest separate networks, though only narrowly. | 13 December 2026, about 23:45 UTC | Supports conviction 1, narrowly |
 | [P3](#p3) | With nothing reaching in from outside, a network learned to switch itself down to about 6% of its neurons for each task, and related tasks came to use the same neurons, but answering a question still took 1.13 to 1.29 times the multiplications of separate networks. | 13 December 2026, about 23:53 UTC | Not yet |
 | [Q3](#q3) | The three pieces that worked in round eleven now run together as one ordinary PyTorch program that meets the rule of no outside hands on nine of its ten questions and learns every task on every run, but it costs 1.4 to 2.5 times separate networks to teach in measured seconds, and the tasks it shares are half forgotten when practice stops. | 16 December 2026, about 00:50 UTC | Not yet |
+| [Q6](#q6) | On one network of 128 neurons that sets its own gates, the cost to answer a question stayed level as tasks were added from 2 to 32, at about 1.2 to 1.5 times a separate network, and rules that make frequent tasks cheaper lowered the expected cost by only 3% to 6%. | 16 December 2026, about 01:27 UTC | A measurement |
 | **[Part 2. Transfer: learning one task helps with a related one](#part-2)** | | | |
 | [B1](#b1) | A new task that can be answered by a neuron the network already has is learned about twenty times faster and needs no new neuron. | 12 December 2026, about 00:57 UTC | Supports the hypothesis |
 | [B2](#b2) | A new task that needs something the network does not have gets no help from earlier tasks, because with one layer of hidden neurons a new neuron cannot be built on top of an old one. | 12 December 2026, about 04:21 UTC | Not yet |
@@ -240,6 +241,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [O2](#o2) | The policy "add a neuron when learning stalls, then remove what is not needed" reached the smallest possible network on 360 of 360 new runs on small tasks, and we now know which of its choices matter. | 13 December 2026, about 22:55 UTC | Supports the hypothesis on small tasks |
 | [P5](#p5) | Four kinds of neuron give the smallest known network on eight of nine tasks and a fifth covers the ninth, but a growth rule choosing among them did little better than ordinary neurons alone, a charge for each extra kind changed nothing, and no bundle of neurons helped. | 14 December 2026, about 01:00 UTC | Mixed |
 | [P6](#p6) | On tasks that need several hidden neurons, "grow from one neuron, then remove" still ended at the smallest known network, and it raised the held-back accuracy on sums to about 0.7, but on the calculator and the bracket tasks every network only memorised. | 14 December 2026, about 01:20 UTC | Supports on size; mixed on held-back questions |
+| [Q5](#q5) | A training method that uses curvature cut the showings of each question needed to learn a task from hundreds or thousands to tens, on all 30 tasks tried, but only for the questions the learner was shown; it answered held-back questions no better, so fewer exposures did not mean deeper learning. | 16 December 2026, about 01:28 UTC | Supports few exposures; against few exposures as a sign of deep learning |
 | **[Part 4. Telling the network which task is being asked](#part-4)** | | | |
 | [D2](#d2) | Writing true and false as +1 and -1 let a network learn faster and with fewer neurons than writing them as 1 and 0. | 12 December 2026, about 00:58 UTC | Supports the hypothesis |
 | [D4](#d4) | A description of each task learned by the network placed similar tasks close together but did not let the network find the description of a new task, and one shared answer neuron with a task signal lost to one answer neuron per task. | 12 December 2026, about 03:40 UTC | Against the hypothesis |
@@ -1163,6 +1165,42 @@ One point for the separate networks: something must choose which of them answers
 **So what.** There is now a base that meets the owner's rule: one program, no look-up by task name, shared answer neurons, saved and loaded as a whole. Every later experiment on sharing should start from it. It is not yet cheap, and it shows two real problems that the earlier code hid. First, with shared answer neurons and a described task, tasks disturb each other, so shared tasks are half forgotten without practice; showing learned tasks again at growing intervals ([finding Q2](#q2)) is the known remedy and belongs in this program. Second, the quick test that worked on its own does not fire here for the bracket tasks, so the saving of [finding P1](#p1) did not carry over. Both are "not yet" for conviction 1, with the obstacles named.
 
 **Records.** `op001` to `op008` (four recorded as supported, four as refuted); code in `growing_networks/work/oneprogram/` (`op.py` is the program); handoff `swarm/agents/oneprogram/handoff.md`. The agent added options and logging to `op.py` after the first five experiments ran; with default settings the task-ladder total moved by under 0.1%.
+
+<a id="q6"></a>
+### Finding Q6. On one network of 128 neurons that sets its own gates, the cost to answer a question stayed level as tasks were added from 2 to 32, at about 1.2 to 1.5 times a separate network, and rules that make frequent tasks cheaper lowered the expected cost by only 3% to 6%.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 01:27 UTC; round twelve |
+| **Outcome** | A measurement. The owner's guess that cost grows like a logarithm could not be told from a straight line, because the cost did not grow at all in the range tested |
+| **How sure** | Fair. Six random starts, and the coordinator's one other agreed. The pool of tasks has only four skills and is easier than earlier pools. The flat cost holds only while 128 neurons are enough. |
+
+**Where the research stood.** One shared network had never answered a question more cheaply than a separate network made for that one task ([findings P1](#p1) to [P4](#p4)). On 15 December 2026 the project owner changed the question: measure the **expected cost to answer**, which is the compute to answer one question of each task, averaged with each task weighted by how often it is asked, and see how it grows as skills are added. The owner's guess was that it grows like the logarithm of the number of skills, and that a learner should make its most frequent tasks its cheapest. On 16 December the owner put the cost to answer third in priority, after the cost of learning and memory. The starting point was the network of [finding P3](#p3), in which a small group of neurons reads a written instruction and sets a **gate** on each hidden neuron (a gate switches the neuron on or off), leaving about 8 of 128 on for a task.
+
+**Hypothesis.** We expected the expected cost to answer to grow slowly with the number of tasks, more like a logarithm than a straight line, and a rule that charges frequent tasks more for each open neuron to cut it by at least 15%.
+
+**Experiment.** The agent `frequency` taught one network 2, 4, 8, 16, 32 and 64 tasks drawn from four skills (arithmetic and logic on two four-bit numbers), with every task required to end with every question right. It counted the multiplications really done to answer a question, with switched-off neurons really skipped. For separate networks it also counted a chooser, the thing that must decide which network answers. Then it gave tasks uneven frequencies (the most frequent task was 44% of all questions) and tried two rules: a cost on each open neuron that is larger for a task asked more often; and a rule inside the learner that counts, from a stream of questions, which tasks are asked most, and shortens their path through the network.
+
+**Result.**
+
+| Tasks on one network of 128 neurons | Cost to answer one question, in multiplications (lower is better; a separate network costs about 50) | The coordinator's repeat |
+|---|---|---|
+| 2 | 66 | 64 |
+| 8 | 61 | 66 |
+| 16 | 58 | 52 |
+| 32 | 62 | 63 |
+| 64 | not learned: 50 to 57 of 64 tasks right (bad) | not run |
+
+- **The cost is level, not rising**, from 2 to 32 tasks, at 1.15 to 1.5 times a separate network. Neither a straight line nor a logarithm fits better, because there is no growth to fit.
+- **The level has an edge.** At 64 tasks, 128 neurons were not enough. A network grown to 256 neurons learned all 64, but its gates did not close: about 160 neurons stayed on for a task and the cost was 1,441, which is very bad.
+- **Working out the gates is the larger cost if it is done for every question.** Setting the gates from the instruction costs about 2,560 multiplications at 128 neurons. Asked a run of questions on one task, that is paid once. Asked one question at a time on changing tasks, it swamps everything else.
+- **Separate networks with their chooser counted.** In that one-question-at-a-time case the ratio of shared to separate cost falls from 30.7 at 2 tasks to 2.45 at 64, since the chooser grows with the number of tasks. Drawn on as straight lines the two would cross near 160 tasks, which depends on the chooser the agent assumed.
+- **Making frequent tasks cheap worked a little.** The frequency-weighted cost on open neurons lowered the expected cost from 70.7 to 66.2 (6%; five of six runs fell). The rule that learns frequencies from a stream lowered it from 71 to 69 (3%), named the five most frequent tasks correctly on six of six runs, and lost no task. Both are far short of the 15% predicted. The rare tasks paid: they kept 9.2 neurons on against 6.6.
+- **In seconds** the shared network was 1.8 to 1.9 times slower at every number of tasks.
+
+**So what.** The owner's picture holds in one respect: adding skills to one network did not make each answer dearer, up to 32 tasks. It does not yet hold in the others: the cost is level and above a separate network, the gates fail to close when the network must grow, and experience made frequent tasks only slightly cheaper. In line with the owner's ruling of 16 December, this line of work now waits behind the cost of learning and memory. What is worth carrying forward is the failure at 64 tasks: gates that do not close in a larger network are also a problem for keeping tasks apart, which matters for durability ([finding Q3](#q3)).
+
+**Records.** `f001` to `f003` (all three recorded as refuted against the agent's predictions); code in `growing_networks/work/frequency/`; handoff `swarm/agents/frequency/handoff.md`. The stream settings of `f003` were tuned once on a separate random start after the predictions were written.
 
 <a id="part-2"></a>
 ## Part 2. Transfer: learning one task helps with a related one
@@ -2137,6 +2175,52 @@ On the rule of no outside hands: every decision is made by one program with fixe
 **So what.** The growth policy now holds on tasks that need up to eight neurons, provided the right kind of neuron is on offer. For held-back questions the pattern is clear. Where one weighted sum of the inputs can express the rule (comparisons, sums), a small grown network with weight decay finds much of it. Where an operator must choose which arithmetic to apply, and the held-back questions are pairings of operator and number never shown, nothing we have learns the rule; the network memorises however small it is. That is the wall for "learning meaning and not memorising": it needs a part that can apply an operation it knows to a number it has not seen that operation with, which neither adding nor product neurons gave here. Removal should retrain only for neurons unless the smallest count of connections is worth 40 times the compute.
 
 **Records.** `gr01` to `gr05` (`gr01`, `gr02` and `gr03` are recorded as refuted because one part of each prediction failed; `gr04` and `gr05` as supported); code and tables in `growing_networks/work/growrules/` (`gr.py` is the policy); handoff `swarm/agents/growrules/handoff.md`, which holds the exact policy.
+
+<a id="q5"></a>
+### Finding Q5. A training method that uses curvature cut the showings of each question needed to learn a task from hundreds or thousands to tens, on all 30 tasks tried, but only for the questions the learner was shown; it answered held-back questions no better, so fewer exposures did not mean deeper learning.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 01:28 UTC; round twelve |
+| **Outcome** | Supports the aim of few exposures for questions that are shown; goes against the hope that few exposures bring learning of the rule |
+| **How sure** | Good on the main comparison: 10 random starts on 30 tasks, three more by the agent and three more by the coordinator, all agreeing. Fair on compute, which was estimated by formula. The method was tried only on networks of at most a few dozen neurons. |
+
+**Where the research stood.** An **exposure** is one showing of one question, with its right answer, to the learner. On 15 December 2026 the project owner asked how few exposures a learner can need, with a baby's "tens" as the first aim. On 16 December the owner withdrew "tens" for tasks such as adding, where a person also needs much practice, and asked for the fewest exposures we can reach. Before this round, a task learned alone needed 10 to 30 showings of each question for the 15 easiest tasks of the task bank, 295 for the middle task, and 500 to 1,450 for the calculator and bracket tasks.
+
+**Hypothesis.** We expected that the number of showings could be cut several times by changing how each showing is used, without changing the network, and that showing fewer different questions would be enough where a task has a rule. This rested on [finding O2](#o2) (a new neuron lined up with the remaining error learns in fewer steps) and [finding P6](#p6) (a small grown network answers about 0.7 of held-back sums).
+
+**Experiment.** The agent `exposures` took 30 tasks from the task bank: 12 easy, 12 from the middle, and 6 hard ones (adding two numbers, adding three, the calculator, bracket tasks 1 and 2, and one more). It counted two things. **Showings of each question**: how many times the same question is shown before every question is right. **Different questions shown**: how many of the task's questions the learner must see at all before it answers every question right, including those it was never shown. Every pass that reads a question's answer counted as an exposure, including trial steps. It changed one thing at a time against today's learner, which trains by the Adam method on cross-entropy: the size of the step, the method, the loss, the starting weights, the size of the network, how a number is shown, and showing only the questions still wrong.
+
+**Result.**
+
+| Group of tasks | Showings of each question, today's learner (fewer is good) | Showings with the best method on the same networks | The coordinator's repeat: today / best |
+|---|---|---|---|
+| 12 easy tasks | 20 | 3 (good) | 20 / 3 |
+| 12 middle tasks | 417 | 24 (good) | 362 / 27 |
+| 6 hard tasks | 1,683 | 33 (good) | 855 / 41 |
+
+The best method was **Levenberg-Marquardt**, a way of taking training steps that uses the curvature of the error as well as its slope, with a squared hinge loss (a loss that stops caring about a question once it is right by a margin). It learned all 30 tasks, where today's learner learned 27. Every task came in at 53 showings or fewer: adding two numbers went from 900 to 30, the calculator from 882 to 32, bracket task 2 from 1,290 to 53.
+
+| Change, one at a time | Showings as a share of today's learner (lower is better) | Note |
+|---|---|---|
+| Levenberg-Marquardt with a hinge loss | 0.08 | Learned 30 of 30 |
+| Show only the questions still wrong | 0.20, or 0.71 once the looks needed to find the wrong ones are counted | The saving is mostly an effect of not counting the looks |
+| A larger step for Adam | 0.23 | Learned only 25 of 30 |
+| Another curvature method (L-BFGS) | 0.27 | Learned only 23 of 30 |
+| Twice as many hidden neurons | 0.60 | Buys exposures with a bigger network |
+| Hinge loss with Adam | 0.67 | |
+| Showing each number as one value | worse | Learned only 17 of 30 |
+
+- **The saving in compute is much smaller than the saving in exposures.** On the hard tasks the method saved about 50 times in exposures and about 2.5 times in multiplications and additions, because each of its steps does far more arithmetic. Its cost also grows quickly with the size of the network, so it suits small networks.
+- **It did not learn the rule any better.** Where part of a task's questions were held back, Levenberg-Marquardt answered the held-back ones no better than Adam.
+- **Different questions shown.** On four comparison tasks (for example "is a less than b"), showing 30% to 50% of the questions gave a held-back accuracy of 0.80 to 0.97, against 0.45 to 0.66 for always giving the commonest answer, which is good. But every question, shown or not, was right on 8 of 10 runs only when 70% to 90% had been shown. On equality, sums, counting and parity the learner never got every question right from a part: for adding two numbers, held-back accuracy was 0.00 at every share shown. Weight decay did not help here.
+- **A lookup table needs one showing.** A wide network of random neurons, with as many neurons as questions, fitted all 30 tasks after one showing of each question. That is memory and not learning, and its held-back accuracy was not measured.
+
+The agent found and fixed a fault in a routine it used, and reran the affected parts.
+
+**So what.** The count of exposures depends as much on how each showing is used as on the task: with a better method for taking steps, "tens of showings" is reached for every task we tried, including adding. That answers the owner's first question. It does not answer the second, deeper one. The network still has to be shown nearly every question, and it answers unshown questions no better, so this is fast memorising. By the owner's conviction 4 the aim is learning that lasts and transfers, and this finding shows that few exposures alone is not a sign of it. Two uses follow. Levenberg-Marquardt can replace Adam inside the small growing networks where its cost is bearable, to cut exposures. And "different questions shown", with held-back accuracy, is the number that tells memorising from learning the rule, so it should be reported with every count of exposures. The agent's wording for how to count exposures is now in section 2 of `wiki/Formal definitions.md`.
+
+**Records.** `ex01` to `ex05`, `ex03b`, `ex03c` (`ex03` and `ex03c` supported; `ex04` and `ex05` refuted; others in part); code in `growing_networks/work/exposures/` (`check_other_seeds.py` is a 75-second check); handoff `swarm/agents/exposures/handoff.md`, whose section 3 has all 30 tasks.
 
 <a id="part-4"></a>
 ## Part 4. Telling the network which task is being asked

@@ -1,0 +1,1 @@
+{"all": [{"measure": "end_over_start", "arm": "auto", "is": "<", "value": 0.85}, {"measure": "end_over_start", "arm": "control", "is": ">", "value": 0.9}, {"measure": "end_all_right", "arm": "auto", "is": ">=", "value": 1, "stat": "median"}, {"measure": "end_loop_cost", "arm": "auto", "is": "<", "than_arm": "control", "times": 0.9}]}

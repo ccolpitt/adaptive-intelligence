@@ -1,0 +1,32 @@
+| Task | Group | Questions | Hidden neurons | Showings of each question today (bank record) | Showings, my rerun of today's learner, 5 starts | Showings, Adam control 10 fresh starts | Best median showings found (arm that reached it, hidden neurons) | Total exposures at the best | Levenberg-Marquardt + hinge: showings | Levenberg-Marquardt + hinge: total exposures | Levenberg-Marquardt + hinge: learned on (of 10 starts) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| copy | easy | 2 | 0 | 10 | 10 | 2.0 | 1.0 (adam_wrong_lr0.1, 0) | 2 | 2.0 | 4 | 10 |
+| not | easy | 2 | 0 | 10 | 10 | 1.0 | 1.0 (adam_wrong_hinge, 0) | 2 | 1.0 | 2 | 10 |
+| and | easy | 4 | 0 | 20 | 20 | 9.0 | 1.0 (adam_wrong_lr0.3, 0) | 4 | 2.0 | 8 | 10 |
+| or | easy | 4 | 0 | 20 | 20 | 9.0 | 1.0 (adam_wrong_lr0.3, 0) | 4 | 2.0 | 8 | 10 |
+| same | easy | 4 | 1 | 20 | 30 | 20 | 7.0 (lm_hinge_x2, 2) | 28 | 8.0 | 32 | 10 |
+| different | easy | 4 | 1 | 20 | 30 | 20 | 7.0 (lm_hinge_x2, 2) | 28 | 8.0 | 32 | 10 |
+| and3 | easy | 8 | 0 | 30 | 30 | 27 | 0.8 (adam_wrong_lr0.3, 0) | 6 | 4.0 | 32 | 10 |
+| or3 | easy | 8 | 0 | 30 | 30 | 27 | 0.8 (adam_wrong_lr0.3, 0) | 6 | 4.0 | 32 | 10 |
+| and4 | easy | 16 | 0 | 30 | 30 | 26 | 0.9 (adam_wrong_lr0.3, 0) | 14 | 4.0 | 64 | 10 |
+| majority3 | easy | 8 | 0 | 30 | 20 | 13 | 1.0 (adam_wrong_lr0.3, 0) | 8 | 2.0 | 16 | 10 |
+| same_ab | easy | 8 | 1 | 30 | 40 | 30 | 6.0 (lm_hinge_x2, 2) | 48 | 8.5 | 68 | 10 |
+| plus_four | easy | 4 | 0 | 30 | 20 | 18 | 2.0 (lm_hinge, 0) | 8 | 2.0 | 8 | 10 |
+| mul_check | middle | 160 | 4 | 290 | 395 | 532 | 11 (adam_wrong_lr0.1, 4) | 1,818 | 34 | 5,360 | 10 |
+| will_leave | middle | 112 | 1 | 300 | 240 | 327 | 6.6 (adam_wrong_lr0.3, 1) | 744 | 22 | 2,464 | 10 |
+| equal3 | middle | 64 | 3 | 320 | 550 | 433 | 6.5 (adam_wrong_lr0.3, 3) | 414 | 21 | 1,344 | 10 |
+| count3 | middle | 8 | 1 | 330 | 90 | 296 | 12 (lm_hinge_x2, 2) | 96 | 14 | 116 | 10 |
+| n_add_check | middle | 112 | 4 | 330 | 210 | none | 16 (adam_wrong_lr0.3, 4) | 1,766 | 36 | 4,088 | 10 |
+| mirror_lr | middle | 512 | 4 | 335 | 190 | 300 | 7.6 (adam_wrong_lr0.3, 4) | 3,892 | 23 | 11,776 | 10 |
+| sub_check | middle | 112 | 3 | 355 | 180 | 472 | 12 (adam_wrong_lr0.3, 3) | 1,400 | 44 | 4,928 | 8 |
+| echo | middle | 256 | 6 | 360 | 310 | 338 | 4.6 (adam_wrong_lr0.3, 6) | 1,186 | 24 | 6,144 | 10 |
+| count5 | middle | 32 | 4 | 370 | 380 | 593 | 16 (lm_hinge_x2, 8) | 512 | 26 | 816 | 10 |
+| n_max | middle | 64 | 0 | 380 | 450 | 402 | 6.0 (lm_hinge_small, 0) | 384 | 7.0 | 448 | 10 |
+| mul3 | middle | 64 | 6 | 385 | 480 | 464 | 16 (lm_hinge_x2, 12) | 1,024 | 22 | 1,376 | 10 |
+| abs_diff | middle | 16 | 3 | 400 | 350 | 130 | 14 (lm_hinge_x2, 6) | 216 | 24 | 392 | 10 |
+| n_add | hard | 16 | 2 | 620 | 1230 | 900 | 24 (lm_hinge_x2, 4) | 384 | 30 | 488 | 10 |
+| add3 | hard | 64 | 6 | 960 | 1525 | none | 24 (lm_hinge_x2, 12) | 1,568 | 35 | 2,240 | 10 |
+| c_all_ops | hard | 48 | 6 | 1070 | 465 | 882 | 20 (lm_hinge_x2, 12) | 984 | 32 | 1,512 | 10 |
+| B1 | hard | 27 | 3 | 505 | 880 | none | 19 (lm_hinge_x2, 6) | 513 | 30 | 824 | 10 |
+| B2 | hard | 243 | 16 | 1450 | 2275 | 1290 | 28 (lm_hinge_x2, 32) | 6,804 | 53 | 12,879 | 10 |
+| add4 | hard | 256 | 12 | 1650 | 1795 | 2076 | 34 (lm_hinge_x2, 24) | 8,576 | 49 | 12,544 | 10 |

@@ -40,6 +40,87 @@ place.
 
 ---
 
+## 16 December 2026, 01:37 UTC: how few exposures (finding Q5), and the cost to answer as skills grow (finding Q6)
+
+### How few exposures can a learner need? (agent `exposures`, finding Q5)
+
+**What you asked.** "See how low a learner can get: the fewest number
+of exposures to get the answers right." An **exposure** is one showing of
+one question with its right answer.
+
+**What was done.** Thirty tasks from the task bank: 12 easy, 12 middle,
+6 hard (among them adding, the calculator and two bracket tasks). The
+agent changed one thing at a time in how the network is trained and
+counted the showings of each question until every question was right.
+
+| Group of tasks | Showings of each question, today's learner | With the best method found | Good or bad |
+|---|---|---|---|
+| 12 easy tasks | 20 | 3 | Good |
+| 12 middle tasks | 417 | 24 | Good |
+| 6 hard tasks | 1,683 | 33 | Good |
+
+The best method is called Levenberg-Marquardt. It takes each training
+step using the curvature of the error as well as its slope, so it gets
+more out of every showing. Adding two numbers went from 900 showings to
+30. Bracket task 2 went from 1,290 to 53. The coordinator's repeat on
+three other random starts gave 3, 27 and 41 against 20, 362 and 855,
+which agrees.
+
+**The catch, and it matters for your conviction about deep learning.**
+
+1. This is fast memorising. The network still has to be shown nearly
+   every question. Shown only part of a task, it answered the questions
+   it was not shown no better than before.
+2. Each step does much more arithmetic. On the hard tasks it saved about
+   50 times in exposures but only about 2.5 times in compute. Its cost
+   grows quickly with the size of the network.
+3. Learning from a part of the questions worked only for comparison
+   tasks such as "is a less than b": shown 30% to 50% of the questions,
+   the network got 80% to 97% of the rest right. For adding two numbers
+   it got 0% of unshown sums right at every share shown.
+
+**What it means.** "Tens of showings" can be reached for every task we
+tried, adding included, by using each showing better. But few exposures
+is not a sign of deep learning. The number that tells memorising from
+learning the rule is how many different questions must be shown, with
+the accuracy on the rest. Both are now in the definition of how to count
+exposures (`wiki/Formal definitions.md`, section 2).
+
+### The cost to answer as skills are added (agent `frequency`, finding Q6)
+
+**What you asked.** Measure the expected cost to answer, weighted by how
+often each task is asked, and see whether it grows like a logarithm as
+skills are added. You have since put this third in priority.
+
+**What was done.** One network of 128 neurons that sets its own gates (a
+gate switches a neuron on or off) was taught 2 to 64 tasks.
+
+| Tasks on the one network | Multiplications to answer one question (a separate network needs about 50) | Good or bad |
+|---|---|---|
+| 2 | 66 | A little dearer than separate |
+| 8 | 61 | The same |
+| 16 | 58 | The same |
+| 32 | 62 | The same: no growth |
+| 64 | Not all learned (50 to 57 of 64 tasks right) | Bad: 128 neurons were not enough |
+
+The coordinator's repeat on one other random start gave 64, 66, 52 and
+63 for the first four rows, which agrees.
+
+**What it means.** Adding skills did not make each answer dearer, up to
+32 tasks. That part of your picture holds. The cost is level, so a
+logarithm cannot be told from a straight line. Two things did not go
+our way. When the network had to grow to 256 neurons for 64 tasks, its
+gates stopped closing and the cost jumped to 1,441. And rules that make
+frequent tasks cheaper lowered the expected cost by only 3% to 6%,
+against the 15% the agent predicted. One of those rules learned by
+itself which tasks were asked most, on six of six runs, and lost no
+task.
+
+**Decided by the coordinator.** Following your ruling, this line now
+waits behind the cost of learning and memory.
+
+---
+
 ## 16 December 2026, 01:10 UTC: your second set of directions, and where each went
 
 You read the recap and sent twelve points. Nothing new was started yet:

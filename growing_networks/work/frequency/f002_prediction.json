@@ -1,0 +1,1 @@
+{"all": [{"measure": "loop_cost", "arm": "prop", "is": "<", "than_arm": "uniform", "times": 0.85}, {"measure": "all_right", "arm": "prop", "is": ">=", "value": 1, "stat": "median"}, {"measure": "open_bottom16", "arm": "prop", "is": ">", "than_arm": "uniform"}, {"measure": "exposures_median", "arm": "prop", "is": "<", "than_arm": "uniform", "times": 2.0}]}

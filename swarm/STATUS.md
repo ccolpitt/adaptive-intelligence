@@ -228,6 +228,27 @@ b467b774c344e522 (8), `terms` 308f141acc0dce58 (none), `report`
   blanked), values about 0.3 right. Coordinator's repeat on seeds 12780
   to 12782: 11, 11, 10 learned. Finding Q4; definitions added as section
   2b of `wiki/Formal definitions.md`.
+- `exposures` (27.6 credits; 01:28): Levenberg-Marquardt with a squared
+  hinge loss cuts showings of each question from 20 / 417 / 1,683 (easy,
+  middle, hard; Adam) to 3 / 24 / 33 on 30 bank tasks, all learned;
+  compute saving only about 2.5 times on hard tasks; held-back accuracy
+  no better; sums never learned from a part of the questions.
+  Coordinator's repeat on seeds 12096 to 12098: 3 / 27 / 41 against 20 /
+  362 / 855. Finding Q5; counting rule added to
+  `wiki/Formal definitions.md` section 2.
+- `frequency` (19.2 credits; 01:27): cost to answer one question on a
+  128-neuron gated network is level from 2 to 32 tasks (66, 61, 58, 62
+  multiplications; separate about 50); 64 tasks not all learned; grown
+  to 256 neurons the gates do not close (cost 1,441). Frequency rules
+  cut expected cost by 6% and 3%. Coordinator's repeat on seed 12595:
+  64, 66, 52, 63. Finding Q6. Line parked behind learning cost and
+  memory, by the owner's ruling of 16 Dec.
+
+The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
+five convictions, "informs" against "builds on", order of what to
+optimise, ideas i360 to i371. Round thirteen starts when `qualities` and
+`games` have reported. A one-shot job (2780ce1d) starts round fourteen
+at 06:00 UTC on 17 Dec.
 
 ## Round nine findings
 
