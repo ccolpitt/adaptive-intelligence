@@ -72,8 +72,39 @@ breaks part 1 or part 2. A "no" to any of 7 to 10 breaks part 3.
 10. If separate networks are the comparison, were they given the same
     rules, and is it said whether a person picked their inputs or sizes?
 
-Nine grey areas wait for a ruling from the project owner. They are in
-`swarm/agents/nohands/handoff.md`, section 4.
+**Rulings on the grey areas (the project owner, 15 December 2026).**
+
+| Grey area | Ruling | Who ruled |
+|---|---|---|
+| The program says when a task begins and when it ends | Allowed, for now. It is the teacher, and not a hand inside the network | The owner |
+| Which output gives the answer | The network must choose how it gives its answer. The program may not pick answer neurons from the task's name. The evaluator holds, for each task, the set of forms an acceptable answer may take (section 2) | The owner, as a new goal |
+| A bare task number as the instruction | Not accepted as meeting the rule. An instruction must describe the task | The coordinator's working default; the owner has not ruled |
+
+The other six grey areas are in `swarm/agents/nohands/handoff.md`,
+section 4, and still wait for a ruling.
+
+## 0a. The rule that tasks must be true (the project owner, 15 December 2026)
+
+The owner's words: "Skills and tasks must reflect reality. Please do not
+teach learners wrong math, wrong physics or anything that is factually
+wrong."
+
+1. **Every right answer in a task must be true.** Arithmetic is correct
+   arithmetic. Logic is correct logic. A task about motion follows real
+   physics as far as the task models it, and says what it leaves out.
+2. **A learner that we keep, or build on, is never taught a false
+   answer.**
+3. **A control with made-up answers** (for example, the winner of each
+   game decided by a coin flip, used to show what mere training gives) is
+   allowed only in a network that is thrown away after the comparison,
+   and it must be labelled as a control. This third point is the
+   coordinator's working default; the owner has not ruled on controls.
+4. Questions of taste or culture, where true and false are not clear, are
+   out of scope for now.
+
+The reason given by the owner is a hypothesis this project now tests:
+learning that builds a model of the world is the learning that helps with
+later tasks (section 2a). A false task builds a false model.
 
 ## 1. The network (in use, except where marked)
 
@@ -181,6 +212,99 @@ If a network is trained once and then asked $n$ questions, its whole cost
 is the training compute plus $n$ times the answering compute. A learning
 compute ratio above 1 is repaid when the answering compute ratio is below
 1 and $n$ is large enough.
+
+**Expected cost to answer (added 15 December 2026).** The owner ruled
+that "cheaper to answer than separate networks" is not a requirement: a
+network made for one task will always be smaller, but it can do only that
+task. What we minimise is the cost to answer, averaged over how often
+each task is asked.
+
+- Let $p_T$ be the share of all questions that belong to task $T$
+  (the **task frequency**; $\sum_T p_T = 1$).
+- Let $c_T$ be the compute (multiplications and additions) the network
+  spends to answer one question of task $T$.
+- The **expected cost to answer** is $\bar{c} = \sum_T p_T\, c_T$.
+
+Two things are measured. First, $\bar{c}$ itself: a learner should make
+its most frequent tasks its cheapest, so $\bar{c}$ should fall as
+experience grows. Second, the **growth law**: how $\bar{c}$ grows as the
+number of skills $K$ grows. The owner's hypothesis is that for one shared
+network $\bar{c}$ grows like $\log K$ and not like $K$. Separate networks
+have a constant cost per question, but something must choose which network
+answers; that chooser is part of their cost and is itself an outside hand
+(section 0).
+
+**Exposures (added 15 December 2026).** An **exposure** is one showing of
+one question to the learner, with its right answer, during learning. The
+**exposures to learn** a task, $E(T)$, is the number of exposures before
+every question of $T$ is answered right. It is counted beside compute in
+every experiment. The owner's aim is tens of exposures for an easy task.
+
+## 2a. Qualities of learning (added 15 December 2026)
+
+A task is **learned** when every one of its questions is answered right.
+Two networks that have both learned a task can differ in how useful that
+learning is. The owner asked for formal definitions of the qualities
+that make learning deep and general, and not superficial. Six are defined
+here. Each is a number that an experiment can measure. In each, $P$ is
+the way the network was taught (the order of tasks, the rules, the
+settings), and "from nothing" means a network of the same design that was
+taught nothing first.
+
+1. **Held-back accuracy** (the task's rule was learned, and not only its
+   training questions). Keep a share of the questions of $T$ out of
+   training. $G(T)$ is the share of those held-back questions answered
+   right, from 0 to 1. Higher is better. It is compared with the share
+   one would get by always giving the commonest answer.
+   A task is **memorised** when every training question is right and
+   $G(T)$ is no more than 0.1 above the commonest-answer share.
+2. **Durability** (resistance to forgetting). Teach $T$. Then teach a
+   fixed set of later tasks $\mathcal{L}$ with no practice of $T$.
+   $D(T \mid \mathcal{L})$ is the share of the questions of $T$ still
+   answered right, from 0 to 1. Higher is better.
+3. **Relearning saving.** After the later tasks, teach $T$ again until
+   every question is right. $R(T) = 1 - E_{\text{again}}(T) / E(T)$,
+   where $E$ counts exposures. $R$ near 1 means the task came back almost
+   free; $R$ near 0 means it had to be learned again from nothing.
+4. **Forward help** (learning that makes a later task cheaper). For a new
+   task $B$ taught after the tasks $\mathcal{A}$:
+   $H(B \mid \mathcal{A}) = 1 - E(B \text{ after } \mathcal{A}) / E(B \text{ from nothing})$.
+   Above 0 means $\mathcal{A}$ helped; 0.9 means $B$ needed a tenth of
+   the exposures. **Forward help pays for itself** when
+   $E(\mathcal{A}) + E(B \text{ after } \mathcal{A}) < E(B \text{ from nothing})$.
+   The same two numbers are also reported in compute.
+5. **Head start.** $Z(B \mid \mathcal{A})$ is the share of the questions
+   of $B$ answered right before $B$ has been shown at all, minus the same
+   share for a network taught nothing. Higher is better.
+6. **Breadth.** The mean of forward help $H(B \mid \mathcal{A})$ over a
+   stated set of new tasks $\mathcal{B}$: tasks of the same skill, and
+   tasks of other skills, reported apart.
+
+**Generalized learning** of a set of tasks $\mathcal{A}$ under a way of
+teaching $P$ is the list of these six numbers. Learning is called
+**superficial** when the tasks are learned but the six numbers are no
+better than those of a network taught nothing or taught a control.
+A way of teaching is preferred when it raises these numbers for the same
+exposures.
+
+**The two-arm test (the owner's design).** Arm A teaches the complex task
+$B$ from nothing. Arm B first teaches a simpler, related task $A$, then
+$B$. Report, for both arms: exposures to learn $B$; exposures in all;
+durability $D(B \mid \mathcal{L})$ after the same later tasks; relearning
+saving; and held-back accuracy on $B$. A third arm, taught an unrelated
+task of equal exposures first, shows what mere training gives.
+
+**World-model content, and the owner's hypothesis.** Behind the questions
+of a task there are true quantities of the world that are not themselves
+the answer: the number of lit cells, the sum $a + b$ inside a larger
+expression, where the ball will be at the next step. Let $w(q)$ be such a
+quantity for question $q$. The **world-model score** $M$ is how well
+$w(q)$ can be read from the network's hidden neurons by a small reader
+(one layer, trained on some questions and scored on others), from 0 to 1.
+The owner's hypothesis is: *learning that builds a model of the world is
+the learning that helps with later tasks*. In these terms: across ways of
+teaching, a higher $M$ goes with higher forward help, breadth and
+durability. This is a working hypothesis and can be tested.
 
 ## 3. What can be measured (the observations)
 
