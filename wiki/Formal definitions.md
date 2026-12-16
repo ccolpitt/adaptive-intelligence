@@ -341,6 +341,30 @@ better than those of a network taught nothing or taught a control.
 A way of teaching is preferred when it raises these numbers for the same
 exposures.
 
+**Amendments after the first measurements (16 December 2026, from finding Q7 of [[Findings]]).**
+
+- **World-model score.** It is the accuracy of a reader of one layer
+  (trained on four fifths of the questions and scored on the other
+  fifth), minus the accuracy of the same reader on a network of the same
+  design and the same number of neurons that was taught nothing. A reader
+  with a hidden layer of its own must not be used: it reads the quantity
+  as well from an untaught network.
+- **Forward help** is reported with each value floored at -1, together
+  with the share of new tasks whose forward help is above 0. It is not
+  reported for a new task that needs fewer than 20 exposures from
+  nothing.
+- **Forward help needs a control.** Report it beside the same figure
+  after an unrelated true task of about the same length. For a network
+  that grows, "from nothing" must start with the same number of neurons,
+  because a network that already has neurons need not wait to grow them.
+  A control taught shuffled answers is allowed only in a network that is
+  thrown away (section 0a).
+- **Durability** is reported as the amount above the commonest-answer
+  share, with the later tasks and their length named.
+- **Held-back accuracy** needs at least 20 held-back questions.
+- **The qualities are reported separately.** They did not rise together
+  in finding Q7, so none may stand for another.
+
 **The two-arm test (the owner's design).** Arm A teaches the complex task
 $B$ from nothing. Arm B first teaches a simpler, related task $A$, then
 $B$. Report, for both arms: exposures to learn $B$; exposures in all;

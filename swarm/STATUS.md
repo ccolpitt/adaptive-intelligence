@@ -244,6 +244,16 @@ b467b774c344e522 (8), `terms` 308f141acc0dce58 (none), `report`
   64, 66, 52, 63. Finding Q6. Line parked behind learning cost and
   memory, by the owner's ruling of 16 Dec.
 
+- `qualities` (42.9 credits; 01:50): measuring kit for the six qualities
+  and the world-model score (169 of 170 known-answer checks). 1,200 runs:
+  rank correlation of world-model excess with breadth -0.07, 0.02, 0.14,
+  -0.07 inside the four task sets; forcing the quantity as a second
+  output raises the score 0.16 to 0.72 and nothing else; grown networks'
+  forward help is capacity (shuffled-first 0.59 against true-first
+  0.43); grown with weight decay has the best held-back accuracy and the
+  worst durability. Coordinator's repeat on seeds 12395 to 12399: score
+  0.75 against 0.20, breadth no higher. Finding Q7; section 2a amended.
+
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to
 optimise, ideas i360 to i371. Round thirteen starts when `qualities` and

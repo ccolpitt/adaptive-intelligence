@@ -1,0 +1,171 @@
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.1953125, 0.1953125)
+PASS untaught_not_learned 0.07017543911933899
+PASS forward_help_with_nothing_first_is_0 (258, 258)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.729411780834198, 0.16470588743686676)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.11764705926179886, 0.16470588743686676)
+PASS durability_falls_after_later_tasks 0.1111111119389534
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.2109375, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.203125, 0.203125)
+PASS untaught_not_learned 0.05263157933950424
+PASS forward_help_with_nothing_first_is_0 (141, 141)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.7176470756530762, 0.1411764770746231)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.16470588743686676, 0.1411764770746231)
+PASS durability_falls_after_later_tasks 0.017543859779834747
+PASS relearning_saving_formula_extremes 
+FAIL reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.1328125, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.1875, 0.1875)
+PASS untaught_not_learned 0.04093567281961441
+PASS forward_help_with_nothing_first_is_0 (203, 203)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.7764706015586853, 0.15294118225574493)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.11764705926179886, 0.15294118225574493)
+PASS durability_falls_after_later_tasks 0.04093567281961441
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.125, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.16796875, 0.16796875)
+PASS untaught_not_learned 0.011695906519889832
+PASS forward_help_with_nothing_first_is_0 (163, 163)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.6352941393852234, 0.1764705926179886)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.1411764770746231, 0.1764705926179886)
+PASS durability_falls_after_later_tasks 0.06432748585939407
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.17578125, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.1875, 0.1875)
+PASS untaught_not_learned 0.05263157933950424
+PASS forward_help_with_nothing_first_is_0 (155, 155)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.7647058963775635, 0.15294118225574493)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.07058823853731155, 0.15294118225574493)
+PASS durability_falls_after_later_tasks 0.07017543911933899
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.16796875, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.19140625, 0.19140625)
+PASS untaught_not_learned 0.023391813039779663
+PASS forward_help_with_nothing_first_is_0 (161, 161)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.7529411911964417, 0.1411764770746231)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.1411764770746231, 0.1411764770746231)
+PASS durability_falls_after_later_tasks 0.04093567281961441
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.21484375, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.12109375, 0.12109375)
+PASS untaught_not_learned 0.035087719559669495
+PASS forward_help_with_nothing_first_is_0 (144, 144)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.8588235378265381, 0.1882352977991104)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.10588235408067703, 0.1882352977991104)
+PASS durability_falls_after_later_tasks 0.19883041083812714
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.1875, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.15625, 0.15625)
+PASS untaught_not_learned 0.005847953259944916
+PASS forward_help_with_nothing_first_is_0 (105, 105)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.7058823704719543, 0.15294118225574493)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.11764705926179886, 0.15294118225574493)
+PASS durability_falls_after_later_tasks 0.10526315867900848
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.16015625, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.19921875, 0.19921875)
+PASS untaught_not_learned 0.046783626079559326
+PASS forward_help_with_nothing_first_is_0 (199, 199)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.800000011920929, 0.1882352977991104)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.15294118225574493, 0.1882352977991104)
+PASS durability_falls_after_later_tasks 0.04093567281961441
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.16015625, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+PASS untaught_head_start_is_0 
+PASS untaught_world_model_excess_is_0 (0.1484375, 0.1484375)
+PASS untaught_not_learned 0.023391813039779663
+PASS forward_help_with_nothing_first_is_0 (210, 210)
+PASS true_answers_learned 
+PASS true_answers_not_memorised (0.7058823704719543, 0.08235294371843338)
+PASS durability_is_1_when_nothing_taught_after 
+PASS shuffled_answers_learned_and_memorised (True, 0.11764705926179886, 0.08235294371843338)
+PASS durability_falls_after_later_tasks 0.08771929889917374
+PASS relearning_saving_formula_extremes 
+PASS reader_perfect_when_quantity_is_in_hidden 
+PASS reader_near_commonest_share_on_noise (0.1640625, np.float64(0.1875))
+PASS breadth_is_mean 
+PASS quantity_behind_add4_is_true 
+PASS quantity_behind_bracket2_is_true 
+PASS grid_answers_true 
+PASS count_answers_true 
+SOME FAIL {'untaught_head_start_is_0': 10, 'untaught_world_model_excess_is_0': 10, 'untaught_not_learned': 10, 'forward_help_with_nothing_first_is_0': 10, 'true_answers_learned': 10, 'true_answers_not_memorised': 10, 'durability_is_1_when_nothing_taught_after': 10, 'shuffled_answers_learned_and_memorised': 10, 'durability_falls_after_later_tasks': 10, 'relearning_saving_formula_extremes': 10, 'reader_perfect_when_quantity_is_in_hidden': 9, 'reader_near_commonest_share_on_noise': 10, 'breadth_is_mean': 10, 'quantity_behind_add4_is_true': 10, 'quantity_behind_bracket2_is_true': 10, 'grid_answers_true': 10, 'count_answers_true': 10}

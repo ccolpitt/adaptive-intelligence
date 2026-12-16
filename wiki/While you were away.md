@@ -40,6 +40,71 @@ place.
 
 ---
 
+## 16 December 2026, 02:02 UTC: the first test of your world-model hypothesis (finding Q7). Not yet, and what was in the way
+
+**Your hypothesis.** "Learning that helps create a world model is the
+definition of learning that helps with future tasks."
+
+**How the agent named `qualities` tested it.** For each set of tasks it
+named one true quantity of the world that is not itself the answer: the
+inner sum inside a longer sum, the number of lit cells in a picture, the
+inner value of a bracket. The **world-model score** is how well that
+quantity can be read from the network's hidden neurons by the simplest
+kind of reader, above what the same reader gets from an untaught
+network. It then taught the tasks in 9 to 11 different ways, taught four
+new tasks afterwards, and measured **forward help** (how many fewer
+exposures a new task needs because of what came before) and
+**durability** (how much of a task is still right after later tasks with
+no practice). 1,200 runs in all.
+
+| What was looked for | What was found | Good or bad for the hypothesis |
+|---|---|---|
+| Does a higher world-model score go with more help to later tasks? | No. The link was near zero inside every set of tasks (-0.07, 0.02, 0.14, -0.07 on a scale from -1 to 1) | Bad |
+| If the network is made to hold the quantity, does it help later tasks more? | No. The score rose from 0.16 to 0.72 on arithmetic. Help to later tasks and durability did not rise | Bad |
+| Does a higher score go with relearning more cheaply? | A little (0.40, 0.15, 0.30, 0.02) | Slightly good |
+
+The coordinator's repeat on five other random starts: score 0.75 against
+0.20, help to later tasks no higher. That agrees.
+
+**Why this is "not yet" and not "no".** Four things were in the way.
+
+1. Every network had one layer of hidden neurons. A later task had no
+   way to call on what was learned; it trained over the same neurons.
+   The two-arm test (finding Q1) hit the same wall.
+2. All tasks shared the answer neurons, so later tasks wiped earlier
+   ones. Durability fell to the level of guessing on two of the four
+   sets, which hides any benefit.
+3. The "world model" here was one number picked by hand. An embedding
+   space that emerges by itself, your third conviction, was not built.
+4. In networks that grow, having spare neurons helped later tasks as
+   much as having learned something true.
+
+**Two things it did establish.**
+
+- **"Deep learning" is not one thing.** Learning the rule, lasting, and
+  helping later tasks did not rise together:
+
+| Way of teaching | Learns the rule (accuracy on held-back questions) | Lasts (durability) | Exposures needed |
+|---|---|---|---|
+| Large fixed network | 0.44 to 0.88 | 0.06 to 0.67 | 215 to 550 |
+| Grown from one neuron with weight decay | 0.63 to 0.92 (best) | 0.01 to 0.33 (worst) | 1,650 to 2,485 (worst) |
+| Related tasks taught together | about as the large network | 0.10 to 0.77 (best) | 234 to 565 |
+
+- **A warning about our own earlier results.** A grown network that was
+  first taught false, shuffled answers helped later tasks as much as one
+  taught true related tasks (0.59 against 0.43). So some "help to later
+  tasks" in grown networks was spare room, not knowledge. Every such
+  claim now needs a control. The false answers were taught only in
+  throwaway networks, labelled as controls.
+
+**Decided by the coordinator.** The definitions in
+`wiki/Formal definitions.md`, section 2a, were tightened as the agent
+proposed: the world-model score is taken above an untaught network; help
+to later tasks is always reported beside a control; the qualities are
+reported separately and none stands for another.
+
+---
+
 ## 16 December 2026, 01:37 UTC: how few exposures (finding Q5), and the cost to answer as skills grow (finding Q6)
 
 ### How few exposures can a learner need? (agent `exposures`, finding Q5)
