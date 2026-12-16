@@ -1,0 +1,15 @@
+## R: variant R with the random-block control (links measurable: 51)
+median ratio Z/A (random untaught block of the parent's size first / nothing first): 0.84; B/A 0.71; C/A 0.77
+median of (B/A minus Z/A) (negative: the parent helps more than a random block): 0.00; links where the parent beats the random block as 'informs' would (B/A<0.8, at least 0.1 below Z/A, B fewer than Z on 3/4 of starts): 15; beating both the unrelated task and the random block: 6
+links informs against both: ['n_compare->n_equal', 'count4->parity4', 'count6->parity6', 'n_sub->abs_diff', 'full_rows->any_row_full', 'full_cols->has_line']
+## S: variant S with the random-block control (links measurable: 51)
+median ratio Z/A (random untaught block of the parent's size first / nothing first): 0.91; B/A 0.89; C/A 0.91
+median of (B/A minus Z/A) (negative: the parent helps more than a random block): -0.07; links where the parent beats the random block as 'informs' would (B/A<0.8, at least 0.1 below Z/A, B fewer than Z on 3/4 of starts): 13; beating both the unrelated task and the random block: 10
+links informs against both: ['n_compare->n_equal', 'count5->count6', 'count4->parity4', 'count6->parity6', 'n_sub->abs_diff', 'full_rows->any_row_full', 'full_rows->has_line', 'full_cols->has_line', 'n_sub->lit_diff', 'beep_count4->faster_clip']
+
+## verdicts computed by the judge (protocol.judge)
+call001-reading-two-arm {"verdict": "refuted", "parts": [{"verdict": "supported", "left": 0.7078651685393258, "right": 0.9, "seeds": 51}, {"verdict": "refuted", "left": -0.03370786516853941, "right": -0.05, "seeds": 51}, {"verdict": "supported", "left": 0.5882352941176471, "right": 0.4, "seeds": 51}, {"verdict": "supported", "left": 0.13725490196078433, "right": 0.15, "seeds": 51}, {"verdict": "refuted", "left": 0.4183006535947712, "right": 0.3, "seeds": 51}]}
+call002-snowball-chains {"verdict": "refuted", "parts": [{"verdict": "supported", "left": 0.6871345806314446, "right": 0.8, "seeds": 10}, {"verdict": "refuted", "left": 1.1009023078257851, "right": 1.0, "seeds": 10}, {"verdict": "supported", "left": 0.5, "right": 0.5, "seeds": 10}]}
+call003-reading-controls {"verdict": "supported", "parts": [{"verdict": "supported", "left": 0.2727272727272728, "right": 0.05, "seeds": 51}, {"verdict": "supported", "left": 1.0, "right": 1.0, "note": "the registered operator '=' is not in the judge; computed by hand"}, {"verdict": "supported", "left": -0.23391813039779663, "right": 0.1, "seeds": 51}]}
+call004-answers-only {"verdict": "refuted", "parts": [{"verdict": "supported", "left": 0.9130434782608695, "right": 0.85, "seeds": 51}, {"verdict": "refuted", "left": -0.017857142857142794, "right": -0.05, "seeds": 51}, {"verdict": "supported", "left": 0.2549019607843137, "right": 0.2, "seeds": 51}]}
+call005-random-block-control {"verdict": "supported", "parts": [{"verdict": "supported", "left": 0.8387096774193549, "right": 0.85, "seeds": 51}, {"verdict": "supported", "left": 0.0, "right": -0.15, "seeds": 51}]}

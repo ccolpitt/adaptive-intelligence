@@ -1,0 +1,117 @@
+## call006 variant S, 40 fresh starts (13220-13259)
+| parent -> child | exposures to learn the child, medians: A nothing first / B parent first / C unrelated first / Z random block first | ratio B/A, geometric mean over starts (95% interval) | B/C | B/Z | starts where B needed fewer exposures than Z | parent pays for itself (share of starts) |
+|---|---|---|---|---|---|---|
+| n_sub -> abs_diff | 143 / 66 / 132 / 121 | 0.45 (0.41 to 0.49) | 0.50 | 0.55 | 0.97 | 0.00 |
+| full_rows -> any_row_full | 13128 / 2387 / 11935 / 12958 | 0.18 (0.16 to 0.19) | 0.20 | 0.18 | 1.00 | 0.00 |
+| count5 -> count6 | 1956 / 1118 / 1462 / 1462 | 0.59 (0.54 to 0.66) | 0.76 | 0.76 | 0.72 | 0.15 |
+| beep_count4 -> faster_clip | 12910 / 8037 / 11371 / 10089 | 0.63 (0.57 to 0.69) | 0.71 | 0.80 | 0.75 | 0.93 |
+| n_compare -> faster_clip | 11713 / 10089 / 9490 / 10174 | 0.81 (0.73 to 0.88) | 1.06 | 0.99 | 0.47 | 0.55 |
+| full_rows -> has_line | 13299 / 8525 / 13981 / 12446 | 0.63 (0.57 to 0.70) | 0.61 | 0.68 | 0.90 | 0.00 |
+| full_cols -> has_line | 13299 / 8525 / 17050 / 12446 | 0.61 (0.56 to 0.67) | 0.50 | 0.68 | 0.95 | 0.00 |
+| count3 -> lit_diff | 1999 / 1591 / 1462 / 1677 | 0.82 (0.75 to 0.91) | 1.09 | 0.95 | 0.60 | 0.70 |
+| n_sub -> lit_diff | 2171 / 1290 / 1677 / 1354 | 0.65 (0.59 to 0.72) | 0.77 | 0.95 | 0.68 | 0.70 |
+| n_compare -> n_equal | 903 / 301 / 1053 / 903 | 0.31 (0.28 to 0.35) | 0.29 | 0.33 | 1.00 | 0.00 |
+| count4 -> parity4 | 110 / 22 / 77 / 99 | 0.21 (0.18 to 0.25) | 0.29 | 0.22 | 1.00 | 0.00 |
+| different -> parity4 | 110 / 104 / 99 / 110 | 0.94 (0.88 to 1.01) | 1.06 | 0.95 | 0.50 | 0.20 |
+| count6 -> parity6 | 817 / 172 / 774 / 774 | 0.22 (0.19 to 0.25) | 0.22 | 0.22 | 1.00 | 0.00 |
+median over these 13 links of B/A 0.59, C/A 0.90, Z/A 0.90; B/A minus C/A -0.41; B/A minus Z/A -0.29; links where the interval of B/A lies below 0.9: 11
+links where B beats both C and Z by at least 0.1 of A's exposures (medians): 9 of 13
+## call006 variant R, 40 fresh starts (13220-13259)
+| parent -> child | exposures to learn the child, medians: A nothing first / B parent first / C unrelated first / Z random block first | ratio B/A, geometric mean over starts (95% interval) | B/C | B/Z | starts where B needed fewer exposures than Z | parent pays for itself (share of starts) |
+|---|---|---|---|---|---|---|
+| n_sub -> abs_diff | 143 / 55 / 104 / 110 | 0.41 (0.38 to 0.44) | 0.53 | 0.50 | 0.97 | 0.00 |
+| full_rows -> any_row_full | 13128 / 2387 / 12617 / 15345 | 0.18 (0.16 to 0.19) | 0.19 | 0.16 | 1.00 | 0.00 |
+| count5 -> count6 | 1956 / 989 / 946 / 1118 | 0.52 (0.48 to 0.56) | 1.05 | 0.88 | 0.60 | 0.17 |
+| beep_count4 -> faster_clip | 12910 / 7096 / 9405 / 8208 | 0.55 (0.50 to 0.62) | 0.75 | 0.86 | 0.75 | 0.95 |
+| n_compare -> faster_clip | 11713 / 9405 / 7951 / 8977 | 0.74 (0.66 to 0.84) | 1.18 | 1.05 | 0.50 | 0.68 |
+| full_rows -> has_line | 13299 / 11423 / 12958 / 13640 | 0.88 (0.80 to 0.99) | 0.88 | 0.84 | 0.65 | 0.00 |
+| full_cols -> has_line | 13299 / 11935 / 15515 / 13640 | 0.86 (0.78 to 0.96) | 0.77 | 0.88 | 0.68 | 0.00 |
+| count3 -> lit_diff | 1999 / 1118 / 989 / 1161 | 0.62 (0.56 to 0.70) | 1.13 | 0.96 | 0.47 | 0.90 |
+| n_sub -> lit_diff | 2171 / 946 / 1096 / 1247 | 0.45 (0.41 to 0.50) | 0.86 | 0.76 | 0.78 | 0.97 |
+| n_compare -> n_equal | 903 / 258 / 1118 / 817 | 0.24 (0.23 to 0.27) | 0.23 | 0.32 | 1.00 | 0.00 |
+| count4 -> parity4 | 110 / 22 / 66 / 121 | 0.25 (0.21 to 0.30) | 0.33 | 0.18 | 1.00 | 0.00 |
+| different -> parity4 | 110 / 77 / 77 / 121 | 0.78 (0.71 to 0.85) | 1.00 | 0.64 | 0.88 | 0.62 |
+| count6 -> parity6 | 817 / 258 / 774 / 967 | 0.30 (0.26 to 0.35) | 0.33 | 0.27 | 1.00 | 0.00 |
+median over these 13 links of B/A 0.51, C/A 0.73, Z/A 0.90; B/A minus C/A -0.18; B/A minus Z/A -0.17; links where the interval of B/A lies below 0.9: 11
+links where B beats both C and Z by at least 0.1 of A's exposures (medians): 7 of 13
+
+## call007 chains, answers only (variant S), starts 13200-13211; exposures at each position, medians; ratios against the same task alone
+  count3->count4->count5->count6 (12 starts)
+     alone [88, 320, 1312, 5888]
+     in chain, answers only [88, 240, 784, 3008]
+     after unrelated, answers only [88, 256, 784, 2080]
+     ratios chain/alone ['1.00', '0.75', '0.60', '0.51'] | unrelated/alone ['1.00', '0.80', '0.60', '0.35']
+     whole chain: exposures ratio 0.54; learning compute ratio 1.11; memory ratio 1.55
+  n_add->add3->add4 (12 starts)
+     alone [360, 6720, 79232]
+     in chain, answers only [360, 6080, 71424]
+     after unrelated, answers only [360, 5792, 56064]
+     ratios chain/alone ['1.00', '0.90', '0.90'] | unrelated/alone ['1.00', '0.86', '0.71']
+     whole chain: exposures ratio 0.90; learning compute ratio 1.98; memory ratio 1.56
+  n_max->max3->max4 (12 starts)
+     alone [2944, 1600, 13952]
+     in chain, answers only [2944, 1408, 13056]
+     after unrelated, answers only [2944, 1824, 15360]
+     ratios chain/alone ['1.00', '0.88', '0.94'] | unrelated/alone ['1.00', '1.14', '1.10']
+     whole chain: exposures ratio 0.94; learning compute ratio 1.43; memory ratio 1.40
+  and->and3->and4 (12 starts)
+     alone [6, 24, 80]
+     in chain, answers only [6, 32, 72]
+     after unrelated, answers only [6, 40, 56]
+     ratios chain/alone ['1.00', '1.33', '0.90'] | unrelated/alone ['1.00', '1.67', '0.70']
+     whole chain: exposures ratio 1.00; learning compute ratio 1.37; memory ratio 1.18
+  or->or3->or4 (12 starts)
+     alone [6, 24, 80]
+     in chain, answers only [6, 32, 72]
+     after unrelated, answers only [6, 32, 64]
+     ratios chain/alone ['1.00', '1.33', '0.90'] | unrelated/alone ['1.00', '1.33', '0.80']
+     whole chain: exposures ratio 1.00; learning compute ratio 1.37; memory ratio 1.18
+  n_sub->abs_diff->within_one (12 starts)
+     alone [336, 304, 112]
+     in chain, answers only [336, 112, 32]
+     after unrelated, answers only [336, 328, 64]
+     ratios chain/alone ['1.00', '0.37', '0.29'] | unrelated/alone ['1.00', '1.08', '0.57']
+     whole chain: exposures ratio 0.64; learning compute ratio 0.80; memory ratio 1.35
+  P1->two_steps->three_steps (12 starts)
+     alone [22150, 16764, 15542]
+     in chain, answers only [22150, 33000, 44308]
+     after unrelated, answers only [22150, 17820, 11362]
+     ratios chain/alone ['1.00', '1.97', '2.85'] | unrelated/alone ['1.00', '1.06', '0.73']
+     whole chain: exposures ratio 1.83; learning compute ratio 6.09; memory ratio 3.42
+  B1->right3->right4 (12 starts)
+     alone [864, 56254, 95256]
+     in chain, answers only [864, 55161, 167832]
+     after unrelated, answers only [864, 49693, 94176]
+     ratios chain/alone ['1.00', '0.98', '1.76'] | unrelated/alone ['1.00', '0.88', '0.99']
+     whole chain: exposures ratio 1.47; learning compute ratio 3.02; memory ratio 1.76
+  and3->full_rows->any_row_full (12 starts)
+     alone [32, 92160, 20736]
+     in chain, answers only [32, 83712, 3840]
+     after unrelated, answers only [32, 97792, 15104]
+     ratios chain/alone ['1.00', '0.91', '0.19'] | unrelated/alone ['1.00', '1.06', '0.73']
+     whole chain: exposures ratio 0.78; learning compute ratio 0.90; memory ratio 1.17
+  copy->count2->count3->count4->count5->count6 (12 starts)
+     alone [2, 24, 88, 320, 1312, 5888]
+     in chain, answers only [2, 22, 64, 216, 752, 2624]
+     after unrelated, answers only [2, 12, 48, 168, 640, 2112]
+     ratios chain/alone ['1.00', '0.92', '0.73', '0.68', '0.57', '0.45'] | unrelated/alone ['1.00', '0.50', '0.55', '0.53', '0.49', '0.36']
+     whole chain: exposures ratio 0.48; learning compute ratio 1.10; memory ratio 1.62
+  copy->count2->count3->count4->count5->count6->parity6 (12 starts)
+     alone [2, 22, 88, 360, 1344, 6976, 2080]
+     in chain, answers only [2, 20, 68, 224, 672, 3104, 576]
+     after unrelated, answers only [2, 14, 48, 176, 608, 2432, 1536]
+     ratios chain/alone ['1.00', '0.91', '0.77', '0.62', '0.50', '0.44', '0.28'] | unrelated/alone ['1.00', '0.64', '0.55', '0.49', '0.45', '0.35', '0.74']
+     whole chain: exposures ratio 0.43; learning compute ratio 1.03; memory ratio 1.64
+  and->and3->and4->echo (12 starts)
+     alone [4, 24, 64, 16512]
+     in chain, answers only [4, 28, 80, 9856]
+     after unrelated, answers only [4, 32, 64, 8832]
+     ratios chain/alone ['1.00', '1.17', '1.25', '0.60'] | unrelated/alone ['1.00', '1.33', '1.00', '0.53']
+     whole chain: exposures ratio 0.60; learning compute ratio 0.80; memory ratio 1.16
+  n_plus_one->plus_two->plus_three->plus_four (12 starts)
+     alone [56, 42, 27, 12]
+     in chain, answers only [56, 30, 20, 8]
+     after unrelated, answers only [56, 48, 25, 10]
+     ratios chain/alone ['1.00', '0.71', '0.73', '0.67'] | unrelated/alone ['1.00', '1.14', '0.91', '0.83']
+     whole chain: exposures ratio 0.83; learning compute ratio 1.47; memory ratio 1.96
+chains with measurable last task: 10; median last/alone 0.55; median last/after-unrelated 1.18; largest whole-chain ratio 1.83; median whole-chain ratio 0.83; saving at last position larger than at position 2 in 7 of 10

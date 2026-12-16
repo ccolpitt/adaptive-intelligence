@@ -1,0 +1,140 @@
+# call001 summary (variant R; 70 links, 51 measurable by my learner's own floor (alone needs at least 10 steps); 51 of Q1's 51 measurable links are measurable here)
+starts per link: [12]
+median ratio B/A 0.71; C/A 0.77 (reading learner)   | Q1 learner on its own measurable links: B/A 1.11, C/A 1.07
+links with B/A < 0.8: reading 30 of 51 | Q1 10 of 51
+links with B/A > 1.25: reading 7 of 51 | Q1 17 of 51
+links where A informs B (B/A<0.8, B/A < C/A - 0.1, and B beat C on at least 3/4 of starts): reading 6 of 51 | Q1 5 of 51
+on the 51 links measurable in both: informs in reading 6, in Q1 5, in both 2
+changed to informs (not in Q1): ['count4->parity4', 'count6->parity6', 'n_sub->abs_diff', 'full_cols->has_line']
+lost (informs in Q1, not now): ['max3->max4', 'two_steps->three_steps', 'same->echo']
+parent pays for itself in exposures on at least half the starts: 24 of 51
+median learning compute ratio (parent+child on one network over parent+child as separate networks; below 1 is cheaper): 1.52; median memory ratio (numbers stored): 1.69
+median durability after three later tasks, locked network: A 1.00, B 1.00, C 1.00
+median held-back accuracy A 0.57 / B 0.59 (commonest answer share 0.48); links where A is at most 0.1 above commonest: 34 of 51
+failed to learn (not ok) in arm B on 0 links, arm A on 0 links
+
+# call003 controls (links measurable by variant R)
+variant F (cannot read; locked): median B/A 0.98, C/A 0.99 over 51 links; variant R: median B/A 0.71 (same links)
+links where R's B/A is at least 0.2 lower than F's: 28 of 51; links where F is at least 0.2 lower: 9
+variant O (reads, nothing locked): median B/A 0.46, C/A 0.50; informs on 7 of 51 links; durability A 0.60 / B 0.31 / C 0.36; median gain B-A -0.23; relearning saving A 0.65 / B -0.26; failed to learn in B on 0 links
+links where durability in O is at least 0.1 above A in arm B: 0 of 51 (and above arm C by 0.1: 2)
+
+By kind of link:
+  builds                                                         links 27  median B/A 0.75  C/A 0.83  informs 6  hurts 6
+  compose (parent is an input of the finishing task)             links 11  median B/A 0.61  C/A 0.71  informs 0  hurts 0
+  compose (parent is the finishing task)                         links 13  median B/A 0.84  C/A 0.72  informs 0  hurts 1
+
+By how inputs line up:
+  inputs shown differently                                       links 13  median B/A 0.84  C/A 0.95  informs 0  hurts 3
+  parent's inputs are the first inputs of the child              links 28  median B/A 0.67  C/A 0.67  informs 0  hurts 3
+  same inputs                                                    links 10  median B/A 0.55  C/A 0.95  informs 6  hurts 1
+
+By skill of child:
+  Clips of beeps                                                 links  7  median B/A 0.52  C/A 0.49  informs 0  hurts 0
+  Comparing small numbers                                        links  1  median B/A 0.23  C/A 1.09  informs 1  hurts 0
+  Counting switches                                              links  6  median B/A 0.49  C/A 0.60  informs 2  hurts 0
+  Expressions with brackets                                      links  1  median B/A 1.15  C/A 0.79  informs 0  hurts 0
+  Grid pictures                                                  links 11  median B/A 0.69  C/A 0.71  informs 2  hurts 0
+  Longer arithmetic                                              links  7  median B/A 0.75  C/A 0.71  informs 1  hurts 0
+  Ordering several numbers                                       links  8  median B/A 0.87  C/A 0.93  informs 0  hurts 0
+  Other bracket shapes                                           links  3  median B/A 1.37  C/A 1.42  informs 0  hurts 3
+  Rules of motion                                                links  4  median B/A 1.44  C/A 1.16  informs 0  hurts 2
+  Yes-or-no tests on arithmetic                                  links  3  median B/A 1.26  C/A 1.10  informs 0  hurts 2
+
+By parent's exposures alone vs child's:
+  parent <= 0.5 x child                                          links 39  median B/A 0.75  C/A 0.71  informs 0  hurts 6
+  parent > 0.5 x child                                           links 12  median B/A 0.64  C/A 0.89  informs 6  hurts 1
+
+# call002 chains: exposures of the task at each position, medians over starts; ratio = chain network over the same task alone
+  count3->count4->count5->count6 (12 starts)
+     exposures alone      [88, 320, 1312, 5888]
+     in chain, reading    [88, 192, 752, 4032]
+     in chain, no reading [88, 408, 1584, 6720]
+     after unrelated      [88, 200, 544, 1568]
+     ratios reading/alone ['1.00', '0.60', '0.57', '0.68'] | no reading/alone ['1.00', '1.27', '1.21', '1.14'] | unrelated/alone ['1.00', '0.62', '0.41', '0.27']
+     whole chain: exposures 5064 against 7608 as separate networks (ratio 0.67); learning compute ratio 3.54; memory ratio 3.43
+  n_add->add3->add4 (12 starts)
+     exposures alone      [360, 6720, 79232]
+     in chain, reading    [360, 6272, 171264]
+     in chain, no reading [360, 5824, 67712]
+     after unrelated      [360, 4640, 70656]
+     ratios reading/alone ['1.00', '0.93', '2.16'] | no reading/alone ['1.00', '0.87', '0.85'] | unrelated/alone ['1.00', '0.69', '0.89']
+     whole chain: exposures 177896 against 86312 as separate networks (ratio 2.06); learning compute ratio 13.65; memory ratio 4.56
+  n_max->max3->max4 (12 starts)
+     exposures alone      [2944, 1600, 13952]
+     in chain, reading    [2944, 1088, 13696]
+     in chain, no reading [2944, 1792, 13952]
+     after unrelated      [2944, 1312, 14464]
+     ratios reading/alone ['1.00', '0.68', '0.98'] | no reading/alone ['1.00', '1.12', '1.00'] | unrelated/alone ['1.00', '0.82', '1.04']
+     whole chain: exposures 17728 against 18496 as separate networks (ratio 0.96); learning compute ratio 2.95; memory ratio 2.37
+  and->and3->and4 (12 starts)
+     exposures alone      [6, 24, 80]
+     in chain, reading    [6, 28, 64]
+     in chain, no reading [6, 24, 64]
+     after unrelated      [6, 32, 72]
+     ratios reading/alone ['1.00', '1.17', '0.80'] | no reading/alone ['1.00', '1.00', '0.80'] | unrelated/alone ['1.00', '1.33', '0.90']
+     whole chain: exposures 98 against 110 as separate networks (ratio 0.89); learning compute ratio 5.25; memory ratio 3.98
+  or->or3->or4 (12 starts)
+     exposures alone      [6, 24, 80]
+     in chain, reading    [6, 28, 64]
+     in chain, no reading [6, 24, 64]
+     after unrelated      [6, 36, 80]
+     ratios reading/alone ['1.00', '1.17', '0.80'] | no reading/alone ['1.00', '1.00', '0.80'] | unrelated/alone ['1.00', '1.50', '1.00']
+     whole chain: exposures 98 against 110 as separate networks (ratio 0.89); learning compute ratio 5.25; memory ratio 3.98
+  n_sub->abs_diff->within_one (12 starts)
+     exposures alone      [336, 304, 112]
+     in chain, reading    [336, 120, 48]
+     in chain, no reading [336, 336, 112]
+     after unrelated      [336, 264, 88]
+     ratios reading/alone ['1.00', '0.39', '0.43'] | no reading/alone ['1.00', '1.11', '1.00'] | unrelated/alone ['1.00', '0.87', '0.79']
+     whole chain: exposures 504 against 752 as separate networks (ratio 0.67); learning compute ratio 1.07; memory ratio 2.29
+  P1->two_steps->three_steps (12 starts)
+     exposures alone      [22150, 16764, 15542]
+     in chain, reading    [22150, 79860, 10716]
+     in chain, no reading [22150, 16984, 13110]
+     after unrelated      [22150, 29612, 32186]
+     ratios reading/alone ['1.00', '4.76', '0.69'] | no reading/alone ['1.00', '1.01', '0.84'] | unrelated/alone ['1.00', '1.77', '2.07']
+     whole chain: exposures 112726 against 54456 as separate networks (ratio 2.07); learning compute ratio 12.79; memory ratio 5.98
+  B1->right3->right4 (12 starts)
+     exposures alone      [864, 56254, 95256]
+     in chain, reading    [864, 90639, 251856]
+     in chain, no reading [864, 50665, 106488]
+     after unrelated      [864, 74479, 128304]
+     ratios reading/alone ['1.00', '1.61', '2.64'] | no reading/alone ['1.00', '0.90', '1.12'] | unrelated/alone ['1.00', '1.32', '1.35']
+     whole chain: exposures 343359 against 152374 as separate networks (ratio 2.25); learning compute ratio 11.28; memory ratio 3.97
+  and3->full_rows->any_row_full (12 starts)
+     exposures alone      [32, 92160, 20736]
+     in chain, reading    [32, 64000, 4096]
+     in chain, no reading [32, 76544, 20992]
+     after unrelated      [32, 64256, 23040]
+     ratios reading/alone ['1.00', '0.69', '0.20'] | no reading/alone ['1.00', '0.83', '1.01'] | unrelated/alone ['1.00', '0.70', '1.11']
+     whole chain: exposures 68128 against 112928 as separate networks (ratio 0.60); learning compute ratio 1.58; memory ratio 2.54
+  copy->count2->count3->count4->count5->count6 (12 starts)
+     exposures alone      [2, 24, 88, 320, 1312, 5888]
+     in chain, reading    [2, 28, 48, 224, 768, 2752]
+     in chain, no reading [2, 26, 92, 368, 1408, 6368]
+     after unrelated      [2, 12, 40, 192, 544, 2176]
+     ratios reading/alone ['1.00', '1.17', '0.55', '0.70', '0.59', '0.47'] | no reading/alone ['1.00', '1.08', '1.05', '1.15', '1.07', '1.08'] | unrelated/alone ['1.00', '0.50', '0.45', '0.60', '0.41', '0.37']
+     whole chain: exposures 3822 against 7634 as separate networks (ratio 0.50); learning compute ratio 3.74; memory ratio 4.88
+  copy->count2->count3->count4->count5->count6->parity6 (12 starts)
+     exposures alone      [2, 22, 88, 360, 1344, 6976, 2080]
+     in chain, reading    [2, 24, 60, 208, 816, 3008, 1248]
+     in chain, no reading [2, 24, 92, 368, 1456, 7168, 2080]
+     after unrelated      [2, 12, 44, 152, 640, 2112, 2752]
+     ratios reading/alone ['1.00', '1.09', '0.68', '0.58', '0.61', '0.43', '0.60'] | no reading/alone ['1.00', '1.09', '1.05', '1.02', '1.08', '1.03', '1.00'] | unrelated/alone ['1.00', '0.55', '0.50', '0.42', '0.48', '0.30', '1.32']
+     whole chain: exposures 5366 against 10872 as separate networks (ratio 0.49); learning compute ratio 3.58; memory ratio 4.67
+  and->and3->and4->echo (12 starts)
+     exposures alone      [4, 24, 64, 16512]
+     in chain, reading    [4, 24, 64, 16384]
+     in chain, no reading [4, 28, 64, 25472]
+     after unrelated      [4, 32, 56, 13056]
+     ratios reading/alone ['1.00', '1.00', '1.00', '0.99'] | no reading/alone ['1.00', '1.17', '1.00', '1.54'] | unrelated/alone ['1.00', '1.33', '0.88', '0.79']
+     whole chain: exposures 16476 against 16604 as separate networks (ratio 0.99); learning compute ratio 6.36; memory ratio 3.69
+  n_plus_one->plus_two->plus_three->plus_four (12 starts)
+     exposures alone      [56, 42, 27, 12]
+     in chain, reading    [56, 24, 20, 12]
+     in chain, no reading [56, 45, 30, 16]
+     after unrelated      [56, 30, 25, 12]
+     ratios reading/alone ['1.00', '0.57', '0.73', '1.00'] | no reading/alone ['1.00', '1.07', '1.09', '1.33'] | unrelated/alone ['1.00', '0.71', '0.91', '1.00']
+     whole chain: exposures 112 against 137 as separate networks (ratio 0.81); learning compute ratio 2.54; memory ratio 4.37
+chains with a measurable last task (alone at least 100 exposures): 10; median last/alone 0.69; median last/after-unrelated 1.10; share where last position saves more than position 2: 0.50

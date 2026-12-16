@@ -1,0 +1,42 @@
+# call001 summary (variant R; 70 links, 51 measurable by my learner's own floor (alone needs at least 10 steps); 51 of Q1's 51 measurable links are measurable here)
+starts per link: [12]
+median ratio B/A 0.71; C/A 0.77 (reading learner)   | Q1 learner on its own measurable links: B/A 1.11, C/A 1.07
+links with B/A < 0.8: reading 30 of 51 | Q1 10 of 51
+links with B/A > 1.25: reading 7 of 51 | Q1 17 of 51
+links where A informs B (B/A<0.8, B/A < C/A - 0.1, and B beat C on at least 3/4 of starts): reading 6 of 51 | Q1 5 of 51
+on the 51 links measurable in both: informs in reading 6, in Q1 5, in both 2
+changed to informs (not in Q1): ['count4->parity4', 'count6->parity6', 'n_sub->abs_diff', 'full_cols->has_line']
+lost (informs in Q1, not now): ['max3->max4', 'two_steps->three_steps', 'same->echo']
+parent pays for itself in exposures on at least half the starts: 24 of 51
+median learning compute ratio (parent+child on one network over parent+child as separate networks; below 1 is cheaper): 1.52; median memory ratio (numbers stored): 1.69
+median durability after three later tasks, locked network: A 1.00, B 1.00, C 1.00
+median held-back accuracy A 0.57 / B 0.59 (commonest answer share 0.48); links where A is at most 0.1 above commonest: 34 of 51
+failed to learn (not ok) in arm B on 0 links, arm A on 0 links
+
+# call003 controls (links measurable by variant R)
+
+By kind of link:
+  builds                                                         links 27  median B/A 0.75  C/A 0.83  informs 6  hurts 6
+  compose (parent is an input of the finishing task)             links 11  median B/A 0.61  C/A 0.71  informs 0  hurts 0
+  compose (parent is the finishing task)                         links 13  median B/A 0.84  C/A 0.72  informs 0  hurts 1
+
+By how inputs line up:
+  inputs shown differently                                       links 13  median B/A 0.84  C/A 0.95  informs 0  hurts 3
+  parent's inputs are the first inputs of the child              links 28  median B/A 0.67  C/A 0.67  informs 0  hurts 3
+  same inputs                                                    links 10  median B/A 0.55  C/A 0.95  informs 6  hurts 1
+
+By skill of child:
+  Clips of beeps                                                 links  7  median B/A 0.52  C/A 0.49  informs 0  hurts 0
+  Comparing small numbers                                        links  1  median B/A 0.23  C/A 1.09  informs 1  hurts 0
+  Counting switches                                              links  6  median B/A 0.49  C/A 0.60  informs 2  hurts 0
+  Expressions with brackets                                      links  1  median B/A 1.15  C/A 0.79  informs 0  hurts 0
+  Grid pictures                                                  links 11  median B/A 0.69  C/A 0.71  informs 2  hurts 0
+  Longer arithmetic                                              links  7  median B/A 0.75  C/A 0.71  informs 1  hurts 0
+  Ordering several numbers                                       links  8  median B/A 0.87  C/A 0.93  informs 0  hurts 0
+  Other bracket shapes                                           links  3  median B/A 1.37  C/A 1.42  informs 0  hurts 3
+  Rules of motion                                                links  4  median B/A 1.44  C/A 1.16  informs 0  hurts 2
+  Yes-or-no tests on arithmetic                                  links  3  median B/A 1.26  C/A 1.10  informs 0  hurts 2
+
+By parent's exposures alone vs child's:
+  parent <= 0.5 x child                                          links 39  median B/A 0.75  C/A 0.71  informs 0  hurts 6
+  parent > 0.5 x child                                           links 12  median B/A 0.64  C/A 0.89  informs 6  hurts 1

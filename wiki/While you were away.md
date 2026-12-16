@@ -40,6 +40,62 @@ place.
 
 ---
 
+## 16 December 2026, 03:01 UTC: letting a later task read earlier answers (finding R2). Your "simple first" works where the simple answer is a step of the complex one
+
+**Why this was run.** Last night's two-arm test (finding Q1) found that
+the simpler task first helped on only about one pair of tasks in five.
+The obstacle it named: the learner could not use the simpler task's
+answer. The agent named `callon` removed that obstacle.
+
+**What was built.** A network made of blocks, one block of neurons for
+each task. A new block may read the question and the answers of earlier
+blocks. Learning decides which earlier answers it uses; nothing outside
+chooses. A block is locked once its task is learned.
+
+**Your definition, as tested.** A informs B when B takes fewer
+exposures after A than alone. An exposure is one showing of one
+question. Two controls: an unrelated true task first, and a random
+untaught block of the same size first (to measure what spare room alone
+gives). A pair counts only if the simpler task clearly beats both.
+
+| Measure, over the same 51 pairs as finding Q1 | Later task reads earlier answers | Last night's learner, which reads nothing | Good or bad |
+|---|---|---|---|
+| Pairs where the simpler task informs the complex one | 13 | 5 | Better |
+| Pairs made clearly dearer by the simpler task | 2 | 17 | Much better |
+| Pairs where the simpler task pays for itself in exposures | 20 | 7 | Better |
+| Learning compute ratio against separate networks (below 1 is good) | 1.10 | not measured | Slightly bad |
+
+**Where it worked.** Where the simpler task's answer is a step inside
+the complex task's answer:
+
+| Simpler task, then complex task | Exposures for the complex task, as a share of learning it alone (40 new random starts) |
+|---|---|
+| Count four inputs, then "is the count odd?" | 0.21 (good) |
+| Which of two numbers is bigger, then "are they equal?" | 0.31 (good) |
+
+The coordinator's check on twelve other random starts: the simpler task
+clearly beat both controls on 8 of 9 pairs. That agrees.
+
+**What it did not do.**
+
+1. It is not yet a snowball. Along chains of three to seven tasks, the
+   saving was no better than what unrelated tasks gave.
+2. It did not make learning deeper. Accuracy on held-back questions was
+   0.57 alone and 0.60 after the simpler task.
+3. When the new block could also read earlier hidden neurons, the saving
+   looked larger (0.71 of the exposures), but a random untaught block
+   gave 0.84. Most of that was spare room, not knowledge.
+4. Locking earlier tasks keeps them (durability 1.00) but they cannot be
+   adapted, and three pairs that helped last night stopped helping.
+
+**What it means.** The obstacle was real, and removing it more than
+doubled the pairs that are informed. "Simple first" works when the
+simple answer is a step the complex task would otherwise have to work
+out for itself. That is the first of the three conditions the
+literature names.
+
+---
+
 ## 16 December 2026, 02:36 UTC: what our methods cost on real hardware (finding R1)
 
 **What you asked.** "GPUs are optimized for matrix multiplies.

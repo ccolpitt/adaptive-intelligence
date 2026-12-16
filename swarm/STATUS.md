@@ -294,6 +294,14 @@ Round thirteen, reported so far (times are UTC, 16 Dec):
   step (96 in sample form); batched shared network 6.6 times faster
   than 16 small ones. Graphics-processor figures are estimates.
   Coordinator's check on seed 13895: 0.99, 0.11, 0.49, 1.75. Finding R1.
+- `callon` (31.9 credits; 02:56): blocks per task, a new block reads
+  earlier answers (variant S) or earlier hidden neurons too (R); earlier
+  blocks locked. Same 51 links as Q1, with unrelated-task and
+  random-block controls: A informs B on 13 links (S), 6 (R), against 5
+  in Q1; hurt on 2 (S) against 17; learning compute ratio 1.10 (S), 1.52
+  (R); held-back accuracy unchanged; chains no better than controls.
+  Coordinator's check on seeds 13282 to 13293: parent beats both
+  controls on 8 of 9 links. Finding R2.
 
 The owner's directions of 16 Dec (01:00 UTC) are in the catch-up page:
 five convictions, "informs" against "builds on", order of what to
