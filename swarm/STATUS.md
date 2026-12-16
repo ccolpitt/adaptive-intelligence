@@ -171,6 +171,21 @@ wiki pages and a related-work draft. **Nothing is started after this
 round until the owner has talked with the coordinator.** The recap for
 that talk is `docs/20261214-recap.md`.
 
+**The owner's rulings of 15 Dec** are in `swarm/ROUND12.md` and
+`wiki/Formal definitions.md` (sections 0, 0a, 2, 2a). Branch `research`
+was merged into `main` on 16 Dec.
+
+**Round twelve** started 00:20 UTC 16 Dec, due about 02:50 UTC; rules in
+`swarm/ROUND12.md`. `exposures` 529211b8bf44e606 (core 0), `durable`
+30c9c8bdd40e7ed4 (1), `stepping` ca6dafb32ef5507e (2), `qualities`
+1ac1e2104790b15f (3), `oneprogram` 005f56b0998ee54d (4), `frequency`
+13c089f81eb1321b (5), `games` be446a02a038891a (6, 7; working copy
+`.worktrees/games`, experiments from exp-140), `outputs`
+b467b774c344e522 (8), `terms` 308f141acc0dce58 (none), `report`
+0a70c38dc52e04d0 (none). The coordinator does not write to
+`wiki/Findings.md`, `wiki/Glossary.md` or `wiki/Formal definitions.md`
+until `terms` has reported.
+
 ## Round nine findings
 
 Round nine started at 19:52 UTC with six agents (identifiers further down

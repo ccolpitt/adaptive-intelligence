@@ -40,6 +40,52 @@ place.
 
 ---
 
+## 16 December 2026, 00:25 UTC: your rulings are recorded, and round twelve has started
+
+**Your rulings of 15 December, and where each is written down.**
+
+| You decided | Where it is now |
+|---|---|
+| Tasks must be true: no wrong math, wrong physics or false facts | `wiki/Formal definitions.md`, section 0a; in every brief |
+| The program may say when a task begins and ends, for now | Section 0 of the same page |
+| The network must choose how it gives its answer | Section 0; the agent `outputs` |
+| Answering more cheaply than single-task networks is not required. Measure the expected cost to answer over how often each task is asked, and how it grows with the number of skills | End of section 2; the convictions table in `wiki/Findings.md`; the agent `frequency` |
+| Learning must be durable and help later learning; you asked for formal definitions | Section 2a, "Qualities of learning": six measures and a world-model score |
+| Your hypothesis: learning that builds a model of the world is the learning that helps later tasks | Section 2a, as a working hypothesis; the agent `qualities` tests it |
+| Few exposures: aim for tens of showings on easy tasks | End of section 2; the agent `exposures` |
+| The two-arm test: complex task alone, against a simple related task first | Section 2a; the agents `stepping` and `games` |
+| One set of terms across all documents | The agent `terms` |
+| The coordinator may correct agents' findings, marking "the agent was wrong" apart from "the agent made an assumption that does not hold" | The agent `report` corrects your report draft this way; the coordinator checks it |
+| Connect Four is "mastered" when the network, with no thinking ahead, beats a player that thinks perfectly 6 or 8 moves ahead | The agent `games` measures it first |
+| Kinds of neuron: parked, to be brought back when tasks have several input and output channels | Idea i335 |
+| Merge the branch `research` into `main` | Done on 16 December |
+
+**Two defaults the coordinator chose, which you can overrule.**
+
+1. A bare task number does not count as an instruction. An instruction
+   must describe the task.
+2. A control with made-up answers (for example, game winners decided by a
+   coin flip, to show what mere training gives) is allowed only in a
+   network that is thrown away, and is labelled as a control.
+
+**Round twelve: ten agents, started 00:20 UTC on 16 December, due by
+about 02:50 UTC.** Its rules are `swarm/ROUND12.md`.
+
+| Agent | What it is asked |
+|---|---|
+| `exposures` | How few showings of a question can a learner need, and what lowers the number? |
+| `durable` | Does showing learned tasks again protect them from being forgotten? Which hand-set numbers of the self-paced learner matter? |
+| `stepping` | On which of the task bank's 77 links does a simple task first make the complex task cheaper and more durable? |
+| `qualities` | Can we measure which quality of learning is occurring? Does a better world model go with more help to later tasks? |
+| `oneprogram` | Do last round's three working pieces work together as one PyTorch program that meets your rule of no outside hands? |
+| `frequency` | How does the expected cost to answer grow with the number of skills? Can frequent tasks be made cheap? |
+| `games` | Is Connect Four mastered by your definition? Do simpler parts of four in a row help it? Do several games at once help? |
+| `outputs` | Can a network choose its own form of answer, with an evaluator that only knows which forms are acceptable? |
+| `terms` | One name for each thing, in every document |
+| `report` | Corrections to your report draft, each marked as one of the two kinds |
+
+---
+
 ## 15 December 2026, 23:42 UTC: five new goals from the owner, filed for the next round
 
 The owner read this page and set new directions. Nothing has been
