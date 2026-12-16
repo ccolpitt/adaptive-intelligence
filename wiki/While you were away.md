@@ -40,6 +40,75 @@ place.
 
 ---
 
+## 16 December 2026, 02:10 UTC: round twelve is closed. Start here.
+
+All ten agents of round twelve have reported. None failed. The round
+cost about 269 credits. Every main result was repeated by the
+coordinator on random starts the agent did not use, and every repeat
+agreed. Round thirteen is being written now.
+
+### The last result: games (agent `games`, finding Q8)
+
+**Connect Four mastery, by your definition.** The champion chose each
+move with no thinking ahead, against a perfect player. Share of points:
+a win is 1, a draw a half; "beats" means more than half. 268 games each.
+
+| Champion, no thinking ahead, against | Share of points | Verdict |
+|---|---|---|
+| Perfect player looking 6 moves ahead | 0.524 | A tie |
+| Perfect player looking 8 moves ahead | 0.448 | Loses |
+
+So the network on its own sees about as far as a perfect player looking
+6 moves ahead. With thinking ahead it beats both (0.716 and 0.659), but
+you called that cheating. Not mastered yet.
+
+**Simple parts first, then the game.** The game was four in a row on a
+small board. The parts were true, exact tasks: "is there a line of
+four?" and "can the player to move make four?".
+
+| Arm | Positions shown in the game, to 90% exact play | Positions shown in all | Verdict |
+|---|---|---|---|
+| Game from nothing | 105,600 | 105,600 | The baseline |
+| True parts first, then the game | 6,960 | 310,100 | Game 15 times cheaper (good); whole 3 times dearer (bad) |
+| Coin-flip parts (a control, thrown away) | 143,500 | 446,600 | No help, as it should be |
+
+The coordinator's repeat on another random start: 4,544 against 168,646
+in the game. That agrees. The game was relearned twice as cheaply after
+the parts, but it lasted no better.
+
+**Four games in one network.** Tic-tac-toe and three sizes of line game.
+Four separate networks needed 14,400 games in all to get every game to
+90%. One network in a fixed order, small to large, forgot the early
+games. One network choosing its own next game needed 36,480, and 2 of 4
+runs never finished. Not yet.
+
+### Round twelve in one table
+
+| Agent | What it found | For your aims | Finding |
+|---|---|---|---|
+| `stepping` | Your two-arm test on 51 pairs of tasks: the simpler task first helped on about one pair in five | Not yet: the learner cannot use the simpler task's answer | Q1 |
+| `durable` | Showing learned tasks again cut forgetting (slips 88 to about 20); spaced showings are the best value | Good | Q2 |
+| `oneprogram` | One PyTorch program that meets your rule of no outside hands learns every task | A base to build on; not yet cheap | Q3 |
+| `outputs` | A network chose its own form of answer, with an evaluator that knows only what is acceptable | Good, at small scale | Q4 |
+| `exposures` | A better training method reached tens of showings on every task, adding included | Fast, but it memorises | Q5 |
+| `frequency` | The cost to answer stayed level from 2 to 32 tasks | A measurement; now parked | Q6 |
+| `qualities` | No link yet between holding a true quantity and helping later tasks; the qualities of learning come apart | Not yet | Q7 |
+| `games` | Connect Four not yet mastered; parts first made the game 15 times cheaper | Not yet in total | Q8 |
+| `terms` | One name for each thing, in 17 documents | Done | |
+| `report` | 22 marked corrections to your report draft | Done | |
+
+**The one lesson that runs through Q1, Q3, Q7 and Q8.** A later task
+cannot yet call on what an earlier task learned: it is trained over the
+same neurons, and earlier tasks fade unless they are practised. Where
+the simpler thing was used directly (the parts of four in a row),
+learning was much faster. Round thirteen starts there.
+
+**Reminder, as you asked.** The eleven demonstrations are in
+`demos/README.md`, and the pitch (idea i369) is waiting for when you
+want it.
+
+---
+
 ## 16 December 2026, 02:02 UTC: the first test of your world-model hypothesis (finding Q7). Not yet, and what was in the way
 
 **Your hypothesis.** "Learning that helps create a world model is the

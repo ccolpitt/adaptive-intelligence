@@ -122,7 +122,7 @@ this. I think it's impossible, or not worth doing now."
 | 2, between games | Shown when the two games share the rule for winning: the second game is learned in about a tenth of the games, and a control rules out a mere head start ([finding O3](#o3)) | Nothing carries over when the winning rule changes, for example from three in a row to four ([finding O3](#o3)); telling the network the line length or building in a count of run length did not change that, though four in a row does help three ([finding P7](#p7)), which is why a small game gave Connect Four only a fading head start ([finding B8](#b8)). The gain is in speed, not in how good the network ends up |
 | 3, embedding spaces that emerge are a world model | One sign so far: when numbers were shown as symbols, the vectors the network gave the digits came out in order of value ([finding K2](#k2)) | Not yet tested as a goal. A vector stored at every neuron did not help growth or protection in three attempts ([finding C9](#c9), [finding J2](#j2), [finding K4](#k4)); that was a different thing from an embedding that emerges. In a first test, networks made to hold a true hidden quantity did not help later tasks more ([finding Q7](#q7)); that test used one hand-picked number and one layer, not an embedding space that emerges |
 | 4, deep learning over memorising | Where one weighted sum of the inputs can express the rule, a small network grown from one neuron learns much of it: about 0.7 of held-back sums right and 0.9 of held-back comparisons ([finding M2](#m2), [finding P6](#p6)) | On the calculator and the bracket tasks every network memorised ([finding P6](#p6)); 33 of 51 complex tasks were memorised in the two-arm test ([finding Q1](#q1)); and with practice stopped a network forgot three quarters of its tasks ([finding Q2](#q2)); and a method that learns shown questions in tens of exposures answered held-back questions no better ([finding Q5](#q5)). The qualities of deep learning do not rise together: the way of teaching that learned the rule best was the least durable ([finding Q7](#q7)) |
-| 5, simple first, then complex | A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a small board first makes a larger board cost a tenth of the games ([finding O3](#o3)); on seven pairs of tasks the simpler one first cut exposures to between 0.33 and 0.68 times ([finding Q1](#q1)) | On most pairs the simpler task first gave nothing, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)). Three in a row does not help four in a row ([finding P7](#p7)). Easier tasks first did not help in seeing, three times ([finding I3](#i3), [finding K6](#k6)), with a first small gain in hearing ([finding M3](#m3)) |
+| 5, simple first, then complex | A task that can be read off what the network already has is learned about twenty times faster ([finding B1](#b1)); a small board first makes a larger board cost a tenth of the games ([finding O3](#o3)); on seven pairs of tasks the simpler one first cut exposures to between 0.33 and 0.68 times ([finding Q1](#q1)) | On most pairs the simpler task first gave nothing, with a learner that cannot call on the simpler task's answer ([finding Q1](#q1)). Three in a row does not help four in a row ([finding P7](#p7)). Easier tasks first did not help in seeing, three times ([finding I3](#i3), [finding K6](#k6)), with a first small gain in hearing ([finding M3](#m3)). True parts of four in a row taught first cut the positions needed for the game about fifteen times, but the parts cost three times more than they saved and the game lasted no better ([finding Q8](#q8)) |
 
 ### Working hypotheses
 
@@ -289,6 +289,7 @@ The parts are in the order below. Inside each part the findings are in order of 
 | [J3](#j3) | The Connect Four champion fires only 12.6% of its neurons on a given position, and a network with one ninth of its weights plays as well. | 13 December 2026, about 00:19 UTC | Supports the hypothesis |
 | [K7](#k7) | At 3,000 games no Connect Four design choice could be told apart from the spread between four runs of the same design. | 13 December 2026, 15:20 UTC | A fact about method |
 | [L7](#l7) | With four runs per design, drawing the move at random for only 4 moves looks a little better at 3,000 games but not beyond chance, and the edge is gone at 6,000. | 13 December 2026, 17:47 UTC | A fact about method |
+| [Q8](#q8) | Connect Four is not yet mastered by the owner's definition (with no thinking ahead the champion ties a perfect player looking 6 moves ahead and loses to one looking 8); true parts of four in a row taught first cut the games needed about fifteen times but cost more than they saved; one network choosing among four games was slower than four separate networks. | 16 December 2026, about 02:00 UTC | Not yet |
 | **[Part 11. How we work](#part-11)** | | | |
 | [H1](#h1) | Writing a rule in the formal language catches mistakes: an ordering slip made up about 84% of the damage from plain training reported in round one. | 12 December 2026, 03:06 UTC | A fact about method |
 | [H2](#h2) | Several early headline numbers were overstated and had to be corrected. | 12 December 2026, 03:06 to 11:16 UTC | A fact about method |
@@ -3611,6 +3612,67 @@ A gap this large between 4 and 12 moves arises by luck about 1 time in 10. At 6,
 **Records.** `exp-080`, `exp-081`, `exp-082`; `swarm/agents/games/analyze7.py`, `swarm/agents/games/handoff-round7.md`.
 
 ---
+
+<a id="q8"></a>
+### Finding Q8. Connect Four is not yet mastered by the owner's definition: with no thinking ahead the champion ties a perfect player that looks 6 moves ahead and loses to one that looks 8; in small games, teaching true parts of four in a row first cut the games needed about fifteen times, but the parts cost more than they saved, and one network choosing among four games was slower than four separate networks.
+
+| | |
+|---|---|
+| **When** | 16 December 2026, about 02:00 UTC; round twelve |
+| **Outcome** | Not yet (Connect Four mastery); supports conviction 5 on games needed, not yet on total cost or durability; not yet for one network learning several games faster |
+| **How sure** | Good on the mastery test (268 games for each pairing; the games are fixed, so there is one run of each). Good on the parts-first saving in games (six random starts, the agent's own check and the coordinator's on two other starts). Fair on several games at once (four runs, and the agent's first version of the chooser was thrown away). |
+
+**Where the research stood.** On 15 December 2026 the project owner defined mastery of Connect Four: the network, choosing its move with no thinking ahead, beats a player that plays perfectly 6 or 8 moves ahead. The champion `connect4-L5-pol-00190` had been scored only against a ladder of such players, never head to head ([finding G1](#g1), [finding G2](#g2)). The owner also asked two things of games: whether teaching something simpler first makes a harder game cheaper (conviction 5), and whether one network that chooses among several games learns them faster, as the self-paced learner did on exact tasks ([finding P2](#p2)). Round eleven had found that three in a row does not carry over to four in a row ([finding P7](#p7)).
+
+**Hypothesis.** We expected the champion to be close to mastery, true parts of a game taught first to cut the games needed for it, and a learner that chooses among several games to need fewer games in all than separate networks.
+
+**Experiment.** The agent `games` did three things.
+
+1. **The mastery test.** The champion played the perfect player looking 6 moves ahead, and then 8, from 14 standard openings and 120 fresh ones, each from both seats: 268 games for each pairing. The **share of points** counts a win as 1 and a draw as a half; "beats" means more than half.
+2. **The two-arm test with parts of the game.** The game was four in a row on a 4 by 4 board where pieces fall to the lowest empty cell. The **parts** were exact, true tasks with solved answers: "is there a line of four on this board?" and "can the player to move make four?". Arm A learned the game from nothing. Arm B learned the parts first, then the game. Arm C, a control in a network that was thrown away, learned parts with coin-flip answers. The **exact score** is the share of positions in which the network's move keeps the best result that perfect play allows; the aim was 0.90. An exposure here is one position shown in training.
+3. **Several games in one network.** Tic-tac-toe, three in a row on 3 by 4 and on 4 by 4, and four in a row on 4 by 4, on one network that plays any board size. Compared: four separate networks; one network taught the games in a fixed order from small to large; and one network that chooses which game to play next by where its score is rising fastest, and goes back to a game that has slipped.
+
+**Result.**
+
+The mastery test, no thinking ahead:
+
+| The champion against | Wins, draws, losses (268 games) | Share of points (above 0.5 beats) | Verdict |
+|---|---|---|---|
+| Perfect player looking 6 moves ahead | 124, 33, 111 | 0.524 | A tie: within about 0.03 of chance |
+| Perfect player looking 8 moves ahead | 109, 22, 137 | 0.448 | Loses |
+
+On the 120 fresh openings alone the shares were 0.529 and 0.433. With thinking ahead (200 positions examined for each move) the champion beat both: 0.716 and 0.659. So the network alone sees roughly as far as a perfect player looking 6 moves ahead.
+
+The two-arm test on four in a row:
+
+| Arm | Positions shown in the game, to an exact score of 0.90 (fewer is good) | Positions shown in all, parts included | Exact score before the game was shown |
+|---|---|---|---|
+| A: the game from nothing | 105,600 | 105,600 | 0.769 |
+| B: true parts first | 6,960 (good: about 15 times fewer) | 310,100 (bad: about 3 times more) | 0.838 |
+| C: coin-flip parts, a control | 143,500 (2 of 6 never reached 0.90) | 446,600 | |
+
+- **Durability did not improve.** After three in a row was then learned with no practice of four in a row, the exact score on four in a row was 0.857 in arm B, 0.851 in A and 0.857 in C.
+- **Relearning was cheaper.** Arm B needed 4,732 positions to come back to 0.90, against 9,328 for A.
+- **Cheaper parts did not pay.** Stopping the parts early, at about 16,000 or 33,000 positions, gave no help; about 106,000 halved the game's cost. The total never beat arm A. The agent did not tune how the parts are taught.
+
+The coordinator's repeat of arms A and B on another random start: B needed 4,544 positions in the game against 168,646 for A, with 303,104 in the parts. That agrees: a very large saving in the game, and no saving in all.
+
+Several games in one network (four runs; all four games at 0.90 at once):
+
+| Way of teaching | Games played in all (fewer is good) | Verdict |
+|---|---|---|
+| Four separate networks, added up | 14,400 | Best |
+| One network, fixed order from small to large | Never: learning four in a row last erased the earlier games (tic-tac-toe ended at 0.77) | Bad |
+| One network that chooses its next game | 36,480; 2 of 4 runs never finished within 80,000 games | Bad |
+| The same, with a network twice as wide | 22,720 to 35,840 on three runs; the fourth did not finish | Bad |
+
+Where the chooser did finish, it used 2.4 times the learning compute of the separate networks and stored a quarter of the numbers (memory ratio 0.25, which is good). No way of teaching got all four games to 0.95 at once.
+
+On the rule of no outside hands: the program lists the legal moves and the exact scorer decides when a game is learned; nothing was timed. On the rule that tasks must be true: every answer is exact, except the coin-flip control, which was labelled and thrown away. The agent once used `pkill -f` on its own test script, against the round's rules; it matched only that script.
+
+**So what.** On mastery: the network alone is level with a perfect player looking 6 moves ahead, and behind one looking 8. Thinking ahead closes the gap, which the owner calls "kind of cheating"; the question for the next round is how far the network can see on its own, and what limits it. On conviction 5: a simple, true part of the game made the game itself fifteen times cheaper and quicker to relearn, which is the effect the owner predicted, but the parts were taught so expensively that the whole was dearer, and the game lasted no better. The obvious next step is to teach the parts far more cheaply, for example with the curvature method of [finding Q5](#q5). On several games: the same obstacle as on exact tasks; a shared network forgets earlier games unless it goes back to them, and the chooser tended to get stuck on a game that improves slowly. Going back to learned tasks at growing intervals ([finding Q2](#q2)) is the known remedy and has not been tried on games.
+
+**Records.** `exp-140` to `exp-144` (`exp-140` recorded as inconclusive because the games are fixed and there is one run; `exp-142` refuted); code in `growing_networks/work/gamesmix/` (on the `research` branch; 348 tests pass); tables and run files in `swarm/agents/games/runs12/`; handoff `swarm/agents/games/handoff-round12.md`, which holds a three-minute check and half a page on what checkers would take.
 
 <a id="part-11"></a>
 ## Part 11. How we work

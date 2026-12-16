@@ -1,0 +1,4 @@
+12610 alone work to 0.90 (sum, all four reached): 1304894.0 | fixed work 823677.0 games 8960 | chooser work 5879150.0 not reached games 75520 | ratio fixed/alone 0.63 chooser/alone 4.51
+12611 alone work to 0.90 (sum, all four reached): 1184796.0 | fixed work 835323.0 games 8960 | chooser work 2819502.0 ok games 32960 | ratio fixed/alone 0.71 chooser/alone 2.38
+12612 alone work to 0.90 (sum, all four reached): None | fixed work 883973.0 games 9280 | chooser work 3482998.0 ok games 40000 | ratio fixed/alone None chooser/alone None
+12613 alone work to 0.90 (sum, all four reached): 1130203.0 | fixed work 644507.0 games 6720 | chooser work 5571356.0 not reached games 70080 | ratio fixed/alone 0.57 chooser/alone 4.93

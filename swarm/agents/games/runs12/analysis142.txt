@@ -1,0 +1,18 @@
+exposures_090 | alone_sum: 1.5366e+05 (1.5351e+05 to 1.6412e+05); 1 of 4 never | fixed_order: 95152 (79810 to 1.103e+05) | chooser: 5.8201e+05 (3.3804e+05 to 7.7931e+05)
+exposures_095 | alone_sum: - | fixed_order: 2.6763e+05 (1.9484e+05 to 3.0401e+05) | chooser: 6.7811e+05 (6.1452e+05 to 7.3017e+05)
+final_d43k3_090 | alone_sum: - | fixed_order: 0.83589 (0.8212 to 0.87389) | chooser: 0.92637 (0.90348 to 0.95055)
+final_d43k3_095 | alone_sum: - | fixed_order: 0.87055 (0.83697 to 0.8713) | chooser: 0.96232 (0.95163 to 0.9715)
+final_d44k3_090 | alone_sum: - | fixed_order: 0.77135 (0.7604 to 0.8202) | chooser: 0.91207 (0.8594 to 0.9357)
+final_d44k3_095 | alone_sum: - | fixed_order: 0.7849 (0.77005 to 0.80835) | chooser: 0.95982 (0.90065 to 0.98335)
+final_d44k4_090 | alone_sum: - | fixed_order: 0.90343 (0.9016 to 0.9043) | chooser: 0.87705 (0.84125 to 0.90145)
+final_d44k4_095 | alone_sum: - | fixed_order: 0.95053 (0.95045 to 0.95145) | chooser: 0.8857 (0.8454 to 0.9031)
+final_ttt_090 | alone_sum: - | fixed_order: 0.76504 (0.73894 to 0.80619) | chooser: 0.85476 (0.79624 to 0.9073)
+final_ttt_095 | alone_sum: - | fixed_order: 0.81228 (0.7427 to 0.84204) | chooser: 0.87013 (0.84668 to 0.87987)
+forgotten_max_090 | alone_sum: - | fixed_order: 0.14893 (0.117 to 0.16106) | chooser: 0.079143 (0.03585 to 0.10288)
+forgotten_max_095 | alone_sum: - | fixed_order: 0.1708 (0.15125 to 0.20774) | chooser: 0.078429 (0.039159 to 0.10465)
+games_all_four_090 | alone_sum: 14400 (13440 to 15680); 1 of 4 never | fixed_order: none reached | chooser: 36480 (32960 to 40000); 2 of 4 never
+games_all_four_095 | alone_sum: none reached | fixed_order: none reached | chooser: none reached
+games_played_090 | alone_sum: - | fixed_order: 8960 (6720 to 9280) | chooser: 55040 (32960 to 75520)
+games_played_095 | alone_sum: - | fixed_order: 23840 (17280 to 26880) | chooser: 63680 (57920 to 69760)
+revisits_090 | alone_sum: - | fixed_order: - | chooser: 57.5 (33 to 89)
+revisits_095 | alone_sum: - | fixed_order: - | chooser: 42 (18 to 56)
